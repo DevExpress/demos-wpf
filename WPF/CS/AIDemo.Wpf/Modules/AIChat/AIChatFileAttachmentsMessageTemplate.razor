@@ -4,91 +4,91 @@
 @using System.IO
 @using DevExpress.AIIntegration.Blazor.Chat
 
-<div class="@GetMessageClasses(Context)">
-    @if(Context.Typing) {
-        <span>Loading...</span>
+<div class="demo-chat-content">
+    @if(Context.Role == ChatMessageRole.Assistant) {
+        <AIGeneratedLabel />
     }
-    else {
-        <div class="demo-chat-content">
-            @if(Context.Files != null && Context.Files.Count > 0) {
-                <div class="demo-chat-file-list">
-                    @foreach(var file in Context.Files) {
-                        var isImage = ImageExtensions.Contains(Path.GetExtension(file.Name).ToLowerInvariant());
-                        @if(isImage) {
-                            <div class="demo-chat-file-base custom-preview">
-                                <img src="@GetImageSrc(file)" class="demo-chat-file-preview" alt="@file.Name" />
-                                <div class="demo-chat-file-preview-title demo-chat-file-name">
-                                    <span>@file.Name</span>
-                                </div>
+    @if(Context.Files != null && Context.Files.Count > 0) {
+        <div class="demo-chat-file-list">
+            @foreach(var file in Context.Files) {
+                var isImage = ImageExtensions.Contains(Path.GetExtension(file.Name).ToLowerInvariant());
+                @if(isImage) {
+                    <div class="demo-chat-file-base custom-preview">
+                        <img src="@GetImageSrc(file)" class="demo-chat-file-preview" alt="@file.Name" />
+                    </div>
+                }
+                else {
+                    <div class="demo-chat-file-base default-preview">
+                        @if(!string.IsNullOrEmpty(FileIconBase64)) {
+                            <div class="demo-chat-file-icon-container">
+                                <span class="demo-chat-file-icon" style="@GetFileIconStyle()"></span>
                             </div>
                         }
-                        else {
-                            <div class="demo-chat-file-base default-preview">
-                                @if(!string.IsNullOrEmpty(FileIconBase64)) {
-                                    <div class="demo-chat-file-icon-container">
-                                        <img src="@FileIconBase64" class="demo-chat-file-icon" alt="file" />
-                                    </div>
-                                }
-                                <span class="demo-chat-file-name">@file.Name</span>
-                            </div>
-                        }
-                    }
-                </div>
+                        <span class="demo-chat-file-name">@file.Name</span>
+                    </div>
+                }
             }
-            <div class="dxbl-chatui-message-text">@Context.Text</div>
         </div>
     }
+    <div class="dxbl-chatui-message-text dxbl-chatui-message-text-plain">@Context.Text</div>
 </div>
 
 <style>
+    .dxbl-chatui-root .dxbl-chatui .dxbl-chatui-messages .dxbl-chatui-message-attachments {
+        display: none;
+    }
+
     .demo-chat-content {
         display: flex;
         flex-direction: column;
-        gap: 0.375rem;
+        gap: 8px;
+    }
+
+    .demo-chat-content .demo-ai-label {
+        align-self: flex-start;
     }
 
     .demo-chat-file-list {
         display: flex;
+        flex-wrap: wrap;
         gap: 8px;
     }
 
     .demo-chat-file-base {
         display: flex;
+        overflow: hidden;
         border-radius: 8px;
-        background: var(--dxds-color-surface-neutral-default-rest);
-        width: 200px;
+        border: 1px solid var(--dxds-color-border-neutral-default-rest);
+        background-color: var(--dxds-color-surface-neutral-default-rest);
+        color: var(--dxds-color-content-neutral-default-rest);
     }
 
     .custom-preview {
-        align-items: flex-start;
-        flex-direction: column;
+        width: 80px;
+        height: 80px;
     }
 
     .default-preview {
         align-items: center;
         flex-direction: row;
-        padding: 8px;
+        padding: 3px;
         gap: 8px;
+        width: 160px;
     }
 
     .demo-chat-file-preview {
-        aspect-ratio: 3/2;
-        border-top-left-radius: 8px;
-        border-top-right-radius: 8px;
         width: 100%;
-        height: auto;
-    }
-
-    .demo-chat-file-preview-title {
-        padding: 4px 8px 8px 8px;
+        height: 100%;
+        object-fit: cover;
     }
 
     .demo-chat-file-icon-container {
         padding: 6px;
         border-radius: 4px;
-        background: var(--dxds-color-surface-neutral-default-rest);
+        background: var(--dxds-color-surface-neutral-subdued-rest);
         width: 32px;
         height: 32px;
+        flex-shrink: 0;
         display: flex;
         align-items: center;
     }
@@ -96,6 +96,11 @@
     .demo-chat-file-icon {
         width: 1.25rem;
         height: 1.25rem;
+        background-color: var(--dxds-color-content-neutral-subdued-rest);
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-size: contain;
+        mask-size: contain;
     }
 
     .demo-chat-file-name {

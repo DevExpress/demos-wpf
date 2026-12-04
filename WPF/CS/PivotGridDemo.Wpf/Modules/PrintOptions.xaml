@@ -73,9 +73,8 @@
                                      ValueFormat="{Binding DataBinding.GroupInterval, RelativeSource={RelativeSource Self}, Converter={local:GroupIntervalToValueFormatConverter}}"
                                      Width="80" />
                 <dxpg:PivotGridField x:Name="fieldQuarter"
-                                     DataBinding="{dxpg:DataSourceColumnBinding OrderDate}"
+                                     DataBinding="{dxpg:DataSourceColumnBinding OrderDate, GroupInterval=DateQuarter}"
                                      Area="ColumnArea"
-                                     GroupInterval="DateQuarter"
                                      ShowGroupIntervalName="True"
                                      Width="80"
                                      ValueFormat="{Binding DataBinding.GroupInterval, RelativeSource={RelativeSource Self}, Converter={local:GroupIntervalToValueFormatConverter}}" />

@@ -10,25 +10,25 @@
   </PropertyGroup>
   <!-- Common (.NET/.NET Framework) PackageReferences -->
   <ItemGroup>
+    <PackageVersion Include="AGUI.Client" Version="1.0.1" />
     <PackageVersion Include="Azure.AI.OpenAI" Version="2.9.0-beta.1" />
     <PackageVersion Include="DevExtreme.AspNet.Data" Version="5.1.0" />
     <PackageVersion Include="Markdig" Version="0.41.3" />
     <PackageVersion Include="Microsoft.Agents.AI" Version="1.5.0" />
-    <PackageVersion Include="Microsoft.Agents.AI.AGUI" Version="1.5.0-preview.260507.1" />
     <PackageVersion Include="Microsoft.Agents.AI.Hosting" Version="1.5.0-preview.260507.1" />
     <PackageVersion Include="Microsoft.Agents.AI.Hosting.AGUI.AspNetCore" Version="1.5.0-preview.260507.1" />
     <PackageVersion Include="Microsoft.Agents.AI.Workflows" Version="1.5.0" />
-    <PackageVersion Include="Microsoft.Extensions.AI" Version="10.5.1" />
+    <PackageVersion Include="Microsoft.Extensions.AI" Version="10.6.0" />
     <PackageVersion Include="Microsoft.Extensions.AI.OpenAI" Version="10.5.1" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.7" />
     <PackageVersion Include="Microsoft.Extensions.VectorData.Abstractions" Version="9.7.0" />
     <PackageVersion Include="Microsoft.SemanticKernel.Connectors.InMemory" Version="1.62.0-preview" />
-    <PackageVersion Include="System.Numerics.Tensors" Version="10.0.7" />
+    <PackageVersion Include="System.Numerics.Tensors" Version="10.0.8" />
     <PackageVersion Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.1" />
   </ItemGroup>
   <!-- .NET Framework PackageReferences -->
   <ItemGroup Condition="'$(TargetFrameworkVersion)' == 'v4.7.2'">
-    <PackageVersion Include="BouncyCastle.Cryptography" Version="2.6.2" />
+    <PackageVersion Include="BouncyCastle.Cryptography" Version="2.7.0" />
     <PackageVersion Include="System.Text.Json" Version="8.0.6" />
     <PackageVersion Include="EntityFramework" Version="6.5.1" />
     <PackageVersion Include="System.Data.SQLite" Version="2.0.2" />

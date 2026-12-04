@@ -40,14 +40,14 @@
     <DefineConstants>TRACE;WPF;</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="DevExpress.AIIntegration.Wpf.Reporting" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.Reporting.Demos" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.AIIntegration.Wpf.Chat" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.DataAccess.UI" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.AIIntegration.Agents" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.AIIntegration.Wpf.Reporting" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Reporting.Demos" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.AIIntegration.Wpf.Chat" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.DataAccess.UI" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.AIIntegration.Agents" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.7" />
     
     
     
@@ -287,6 +287,7 @@
     <Compile Include="Modules\AIAgentWithToolApprovalModule.xaml.cs">
       <DependentUpon>AIAgentWithToolApprovalModule.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Modules\AIChat\AIChatCustomizeAppearanceMessageContentTemplate.razor.cs" />
     <Compile Include="Modules\AIChat\AIChatCustomizeAppearanceMessageTemplate.razor.cs" />
     <Compile Include="Modules\AIChat\AIChatFileAttachmentsMessageTemplate.razor.cs" />
     <Compile Include="Modules\AIChat\AIChatResourcesDataProvider.cs" />
@@ -313,8 +314,10 @@
     <Compile Include="Tools\AiGridTools.cs" />
     <Compile Include="Tools\AiLayoutControlTools.cs" />
     <Compile Include="Tools\AiTools.cs" />
+    <Content Include="Modules\AIChat\AIChatCustomizeAppearanceMessageContentTemplate.razor" />
     <Content Include="Modules\AIChat\AIChatCustomizeAppearanceMessageTemplate.razor" />
     <Content Include="Modules\AIChat\AIChatFileAttachmentsMessageTemplate.razor" />
+    <Content Include="Modules\AIChat\AIGeneratedLabel.razor" />
     <Content Include="Modules\AgentsAPI\AIAgentWithToolApprovalMessageContentTemplate.razor" />
     <Content Include="Modules\AgentsAPI\ReasoningMessage.razor" />
     <Content Include="Modules\AgentsAPI\WeatherWidgetComponent.razor" />
@@ -333,8 +336,8 @@
     
     <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Wpf" />
     <PackageReference Include="Markdig" />
+    <PackageReference Include="AGUI.Client" />
     <PackageReference Include="Microsoft.Agents.AI" />
-    <PackageReference Include="Microsoft.Agents.AI.AGUI" />
     <PackageReference Include="Microsoft.Agents.AI.Hosting" />
     <PackageReference Include="Microsoft.Agents.AI.Hosting.AGUI.AspNetCore" />
   </ItemGroup>

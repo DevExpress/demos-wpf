@@ -1,7 +1,4 @@
-using DevExpress.AIIntegration;
 using DevExpress.AIIntegration.Blazor.Chat;
-using DevExpress.AIIntegration.Blazor.Chat.WebView;
-using Markdig;
 using Microsoft.AspNetCore.Components;
 
 namespace AIDemo {
@@ -18,7 +15,6 @@ namespace AIDemo {
             WarningText = Properties.Resource.EndpointWarning;
             UpdateContentFormat();
             UpdateMessageTemplate();
-            aiChatControl.MarkdownConvert += MarkdownConvert;
         }
 
         void OnCustomMessageAppearanceChanged(object sender, System.Windows.RoutedEventArgs e) {
@@ -27,19 +23,28 @@ namespace AIDemo {
 
         void OnRichFormattedResponsesChanged(object sender, System.Windows.RoutedEventArgs e) {
             UpdateContentFormat();
+            UpdateMessageTemplate();
         }
 
         void UpdateContentFormat() {
-            aiChatControl.ContentFormat = richFormattedResponsesCheckEdit.IsChecked == true ? ResponseContentFormat.Markdown : ResponseContentFormat.PlainText;
+            aiChatControl.ContentFormat = RenderMarkdown ? ResponseContentFormat.Markdown : ResponseContentFormat.PlainText;
         }
 
         void UpdateMessageTemplate() {
-            aiChatControl.MessageTemplate = customMessageAppearanceCheckEdit.IsChecked == true ? messageTemplate : null;
+            bool customMessageAppearance = customMessageAppearanceCheckEdit.IsChecked == true;
+            aiChatControl.MessageTemplate = customMessageAppearance ? messageTemplate : null;
+            aiChatControl.MessageContentTemplate = customMessageAppearance ? null : CreateMessageContentTemplate(RenderMarkdown);
         }
 
-        void MarkdownConvert(object sender, AIChatControlMarkdownConvertEventArgs e) {
-            string html = Markdown.ToHtml(e.MarkdownText);
-            e.HtmlText = (MarkupString)html;
+        static RenderFragment<BlazorChatMessage> CreateMessageContentTemplate(bool renderMarkdown) {
+            return message => builder => {
+                builder.OpenComponent<AIChatCustomizeAppearanceMessageContentTemplate>(0);
+                builder.AddAttribute(1, nameof(AIChatCustomizeAppearanceMessageContentTemplate.Context), message);
+                builder.AddAttribute(2, nameof(AIChatCustomizeAppearanceMessageContentTemplate.RenderMarkdown), renderMarkdown);
+                builder.CloseComponent();
+            };
         }
+
+        bool RenderMarkdown => richFormattedResponsesCheckEdit.IsChecked == true;
     }
 }

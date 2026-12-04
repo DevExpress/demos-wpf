@@ -82,7 +82,7 @@ namespace AIDemo {
             });
 
             var container = AIExtensionsContainerDesktop.Default;
-            var chatClient = azureOpenAIClient.GetChatClient("demo").AsIChatClient();
+            var chatClient = azureOpenAIClient.GetResponsesClient().AsIChatClient("demo");
             var embeddingGenerator = azureOpenAIClient.GetEmbeddingClient("text-embedding-3-small").AsIEmbeddingGenerator();
             
             var cachingEmbeddingGenerator = new CachingEmbeddingGenerator(embeddingGenerator);

@@ -22,6 +22,7 @@ namespace DevExpress.DevAV {
         IDevAVDbUnitOfWork unitOfWork;
         InvoiceHelper invoiceHelper;
         Order order;
+        bool subscribed;
 
         protected override void OnAttached() {
             base.OnAttached();
@@ -33,15 +34,18 @@ namespace DevExpress.DevAV {
         }
 
         void OnLoaded(object sender, RoutedEventArgs e) {
-            InitSpreadsheet();
+            ReloadSpreadsheet();
         }
         void ReloadSpreadsheet() {
-            Unsubscribe();
+            bool isSubscriptionPresent = subscribed;
+            if(isSubscriptionPresent)
+                Unsubscribe();
             try {
                 InitSpreadsheet();
             }
             finally {
-                Subscribe();
+                if(isSubscriptionPresent)
+                    Subscribe();
             }
         }
         void InitSpreadsheet() {
@@ -131,6 +135,7 @@ namespace DevExpress.DevAV {
             AssociatedObject.RowsInserted += OnRowsInserted;
             AssociatedObject.RowsRemoved += OnRowsRemoved;
             SubscribeToCellValueAndSelectionChanged();
+            subscribed = true;
         }
 
         void Unsubscribe() {
@@ -141,6 +146,7 @@ namespace DevExpress.DevAV {
             AssociatedObject.RowsInserted -= OnRowsInserted;
             AssociatedObject.RowsRemoved -= OnRowsRemoved;
             UnsubscribeFromCellValueAndSelectionChanged();
+            subscribed = false;
         }
 
         void SubscribeToCellValueAndSelectionChanged() {

@@ -16,19 +16,8 @@ namespace AIDemo {
 #pragma warning restore DX0025
         }
 
-        string GetMessageClasses(BlazorChatMessage message) {
-            if(message.Role == ChatMessageRole.User)
-                return "dxbl-chatui-message dxbl-chatui-message-user";
-            if(message.Role == ChatMessageRole.System)
-                return "dxbl-chatui-message dxbl-chatui-message-system";
-            if(message.Role == ChatMessageRole.Assistant)
-                return "dxbl-chatui-message dxbl-chatui-message-assistant";
-            if(message.Role == ChatMessageRole.Tool)
-                return "dxbl-chatui-message dxbl-chatui-message-assistant";
-            if(message.Role == ChatMessageRole.Error)
-                return "dxbl-chatui-message dxbl-chatui-message-error";
-
-            return "dxbl-chatui-message";
+        string GetFileIconStyle() {
+            return string.Format("-webkit-mask-image: url('{0}'); mask-image: url('{0}');", FileIconBase64);
         }
     }
 }

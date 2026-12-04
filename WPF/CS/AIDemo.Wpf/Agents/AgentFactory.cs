@@ -2,13 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
+using AGUI.Client;
 using AIDemo.Agents.ToolApprovals;
 using AIDemo.Agents.Shakespearean;
 using AIDemo.Agents.TextProcessing;
 using DevExpress.AIIntegration.Agents;
 using DevExpress.AIIntegration.Chat;
 using Microsoft.Agents.AI;
-using Microsoft.Agents.AI.AGUI;
 using Microsoft.Agents.AI.Workflows;
 using Microsoft.Extensions.AI;
 
@@ -134,7 +134,7 @@ namespace AIDemo.Agents {
             HttpClient httpClient,
             string agUiEndpoint) {
 
-            var aguiChatClient = new AGUIChatClient(httpClient, agUiEndpoint);
+            var aguiChatClient = new AGUIChatClient(new AGUIChatClientOptions(httpClient, agUiEndpoint));
             var agent = aguiChatClient.AsAIAgent(
                 name: "weather-client",
                 description: "AG-UI Weather Client Agent",

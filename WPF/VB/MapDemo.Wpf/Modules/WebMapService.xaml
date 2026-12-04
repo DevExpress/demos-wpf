@@ -31,7 +31,7 @@
                             CenterPoint="34.5, -91.5" EnableRotation="False">
                 <dxm:ImageLayer>
                     <dxm:WmsDataProvider x:Name="Provider"
-                                         ServerUri="http://ows.mundialis.de/services/service"
+                                         ServerUri="https://ows.terrestris.de/osm/service"
                                          ActiveLayerName="{Binding ElementName=lbWmsLayers, Path=SelectedItem.Name}"
                                          ResponseCapabilities="OnResponseCapabilities" />
                 </dxm:ImageLayer>

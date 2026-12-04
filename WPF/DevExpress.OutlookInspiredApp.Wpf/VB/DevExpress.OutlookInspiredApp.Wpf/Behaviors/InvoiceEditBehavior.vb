@@ -32,6 +32,8 @@ Namespace DevExpress.DevAV
 
         Private order As Order
 
+        Private subscribed As Boolean
+
         Protected Overrides Sub OnAttached()
             MyBase.OnAttached()
             Subscribe()
@@ -43,15 +45,16 @@ Namespace DevExpress.DevAV
         End Sub
 
         Private Sub OnLoaded(ByVal sender As Object, ByVal e As RoutedEventArgs)
-            InitSpreadsheet()
+            ReloadSpreadsheet()
         End Sub
 
         Private Sub ReloadSpreadsheet()
-            Unsubscribe()
+            Dim isSubscriptionPresent As Boolean = subscribed
+            If isSubscriptionPresent Then Unsubscribe()
             Try
                 InitSpreadsheet()
             Finally
-                Subscribe()
+                If isSubscriptionPresent Then Subscribe()
             End Try
         End Sub
 
@@ -140,6 +143,7 @@ Namespace DevExpress.DevAV
             AddHandler AssociatedObject.RowsInserted, AddressOf OnRowsInserted
             AddHandler AssociatedObject.RowsRemoved, AddressOf OnRowsRemoved
             SubscribeToCellValueAndSelectionChanged()
+            subscribed = True
         End Sub
 
         Private Sub Unsubscribe()
@@ -150,6 +154,7 @@ Namespace DevExpress.DevAV
             RemoveHandler AssociatedObject.RowsInserted, AddressOf OnRowsInserted
             RemoveHandler AssociatedObject.RowsRemoved, AddressOf OnRowsRemoved
             UnsubscribeFromCellValueAndSelectionChanged()
+            subscribed = False
         End Sub
 
         Private Sub SubscribeToCellValueAndSelectionChanged()

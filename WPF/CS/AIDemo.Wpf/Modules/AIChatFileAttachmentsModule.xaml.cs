@@ -27,13 +27,13 @@ namespace AIDemo {
             InitializeComponent();
 
             WarningText = Properties.Resource.EndpointWarning;
-            aiChatControl.MessageTemplate = message => builder => {
+            aiChatControl.MessageContentTemplate = message => builder => {
                 builder.OpenComponent<AIChatFileAttachmentsMessageTemplate>(0);
                 builder.AddAttribute(1, nameof(AIChatFileAttachmentsMessageTemplate.Context), message);
                 builder.AddAttribute(2, nameof(AIChatFileAttachmentsMessageTemplate.ImageExtensions), fileExtensions[FileAttachmentType.Images]);
                 builder.AddAttribute(3, nameof(AIChatFileAttachmentsMessageTemplate.FileIconBase64), GetFileIconBase64());
                 builder.CloseComponent();
-            };;
+            };
             UpdateFileUploadSettings();
         }
 
