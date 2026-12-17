@@ -43,23 +43,23 @@
             </dx:DXTabControl.View>
             <dx:DXTabItem
                 Header="Pie"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_Pie.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_pie, Size=Size16}">
                 <local:PieTab
                     IsModuleLoaded="{Binding ElementName=demoModule, Path=IsModuleLoaded}" />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Nested Donut"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_NestedDoughnut.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_doughnut_nested, Size=Size16}">
                 <local:NestedDonutTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="3D Pie"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_Pie3D.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_pie_3d, Size=Size16}">
                 <local:Pie3DTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Funnel"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_Funnel.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_funnel, Size=Size16}">
                 <local:FunnelTab />
             </dx:DXTabItem>
         </dx:DXTabControl>

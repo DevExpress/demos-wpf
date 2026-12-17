@@ -4,100 +4,90 @@ Imports System.Linq
 Imports DevExpress.Data.Utils
 
 Namespace PivotGridDemo.Helpers
-
     Public Module DatabaseHelper
-
 #Region "Fields"
-        Private ReadOnly random As DevExpress.Data.Utils.NonCryptographicRandom = DevExpress.Data.Utils.NonCryptographicRandom.[Default]
 
+        Private ReadOnly random As NonCryptographicRandom = NonCryptographicRandom.Default
         Private ReadOnly FirstNames As String() = {"Julia", "Stephanie", "Alex", "John", "Curtis", "Keith", "Timothy", "Jack", "Miranda", "Alice"}
-
         Private ReadOnly LastNames As String() = {"Black", "White", "Brown", "Smith", "Cooper", "Parker", "Walker", "Hunter", "Burton", "Douglas", "Fox", "Simpson"}
-
         Private ReadOnly Adjectives As String() = {"Ancient", "Modern", "Mysterious", "Elegant", "Red", "Green", "Blue", "Amazing", "Wonderful", "Astonishing", "Lovely", "Beautiful", "Inexpensive", "Famous", "Magnificent", "Fancy"}
-
         Private ReadOnly ProductNames As String() = {"Ice Cubes", "Bicycle", "Desk", "Hamburger", "Notebook", "Tea", "Cellphone", "Butter", "Frying Pan", "Napkin", "Armchair", "Chocolate", "Yoghurt", "Statuette", "Keychain"}
-
         Private ReadOnly CategoryNames As String() = {"Business", "Presents", "Accessories", "Home", "Hobby"}
 
         Private ReadOnly CustomersNames As String()
-
         Private ReadOnly SalesPersonsNames As String()
-
-        Private ReadOnly Products As PivotGridDemo.ProductDataRecord()
+        Private ReadOnly Products As ProductDataRecord()
 
 #End Region
+
         Sub New()
-            PivotGridDemo.Helpers.DatabaseHelper.CustomersNames = PivotGridDemo.Helpers.DatabaseHelper.GenerateUniqueValues(Of System.[String])(CInt((PivotGridDemo.Helpers.DatabaseHelper.random.[Next](CInt((40)), CInt((50))))), CType((AddressOf PivotGridDemo.Helpers.DatabaseHelper.GeneratePersonName), System.Func(Of System.[String]))).ToArray()
-            PivotGridDemo.Helpers.DatabaseHelper.SalesPersonsNames = PivotGridDemo.Helpers.DatabaseHelper.GenerateUniqueValues(Of System.[String])(CInt((PivotGridDemo.Helpers.DatabaseHelper.random.[Next](CInt((40)), CInt((50))))), CType((AddressOf PivotGridDemo.Helpers.DatabaseHelper.GeneratePersonName), System.Func(Of System.[String]))).ToArray()
-            PivotGridDemo.Helpers.DatabaseHelper.Products = PivotGridDemo.Helpers.DatabaseHelper.GenerateProducts()
+            CustomersNames = GenerateUniqueValues(random.Next(40, 50), AddressOf GeneratePersonName).ToArray()
+            SalesPersonsNames = GenerateUniqueValues(random.Next(40, 50), AddressOf GeneratePersonName).ToArray()
+            Products = GenerateProducts()
         End Sub
 
 #Region "Public"
+
         Public Function CreateValues() As Dictionary(Of String, Object)
-            Dim dict = New System.Collections.Generic.Dictionary(Of String, Object)()
-            Dim product = PivotGridDemo.Helpers.DatabaseHelper.GetProduct()
-            dict.Add("OrderDate", PivotGridDemo.Helpers.DatabaseHelper.GetOrderDate())
-            dict.Add("Quantity", PivotGridDemo.Helpers.DatabaseHelper.GetQuantity())
-            dict.Add("UnitPrice", PivotGridDemo.Helpers.DatabaseHelper.GetProductPrice(product))
-            dict.Add("CustomerName", PivotGridDemo.Helpers.DatabaseHelper.GetCustomerName())
+            Dim dict = New Dictionary(Of String, Object)()
+            Dim product = GetProduct()
+            dict.Add("OrderDate", GetOrderDate())
+            dict.Add("Quantity", GetQuantity())
+            dict.Add("UnitPrice", GetProductPrice(product))
+            dict.Add("CustomerName", GetCustomerName())
             dict.Add("ProductName", product.ProductName)
             dict.Add("CategoryName", product.CategoryName)
-            dict.Add("SalesPersonName", PivotGridDemo.Helpers.DatabaseHelper.GetSalesPersonName())
+            dict.Add("SalesPersonName", GetSalesPersonName())
             Return dict
         End Function
 
-        Public Function GetOrderDate() As DateTime
-            Return New System.DateTime(PivotGridDemo.Helpers.DatabaseHelper.random.[Next](2007, 2015), PivotGridDemo.Helpers.DatabaseHelper.random.[Next](1, 13), PivotGridDemo.Helpers.DatabaseHelper.random.[Next](1, 28))
+        Public Function GetOrderDate() As Date
+            Return New Date(random.Next(2007, 2015), random.Next(1, 13), random.Next(1, 28))
         End Function
-
         Public Function GetQuantity() As Integer
-            Return PivotGridDemo.Helpers.DatabaseHelper.random.[Next](1, 100)
+            Return random.Next(1, 100)
         End Function
-
-        Public Function GetProductPrice(ByVal product As PivotGridDemo.ProductDataRecord) As Decimal
-            Dim price = product.UnitPrice * CDec((0.5 + PivotGridDemo.Helpers.DatabaseHelper.random.NextDouble()))
-            Return System.Math.Round(price, 2)
+        Public Function GetProductPrice(product As ProductDataRecord) As Decimal
+            Dim price = product.UnitPrice * CDec((0.5 + random.NextDouble()))
+            Return Math.Round(price, 2)
         End Function
-
         Public Function GetProduct() As ProductDataRecord
-            Return PivotGridDemo.Helpers.DatabaseHelper.Products(PivotGridDemo.Helpers.DatabaseHelper.random.[Next](PivotGridDemo.Helpers.DatabaseHelper.Products.Length))
+            Return Products(random.Next(Products.Length))
         End Function
-
         Public Function GetCustomerName() As String
-            Return PivotGridDemo.Helpers.DatabaseHelper.CustomersNames(PivotGridDemo.Helpers.DatabaseHelper.random.[Next](PivotGridDemo.Helpers.DatabaseHelper.CustomersNames.Length))
+            Return CustomersNames(random.Next(CustomersNames.Length))
         End Function
-
         Public Function GetSalesPersonName() As String
-            Return PivotGridDemo.Helpers.DatabaseHelper.SalesPersonsNames(PivotGridDemo.Helpers.DatabaseHelper.random.[Next](PivotGridDemo.Helpers.DatabaseHelper.SalesPersonsNames.Length))
+            Return SalesPersonsNames(random.Next(SalesPersonsNames.Length))
         End Function
 
 #End Region
 #Region "Private"
-        Private Function GenerateUniqueValues(Of T)(ByVal count As Integer, ByVal generateValue As System.Func(Of T)) As List(Of T)
-            Dim values = New System.Collections.Generic.HashSet(Of T)()
+
+        Private Function GenerateUniqueValues(Of T)(count As Integer, generateValue As Func(Of T)) As List(Of T)
+            Dim values = New HashSet(Of T)()
             While values.Count < count
                 Dim value = generateValue()
                 values.Add(value)
             End While
-
             Return values.ToList()
         End Function
 
-        Private Function GenerateProducts() As PivotGridDemo.ProductDataRecord()
-            Return GenerateUniqueValues(PivotGridDemo.Helpers.DatabaseHelper.random.[Next](80, 100), New Global.System.Func(Of System.String)(AddressOf PivotGridDemo.Helpers.DatabaseHelper.GenerateProductName)).[Select](Function(productName) New PivotGridDemo.ProductDataRecord With {.ProductName = productName, .UnitPrice = PivotGridDemo.Helpers.DatabaseHelper.random.[Next](10, 500), .CategoryName = PivotGridDemo.Helpers.DatabaseHelper.GenerateCategoryName()}).ToArray()
+        Private Function GenerateProducts() As ProductDataRecord()
+            Return GenerateUniqueValues(random.Next(80, 100), New Func(Of String)(AddressOf GenerateProductName)).[Select](Function(productName) New ProductDataRecord With {
+    .ProductName = productName,
+    .UnitPrice = random.Next(10, 500),
+    .CategoryName = GenerateCategoryName()
+                }).ToArray()
         End Function
-
         Private Function GenerateCategoryName() As String
-            Return PivotGridDemo.Helpers.DatabaseHelper.CategoryNames(PivotGridDemo.Helpers.DatabaseHelper.random.[Next](PivotGridDemo.Helpers.DatabaseHelper.CategoryNames.Length))
+            Return CategoryNames(random.Next(CategoryNames.Length))
         End Function
-
         Private Function GeneratePersonName() As String
-            Return PivotGridDemo.Helpers.DatabaseHelper.FirstNames(PivotGridDemo.Helpers.DatabaseHelper.random.[Next](PivotGridDemo.Helpers.DatabaseHelper.FirstNames.Length)) & " " & PivotGridDemo.Helpers.DatabaseHelper.LastNames(PivotGridDemo.Helpers.DatabaseHelper.random.[Next](PivotGridDemo.Helpers.DatabaseHelper.LastNames.Length))
+            Return FirstNames(random.Next(FirstNames.Length)) & " " & LastNames(random.Next(LastNames.Length))
         End Function
-
         Private Function GenerateProductName() As String
-            Return PivotGridDemo.Helpers.DatabaseHelper.Adjectives(PivotGridDemo.Helpers.DatabaseHelper.random.[Next](PivotGridDemo.Helpers.DatabaseHelper.Adjectives.Length)) & " " & PivotGridDemo.Helpers.DatabaseHelper.ProductNames(PivotGridDemo.Helpers.DatabaseHelper.random.[Next](PivotGridDemo.Helpers.DatabaseHelper.ProductNames.Length))
+            Return Adjectives(random.Next(Adjectives.Length)) & " " & ProductNames(random.Next(ProductNames.Length))
         End Function
 #End Region
     End Module

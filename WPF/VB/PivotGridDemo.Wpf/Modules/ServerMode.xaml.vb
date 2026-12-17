@@ -14,10 +14,9 @@ Namespace PivotGridDemo
     <DevExpress.Xpf.DemoBase.CodeFile("Helpers/ServerMode/OrderDataContextNetCore.(cs)")>
     Public Partial Class ServerMode
         Inherits PivotGridDemoModule
-
 #End If
-        Private ReadOnly timer As Stopwatch = New Stopwatch()
 
+        Private ReadOnly timer As Stopwatch = New Stopwatch()
         Private asyncCompleted As Date = Date.Now
 
         Public Sub New()
@@ -25,10 +24,10 @@ Namespace PivotGridDemo
             MainWindow.CommonRibbon.ExportPivotGrid = pivotGrid
         End Sub
 
-        Private Sub pivotGrid_AsyncOperationStarting(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub pivotGrid_AsyncOperationStarting(sender As Object, e As RoutedEventArgs)
             tbTimeTaken.Text = "..."
             If Not timer.IsRunning Then
-                If(Date.Now - asyncCompleted).TotalMilliseconds < 100 Then
+                If (Date.Now - asyncCompleted).TotalMilliseconds < 100 Then
                     timer.Start()
                 Else
                     timer.Restart()
@@ -36,7 +35,7 @@ Namespace PivotGridDemo
             End If
         End Sub
 
-        Private Sub pivotGrid_AsyncOperationCompleted(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub pivotGrid_AsyncOperationCompleted(sender As Object, e As RoutedEventArgs)
             timer.Stop()
             tbTimeTaken.Text = timer.ElapsedMilliseconds.ToString()
             asyncCompleted = Date.Now

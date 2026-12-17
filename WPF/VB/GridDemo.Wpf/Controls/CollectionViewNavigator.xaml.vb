@@ -9,30 +9,30 @@ Imports System.Windows.Data
 Imports System.Windows.Input
 
 Namespace DXDemo.Controls
-
     Public Partial Class CollectionViewNavigator
         Inherits UserControl
 
-        Private _DeleteGroup As ICommand, _DeleteSort As ICommand, _AddGroup As ICommand, _AddSort As ICommand
-
+        Private _DeleteGroup As System.Windows.Input.ICommand, _DeleteSort As System.Windows.Input.ICommand, _AddGroup As System.Windows.Input.ICommand, _AddSort As System.Windows.Input.ICommand
         Public Shared ReadOnly IsSynchronizedWithCurrentItemProperty As DependencyProperty = DependencyPropertyManager.Register("IsSynchronizedWithCurrentItem", GetType(Boolean), GetType(CollectionViewNavigator), New UIPropertyMetadata(True))
-
-        Public Shared ReadOnly CollectionViewProperty As DependencyProperty = DependencyPropertyManager.Register("CollectionView", GetType(ICollectionView), GetType(CollectionViewNavigator), New UIPropertyMetadata(CType(Nothing, PropertyChangedCallback)))
-
+        Public Shared ReadOnly CollectionViewProperty As DependencyProperty = DependencyPropertyManager.Register("CollectionView", GetType(ICollectionView), GetType(CollectionViewNavigator), New UIPropertyMetadata(Nothing))
         Public Shared ReadOnly IsSynchronizedWithCurrentItemEditorVisibilityProperty As DependencyProperty = DependencyPropertyManager.Register("IsSynchronizedWithCurrentItemEditorVisibility", GetType(Visibility), GetType(CollectionViewNavigator), New UIPropertyMetadata(Visibility.Visible))
-
         Public Shared ReadOnly EditableCollectionViewVisibilityProperty As DependencyProperty = DependencyPropertyManager.Register("EditableCollectionViewVisibility", GetType(Visibility), GetType(CollectionViewNavigator), New UIPropertyMetadata(Visibility.Visible))
 
-        Private directionsField As IList = New List(Of ListSortDirection)() From {ListSortDirection.Ascending, ListSortDirection.Descending}
-
-        Private fieldsField As IList = New List(Of String)() From {"JobTitle", "FirstName", "LastName", "BirthDate"}
-
+        Private directionsField As IList = New List(Of ListSortDirection)() From {
+            ListSortDirection.Ascending,
+            ListSortDirection.Descending
+        }
+        Private fieldsField As IList = New List(Of String)() From {
+            "JobTitle",
+            "FirstName",
+            "LastName",
+            "BirthDate"
+        }
         Public ReadOnly Property Directions As IList
             Get
                 Return directionsField
             End Get
         End Property
-
         Public ReadOnly Property Fields As IList
             Get
                 Return fieldsField
@@ -41,60 +41,48 @@ Namespace DXDemo.Controls
 
         Public Property IsSynchronizedWithCurrentItem As Boolean
             Get
-                Return CBool(GetValue(IsSynchronizedWithCurrentItemProperty))
+                Return GetValue(IsSynchronizedWithCurrentItemProperty)
             End Get
-
-            Set(ByVal value As Boolean)
+            Set(value As Boolean)
                 SetValue(IsSynchronizedWithCurrentItemProperty, value)
             End Set
         End Property
-
         Public Property CollectionView As ICollectionView
             Get
                 Return CType(GetValue(CollectionViewProperty), ICollectionView)
             End Get
-
-            Set(ByVal value As ICollectionView)
+            Set(value As ICollectionView)
                 SetValue(CollectionViewProperty, value)
             End Set
         End Property
-
         Public Property IsSynchronizedWithCurrentItemEditorVisibility As Visibility
             Get
-                Return CType(GetValue(IsSynchronizedWithCurrentItemEditorVisibilityProperty), Visibility)
+                Return GetValue(IsSynchronizedWithCurrentItemEditorVisibilityProperty)
             End Get
-
-            Set(ByVal value As Visibility)
+            Set(value As Visibility)
                 SetValue(IsSynchronizedWithCurrentItemEditorVisibilityProperty, value)
             End Set
         End Property
-
         Public Property EditableCollectionViewVisibility As Visibility
             Get
-                Return CType(GetValue(EditableCollectionViewVisibilityProperty), Visibility)
+                Return GetValue(EditableCollectionViewVisibilityProperty)
             End Get
-
-            Set(ByVal value As Visibility)
+            Set(value As Visibility)
                 SetValue(EditableCollectionViewVisibilityProperty, value)
             End Set
         End Property
 
         Public Property CurrentSortDescription As Integer
-
         Public Property CurrentGroupDescription As Integer
-
         Public Property CurrentGroupFieldName As String
-
         Public Property CurrentSortFieldName As String
-
         Public Property CurrentSortDirection As ListSortDirection
 
         Public Property DeleteGroup As ICommand
             Get
                 Return _DeleteGroup
             End Get
-
-            Private Set(ByVal value As ICommand)
+            Private Set(value As ICommand)
                 _DeleteGroup = value
             End Set
         End Property
@@ -103,8 +91,7 @@ Namespace DXDemo.Controls
             Get
                 Return _DeleteSort
             End Get
-
-            Private Set(ByVal value As ICommand)
+            Private Set(value As ICommand)
                 _DeleteSort = value
             End Set
         End Property
@@ -113,8 +100,7 @@ Namespace DXDemo.Controls
             Get
                 Return _AddGroup
             End Get
-
-            Private Set(ByVal value As ICommand)
+            Private Set(value As ICommand)
                 _AddGroup = value
             End Set
         End Property
@@ -123,8 +109,7 @@ Namespace DXDemo.Controls
             Get
                 Return _AddSort
             End Get
-
-            Private Set(ByVal value As ICommand)
+            Private Set(value As ICommand)
                 _AddSort = value
             End Set
         End Property
@@ -137,60 +122,49 @@ Namespace DXDemo.Controls
             AddGroup = New DelegateCommand(Of Object)(AddressOf OnAddGroup)
             AddSort = New DelegateCommand(Of Object)(AddressOf OnAddSort)
         End Sub
-
-        Private Sub OnDeleteGroup(ByVal parameter As Object)
+        Private Sub OnDeleteGroup(parameter As Object)
             If CurrentGroupDescription >= 0 Then CollectionView.GroupDescriptions.RemoveAt(CurrentGroupDescription)
         End Sub
-
-        Private Sub OnDeleteSort(ByVal parameter As Object)
+        Private Sub OnDeleteSort(parameter As Object)
             If CurrentSortDescription >= 0 Then
                 CollectionView.GroupDescriptions.Remove(FindGroupDescription(CurrentSortDescription))
                 CollectionView.SortDescriptions.RemoveAt(CurrentSortDescription)
             End If
         End Sub
-
-        Private Sub OnAddGroup(ByVal parameter As Object)
+        Private Sub OnAddGroup(parameter As Object)
             If ContainsGroupDescription(CurrentGroupFieldName) Then Return
             CollectionView.GroupDescriptions.Add(New PropertyGroupDescription(CurrentGroupFieldName))
             If Not ContainsSortDescription(CurrentGroupFieldName) Then CollectionView.SortDescriptions.Add(New SortDescription(CurrentGroupFieldName, ListSortDirection.Ascending))
         End Sub
-
-        Private Sub OnAddSort(ByVal parameter As Object)
+        Private Sub OnAddSort(parameter As Object)
             If ContainsSortDescription(CurrentSortFieldName) Then Return
             CollectionView.SortDescriptions.Add(New SortDescription(CurrentSortFieldName, CurrentSortDirection))
         End Sub
-
-        Public Function CanDeleteGroup(ByVal parameter As Object) As Boolean
+        Public Function CanDeleteGroup(parameter As Object) As Boolean
             Return CurrentGroupDescription >= 0
         End Function
-
-        Public Function CanDeleteSort(ByVal parameter As Object) As Boolean
+        Public Function CanDeleteSort(parameter As Object) As Boolean
             Return CurrentSortDescription >= 0
         End Function
-
-        Private Function ContainsGroupDescription(ByVal fieldName As String) As Boolean
+        Private Function ContainsGroupDescription(fieldName As String) As Boolean
             For Each desc As PropertyGroupDescription In CollectionView.GroupDescriptions
                 If Equals(desc.PropertyName, fieldName) Then Return True
             Next
-
             Return False
         End Function
-
-        Private Function FindGroupDescription(ByVal index As Integer) As PropertyGroupDescription
-            Dim name As String = CollectionView.SortDescriptions(CurrentSortDescription).PropertyName
+        Private Function FindGroupDescription(index As Integer) As PropertyGroupDescription
+            Dim name = CollectionView.SortDescriptions(CurrentSortDescription).PropertyName
             For Each desc As PropertyGroupDescription In CollectionView.GroupDescriptions
                 If Equals(desc.PropertyName, name) Then Return desc
             Next
-
             Return Nothing
         End Function
-
-        Private Function ContainsSortDescription(ByVal fieldName As String) As Boolean
-            For Each desc As SortDescription In CollectionView.SortDescriptions
+        Private Function ContainsSortDescription(fieldName As String) As Boolean
+            For Each desc In CollectionView.SortDescriptions
                 If Equals(desc.PropertyName, fieldName) Then Return True
             Next
-
             Return False
         End Function
+
     End Class
 End Namespace

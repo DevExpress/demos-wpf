@@ -9,35 +9,30 @@ Imports System.Collections
 Imports DevExpress.DemoData.Models
 
 Namespace EditorsDemo
-
     Public Partial Class ListBoxEditModule
         Inherits EditorsDemoModule
-
         Private isLoadedCompleted As Boolean = False
-
         Public Sub New()
             InitializeComponent()
             edit.Focus()
             AddHandler Loaded, New RoutedEventHandler(AddressOf ListBoxEditModule_Loaded)
             InitSources()
         End Sub
-
         Private Sub InitSources()
             edit.ItemsSource = NWindContext.Create().CountriesArray
+
             Dim modes As List(Of SelectionMode) = New List(Of SelectionMode)()
             modes.Add(SelectionMode.Single)
             modes.Add(SelectionMode.Multiple)
             modes.Add(SelectionMode.Extended)
             selectionModeSelector.ItemsSource = modes
         End Sub
-
-        Private Sub ListBoxEditModule_Loaded(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub ListBoxEditModule_Loaded(sender As Object, e As RoutedEventArgs)
             isLoadedCompleted = True
         End Sub
-
-        Private Sub styleSelector_SelectionChanged(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub styleSelector_SelectionChanged(sender As Object, e As RoutedEventArgs)
             If Not isLoadedCompleted Then Return
-            Dim selectedStyleName As String = CStr(styleSelector.EditValue)
+            Dim selectedStyleName = CStr(styleSelector.EditValue)
             Select Case selectedStyleName
                 Case "Checked"
                     edit.StyleSettings = New CheckedListBoxEditStyleSettings()
@@ -53,40 +48,33 @@ Namespace EditorsDemo
                     allowHighlightingCheck.IsEnabled = True
             End Select
         End Sub
-
-        Private Sub selectionModeSelector_SelectedIndexChanged(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub selectionModeSelector_SelectedIndexChanged(sender As Object, e As RoutedEventArgs)
             selectedItemList.IsEnabled = edit.SelectionMode <> SelectionMode.Single
         End Sub
     End Class
-
     Public Class DisplayTextConverter
         Implements IValueConverter
-
 #Region "IValueConverter Members"
-        Private Function Convert(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As Globalization.CultureInfo) As Object Implements IValueConverter.Convert
+        Private Function Convert(value As Object, targetType As Type, parameter As Object, culture As Globalization.CultureInfo) As Object Implements IValueConverter.Convert
             Dim values As IList = TryCast(value, IList)
             If values IsNot Nothing Then
                 Dim builder As StringBuilder = New StringBuilder()
                 builder.Append("{")
-                Dim isFirst As Boolean = True
-                For Each obj As Object In values
+                Dim isFirst = True
+                For Each obj In values
                     If isFirst Then
                         builder.Append(obj)
                         isFirst = False
                         Continue For
                     End If
-
                     builder.AppendFormat(", {0}", obj)
                 Next
-
                 builder.Append("}")
                 Return builder.ToString()
             End If
-
             Return value
         End Function
-
-        Private Function ConvertBack(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As Globalization.CultureInfo) As Object Implements IValueConverter.ConvertBack
+        Private Function ConvertBack(value As Object, targetType As Type, parameter As Object, culture As Globalization.CultureInfo) As Object Implements IValueConverter.ConvertBack
             Throw New NotImplementedException()
         End Function
 #End Region

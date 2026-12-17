@@ -48,24 +48,24 @@
             </dxmvvm:Interaction.Behaviors>
             <dxdo:DockLayoutManager.AutoHideGroups>
                 <dxdo:AutoHideGroup>
-                    <dxdo:LayoutPanel Caption="Toolbox" CaptionImage="{dx:SvgImageSource Uri='pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/Dashboards/InsertTabContainer.svg'}" ItemWidth="160">
+                    <dxdo:LayoutPanel Caption="Toolbox" CaptionImage="{dx:DXImage tab_container}" ItemWidth="160">
                         <dxa:AccordionControl Margin="3" RootItemDisplayMode="Item">
                             <dxa:AccordionItem Header="Common" IsExpanded="True">
-                                <dxa:AccordionItem Header="Control" Glyph="/DockingDemo;component/Images/Toolbox/Control.svg"/>
-                                <dxa:AccordionItem Header="CheckBox" Glyph="/DockingDemo;component/Images/Toolbox/CheckBox.svg"/>
-                                <dxa:AccordionItem Header="Label" Glyph="/DockingDemo;component/Images/Toolbox/Label.svg"/>
-                                <dxa:AccordionItem Header="Panel" Glyph="/DockingDemo;component/Images/Toolbox/Panel.svg"/>
-                                <dxa:AccordionItem Header="Image" Glyph="/DockingDemo;component/Images/Toolbox/PictureBox.svg"/>
+                                <dxa:AccordionItem Header="Control" Glyph="{dx:DXImage align_item_bottom_left}"/>
+                                <dxa:AccordionItem Header="CheckBox" Glyph="{dx:DXImage checkmark_square}"/>
+                                <dxa:AccordionItem Header="Label" Glyph="{dx:DXImage font, Palette=Neutral}"/>
+                                <dxa:AccordionItem Header="Panel" Glyph="{dx:DXImage panel_bottom_text}"/>
+                                <dxa:AccordionItem Header="Image" Glyph="{dx:DXImage image}"/>
                             </dxa:AccordionItem>
                             <dxa:AccordionItem Header="Controls">
-                                <dxa:AccordionItem Header="Canvas" Glyph="/DockingDemo;component/Images/Toolbox/Canvas.svg"/>
-                                <dxa:AccordionItem Header="Chart" Glyph="/DockingDemo;component/Images/Toolbox/Chart.svg"/>
+                                <dxa:AccordionItem Header="Canvas" Glyph="{dx:DXImage brush}"/>
+                                <dxa:AccordionItem Header="Chart" Glyph="{dx:DXImage chart_column_vertical}"/>
                                 <dxa:AccordionItem Header="RichText" Glyph="/DockingDemo;component/Images/Toolbox/RichText.svg"/>
-                                <dxa:AccordionItem Header="Grid" Glyph="/DockingDemo;component/Images/Toolbox/Table.svg"/>
+                                <dxa:AccordionItem Header="Grid" Glyph="{dx:DXImage table_header}"/>
                             </dxa:AccordionItem>
                             <dxa:AccordionItem Header="General" IsExpanded="True">
-                                <dxa:AccordionItem Header="Line" Glyph="/DockingDemo;component/Images/Toolbox/Line.svg"/>
-                                <dxa:AccordionItem Header="Shape" Glyph="/DockingDemo;component/Images/Toolbox/Shape.svg"/>
+                                <dxa:AccordionItem Header="Line" Glyph="{dx:DXImage chart_line_markers}"/>
+                                <dxa:AccordionItem Header="Shape" Glyph="{dx:DXImage ungroup_objects}"/>
                             </dxa:AccordionItem>
                         </dxa:AccordionControl>
                     </dxdo:LayoutPanel>
@@ -111,55 +111,55 @@
                         </dxdo:DocumentGroup>
                     </dxdo:LayoutGroup>
                     <dxdo:TabbedGroup ItemHeight="150">
-                        <dxdo:LayoutPanel Caption="Error List" CaptionImage="{dx:SvgImageSource Uri='pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Actions_Comment.svg'}" HeaderBarContainerControlName="ErrorsBar">
+                        <dxdo:LayoutPanel Caption="Error List" CaptionImage="{dx:DXImage comment}" HeaderBarContainerControlName="ErrorsBar">
                             <Border Background="White" Margin="3">
                                 <ListBox>
                                     <ListBoxItem Content="0 errors" />
                                 </ListBox>
                             </Border>
                         </dxdo:LayoutPanel>
-                        <dxdo:LayoutPanel Caption="Output" CaptionImage="{dx:SvgImageSource Uri='pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Actions_Comment.svg'}">
+                        <dxdo:LayoutPanel Caption="Output" CaptionImage="{dx:DXImage comment}">
                             <TextBox Style="{StaticResource BottomTextStyle}" Text="Build: 1 succeeded or up-to-date, 0 failed, 0 skipped" />
                         </dxdo:LayoutPanel>
-                        <dxdo:LayoutPanel Caption="Find Results" CaptionImage="{dx:SvgImageSource Uri='pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Actions_Find.svg'}">
+                        <dxdo:LayoutPanel Caption="Find Results" CaptionImage="{dx:DXImage binoculars_find, Palette=Neutral}">
                             <TextBox Style="{StaticResource BottomTextStyle}" Text="Matching lines: 0    Matching files: 0    Total files searched: 61" />
                         </dxdo:LayoutPanel>
                     </dxdo:TabbedGroup>
                 </dxdo:LayoutGroup>
                 <dxdo:TabbedGroup SelectedTabIndex="1" ItemWidth="240">
                     <dxdo:LayoutPanel Caption="Solution Explorer"
-                                      CaptionImage="{dx:SvgImageSource Uri='pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Business_Diagram.svg'}"
+                                      CaptionImage="{dx:DXImage structure}"
                                       HeaderBarContainerControlName="SolutionBar">
                         <Border Background="White" Margin="3">
                             <ListBox>
                                 <ListBoxItem>
                                     <StackPanel Orientation="Horizontal">
-                                        <dx:DXImage Width="16" Height="16" Source="pack://application:,,,/DockingDemo;component/Images/AddGroup.svg" />
+                                        <dx:DXImage Width="16" Height="16" Source="{dx:DXImage group_objects}" />
                                         <TextBlock Margin="5,0,0,0" VerticalAlignment="Center">WPFApplication</TextBlock>
                                     </StackPanel>
                                 </ListBoxItem>
                                 <ListBoxItem>
                                     <StackPanel Orientation="Horizontal" Margin="15,0,0,0">
-                                        <dx:DXImage Width="16" Height="16" Source="{dx:DXImage SvgImages/Outlook Inspired/Open.svg}" />
+                                        <dx:DXImage Width="16" Height="16" Source="{dx:DXImage folder_open}" />
                                         <TextBlock Margin="5,0,0,0" VerticalAlignment="Center">Properties</TextBlock>
                                     </StackPanel>
                                 </ListBoxItem>
                                 <ListBoxItem>
                                     <StackPanel Orientation="Horizontal" Margin="15,0,0,0">
-                                        <dx:DXImage Width="16" Height="16" Source="{dx:DXImage SvgImages/Outlook Inspired/Open.svg}" />
+                                        <dx:DXImage Width="16" Height="16" Source="{dx:DXImage folder_open}" />
                                         <TextBlock Margin="5,0,0,0" VerticalAlignment="Center">References</TextBlock>
                                     </StackPanel>
                                 </ListBoxItem>
                                 <ListBoxItem>
                                     <StackPanel Orientation="Horizontal" Margin="25,0,0,0">
-                                        <dx:DXImage Width="16" Height="16" Source="{dx:DXImage SvgImages/Icon Builder/Actions_New.svg}" />
+                                        <dx:DXImage Width="16" Height="16" Source="{dx:DXImage document, Palette=Neutral}" />
                                         <TextBlock Margin="5,0,0,0" VerticalAlignment="Center">Program.cs</TextBlock>
                                     </StackPanel>
                                 </ListBoxItem>
                             </ListBox>
                         </Border>
                     </dxdo:LayoutPanel>
-                    <dxdo:LayoutPanel Caption="Properties" CaptionImage="{dx:SvgImageSource Uri='pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/Outlook Inspired/Task.svg'}">
+                    <dxdo:LayoutPanel Caption="Properties" CaptionImage="{dx:DXImage clipboard_task_list}">
                         <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap">No properties are available</TextBlock>
                     </dxdo:LayoutPanel>
                 </dxdo:TabbedGroup>

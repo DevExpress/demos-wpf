@@ -145,7 +145,7 @@
                         <TextBlock Grid.Row="2" Text="Email:" Opacity="0.75" />
                         <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Email}"  Margin="0,0,0,18"/>
 
-                        <dx:DXImage Grid.Row="3" Source="/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Electronics_PhoneIphone.svg"
+                        <dx:DXImage Grid.Row="3" Source="{dx:DXImage smartphone, Palette=Neutral}"
                                     Width="20" Height="20" HorizontalAlignment="Left"
                                     Grid.ColumnSpan="2"
                                     Margin="-4,2,0,0"

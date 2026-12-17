@@ -2,7 +2,6 @@ Imports System.Windows
 Imports DevExpress.Xpf.PivotGrid
 
 Namespace PivotGridDemo
-
     'TODO too much code-behind, let's think how to rewrite it with MVVM or simplify
     Public Partial Class OrderReports
         Inherits PivotGridDemoModule
@@ -11,8 +10,7 @@ Namespace PivotGridDemo
             InitializeComponent()
             MainWindow.CommonRibbon.ExportPivotGrid = pivotGrid
         End Sub
-
-        Private Sub ListBoxEdit_SelectionChanged(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub ListBoxEdit_SelectionChanged(sender As Object, e As RoutedEventArgs)
             If Not IsLoaded Then Return
             pivotGrid.BeginUpdate()
             groupOptions.Visibility = Visibility.Collapsed
@@ -23,6 +21,7 @@ Namespace PivotGridDemo
             fieldDiscount.Area = FieldArea.DataArea
             fieldExtendedPrice.Area = FieldArea.DataArea
             fieldQuantity.Area = FieldArea.DataArea
+
             Select Case reportsList.SelectedIndex
                 Case 0
                 Case 1
@@ -32,7 +31,6 @@ Namespace PivotGridDemo
                         orderIDFilter.Items.AddRange(fieldOrder.GetUniqueValues())
                         orderIDFilter.SelectedIndex = 0
                     End If
-
                     SetFilter()
                 Case 2
                     fieldOrder.Area = FieldArea.FilterArea
@@ -45,11 +43,10 @@ Namespace PivotGridDemo
                     fieldDiscount.Area = FieldArea.FilterArea
                     fieldExtendedPrice.Area = FieldArea.FilterArea
             End Select
-
             pivotGrid.EndUpdate()
         End Sub
 
-        Private Sub orderIDFilter_SelectedIndexChanged(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub orderIDFilter_SelectedIndexChanged(sender As Object, e As RoutedEventArgs)
             SetFilter()
         End Sub
 

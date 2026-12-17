@@ -2,16 +2,13 @@ Imports DevExpress.Mvvm
 Imports System.Windows
 
 Namespace MVVMDemo.DXCommandDemo
-
     Public Class MultipleCallsViewModel
         Inherits BindableBase
-
         Public Property IsReadonly As Boolean
             Get
                 Return GetValue(Of Boolean)()
             End Get
-
-            Set(ByVal value As Boolean)
+            Set(value As Boolean)
                 SetValue(value)
             End Set
         End Property
@@ -20,8 +17,7 @@ Namespace MVVMDemo.DXCommandDemo
             Get
                 Return GetValue(Of String)()
             End Get
-
-            Set(ByVal value As String)
+            Set(value As String)
                 SetValue(value)
             End Set
         End Property
@@ -29,7 +25,6 @@ Namespace MVVMDemo.DXCommandDemo
         Public Sub Open()
             MessageBox.Show(String.Format("Action: Open {0}", FileName))
         End Sub
-
         Public Function CanOpen() As Boolean
             Return Not String.IsNullOrEmpty(FileName)
         End Function

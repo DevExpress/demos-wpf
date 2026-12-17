@@ -24,61 +24,61 @@
                 IsVisible="{Binding ShowChartGroup}">
                 <dxb:BarSubItem
                     x:Name="PaletteItem"
-                    LargeGlyph="{dx:DXImage SvgImages/Dashboards/EditColors.svg}"
-                    Glyph="{dx:DXImage SvgImages/Dashboards/EditColors.svg}"
+                    LargeGlyph="{dx:DXImage color_palette_matrix_1}"
+                    Glyph="{dx:DXImage color_palette_matrix_1}"
                     Style="{dxi:ThemeResource {dxct:ChartToolbarThemeKey ResourceKey=PaletteItem}}"
                     IsVisible="{Binding ShowPaletteButton}">
                 </dxb:BarSubItem>
                 <dxb:BarButtonItem
                     IsVisible="{Binding ShowRunChartDesignerButton}"
                     Content="Run Designer"
-                    LargeGlyph="{dx:DXImage SvgImages/Reports/ChartDesigner.svg}"
-                    Glyph="{dx:DXImage SvgImages/Reports/ChartDesigner.svg}"
+                    LargeGlyph="{dx:DXImage chart_designer}"
+                    Glyph="{dx:DXImage chart_designer}"
                     RibbonStyle="Large"
                     Command="{Binding RunChartDesignerCommand}">
                 </dxb:BarButtonItem>
                 <dxb:BarSubItem
                     Content="Export"
-                    LargeGlyph="{dx:DXImage SvgImages/Export/Export.svg}"
-                    Glyph="{dx:DXImage SvgImages/Export/Export.svg}"
+                    LargeGlyph="{dx:DXImage save_export}"
+                    Glyph="{dx:DXImage save_export}"
                     RibbonStyle="Large"
                     IsVisible="{Binding ShowExportButton}">
                     <dxb:BarSubItem.Items>
                         <dxb:BarButtonItem
                             Content="Export to Image"
-                            Glyph="{dx:DXImage SvgImages/Export/ExportToIMG.svg}"
+                            Glyph="{dx:DXImage document_img}"
                             Command="{Binding ExportToImageCommand}"/>
                         <dxb:BarButtonItem
                             Content="Export to XLS"
-                            Glyph="{dx:DXImage SvgImages/Export/ExportToXLS.svg}"
+                            Glyph="{dx:DXImage document_xls}"
                             Command="{Binding ExportToXlsCommand}"/>
                         <dxb:BarButtonItem
                             Content="Export to XLSX"
-                            Glyph="{dx:DXImage SvgImages/Export/ExportToXLSX.svg}"
+                            Glyph="{dx:DXImage document_xlsx}"
                             Command="{Binding ExportToXlsxCommand}"/>
                         <dxb:BarButtonItem
                             Content="Export to DOCX"
-                            Glyph="{dx:DXImage SvgImages/Export/ExportToDOCX.svg}"
+                            Glyph="{dx:DXImage document_docx}"
                             Command="{Binding ExportToDocxCommand}"/>
                         <dxb:BarButtonItem
                             Content="Export to MHT"
-                            Glyph="{dx:DXImage SvgImages/Export/ExportToMHT.svg}"
+                            Glyph="{dx:DXImage document_mht}"
                             Command="{Binding ExportToMhtCommand}"/>
                         <dxb:BarButtonItem
                             Content="Export to HTML"
-                            Glyph="{dx:DXImage SvgImages/Export/ExportToHTML.svg}"
+                            Glyph="{dx:DXImage document_html}"
                             Command="{Binding ExportToHtmlCommand}"/>
                         <dxb:BarButtonItem
                             Content="Export to PDF"
-                            Glyph="{dx:DXImage SvgImages/Export/ExportToPDF.svg}"
+                            Glyph="{dx:DXImage document_pdf}"
                             Command="{Binding ExportToPdfCommand}"/>
                         <dxb:BarButtonItem
                             Content="Export to RTF"
-                            Glyph="{dx:DXImage SvgImages/Export/ExportToRTF.svg}"
+                            Glyph="{dx:DXImage document_rtf}"
                             Command="{Binding ExportToRtfCommand}"/>
                         <dxb:BarButtonItem
                             Content="Export to XPS"
-                            Glyph="{dx:DXImage SvgImages/Export/ExportToXPS.svg}"
+                            Glyph="{dx:DXImage document_xps, Palette=Neutral}"
                             Command="{Binding ExportToXpsCommand}"/>
                     </dxb:BarSubItem.Items>
                 </dxb:BarSubItem>

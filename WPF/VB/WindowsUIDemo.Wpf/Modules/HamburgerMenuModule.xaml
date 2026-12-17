@@ -182,7 +182,7 @@
                                             FieldName="Attachment"
                                             ImageAlignment="Center"
                                             GroupValueTemplate="{StaticResource AttachmentGroupValueTemplate}"
-                                            Image="/WindowsUIDemo;component/Images/Hamburger/Mail/Attachment.svg"/>
+                                            Image="{dx:DXImage paper_clip, Palette=Neutral, Size=Size16}"/>
                             <dxg:GridColumn Width="Auto" FieldName="Employee.FullName" Header="From" />
                             <dxg:GridColumn Width="*" FieldName="Subject" />
                             <dxg:GridColumn Width="Auto"

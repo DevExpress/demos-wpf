@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using CommonDemo.Helpers;
 using DevExpress.Data.Utils;
+using DevExpress.IconLibrary;
 using DevExpress.Mvvm;
 using DevExpress.Mvvm.Native;
 using DevExpress.Mvvm.POCO;
@@ -106,58 +107,66 @@ namespace ControlsDemo {
         }
     }
     static class TileNavBaseViewModelDataProvider {
-        static string[] ContentImages = new string[] {
-            "pack://application:,,,/ControlsDemo;component/Images/Calc.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/Rates.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/Research.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/Statistics.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/System.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/UserManagment.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/Home.svg"
+        class TileIcon {
+            public TileIcon(string name, IconPalette palette = IconPalette.Default) {
+                Name = name;
+                Palette = palette;
+            }
+            public string Name { get; private set; }
+            public IconPalette Palette { get; private set; }
+        }
+        static TileIcon[] ContentImages = new TileIcon[] {
+            new TileIcon("calculator")
+            ,new TileIcon("format_number_percent", IconPalette.Neutral)
+            ,new TileIcon("search", IconPalette.Neutral)
+            ,new TileIcon("arrow_trending_up")
+            ,new TileIcon("settings_gear", IconPalette.Neutral)
+            ,new TileIcon("user")
+            ,new TileIcon("home", IconPalette.Neutral)
         };
-        static string[] ItemImages = new string[] {
-            "pack://application:,,,/ControlsDemo;component/Images/TileNavPane/itemElement01.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/itemElement02.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/itemElement03.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/itemElement04.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/itemElement05.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/itemElement06.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/itemElement07.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/itemElement08.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/itemElement09.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/itemElement10.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/itemElement11.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/itemElement12.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/itemElement13.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/itemElement14.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/itemElement15.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/itemElement16.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/itemElement17.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/itemElement18.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/itemElement19.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/itemElement20.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/itemElement21.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/itemElement22.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/itemElement23.Glyph.svg"
+        static TileIcon[] ItemImages = new TileIcon[] {
+            new TileIcon("document_page_add")
+            ,new TileIcon("question_circle_green")
+            ,new TileIcon("settings_gear", IconPalette.Neutral)
+            ,new TileIcon("clipboard_content", IconPalette.Neutral)
+            ,new TileIcon("merge_field_insert")
+            ,new TileIcon("document_lock")
+            ,new TileIcon("text_replace")
+            ,new TileIcon("money")
+            ,new TileIcon("page_multiple_3", IconPalette.Neutral)
+            ,new TileIcon("timeline_clock")
+            ,new TileIcon("comment_next")
+            ,new TileIcon("comment_new")
+            ,new TileIcon("folder_open")
+            ,new TileIcon("clipboard_content", IconPalette.Neutral)
+            ,new TileIcon("folder_open_globe")
+            ,new TileIcon("page_multiple_3", IconPalette.Neutral)
+            ,new TileIcon("formatting_rule_settings")
+            ,new TileIcon("mail")
+            ,new TileIcon("settings_gear", IconPalette.Neutral)
+            ,new TileIcon("book_information")
+            ,new TileIcon("comment_previous")
+            ,new TileIcon("copy", IconPalette.Neutral)
+            ,new TileIcon("datasource_add")
         };
-        static string[] SubItemImages = new string[] {
-            "pack://application:,,,/ControlsDemo;component/Images/TileNavPane/subItemElement01.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/subItemElement02.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/subItemElement03.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/subItemElement04.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/subItemElement05.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/subItemElement06.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/subItemElement07.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/subItemElement08.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/subItemElement09.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/subItemElement10.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/subItemElement11.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/subItemElement12.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/subItemElement13.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/subItemElement14.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/subItemElement15.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/subItemElement16.Glyph.svg"
-            ,"pack://application:,,,/ControlsDemo;component/Images/TileNavPane/subItemElement17.Glyph.svg"
+        static TileIcon[] SubItemImages = new TileIcon[] {
+            new TileIcon("add_circle")
+            ,new TileIcon("chart_bar_vertical_settings")
+            ,new TileIcon("chart_pie")
+            ,new TileIcon("paint_brush")
+            ,new TileIcon("split_horizontal")
+            ,new TileIcon("arrow_sync")
+            ,new TileIcon("arrow_counterclockwise")
+            ,new TileIcon("clipboard_paste")
+            ,new TileIcon("search_incremental")
+            ,new TileIcon("box_isometric")
+            ,new TileIcon("money")
+            ,new TileIcon("settings_gear_multiple")
+            ,new TileIcon("tree_list_print_tree_lines")
+            ,new TileIcon("save_page_new")
+            ,new TileIcon("color_background_blue")
+            ,new TileIcon("filter_funnel_yellow")
+            ,new TileIcon("image")
         };
         static Color[] Colors = new Color[] { (Color)ColorConverter.ConvertFromString("#FFC3213F"), (Color)ColorConverter.ConvertFromString("#FFE65E20"),
             (Color)ColorConverter.ConvertFromString("#FFD4AF00"), (Color)ColorConverter.ConvertFromString("#FF6652A2"), (Color)ColorConverter.ConvertFromString("#FF54AF0E"),
@@ -165,24 +174,26 @@ namespace ControlsDemo {
 
         static NonCryptographicRandom random = NonCryptographicRandom.System;
 
-        static TileNavBaseItemViewModel CreateItem(string displayName, string[] Images, Size imageSize) {
+        static TileNavBaseItemViewModel CreateItem(string displayName, TileIcon[] Images, IconSize imageSize) {
             TileNavBaseItemViewModel vm = TileNavBaseItemViewModel.Create();
             vm.Do(x => {
                 x.DisplayName = displayName;
                 x.Color = Colors[random.Next(Colors.Length)];
-                x.Image = ImagesHelper.GetSvgImage(Images[random.Next(Images.Length)], imageSize);
-                x.ContentImage = ImagesHelper.GetSvgImage(ContentImages[random.Next(ContentImages.Length)], new Size(64, 64));
+                TileIcon image = Images[random.Next(Images.Length)];
+                x.Image = ImagesHelper.GetIcon(image.Name, image.Palette, imageSize);
+                TileIcon contentImage = ContentImages[random.Next(ContentImages.Length)];
+                x.ContentImage = ImagesHelper.GetIcon(contentImage.Name, contentImage.Palette);
             });
             return vm;
         }
         public static IEnumerable<TileNavBaseItemViewModel> CreateCategories() {
             var categories = new List<TileNavBaseItemViewModel>();
             for(int i = 1; i < 6; i++) {
-                TileNavBaseItemViewModel category = CreateItem(string.Format("Category {0}", i), ItemImages, new Size(32, 32));
+                TileNavBaseItemViewModel category = CreateItem(string.Format("Category {0}", i), ItemImages, IconSize.Default);
                 for(int j = 1; j < 5; j++) {
-                    TileNavBaseItemViewModel item = CreateItem(string.Format("Item {0}.{1}", i, j), ItemImages, new Size(32, 32));
+                    TileNavBaseItemViewModel item = CreateItem(string.Format("Item {0}.{1}", i, j), ItemImages, IconSize.Default);
                     for(int k = 1; k < 4; k++) {
-                        TileNavBaseItemViewModel subItem = CreateItem(string.Format("SubItem {0}.{1}.{2}", i, j, k), SubItemImages, new Size(16, 16));
+                        TileNavBaseItemViewModel subItem = CreateItem(string.Format("SubItem {0}.{1}.{2}", i, j, k), SubItemImages, IconSize.Size16);
                         item.Items.Add(subItem);
                     }
                     category.Items.Add(item);
@@ -194,7 +205,7 @@ namespace ControlsDemo {
         public static IEnumerable<TileNavBaseItemViewModel> CreateActions() {
             var actions = new List<TileNavBaseItemViewModel>();
             for(int i = 1; i < 5; i++) {
-                TileNavBaseItemViewModel action = CreateItem(string.Format("Action {0}", i), ItemImages, new Size(32, 32));
+                TileNavBaseItemViewModel action = CreateItem(string.Format("Action {0}", i), ItemImages, IconSize.Default);
                 if(i < 3) action.Size = TileSize.Small;
                 actions.Add(action);
             }

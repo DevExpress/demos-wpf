@@ -1,10 +1,8 @@
 Imports System.Collections.Generic
 
 Namespace TreeListDemo
-
     Public Partial Class ConditionalFormatting
         Inherits TreeListDemoModule
-
         Public Sub New()
             InitializeComponent()
             MainWindow.InitRibbon(treeList)
@@ -12,9 +10,7 @@ Namespace TreeListDemo
     End Class
 
     Public Class SalesDataViewModel
-
-        Private _SalesData As IList(Of TreeListDemo.SalesData)
-
+        Private _SalesData As System.Collections.Generic.IList(Of TreeListDemo.SalesData)
         Public Sub New()
             SalesData = SalesDataGenerator.CreateData()
         End Sub
@@ -23,8 +19,7 @@ Namespace TreeListDemo
             Get
                 Return _SalesData
             End Get
-
-            Private Set(ByVal value As IList(Of SalesData))
+            Private Set(value As IList(Of SalesData))
                 _SalesData = value
             End Set
         End Property

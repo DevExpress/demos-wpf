@@ -1,0 +1,242 @@
+﻿@namespace AIDemo
+@using DevExpress.AI.Demos
+@using DevExpress.AIIntegration.Blazor.Chat
+@using DevExpress.AIIntegration.Chat
+@using Microsoft.Extensions.AI
+@using Microsoft.AspNetCore.Components.Web
+
+@switch(Kind) {
+    case AIChatContentVisualizationKind.Reasoning:
+        if(ParseReasoningSteps(Message.ReasoningText) is { } steps) {
+            <ol class="cv-steps">
+                @foreach(var step in steps) {
+                    <li class="cv-step">
+                        @if(step.Title != null) {
+                            <div class="cv-step-title">@step.Title</div>
+                        }
+                        <div class="cv-step-text">@((MarkupString)MarkdownRenderHelper.ToHtml(step.Text))</div>
+                    </li>
+                }
+            </ol>
+        }
+        else {
+            <div class="cv-reasoning-text">@Message.ReasoningText</div>
+        }
+        break;
+    case AIChatContentVisualizationKind.FunctionCalls:
+        @foreach(var call in Message.FunctionCalls.Where(c => c.Request != null)) {
+            <div class="cv-call">
+                <div class="cv-header">
+                    <span class="cv-title">@GetToolCallTitle(call.Request)</span>
+                    <span class="@GetCallBadgeClass(call)">@GetCallStateText(call)</span>
+                </div>
+                @ToolCallArguments(call.Request)
+                @if(GetCallResultText(call) is string resultText) {
+                    <div class="cv-result">@resultText</div>
+                }
+            </div>
+        }
+        break;
+    case AIChatContentVisualizationKind.ToolApproval:
+        @foreach(var request in Message.ToolApprovalRequests.Where(r => r.State == AIChatToolApprovalState.Pending)) {
+            var toolCall = request.ToolCall as FunctionCallContent;
+            <div class="cv-approval">
+                <div class="cv-header">
+                    <span class="cv-title">@GetToolCallTitle(toolCall)</span>
+                    <span class="cv-badge">Awaiting approval</span>
+                </div>
+                @ToolCallArguments(toolCall)
+                <div class="cv-actions">
+                    <button class="cv-button cv-button-primary" @onclick="() => ApproveAsync(request)">Approve</button>
+                    <button class="cv-button cv-button-outline" @onclick="() => RejectAsync(request)">Reject</button>
+                </div>
+            </div>
+        }
+        break;
+}
+
+<style>
+    .cv-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .cv-title {
+        font-weight: var(--dxds-font-weight-base-strong, 700);
+    }
+
+    .cv-badge {
+        flex-shrink: 0;
+        padding: 2px 8px;
+        font-size: 0.85em;
+        line-height: 1.4;
+        white-space: nowrap;
+        color: var(--dxds-color-content-subtle, #6c757d);
+        border: 1px solid currentColor;
+        border-radius: 999px;
+    }
+
+    .cv-badge.is-success {
+        color: var(--dxds-color-content-success, #198754);
+    }
+
+    .cv-badge.is-danger {
+        color: var(--dxds-color-content-danger, #dc3545);
+    }
+
+    .cv-args {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 4px 12px;
+        color: var(--dxds-color-content-subtle, #6c757d);
+    }
+
+    .cv-arg-key {
+        white-space: nowrap;
+    }
+
+    .cv-arg-value {
+        word-break: break-word;
+        font-weight: var(--dxds-font-weight-base-strong, 700);
+        color: var(--dxds-color-content, #212529);
+    }
+
+    .cv-call {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .cv-call + .cv-call {
+        padding-top: 12px;
+        border-top: 1px solid var(--dxds-color-border, #dee2e6);
+    }
+
+    .cv-result {
+        word-break: break-word;
+        color: var(--dxds-color-content-subtle, #6c757d);
+    }
+
+    .cv-approval {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px 16px;
+        border: 1px solid var(--dxds-color-border, #dee2e6);
+        border-radius: var(--dxds-border-radius-40, 4px);
+    }
+
+    .cv-approval:not(:last-child) {
+        margin-bottom: 12px;
+    }
+
+    .cv-actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    .cv-button {
+        padding: 6px 16px;
+        border: 1px solid transparent;
+        border-radius: var(--dxds-border-radius-40, 4px);
+        font: inherit;
+        cursor: pointer;
+    }
+
+    .cv-button:hover {
+        filter: brightness(0.92);
+    }
+
+    .cv-button-primary {
+        background: var(--dxds-color-content-primary, #0d6efd);
+        border-color: var(--dxds-color-content-primary, #0d6efd);
+        color: #fff;
+    }
+
+    .cv-button-outline {
+        background: transparent;
+        border-color: var(--dxds-color-border, #dee2e6);
+        color: var(--dxds-color-content, #212529);
+    }
+
+    .cv-steps {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .cv-step {
+        position: relative;
+        padding-inline-start: 24px;
+        padding-bottom: 12px;
+    }
+
+    .cv-step:last-child {
+        padding-bottom: 0;
+    }
+
+    .cv-step::before {
+        content: "";
+        position: absolute;
+        inset-block-start: 5px;
+        inset-inline-start: 0;
+        width: 10px;
+        height: 10px;
+        background: var(--dxds-color-content-primary, #0d6efd);
+        border-radius: 50%;
+    }
+
+    .cv-step:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        inset-block: 20px 2px;
+        inset-inline-start: 4px;
+        width: 2px;
+        background: var(--dxds-color-border, #dee2e6);
+    }
+
+    .cv-reasoning-text {
+        white-space: pre-wrap;
+        color: var(--dxds-color-content-subtle, #6c757d);
+    }
+
+    .cv-step-title {
+        font-weight: var(--dxds-font-weight-base-strong, 700);
+    }
+
+    .cv-step-text {
+        color: var(--dxds-color-content-subtle, #6c757d);
+    }
+
+    .cv-step-text > :first-child {
+        margin-top: 0;
+    }
+
+    .cv-step-text > :last-child {
+        margin-bottom: 0;
+    }
+
+    .cv-step-text p,
+    .cv-step-text ul,
+    .cv-step-text ol {
+        margin: 0 0 8px;
+    }
+
+    .cv-step-text ul,
+    .cv-step-text ol {
+        padding-inline-start: 24px;
+    }
+</style>
+
+@code {
+    RenderFragment<FunctionCallContent> ToolCallArguments => toolCall => @<div class="cv-args">
+        @foreach(var row in GetToolCallRows(toolCall)) {
+            <span class="cv-arg-key">@row.Key</span>
+            <span class="cv-arg-value">@row.Value</span>
+        }
+    </div>;
+}

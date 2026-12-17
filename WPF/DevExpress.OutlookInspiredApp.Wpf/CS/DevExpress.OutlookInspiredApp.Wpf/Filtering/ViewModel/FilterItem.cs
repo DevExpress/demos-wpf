@@ -7,14 +7,15 @@ using DevExpress.Xpf.Core;
 
 namespace DevExpress.DevAV.ViewModels {
     public class FilterItem {
-        public static FilterItem Create(int entitiesCount, string name, CriteriaOperator filterCriteria, string imageUri, IFilterTreeViewModel filterTreeViewModel) {
-            return ViewModelSource.Create(() => new FilterItem(entitiesCount, name, filterCriteria, imageUri, filterTreeViewModel));
+        public static FilterItem Create(int entitiesCount, string name, CriteriaOperator filterCriteria, string imageUri, IFilterTreeViewModel filterTreeViewModel, BadgeKind badgeKind = BadgeKind.Information) {
+            return ViewModelSource.Create(() => new FilterItem(entitiesCount, name, filterCriteria, imageUri, filterTreeViewModel, badgeKind));
         }
 
-        protected FilterItem(int entitiesCount, string name, CriteriaOperator filterCriteria, string imageUri, IFilterTreeViewModel filterTreeViewModel) {
+        protected FilterItem(int entitiesCount, string name, CriteriaOperator filterCriteria, string imageUri, IFilterTreeViewModel filterTreeViewModel, BadgeKind badgeKind) {
             this.Name = name;
             this.FilterCriteria = filterCriteria;
             this.ImageUri = imageUri;
+            this.BadgeKind = badgeKind;
             this.FilterTreeViewModel = filterTreeViewModel;
             Update(entitiesCount);
         }
@@ -30,6 +31,8 @@ namespace DevExpress.DevAV.ViewModels {
         public virtual string ImageUri { get; protected set; }
 
         public virtual ImageSource ImageSource { get; protected set; }
+
+        public virtual BadgeKind BadgeKind { get; protected set; }
 
         public IFilterTreeViewModel FilterTreeViewModel { get; protected set; }
 
@@ -50,10 +53,10 @@ namespace DevExpress.DevAV.ViewModels {
         }
 
         public FilterItem Clone() {
-            return FilterItem.Create(EntitiesCount, Name, FilterCriteria, ImageUri, FilterTreeViewModel);
+            return FilterItem.Create(EntitiesCount, Name, FilterCriteria, ImageUri, FilterTreeViewModel, BadgeKind);
         }
         public FilterItem Clone(string name, string imageUri) {
-            return FilterItem.Create(EntitiesCount, name, FilterCriteria, imageUri, FilterTreeViewModel);
+            return FilterItem.Create(EntitiesCount, name, FilterCriteria, imageUri, FilterTreeViewModel, BadgeKind);
         }
 
         protected virtual void OnNameChanged() {

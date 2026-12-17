@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="16.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project ToolsVersion="18.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
@@ -13,7 +13,7 @@
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <WarningLevel>4</WarningLevel>
-    <ConvertToNet8Windows />
+    <ConvertToNet10Windows />
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
@@ -44,67 +44,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Resource Include="Images\WizardControl\Logo.svg" />
-    <Resource Include="Images\GalleryPhotoViewer\RotateClockwise.svg" />
-    <Resource Include="Images\GalleryPhotoViewer\RotateCounterclockwise.svg" />
-    <Resource Include="Images\GalleryPhotoViewer\Next.svg" />
-    <Resource Include="Images\GalleryPhotoViewer\Play.svg" />
-    <Resource Include="Images\GalleryPhotoViewer\Previous.svg" />
-    <Resource Include="Images\GalleryPhotoViewer\Print.svg" />
-    <Resource Include="Images\GalleryPhotoViewer\Size_1x1.svg" />
-    <Resource Include="Images\GalleryPhotoViewer\Size_Auto.svg" />
-    <Resource Include="Images\GalleryPhotoViewer\Size_Horizontal.svg" />
-    <Resource Include="Images\TabControl\GroupIcon.svg" />
-    <Resource Include="Images\TaskbarServices\ZoomIn.svg" />
-    <Resource Include="Images\TaskbarServices\ZoomOut.svg" />
-    <Resource Include="Images\Moon.svg" />
-    <Resource Include="Images\Sun.svg" />
-    <Resource Include="Images\Calc.svg" />
-    <Resource Include="Images\Rates.svg" />
-    <Resource Include="Images\Research.svg" />
-    <Resource Include="Images\Statistics.svg" />
-    <Resource Include="Images\System.svg" />
-    <Resource Include="Images\UserManagment.svg" />
-    <Resource Include="Images\Home.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement01.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement02.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement03.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement04.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement05.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement06.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement07.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement08.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement09.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement10.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement11.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement12.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement13.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement14.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement15.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement16.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement17.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement01.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement03.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement05.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement06.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement07.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement08.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement10.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement11.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement12.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement13.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement15.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement17.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement18.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement19.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement20.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement21.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement22.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement23.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement02.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement04.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement09.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement14.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement16.Glyph.svg" />
     <Resource Include="Images\Background.jpg" />
     <EmbeddedResource Include="Modules\Badges\MailDevAv.xml">
       <SubType>Designer</SubType>
@@ -124,29 +63,29 @@
     <Resource Include="Images\WizardControl\Not-so-fast!.png" />
     <Resource Include="Images\WizardControl\wizard-image.png" />
     <Resource Include="Images\WizardControl\devexpress123.png" />
-    <Reference Include="DevExpress.Data.Desktop.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Data.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Drawing.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.DemoData.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Dialogs.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Images.v26.1">
+    <Reference Include="DevExpress.Data.Desktop.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Data.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Drawing.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.DemoData.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Dialogs.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Images.v26.2">
       <Private>True</Private>
     <HintPath></HintPath></Reference>
-    <Reference Include="DevExpress.Printing.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Controls.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Core.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.RichEdit.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.RichEdit.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Office.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.PropertyGrid.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Dialogs.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.DevAV.v26.1.Data"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.DemoBase.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Ribbon.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Grid.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Grid.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.LayoutControl.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Mvvm.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Printing.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Controls.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Core.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.RichEdit.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.RichEdit.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Office.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.PropertyGrid.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Dialogs.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.DevAV.v26.2.Data"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.DemoBase.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Ribbon.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.LayoutControl.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Mvvm.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
     <Reference Include="System"><Private>False</Private></Reference>
     <Reference Include="System.ComponentModel.DataAnnotations"><Private>False</Private></Reference>
     <Reference Include="System.Data"><Private>False</Private></Reference>

@@ -58,7 +58,7 @@
                 <!-- Insert groups/items into existing ribbon page -->
                 <dxb:InsertAction Index="2" ContainerName="{x:Static dxsps:DefaultBarItemNames.RibbonPage_File}">
                     <dxr:RibbonPageGroup Caption="Demo">
-                        <dxb:BarButtonItem Content="About" LargeGlyph="{dx:DXImage SvgImages/Icon Builder/Actions_Info.svg}" Glyph="{dx:DXImage SvgImages/Icon Builder/Actions_Info.svg}" ItemClick="About_ItemClick" />
+                        <dxb:BarButtonItem Content="About" LargeGlyph="{dx:DXImage info}" Glyph="{dx:DXImage info}" ItemClick="About_ItemClick" />
                     </dxr:RibbonPageGroup>
                 </dxb:InsertAction>
                 <dxb:InsertAction Index="5" ContainerName="{x:Static dxsps:DefaultBarItemNames.RibbonPage_Insert}">

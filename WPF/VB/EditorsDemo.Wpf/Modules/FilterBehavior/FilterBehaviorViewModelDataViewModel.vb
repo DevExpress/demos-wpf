@@ -8,28 +8,22 @@ Imports System.Linq
 Imports System.Linq.Expressions
 
 Namespace EditorsDemo.FilterBehavior
-
     Public Class FilterBehaviorViewModelDataViewModel
-        Inherits DevExpress.Mvvm.ViewModelBase
-
-        Private _Categories As List(Of String)
-
-        Public Property Products As List(Of EditorsDemo.FilterBehavior.ProductInfo)
+        Inherits ViewModelBase
+        Private _Categories As System.Collections.Generic.List(Of String)
+        Public Property Products As List(Of ProductInfo)
             Get
-                Return GetValue(Of System.Collections.Generic.List(Of EditorsDemo.FilterBehavior.ProductInfo))()
+                Return GetValue(Of List(Of ProductInfo))()
             End Get
-
-            Private Set(ByVal value As List(Of EditorsDemo.FilterBehavior.ProductInfo))
+            Private Set(value As List(Of ProductInfo))
                 SetValue(value)
             End Set
         End Property
-
         Public Property ProductsCount As Integer
             Get
                 Return GetValue(Of Integer)()
             End Get
-
-            Private Set(ByVal value As Integer)
+            Private Set(value As Integer)
                 SetValue(value)
             End Set
         End Property
@@ -38,41 +32,46 @@ Namespace EditorsDemo.FilterBehavior
             Get
                 Return _Categories
             End Get
-
-            Private Set(ByVal value As List(Of String))
+            Private Set(value As List(Of String))
                 _Categories = value
             End Set
         End Property
 
         Public Sub New()
-            Dim context = New DevExpress.DemoData.Models.NWindContext()
-            Me.Categories = context.Categories.[Select](Function(category) category.CategoryName).ToList()
+            Dim context = New NWindContext()
+            Categories = context.Categories.[Select](Function(category) category.CategoryName).ToList()
         End Sub
 
-        <DevExpress.Mvvm.DataAnnotations.CommandAttribute>
+        <Command>
         Public Sub ShowProducts()
-            Me.Products = Me.GetProductsQuery().ToList()
+            Products = GetProductsQuery().ToList()
         End Sub
 
-        Friend Function GetCategoryUniqueValues() As IList(Of DevExpress.Xpf.Core.FilteringUI.CountedValue)
-            Return EditorsDemo.FilterBehavior.FilterBehaviorViewModelDataViewModel.GetProductsQueryCore().GroupBy(Function(x) x.CategoryName).[Select](Function(x) New With {x.Key, .Count = x.Count()}).ToList().[Select](Function(x) New DevExpress.Xpf.Core.FilteringUI.CountedValue(x.Key, x.Count)).ToList()
+        Friend Function GetCategoryUniqueValues() As IList(Of CountedValue)
+            Return GetProductsQueryCore().GroupBy(Function(x) x.CategoryName).[Select](Function(x) New With {x.Key,
+.Count = x.Count()
+                }).ToList().[Select](Function(x) New CountedValue(x.Key, x.Count)).ToList()
         End Function
 
-        Private filterExpression As System.Linq.Expressions.Expression(Of System.Func(Of EditorsDemo.FilterBehavior.ProductInfo, Boolean))
-
-        Friend Sub SetFilter(ByVal filterExpression As System.Linq.Expressions.Expression(Of System.Func(Of EditorsDemo.FilterBehavior.ProductInfo, Boolean)))
+        Private filterExpression As Expression(Of Func(Of ProductInfo, Boolean))
+        Friend Sub SetFilter(filterExpression As Expression(Of Func(Of ProductInfo, Boolean)))
             Me.filterExpression = filterExpression
-            Me.ProductsCount = Me.GetProductsQuery().Count()
+            ProductsCount = GetProductsQuery().Count()
         End Sub
 
-        Private Function GetProductsQuery() As IQueryable(Of EditorsDemo.FilterBehavior.ProductInfo)
-            If Me.filterExpression Is Nothing Then Return System.Linq.Enumerable.Empty(Of EditorsDemo.FilterBehavior.ProductInfo)().AsQueryable()
-            Return EditorsDemo.FilterBehavior.FilterBehaviorViewModelDataViewModel.GetProductsQueryCore().Where(Me.filterExpression)
+        Private Function GetProductsQuery() As IQueryable(Of ProductInfo)
+            If filterExpression Is Nothing Then Return Enumerable.Empty(Of ProductInfo)().AsQueryable()
+            Return GetProductsQueryCore().Where(filterExpression)
         End Function
 
-        Private Shared Function GetProductsQueryCore() As IQueryable(Of EditorsDemo.FilterBehavior.ProductInfo)
-            Dim context = New DevExpress.DemoData.Models.NWindContext()
-            Return context.Products.[Select](Function(product) New EditorsDemo.FilterBehavior.ProductInfo With {.ProductName = product.ProductName, .CategoryName = product.Category.CategoryName, .Discontinued = product.Discontinued, .CategoryPicture = product.Category.Icon25})
+        Private Shared Function GetProductsQueryCore() As IQueryable(Of ProductInfo)
+            Dim context = New NWindContext()
+            Return context.Products.[Select](Function(product) New ProductInfo With {
+    .ProductName = product.ProductName,
+    .CategoryName = product.Category.CategoryName,
+    .Discontinued = product.Discontinued,
+    .CategoryPicture = product.Category.Icon25
+})
         End Function
     End Class
 End Namespace

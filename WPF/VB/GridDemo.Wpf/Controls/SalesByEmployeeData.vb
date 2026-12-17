@@ -8,17 +8,14 @@ Imports DevExpress.Xpf.DemoBase.DataClasses
 Imports DevExpress.Xpf.Grid
 
 Namespace GridDemo
-
     Public Class SalesByEmployeeData
-
-        Private _Data As List(Of System.Dynamic.ExpandoObject), _Bands As GridDemo.BandDescription(), _Columns As GridDemo.ColumnDescription()
+        Private _Data As System.Collections.Generic.List(Of System.Dynamic.ExpandoObject), _Bands As GridDemo.BandDescription(), _Columns As GridDemo.ColumnDescription()
 
         Public Property Data As List(Of ExpandoObject)
             Get
                 Return _Data
             End Get
-
-            Private Set(ByVal value As List(Of ExpandoObject))
+            Private Set(value As List(Of ExpandoObject))
                 _Data = value
             End Set
         End Property
@@ -27,8 +24,7 @@ Namespace GridDemo
             Get
                 Return _Bands
             End Get
-
-            Private Set(ByVal value As BandDescription())
+            Private Set(value As BandDescription())
                 _Bands = value
             End Set
         End Property
@@ -37,12 +33,10 @@ Namespace GridDemo
             Get
                 Return _Columns
             End Get
-
-            Private Set(ByVal value As ColumnDescription())
+            Private Set(value As ColumnDescription())
                 _Columns = value
             End Set
         End Property
-
         Public Sub New()
             GenerateBandsAndColumns()
             GenerateData()
@@ -53,21 +47,22 @@ Namespace GridDemo
             bands.Add(New BandDescription("Employee Info", New ColumnDescription() {New ColumnDescription("Employee", Nothing, "EmployeeColumn"), New ColumnDescription("GroupName", Nothing, "GroupNameColumn")}, FixedStyle.Left, True))
             bands.Add(New BandDescription("Total Info", New ColumnDescription() {New ColumnDescription("Total", Nothing, "TotalColumn")}, FixedStyle.Right, True))
             bands.AddRange(Enumerable.Range(0, 10).Reverse().[Select](Function(yearIndex)
-                Dim yearBandName =(Date.Now.Year - yearIndex).ToString()
-                Dim quarters = Enumerable.Range(1, 4).[Select](Function(quarter) New ColumnDescription(yearBandName & "-Q" & quarter, "Q" & quarter)).Concat({New ColumnDescription(yearBandName & "-YearTotal", "Year Total")}).ToArray()
-                Return New BandDescription(yearBandName, quarters)
-            End Function))
+                                                                          Dim yearBandName = (Date.Now.Year - yearIndex).ToString()
+                                                                          Dim quarters = Enumerable.Range(1, 4).[Select](Function(quarter) New ColumnDescription(yearBandName & "-Q" & quarter.ToString(), "Q" & quarter.ToString())).Concat({New ColumnDescription(yearBandName & "-YearTotal", "Year Total")}).ToArray()
+                                                                          Return New BandDescription(yearBandName, quarters)
+                                                                      End Function))
             Me.Bands = bands.ToArray()
             Columns = Me.Bands.SelectMany(Function(x) x.Columns).ToArray()
         End Sub
 
         Private Sub GenerateData()
-            Dim random As NonCryptographicRandom = NonCryptographicRandom.Default
+            Dim random = NonCryptographicRandom.Default
             Data = New List(Of ExpandoObject)()
             For Each employee In EmployeesWithPhotoData.DataSource
                 Dim row As IDictionary(Of String, Object) = New ExpandoObject()
                 row("Employee") = employee.FirstName & " " & employee.LastName
                 row("GroupName") = employee.GroupName
+
                 Dim total = 0R
                 For Each band In Bands.Where(Function(x) x.Fixed = FixedStyle.None)
                     Dim yearTotal = 0R
@@ -77,7 +72,6 @@ Namespace GridDemo
                         total += value
                         row(column.PropertyName) = value
                     Next
-
                     row(Enumerable.Last(band.Columns).PropertyName) = yearTotal
                 Next
 

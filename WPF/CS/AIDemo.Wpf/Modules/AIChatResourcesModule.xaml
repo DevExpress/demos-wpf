@@ -26,8 +26,6 @@
         <dxaichat:AIChatControl x:Name="aiChatControl"
                                 BorderBrush="Transparent"
                                 BorderThickness="1"
-                                UseStreaming="True"
-                                ShowHeader="True"
-                                HeaderText="AI Assistant" />
+                                UseStreaming="True" />
     </DockPanel>
 </dxdb:DemoModule>

@@ -1,9 +1,9 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" Sdk="Microsoft.NET.Sdk">
+﻿<?xml version="1.0" encoding="utf-8"?><Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" Sdk="Microsoft.NET.Sdk.Razor">
   <PropertyGroup>
     <OptionInfer>On</OptionInfer>
     <ProjectGuid>{B180E47A-636D-04BD-2AA9-6114D1AD1AC7}</ProjectGuid>
     <EnableDefaultItems>False</EnableDefaultItems>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
     <UseWPF>True</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <EnableWindowsTargeting>True</EnableWindowsTargeting>
@@ -28,7 +28,7 @@
     <DebugType>full</DebugType>
     <ErrorReport>prompt</ErrorReport>
     <OutputPath>bin\DebugNetCoreDesktop\</OutputPath>
-    <DefineConstants>TRACE,DEBUG,WPF,DEBUGTEST,</DefineConstants>
+    <DefineConstants>TRACE,DEBUG,WPF,DEBUGTEST</DefineConstants>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <WarningLevel>4</WarningLevel>
@@ -36,45 +36,46 @@
     <Optimize>true</Optimize>
     <ErrorReport>prompt</ErrorReport>
     <OutputPath>bin\ReleaseNetCoreDesktop\</OutputPath>
-    <DefineConstants>TRACE,WPF,</DefineConstants>
+    <DefineConstants>TRACE,WPF</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="DevExpress.AIIntegration.Wpf.Reporting" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Win.Design" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Reporting.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.DXStyle" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.LightGray" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.MetropolisLight" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.MetropolisDark" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2007Black" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2007Blue" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2007Silver" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2010Black" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2010Blue" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2010Silver" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2013" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2013DarkGray" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2013LightGray" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2016Black" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2016BlackSE" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2016Colorful" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2016ColorfulSE" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2016DarkGraySE" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2016White" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2016WhiteSE" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2019Black" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2019DarkGray" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2019White" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2019HighContrast" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.VS2017Blue" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.VS2017Dark" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.VS2017Light" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.VS2019Blue" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Win10Light" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Win10Dark" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Win11Light" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Win11Dark" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.AIIntegration.Wpf.Printing" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.AIIntegration.Wpf.Reporting" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Win.Design" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Reporting.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.DXStyle" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.LightGray" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.MetropolisLight" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.MetropolisDark" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2007Black" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2007Blue" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2007Silver" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2010Black" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2010Blue" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2010Silver" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2013" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2013DarkGray" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2013LightGray" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2016Black" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2016BlackSE" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2016Colorful" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2016ColorfulSE" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2016DarkGraySE" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2016White" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2016WhiteSE" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2019Black" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2019DarkGray" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2019White" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2019HighContrast" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.VS2017Blue" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.VS2017Dark" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.VS2017Light" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.VS2019Blue" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Win10Light" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Win10Dark" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Win11Light" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Win11Dark" VersionOverride="26.2.3" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" />
@@ -83,6 +84,7 @@
     <Compile Include="AIOperations\AIDemoException.vb" />
     <Compile Include="AIOperations\AIExceptionHandler.vb" />
     <Compile Include="AIOperations\AIServicesRegistration.vb" />
+    <Compile Include="AIOperations\AzureOpenAIConnection.vb" />
     <Compile Include="AIOperations\PromoteHttpStatusErrorsPipelineTransport.vb" />
     <Compile Include="App.xaml.vb">
       <DependentUpon>App.xaml</DependentUpon>
@@ -218,25 +220,33 @@
     <Resource Include="demoicon.ico" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Azure.AI.OpenAI" />
+    <PackageReference Include="OpenAI" />
     <PackageReference Include="Microsoft.Agents.AI.Workflows" />
     <PackageReference Include="Microsoft.Extensions.AI.OpenAI" />
     <PackageReference Include="Microsoft.Extensions.AI" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\AIReports\AILocalizationGuide.png" />
+    <Resource Include="Resources\AIReports\AILocalizationGuideDark.png" />
     <Resource Include="Resources\AIReports\AILocalizationThumb.png" />
     <Resource Include="Resources\AIReports\AIModificationChatGuide.png" />
+    <Resource Include="Resources\AIReports\AIModificationChatGuideDark.png" />
     <Resource Include="Resources\AIReports\AIModificationChatThumb.png" />
     <Resource Include="Resources\AIReports\AIReportWizardGuide.png" />
+    <Resource Include="Resources\AIReports\AIReportWizardGuideDark.png" />
     <Resource Include="Resources\AIReports\AIReportWizardThumb.png" />
     <Resource Include="Resources\AIReports\AITestDataGuide.png" />
+    <Resource Include="Resources\AIReports\AITestDataGuideDark.png" />
     <Resource Include="Resources\AIReports\AITestDataThumb.png" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\AIReports\AIExpressionGuide.png" />
+    <Resource Include="Resources\AIReports\AIExpressionGuideDark.png" />
     <Resource Include="Resources\AIReports\AIExpressionThumb.png" />
+    <Resource Include="Resources\AIReports\AITroubleshooterGuide.png" />
+    <Resource Include="Resources\AIReports\AITroubleshooterGuideDark.png" />
+    <Resource Include="Resources\AIReports\AIOptimizerGuide.png" />
+    <Resource Include="Resources\AIReports\AIOptimizerGuideDark.png" />
   </ItemGroup>
   <PropertyGroup>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
@@ -244,6 +254,21 @@
     <RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
   </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="DevExpress.Wpf.Themes.VS2019Dark" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.VS2019Light" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Seven" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.TouchlineDark" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.VS2010" VersionOverride="26.2.3" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Wpf" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  
+  <Target Name="CopyWindowsSdkProjectionsLocal" AfterTargets="ResolveRuntimePackAssets">
+    <ItemGroup>
+      <ReferenceCopyLocalPaths Include="@(RuntimePackAsset)" Condition="'%(RuntimePackAsset.RuntimePackAlwaysCopyLocal)' == 'true' And '%(RuntimePackAsset.AssetType)' != 'pgodata'" />
+    </ItemGroup>
+  </Target>
   <Target Name="SourceCode" BeforeTargets="PreBuildEvent">
     <ItemGroup>
       <Resource Include="@(Page)" />
@@ -253,12 +278,12 @@
     </ItemGroup>
   </Target>
   <ItemGroup>
-    <PackageReference Include="DevExpress.Wpf.Themes.VS2019Dark" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.VS2019Light" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Seven" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.TouchlineDark" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.VS2010" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.2.3" />
+    
+    
+    
+    
+    
     
     
     

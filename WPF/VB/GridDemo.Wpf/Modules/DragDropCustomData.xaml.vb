@@ -7,66 +7,70 @@ Imports DevExpress.Xpf.Core
 Imports DevExpress.Xpf.Scheduling
 
 Namespace GridDemo
-
-    <DevExpress.Xpf.DemoBase.CodeFileAttribute("ModuleResources/DragDropCustomDataViewModel.(cs)")>
+    <DevExpress.Xpf.DemoBase.CodeFile("ModuleResources/DragDropCustomDataViewModel.(cs)")>
     Public Partial Class DragDropCustomData
-        Inherits GridDemo.GridDemoModule
-
+        Inherits GridDemoModule
         Public Sub New()
-            Me.InitializeComponent()
-            GridDemo.MainWindow.CommonRibbon.ExportGrid = Me.grid
-            GridDemo.MainWindow.CommonRibbon.ReportService = Me.rmsDragDropCustomData
-            AddHandler ModuleUnloaded, AddressOf Me.OnDragDropCustomDataUnloaded
+            InitializeComponent()
+            MainWindow.CommonRibbon.ExportGrid = grid
+            MainWindow.CommonRibbon.ReportService = rmsDragDropCustomData
+            AddHandler ModuleUnloaded, AddressOf OnDragDropCustomDataUnloaded
+        End Sub
+        Private Sub OnDragDropCustomDataUnloaded(sender As Object, e As RoutedEventArgs)
+            scheduler.DataSource = Nothing
         End Sub
 
-        Private Sub OnDragDropCustomDataUnloaded(ByVal sender As Object, ByVal e As System.Windows.RoutedEventArgs)
-            Me.scheduler.DataSource = Nothing
-        End Sub
-
-        Private Sub OnStartRecordDrag(ByVal sender As Object, ByVal e As DevExpress.Xpf.Core.StartRecordDragEventArgs)
-            e.Data.SetData(GetType(System.Collections.Generic.IEnumerable(Of GridDemo.SchedulerTask)), e.Records.Cast(Of GridDemo.SchedulerTask)())
+        Private Sub OnStartRecordDrag(sender As Object, e As StartRecordDragEventArgs)
+            e.Data.SetData(GetType(IEnumerable(Of SchedulerTask)), e.Records.Cast(Of SchedulerTask)())
             e.Handled = True
         End Sub
-
-        Private Sub OnDragRecordOver(ByVal sender As Object, ByVal e As DevExpress.Xpf.Core.DragRecordOverEventArgs)
-            If e.IsFromOutside AndAlso e.Data.GetDataPresent(GetType(System.Collections.Generic.IEnumerable(Of DevExpress.Xpf.Scheduling.AppointmentItemData))) Then
-                e.Effects = System.Windows.DragDropEffects.Move
+        Private Sub OnDragRecordOver(sender As Object, e As DragRecordOverEventArgs)
+            If e.IsFromOutside AndAlso e.Data.GetDataPresent(GetType(IEnumerable(Of AppointmentItemData))) Then
+                e.Effects = DragDropEffects.Move
                 e.Handled = True
             End If
         End Sub
-
-        Private Sub OnDropRecord(ByVal sender As Object, ByVal e As DevExpress.Xpf.Core.DropRecordEventArgs)
-            If e.Data.GetDataPresent(GetType(System.Collections.Generic.IEnumerable(Of DevExpress.Xpf.Scheduling.AppointmentItemData))) Then
-                Dim appointments = CType(e.Data.GetData(GetType(System.Collections.Generic.IEnumerable(Of DevExpress.Xpf.Scheduling.AppointmentItemData))), System.Collections.Generic.IEnumerable(Of DevExpress.Xpf.Scheduling.AppointmentItemData))
-                Dim dataObject = New System.Windows.DataObject()
-                dataObject.SetData(New DevExpress.Xpf.Core.RecordDragDropData(appointments.[Select](Function(x) Me.CreateTask(x)).ToArray()))
+        Private Sub OnDropRecord(sender As Object, e As DropRecordEventArgs)
+            If e.Data.GetDataPresent(GetType(IEnumerable(Of AppointmentItemData))) Then
+                Dim appointments = CType(e.Data.GetData(GetType(IEnumerable(Of AppointmentItemData))), IEnumerable(Of AppointmentItemData))
+                Dim dataObject = New DataObject()
+                dataObject.SetData(New RecordDragDropData(appointments.[Select](Function(x) CreateTask(x)).ToArray()))
                 e.Data = dataObject
-                e.Effects = System.Windows.DragDropEffects.Move
+                e.Effects = DragDropEffects.Move
             End If
         End Sub
-
-        Private Sub OnStartAppointmentDragFromOutside(ByVal sender As Object, ByVal e As DevExpress.Xpf.Scheduling.StartAppointmentDragFromOutsideEventArgs)
-            If e.Data.GetDataPresent(GetType(System.Collections.Generic.IEnumerable(Of GridDemo.SchedulerTask))) Then System.Linq.Enumerable.ToList(Of GridDemo.SchedulerTask)(CType(e.Data.GetData(CType((GetType(System.Collections.Generic.IEnumerable(Of GridDemo.SchedulerTask))), System.Type)), System.Collections.Generic.IEnumerable(Of GridDemo.SchedulerTask))).ForEach(Sub(x) e.DragAppointments.Add(Me.CreateAppointment(x)))
+        Private Sub OnStartAppointmentDragFromOutside(sender As Object, e As StartAppointmentDragFromOutsideEventArgs)
+            If e.Data.GetDataPresent(GetType(IEnumerable(Of SchedulerTask))) Then Enumerable.ToList(CType(e.Data.GetData(GetType(IEnumerable(Of SchedulerTask))), IEnumerable(Of SchedulerTask))).ForEach(Sub(x) e.DragAppointments.Add(CreateAppointment(x)))
         End Sub
-
-        Private Sub OnResizeAppointmentOver(ByVal sender As Object, ByVal e As DevExpress.Xpf.Scheduling.ResizeAppointmentOverEventArgs)
+        Private Sub OnResizeAppointmentOver(sender As Object, e As ResizeAppointmentOverEventArgs)
             If e.ResizeAppointment.Duration.TotalHours < 1 Then
-                If e.ResizeHandle = DevExpress.Xpf.Scheduling.ResizeHandle.[End] Then
-                    e.ResizeAppointment.[End] += System.TimeSpan.FromHours(1) - e.ResizeAppointment.Duration
+                If e.ResizeHandle = ResizeHandle.End Then
+                    e.ResizeAppointment.End += TimeSpan.FromHours(1) - e.ResizeAppointment.Duration
                 Else
-                    Dim [end] As System.DateTime = e.ResizeAppointment.[End]
-                    e.ResizeAppointment.Start -= System.TimeSpan.FromHours(1) - e.ResizeAppointment.Duration
-                    e.ResizeAppointment.[End] = [end]
+                    Dim [end] = e.ResizeAppointment.End
+                    e.ResizeAppointment.Start -= TimeSpan.FromHours(1) - e.ResizeAppointment.Duration
+                    e.ResizeAppointment.End = [end]
                 End If
             End If
         End Sub
-
-        Private Function CreateAppointment(ByVal task As GridDemo.SchedulerTask) As AppointmentItem
-            Return New DevExpress.Xpf.Scheduling.AppointmentItem With {.Subject = task.Subject, .LabelId = task.Priority, .Description = task.Description, .Start = New System.DateTime(), .[End] = New System.DateTime() + task.Duration, .AllDay = task.AllDay}
+        Private Function CreateAppointment(task As SchedulerTask) As AppointmentItem
+            Return New AppointmentItem With {
+                .Subject = task.Subject,
+                .LabelId = task.Priority,
+                .Description = task.Description,
+                .Start = New Date(),
+                .[End] = New Date() + task.Duration,
+                .AllDay = task.AllDay
+            }
         End Function
-
-        Private Function CreateTask(ByVal appointment As DevExpress.Xpf.Scheduling.AppointmentItemData) As SchedulerTask
-            Return New GridDemo.SchedulerTask With {.Subject = appointment.Subject, .Priority = If(TypeOf appointment.LabelId Is DevExpress.DemoData.IssuePriority, CType(appointment.LabelId, DevExpress.DemoData.IssuePriority), DevExpress.DemoData.IssuePriority.Low), .Description = appointment.Description, .Duration = appointment.[End] - appointment.Start, .AllDay = appointment.AllDay}
+        Private Function CreateTask(appointment As AppointmentItemData) As SchedulerTask
+            Return New SchedulerTask With {
+                .Subject = appointment.Subject,
+                .Priority = If(TypeOf appointment.LabelId Is IssuePriority, CType(appointment.LabelId, IssuePriority), IssuePriority.Low),
+                .Description = appointment.Description,
+                .Duration = appointment.End - appointment.Start,
+                .AllDay = appointment.AllDay
+            }
         End Function
     End Class
 End Namespace

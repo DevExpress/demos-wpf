@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="16.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project ToolsVersion="18.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
@@ -13,7 +13,7 @@
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <WarningLevel>4</WarningLevel>
-    <ConvertToNet8Windows />
+    <ConvertToNet10Windows />
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
@@ -100,24 +100,22 @@
     <Resource Include="Images\Flags\Paraguay.png" />
     <Resource Include="Images\Flags\Peru.png" />
     <Resource Include="Images\ShapeImage\CentralPark.png" />
-    <Reference Include="DevExpress.Printing.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Data.Desktop.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Data.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.DemoData.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Charts.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Map.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Core.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Charts.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Dialogs.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Gauges.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Grid.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Grid.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Map.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Mvvm.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.DemoBase.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.LayoutControl.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-  </ItemGroup>
-  <ItemGroup>
+    <Reference Include="DevExpress.Printing.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Data.Desktop.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Data.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.DemoData.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Charts.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Map.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Core.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Charts.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Dialogs.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Gauges.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Map.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Mvvm.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.DemoBase.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.LayoutControl.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
     <Reference Include="PresentationUI"><Private>False</Private></Reference>
     <Reference Include="System"><Private>False</Private></Reference>
     <Reference Include="System.Configuration"><Private>False</Private></Reference>
@@ -512,7 +510,6 @@
     <Resource Include="Images\PhotoGallery\Athens\Temple-of-Hephaestus.jpg" />
     <Resource Include="Images\PhotoGallery\Athens\Temple-of-Olympian-Zeus.jpg" />
     <Resource Include="Images\PhotoGallery\Athens\Zappeion.jpg" />
-    <Resource Include="Images\PhotoGallery\BackButton.png" />
     <Resource Include="Images\PhotoGallery\Barcelona\Arc-de-Triomf.jpg" />
     <Resource Include="Images\PhotoGallery\Barcelona\Cathedral-of-Santa-Eulalia.jpg" />
     <Resource Include="Images\PhotoGallery\Barcelona\Columbus-Monument.jpg" />
@@ -531,7 +528,6 @@
     <Resource Include="Images\PhotoGallery\Cairo\Egyptian-Museum.jpg" />
     <Resource Include="Images\PhotoGallery\Cairo\Mosque-of-Ibn-Tulun.jpg" />
     <Resource Include="Images\PhotoGallery\CityInformationControl.png" />
-    <Resource Include="Images\PhotoGallery\CitySmallIcon.png" />
     <Resource Include="Images\PhotoGallery\Label.png" />
     <Resource Include="Images\PhotoGallery\London\Buckingham-Palace.jpg" />
     <Resource Include="Images\PhotoGallery\London\St-Pauls-Cathedral.jpg" />
@@ -589,21 +585,7 @@
     <Resource Include="Data\Gpx\Activities.xml" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Images\SportStatistic\clock.svg" />
-    <Resource Include="Images\SportStatistic\heart.svg" />
-    <Resource Include="Images\SportStatistic\ruler.svg" />
-    <Resource Include="Images\SportStatistic\speed.svg" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\Moon.svg" />
-    <Resource Include="Images\Sun.svg" />
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="Images\ShopImage.svg" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\PhotoGallery\NextPlace.svg" />
-    <Resource Include="Images\PhotoGallery\PrevPlace.svg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="SourceCode" BeforeTargets="PreBuildEvent"><ItemGroup><Resource Include="@(Page)" /></ItemGroup><ItemGroup><Resource Include="@(Compile)" /></ItemGroup></Target>
@@ -628,7 +610,4 @@
   <Target Name="AfterBuild">
   </Target>
   -->
-  <PropertyGroup>
-    
-  </PropertyGroup>
 </Project>

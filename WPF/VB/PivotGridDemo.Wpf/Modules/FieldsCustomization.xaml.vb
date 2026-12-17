@@ -7,11 +7,9 @@ Imports DevExpress.Xpf.PivotGrid
 Imports DevExpress.Xpf.Editors.Native
 
 Namespace PivotGridDemo
-
     'TODO too much options and code-behind, let's think how to rewrite it with MVVM and simplify
     Public Partial Class FieldsCustomization
         Inherits PivotGridDemoModule
-
         Public Sub New()
             InitializeComponent()
             MainWindow.CommonRibbon.ExportPivotGrid = pivotGrid
@@ -22,56 +20,52 @@ Namespace PivotGridDemo
             pivotGrid.ShowFieldList()
         End Sub
 
-        Private Sub ShowHideFieldList_Click(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub ShowHideFieldList_Click(sender As Object, e As RoutedEventArgs)
             pivotGrid.IsFieldListVisible = Not pivotGrid.IsFieldListVisible
         End Sub
 
-        Private Sub customizationStyle_SelectedIndexChanged(ByVal sender As Object, ByVal e As RoutedEventArgs)
-            Dim IsFieldListVisible As Boolean = pivotGrid.IsFieldListVisible
+        Private Sub customizationStyle_SelectedIndexChanged(sender As Object, e As RoutedEventArgs)
+            Dim IsFieldListVisible = pivotGrid.IsFieldListVisible
             gbAdvancedCustSettings.MaxWidth = gbCustSettings.ActualWidth
             pivotGrid.FieldListStyle = CType([Enum].Parse(GetType(FieldListStyle), customizationStyle.SelectedItem.ToString()), FieldListStyle)
             pivotGrid.IsFieldListVisible = IsFieldListVisible
         End Sub
 
-        Private Sub OnAllowCustomizationFormChanged(ByVal sender As Object, ByVal e As EditValueChangedEventArgs)
+        Private Sub OnAllowCustomizationFormChanged(sender As Object, e As EditValueChangedEventArgs)
             If Not IsLoaded Then Return
             pivotGrid.IsFieldListVisible = pivotGrid.AllowCustomizationForm
         End Sub
 
-        Private Sub OnCustomizationLayoutsEditValueChanged(ByVal sender As Object, ByVal e As EditValueChangedEventArgs)
-            Dim layout As FieldListAllowedLayouts = CType(customizationLayouts.SelectedItems(0), FieldListAllowedLayouts)
+        Private Sub OnCustomizationLayoutsEditValueChanged(sender As Object, e As EditValueChangedEventArgs)
+            Dim layout As FieldListAllowedLayouts = customizationLayouts.SelectedItems(0)
             For Each layout2 As FieldListAllowedLayouts In customizationLayouts.SelectedItems
                 layout = layout Or layout2
             Next
-
             pivotGrid.FieldListAllowedLayouts = layout
             EnsureCurrentLayoutItems(True)
         End Sub
 
-        Private Sub OnCustomizationLayoutsPopupContentSelectionChanged(ByVal sender As Object, ByVal e As SelectionChangedEventArgs)
+        Private Sub OnCustomizationLayoutsPopupContentSelectionChanged(sender As Object, e As SelectionChangedEventArgs)
             customizationLayouts.GetOkButton().IsEnabled = GetListBox().SelectedItems.Count > 0
         End Sub
-
         Private Function GetListBox() As ListBox
             Return CType(LookUpEditHelper.GetVisualClient(customizationLayouts).InnerEditor, ListBox)
         End Function
-
-        Private Sub OnCurrentLayoutEditValueChanged(ByVal sender As Object, ByVal e As EditValueChangedEventArgs)
+        Private Sub OnCurrentLayoutEditValueChanged(sender As Object, e As EditValueChangedEventArgs)
             EnsureCurrentLayoutItems(False)
         End Sub
 
-        Private Sub EnsureCurrentLayoutItems(ByVal includeCurrent As Boolean)
+        Private Sub EnsureCurrentLayoutItems(includeCurrent As Boolean)
             currentLayout.Items.BeginUpdate()
             currentLayout.Items.Clear()
             For Each layout2 As FieldListAllowedLayouts In customizationLayouts.SelectedItems
                 currentLayout.Items.Add(ToFieldListAllowedLayouts(layout2))
             Next
-
             If includeCurrent AndAlso Not currentLayout.Items.Contains(pivotGrid.FieldListLayout) Then currentLayout.Items.Add(pivotGrid.FieldListLayout)
             currentLayout.Items.EndUpdate()
         End Sub
 
-        Private Function ToFieldListAllowedLayouts(ByVal layout As FieldListAllowedLayouts) As FieldListLayout
+        Private Function ToFieldListAllowedLayouts(layout As FieldListAllowedLayouts) As FieldListLayout
             Select Case layout
                 Case FieldListAllowedLayouts.BottomPanelOnly1by4
                     Return FieldListLayout.BottomPanelOnly1by4

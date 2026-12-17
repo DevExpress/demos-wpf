@@ -2,13 +2,9 @@ Imports DevExpress.Mvvm.UI
 Imports DevExpress.Xpf.Ribbon
 
 Namespace RibbonDemo
-
     Public Interface IRibbonMergeingService
-
         Sub Remerge()
-
     End Interface
-
     Public Class RibbonMergeingService
         Inherits ServiceBaseGeneric(Of RibbonControl)
         Implements IRibbonMergeingService

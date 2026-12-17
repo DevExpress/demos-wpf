@@ -67,7 +67,7 @@
                                      Area="DataArea"
                                      AreaIndex="0"
                                      CellFormat="c"
-                                     HeaderImage="{dx:SvgImageSource Uri='pack://application:,,,/PivotGridDemo;component/Images/HeaderIcons/Price.svg', Size='16,16'}" />
+                                     HeaderImage="{dx:DXImage money, Size=Size16}" />
                 <dxpg:PivotGridField x:Name="fieldOrderDate"
                                      Area="ColumnArea"
                                      AreaIndex="0"

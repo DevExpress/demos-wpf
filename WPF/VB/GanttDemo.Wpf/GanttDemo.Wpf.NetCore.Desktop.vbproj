@@ -3,7 +3,7 @@
     <OptionInfer>On</OptionInfer>
     <ProjectGuid>{AAEFAA2E-E299-0F51-0318-BBED4EDD6201}</ProjectGuid>
     <EnableDefaultItems>False</EnableDefaultItems>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>True</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <EnableWindowsTargeting>True</EnableWindowsTargeting>
@@ -30,7 +30,7 @@
     <ErrorReport>prompt</ErrorReport>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <OutputPath>bin\DebugNetCoreDesktop\</OutputPath>
-    <DefineConstants>TRACE,DEBUG,WPF,</DefineConstants>
+    <DefineConstants>TRACE,DEBUG,WPF</DefineConstants>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <WarningLevel>4</WarningLevel>
@@ -39,13 +39,13 @@
     <ErrorReport>prompt</ErrorReport>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <OutputPath>bin\ReleaseNetCoreDesktop\</OutputPath>
-    <DefineConstants>TRACE,WPF,</DefineConstants>
+    <DefineConstants>TRACE,WPF</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.2.3" />
     
     
     
@@ -64,8 +64,6 @@
     
     
     <Resource Include="Data\SoftwareDevelopmentPlan.xml" />
-    <Resource Include="Images\Ribbon\Open.svg" />
-    <Resource Include="Images\Ribbon\Refresh.svg" />
   </ItemGroup>
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml">
@@ -311,18 +309,6 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="demoicon.ico" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\Ribbon\ExportToImage.svg" />
-    <Resource Include="Images\Ribbon\ExportToPDF.svg" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\Ribbon\ExportToCSV.svg" />
-    <Resource Include="Images\Ribbon\ExportToXLS.svg" />
-    <Resource Include="Images\Ribbon\ExportToXLSX.svg" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\Ribbon\Preview.svg" />
   </ItemGroup>
   <PropertyGroup>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>

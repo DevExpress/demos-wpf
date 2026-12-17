@@ -33,14 +33,14 @@
             <dxg:GridSummaryItem SummaryType="Count"/>
         </dxg:GridControl.GroupSummary>
         <dxg:GridControl.Columns>
-            <dxg:GridColumn FieldName="Image" Header="" Width="40" AllowEditing="false" ReadOnly="True" AllowResizing="False" ColumnChooserHeaderCaption="Image" ImageAlignment="Center" Image="{dx:DXImage SvgImages/Actions/New.svg}">
+            <dxg:GridColumn FieldName="Image" Header="" Width="40" AllowEditing="false" ReadOnly="True" AllowResizing="False" ColumnChooserHeaderCaption="Image" ImageAlignment="Center" Image="{dx:DXImage document, Palette=Neutral, Size=Size16}">
                 <dxg:GridColumn.CellTemplate>
                     <DataTemplate>
                         <dx:DXImage Source="{Binding Value}" Width="16" Height="16"/>
                     </DataTemplate>
                 </dxg:GridColumn.CellTemplate>
             </dxg:GridColumn>
-            <dxg:GridColumn FieldName="Check" Header="" Width="40" ColumnChooserHeaderCaption="Check" ImageAlignment="Center" Image="{dx:DXImage SvgImages/Business Objects/BO_Validation.svg}"/>
+            <dxg:GridColumn FieldName="Check" Header="" Width="40" ColumnChooserHeaderCaption="Check" ImageAlignment="Center" Image="{dx:DXImage checkmark, Size=Size16}"/>
             <dxg:GridColumn FieldName="Subject" Width="6*">
             </dxg:GridColumn>
             <dxg:GridColumn FieldName="Date" Width="*">

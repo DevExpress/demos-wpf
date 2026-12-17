@@ -2,14 +2,11 @@ Imports System.Windows
 Imports DevExpress.Xpf.Editors
 
 Namespace EditorsDemo
-
     Public Partial Class EmbeddedEditorLabelsModule
-
         Public Sub New()
             InitializeComponent()
         End Sub
-
-        Private Sub OnChecked(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub OnChecked(sender As Object, e As RoutedEventArgs)
             If PropertiesGroupBox Is Nothing Then Return
             PropertiesGroupBox.DataContext = GetDateContext(sender)
             If PropertiesGroupBox.DataContext Is Nothing Then Return
@@ -18,7 +15,7 @@ Namespace EditorsDemo
             If NullTextTextBox IsNot Nothing Then NullTextTextBox.Visibility = visibility
         End Sub
 
-        Private Function GetDateContext(ByVal sender As Object) As TextEditBase
+        Private Function GetDateContext(sender As Object) As TextEditBase
             If ReferenceEquals(sender, FirstNameRadioButton) Then Return FirstNameEdit
             If ReferenceEquals(sender, LastNameRadioButton) Then Return LastNameEdit
             If ReferenceEquals(sender, FullNameRadioButton) Then Return FullNameEdit

@@ -4,10 +4,8 @@ Imports System.Windows.Controls
 Imports DevExpress.DemoData.Models.Vehicles
 
 Namespace EditorsDemo
-
     Public Partial Class MemoEditModule
         Inherits EditorsDemoModule
-
         Public Sub New()
             InitializeComponent()
             editor.EditValue = "MemoEdit is a multi-line text editor. In addition to the advanced text input features derived from the TextEdit control, it offers numerous options for multi-line text management.
@@ -17,11 +15,11 @@ Namespace EditorsDemo
             InitSources()
             DataContext = New VehiclesContext().Models.ToList()
         End Sub
-
         Private Sub InitSources()
-            Dim wrapping As TextWrapping() = New TextWrapping() {TextWrapping.Wrap, TextWrapping.NoWrap, TextWrapping.WrapWithOverflow}
+            Dim wrapping = New TextWrapping() {TextWrapping.Wrap, TextWrapping.NoWrap, TextWrapping.WrapWithOverflow}
             lbTextWrapping.ItemsSource = wrapping
-            Dim scrollVisibilities As ScrollBarVisibility() = New ScrollBarVisibility() {ScrollBarVisibility.Auto, ScrollBarVisibility.Disabled, ScrollBarVisibility.Hidden, ScrollBarVisibility.Visible}
+
+            Dim scrollVisibilities = New ScrollBarVisibility() {ScrollBarVisibility.Auto, ScrollBarVisibility.Disabled, ScrollBarVisibility.Hidden, ScrollBarVisibility.Visible}
             cbHorizontalScroll.ItemsSource = scrollVisibilities
             cbVerticalScroll.ItemsSource = scrollVisibilities
         End Sub

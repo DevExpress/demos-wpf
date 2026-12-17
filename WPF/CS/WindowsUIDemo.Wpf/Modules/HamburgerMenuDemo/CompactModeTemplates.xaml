@@ -115,7 +115,7 @@
                                 </Binding.Converter>
                             </Binding>
                         </StackPanel.Visibility>
-                        <dx:DXImage Source="/WindowsUIDemo;component/Images/Hamburger/Mail/Unread.svg" Style="{StaticResource ImageGlyphStyle}" >
+                        <dx:DXImage Source="{dx:DXImage mail}" Style="{StaticResource ImageGlyphStyle}" >
                             <ToolTipService.ToolTip>
                                 <Binding Path="Row.IsUnread">
                                     <Binding.Converter>
@@ -124,23 +124,23 @@
                                 </Binding>
                             </ToolTipService.ToolTip>
                         </dx:DXImage>
-                        <dx:DXImage Source="/WindowsUIDemo;component/Images/Hamburger/Mail/Edit.svg" Style="{StaticResource ImageGlyphStyle}" >
+                        <dx:DXImage Source="{dx:DXImage document_page_edit}" Style="{StaticResource ImageGlyphStyle}" >
                             <ToolTipService.ToolTip>
                                 <TextBlock Text="Edit" />
                             </ToolTipService.ToolTip>
                         </dx:DXImage>
-                        <dx:DXImage Source="/WindowsUIDemo;component/Images/Hamburger/Mail/Delete.svg" Style="{StaticResource ImageGlyphStyle}" >
+                        <dx:DXImage Source="{dx:DXImage close_circle}" Style="{StaticResource ImageGlyphStyle}" >
                             <ToolTipService.ToolTip>
                                 <TextBlock Text="Delete" />
                             </ToolTipService.ToolTip>
                         </dx:DXImage>
                     </StackPanel>
-                    <dx:DXImage Source="/WindowsUIDemo;component/Images/Hamburger/Mail/Attachment.svg" Stretch="None" Visibility="{Binding Row.Attachment, Converter={dx:BooleanToVisibilityConverter}}" >
+                    <dx:DXImage Source="{dx:DXImage paper_clip, Palette=Neutral, Size=Size16}" Stretch="None" Visibility="{Binding Row.Attachment, Converter={dx:BooleanToVisibilityConverter}}" >
                         <ToolTipService.ToolTip>
                             <TextBlock Text="Has Attachment" />
                         </ToolTipService.ToolTip>
                     </dx:DXImage>
-                    <dx:DXImage Source="/WindowsUIDemo;component/Images/Hamburger/Mail/High.svg" Visibility="{Binding Row.Priority, Converter={StaticResource priorityToVisibleConverter}}" Width="16" Height="16">
+                    <dx:DXImage Source="{dx:DXImage exclamation_mark}" Visibility="{Binding Row.Priority, Converter={StaticResource priorityToVisibleConverter}}" Width="16" Height="16">
                         <ToolTipService.ToolTip>
                             <Binding Path="Row.Priority">
                                 <Binding.Converter>
@@ -187,7 +187,7 @@
 
     <DataTemplate x:Key="AttachmentCellTemplate">
         <dx:DXImage
-            Margin="4,0,4,0" HorizontalAlignment="Left" VerticalAlignment="Center" Source="/WindowsUIDemo;component/Images/Hamburger/Mail/Attachment.svg"
+            Margin="4,0,4,0" HorizontalAlignment="Left" VerticalAlignment="Center" Source="{dx:DXImage paper_clip, Palette=Neutral}"
             Visibility="{Binding Value, Converter={dx:BooleanToVisibilityConverter}}" Width="16" Height="16">
             <ToolTipService.ToolTip>
                 <TextBlock Text="Has Attachment" />
@@ -201,7 +201,7 @@
                 <Binding Path="Value">
                     <Binding.Converter>
                         <dxmvvm:ObjectToObjectConverter>
-                            <dxmvvm:MapItem Source="2" Target="/WindowsUIDemo;component/Images/Hamburger/Mail/High.svg" />
+                            <dxmvvm:MapItem Source="2" Target="{dx:DXImage exclamation_mark}" />
                         </dxmvvm:ObjectToObjectConverter>
                     </Binding.Converter>
                 </Binding>

@@ -2,9 +2,7 @@ Imports DevExpress.Mvvm.DataAnnotations
 Imports System.ComponentModel
 
 Namespace PropertyGridDemo
-
     Public Class AttributesSupportData
-
         <Browsable(False)>
         Public Property ID As Integer
 
@@ -16,7 +14,6 @@ Namespace PropertyGridDemo
         Public Property HireDate As Date
 
         Const SSNMask As String = "\d{3}-\d{2}-\d{4}"
-
         <RegExMask(Mask:=SSNMask)>
         Public Property SSN As String
 
@@ -29,7 +26,7 @@ Namespace PropertyGridDemo
         <DisplayName("Full name")>
         Public ReadOnly Property FullName As String
             Get
-                Dim delimiter As String = If(String.IsNullOrEmpty(FirstName), String.Empty, " ")
+                Dim delimiter = If(String.IsNullOrEmpty(FirstName), String.Empty, " ")
                 Return FirstName & delimiter & LastName
             End Get
         End Property

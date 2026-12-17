@@ -1,15 +1,13 @@
 Imports DevExpress.DemoData.Models
 #If NET
 Imports Microsoft.EntityFrameworkCore
-
 #Else
 using System.Data.Entity;
 #End If
-Namespace GridDemo
 
+Namespace GridDemo
     Public Partial Class MasterDetailViewViaEntityFramework
         Inherits GridDemoModule
-
         Public Sub New()
             InitializeComponent()
             MainWindow.CommonRibbon.ExportGrid = grid

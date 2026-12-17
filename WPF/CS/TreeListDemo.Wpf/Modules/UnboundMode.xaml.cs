@@ -5,6 +5,7 @@ using System.Windows.Data;
 using System.Windows.Markup;
 using System.Windows.Media;
 using DevExpress.Data.Utils;
+using DevExpress.IconLibrary;
 using DevExpress.Xpf.Core;
 using DevExpress.Xpf.DemoBase.DataClasses;
 using DevExpress.Xpf.Grid;
@@ -238,7 +239,7 @@ namespace TreeListDemo {
         public State State { get; set; }
         public static ImageSource Image {
             get {
-                return ImageHelper.GetSvgImage("Object_Task");
+                return ImageHelper.GetImage("comment_new");
             }
         }
     }
@@ -248,9 +249,9 @@ namespace TreeListDemo {
             get {
                 if(src == null) {
                     src = new List<State>();
-                    src.Add(new State() { TextValue = "Not started", StateValue = 0, Image = ImageHelper.GetSvgImage("State_NotStarted") });
-                    src.Add(new State() { TextValue = "In progress", StateValue = 1, Image = ImageHelper.GetSvgImage("State_InProgress") });
-                    src.Add(new State() { TextValue = "Completed", StateValue = 2, Image = ImageHelper.GetSvgImage("State_Completed") });
+                    src.Add(new State() { TextValue = "Not started", StateValue = 0, Image = ImageHelper.GetImage("circle_dashed_red") });
+                    src.Add(new State() { TextValue = "In progress", StateValue = 1, Image = ImageHelper.GetImage("circle_dashed_green") });
+                    src.Add(new State() { TextValue = "Completed", StateValue = 2, Image = ImageHelper.GetImage("checkmark") });
                 }
                 return src;
             }
@@ -268,7 +269,7 @@ namespace TreeListDemo {
         }
         public static ImageSource Image {
             get {
-                return ImageHelper.GetSvgImage("Object_Project");
+                return ImageHelper.GetImage("briefcase", IconPalette.Neutral);
             }
         }
     }
@@ -278,7 +279,7 @@ namespace TreeListDemo {
         public Employee Executor { get; set; }
         public static ImageSource Image {
             get {
-                return ImageHelper.GetSvgImage("Object_Stage");
+                return ImageHelper.GetImage("clipboard_content", IconPalette.Neutral);
             }
         }
     }

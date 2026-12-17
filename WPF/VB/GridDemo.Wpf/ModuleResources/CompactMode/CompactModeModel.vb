@@ -1,11 +1,10 @@
 Imports System.Collections.Generic
 Imports DevExpress.Mvvm.DataAnnotations
 
-Namespace GridDemo
 
+Namespace GridDemo
     <POCOViewModel>
     Public Class CompactModeModel
-
         Public ReadOnly Property Data As IEnumerable(Of Message)
             Get
                 Return Messages

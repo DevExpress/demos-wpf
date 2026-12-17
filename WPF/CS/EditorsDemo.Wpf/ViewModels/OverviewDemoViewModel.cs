@@ -12,22 +12,16 @@ using DevExpress.Xpf.Editors;
 using EditorsDemo.Modules.Views;
 
 namespace EditorsDemo {
-    static class EmployeeImageHelper {
-
-#pragma warning disable DX0025 
-        public const string ImagesPath = "pack://application:,,,/DevExpress.Images.v" + AssemblyInfo.VersionShort + ";component/SvgImages/";
-#pragma warning restore DX0025
-    }
     public enum PersonPrefix {
-        [Image(EmployeeImageHelper.ImagesPath + "Outlook Inspired/Doctor.svg")]
+        [Image("graduation_cap", Palette = "Neutral")]
         Dr,
-        [Image(EmployeeImageHelper.ImagesPath + "Outlook Inspired/Customers.svg")]
+        [Image("user_green")]
         Mr,
-        [Image(EmployeeImageHelper.ImagesPath + "Outlook Inspired/Mr.svg")]
+        [Image("user", Palette = "Neutral")]
         Ms,
-        [Image(EmployeeImageHelper.ImagesPath + "Outlook Inspired/Miss.svg")]
+        [Image("user_female_green")]
         Miss,
-        [Image(EmployeeImageHelper.ImagesPath + "Outlook Inspired/Mrs.svg")]
+        [Image("user_female")]
         Mrs
     }
 
@@ -40,16 +34,7 @@ namespace EditorsDemo {
     public enum EmployeeDepartment { Sales, Support, Shipping, Engineering, HumanResources, Management, IT }
     public enum StateEnum { CA, AR, AL, AK, AZ, CO, CT, DE, DC, FL, GA, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VT, VA, WA, WV, WI, WY, ND }
 
-    public enum EmployeeTaskPriority {
-        [Image(EmployeeImageHelper.ImagesPath + "Outlook Inspired/LowPriority.svg")]
-        Low,
-        [Image(EmployeeImageHelper.ImagesPath + "Outlook Inspired/NormalPriority.svg")]
-        Normal,
-        [Image(EmployeeImageHelper.ImagesPath + "Outlook Inspired/MediumPriority.svg")]
-        High,
-        [Image(EmployeeImageHelper.ImagesPath + "Outlook Inspired/HighPriority.svg")]
-        Urgent
-    }
+    public enum EmployeeTaskPriority { Low, Normal, High, Urgent }
 
     public class EmployeeTask {
         public int Completion { get; set; }

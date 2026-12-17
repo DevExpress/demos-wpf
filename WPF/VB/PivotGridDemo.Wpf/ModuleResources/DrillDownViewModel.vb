@@ -1,10 +1,8 @@
-Imports DevExpress.DemoData.Helpers
 Imports DevExpress.Mvvm
 Imports DevExpress.Mvvm.POCO
 Imports DevExpress.Xpf.PivotGrid
 
 Namespace PivotGridDemo
-
     Public Class DrillDownViewModel
 
         Public Sub New()
@@ -13,12 +11,12 @@ Namespace PivotGridDemo
 
         Public Property CanPerformDrillDown As Boolean
 
-        Public Function CanShowDrillDown(ByVal cellInfo As CellInfo) As Boolean
+        Public Function CanShowDrillDown(cellInfo As CellInfo) As Boolean
             Return CanPerformDrillDown AndAlso cellInfo IsNot Nothing
         End Function
-
-        Public Sub ShowDrillDown(ByVal cellInfo As CellInfo)
-            Me.GetService(Of IDialogService)("DrillDownTemplate").ShowDialog(MessageButton.OK, "Drill Down Results", cellInfo)
+        Public Sub ShowDrillDown(cellInfo As CellInfo)
+            GetService(Of IDialogService)("DrillDownTemplate").ShowDialog(MessageButton.OK, "Drill Down Results", cellInfo)
         End Sub
+
     End Class
 End Namespace

@@ -2,7 +2,7 @@ using System;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
-using Azure.AI.OpenAI;
+using OpenAI;
 using DevExpress.AIIntegration;
 using DevExpress.AIIntegration.Extensions;
 using DevExpress.Xpf.Core;
@@ -16,11 +16,11 @@ namespace AIDemo.Modules.CodeExamples {
         }
         void OnLoaded(object sender, RoutedEventArgs e) {
             defaultAIContainer = new AIExtensionsContainerDefault();
-            string azureOpenAiEndpoint = "https://api.devexpress.com/demo-openai";
-            string azureOpenAiKey = "DEMO";
+            string azureOpenAiEndpoint = DevExpress.Data.Utils.SafeEnvironment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT");
+            string azureOpenAiKey = DevExpress.Data.Utils.SafeEnvironment.GetEnvironmentVariable("AZURE_OPENAI_API_KEY");
             string deploymentName = "demo-mini";
-            IChatClient azureOpenAiClient = new AzureOpenAIClient(new Uri(azureOpenAiEndpoint),
-                    new System.ClientModel.ApiKeyCredential(azureOpenAiKey))
+            IChatClient azureOpenAiClient = new OpenAIClient(new System.ClientModel.ApiKeyCredential(azureOpenAiKey),
+                    new OpenAIClientOptions { Endpoint = new Uri($"{azureOpenAiEndpoint.TrimEnd('/')}/openai/v1") })
                 .GetChatClient(deploymentName)
                 .AsIChatClient();
             defaultAIContainer.RegisterChatClient(azureOpenAiClient);

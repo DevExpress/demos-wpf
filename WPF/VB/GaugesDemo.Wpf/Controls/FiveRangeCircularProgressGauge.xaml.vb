@@ -3,10 +3,8 @@ Imports System.Windows.Controls
 Imports System.Windows.Media
 
 Namespace GaugesDemo.Controls
-
     Public Partial Class FiveRangeCircularProgressGauge
         Inherits UserControl
-
         Public Sub New()
             InitializeComponent()
         End Sub
@@ -27,53 +25,50 @@ Namespace GaugesDemo.Controls
 
         Public Shared ReadOnly Range4BrushProperty As DependencyProperty = DependencyProperty.Register(NameOf(FiveRangeCircularProgressGauge.Range4Brush), GetType(Brush), GetType(FiveRangeCircularProgressGauge), New PropertyMetadata(New SolidColorBrush(CType(ColorConverter.ConvertFromString("#29B6F6"), Color))))
 
+
         Public Property Thickness As Integer
             Get
-                Return CInt(GetValue(ThicknessProperty))
+                Return GetValue(ThicknessProperty)
             End Get
-
-            Set(ByVal value As Integer)
+            Set(value As Integer)
                 SetValue(ThicknessProperty, value)
             End Set
         End Property
 
         Public Property ProgressThickness As Integer
             Get
-                Return CInt(GetValue(ProgressThicknessProperty))
+                Return GetValue(ProgressThicknessProperty)
             End Get
-
-            Set(ByVal value As Integer)
+            Set(value As Integer)
                 SetValue(ProgressThicknessProperty, value)
             End Set
         End Property
 
         Public Property MinValue As Double
             Get
-                Return CDbl(GetValue(MinValueProperty))
+                Return GetValue(MinValueProperty)
             End Get
-
-            Set(ByVal value As Double)
+            Set(value As Double)
                 SetValue(MinValueProperty, value)
             End Set
         End Property
 
         Public Property MaxValue As Double
             Get
-                Return CDbl(GetValue(MaxValueProperty))
+                Return GetValue(MaxValueProperty)
             End Get
-
-            Set(ByVal value As Double)
+            Set(value As Double)
                 SetValue(MaxValueProperty, value)
             End Set
         End Property
 
 #Region "Range Brushes"
+
         Public Property Range1Brush As Brush
             Get
                 Return CType(GetValue(Range1BrushProperty), Brush)
             End Get
-
-            Set(ByVal value As Brush)
+            Set(value As Brush)
                 SetValue(Range1BrushProperty, value)
             End Set
         End Property
@@ -82,8 +77,7 @@ Namespace GaugesDemo.Controls
             Get
                 Return CType(GetValue(Range2BrushProperty), Brush)
             End Get
-
-            Set(ByVal value As Brush)
+            Set(value As Brush)
                 SetValue(Range2BrushProperty, value)
             End Set
         End Property
@@ -92,8 +86,7 @@ Namespace GaugesDemo.Controls
             Get
                 Return CType(GetValue(Range3BrushProperty), Brush)
             End Get
-
-            Set(ByVal value As Brush)
+            Set(value As Brush)
                 SetValue(Range3BrushProperty, value)
             End Set
         End Property
@@ -102,11 +95,11 @@ Namespace GaugesDemo.Controls
             Get
                 Return CType(GetValue(Range4BrushProperty), Brush)
             End Get
-
-            Set(ByVal value As Brush)
+            Set(value As Brush)
                 SetValue(Range4BrushProperty, value)
             End Set
         End Property
-#End Region  ' Range Brushes
+
+#End Region
     End Class
 End Namespace

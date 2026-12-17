@@ -2,31 +2,24 @@ Imports DevExpress.Mvvm.DataAnnotations
 Imports DevExpress.Mvvm.POCO
 Imports System
 Imports System.Collections.ObjectModel
-Imports System.Windows
-Imports System.Windows.Input
 Imports System.Windows.Media
 Imports DevExpress.Mvvm
+Imports DevExpress.Xpf.Core
 
 Namespace BarsDemo
-
-    <DevExpress.Mvvm.DataAnnotations.POCOViewModelAttribute>
+    <POCOViewModel>
     Public Class BarButtonInfo
-
-        Private action As System.Action
-
+        Private action As Action
         Public Overridable Property Caption As String
-
         Public Overridable Property SmallGlyph As ImageSource
-
-        <DevExpress.Mvvm.DataAnnotations.CommandAttribute>
+        <Command>
         Public Sub ExecuteAction()
-            If Me.action IsNot Nothing Then
-                Me.action()
+            If action IsNot Nothing Then
+                action()
             End If
         End Sub
-
-        Public Sub New(ByVal action As System.Action)
-            Me.Caption = ""
+        Public Sub New(action As Action)
+            Caption = ""
             Me.action = action
         End Sub
     End Class
@@ -37,38 +30,39 @@ Namespace BarsDemo
     End Enum
 
     Public Class ParentBarButtonInfo
-        Inherits BarsDemo.BarButtonInfo
-
-        Public Sub New(ByVal viewModel As BarsDemo.MVVMBarViewModel, ByVal type As BarsDemo.MyParentCommandType)
-            MyBase.New(Sub() BarsDemo.ParentBarButtonInfo.Execute(type, viewModel))
+        Inherits BarButtonInfo
+        Public Sub New(viewModel As MVVMBarViewModel, type As MyParentCommandType)
+            MyBase.New(Sub() Execute(type, viewModel))
         End Sub
 
-        Private Shared Sub Execute(ByVal type As BarsDemo.MyParentCommandType, ByVal viewModel As BarsDemo.MVVMBarViewModel)
+        Private Shared Sub Execute(type As MyParentCommandType, viewModel As MVVMBarViewModel)
             Select Case type
-                Case BarsDemo.MyParentCommandType.CommandCreation
-                    viewModel.Bars(CInt((0))).Commands.Add(BarsDemo.ParentBarButtonInfo.CreateNewBarButtonInfo(viewModel))
-                Case BarsDemo.MyParentCommandType.BarCreation
-                    Dim model As BarsDemo.BarViewModel = DevExpress.Mvvm.POCO.ViewModelSource.Create(Function() New BarsDemo.BarViewModel() With {.Name = "New Bar"})
-                    model.Commands.Add(BarsDemo.ParentBarButtonInfo.CreateNewBarButtonInfo(viewModel))
+                Case MyParentCommandType.CommandCreation
+                    viewModel.Bars(0).Commands.Add(CreateNewBarButtonInfo(viewModel))
+                Case MyParentCommandType.BarCreation
+                    Dim model As BarViewModel = ViewModelSource.Create(Function() New BarViewModel() With {
+                        .Name = "New Bar"
+                    })
+                    model.Commands.Add(CreateNewBarButtonInfo(viewModel))
                     viewModel.Bars.Add(model)
             End Select
         End Sub
-
-        Private Shared Function CreateNewBarButtonInfo(ByVal viewModel As BarsDemo.MVVMBarViewModel) As BarButtonInfo
-            Dim caption As String = "New Command"
-            Dim action As System.Action = Sub() viewModel.MessageBoxService.ShowMessage(System.[String].Format("Command ""{0}"" executed", caption))
-            Return DevExpress.Mvvm.POCO.ViewModelSource.Create(Function() New BarsDemo.BarButtonInfo(action) With {.Caption = caption, .SmallGlyph = BarsDemo.DXImageHelper.GetDXImage("SvgImages/RichEdit/InsertImage.svg")})
+        Private Shared Function CreateNewBarButtonInfo(viewModel As MVVMBarViewModel) As BarButtonInfo
+            Dim caption = "New Command"
+            Dim action As Action = Sub() viewModel.MessageBoxService.ShowMessage(String.Format("Command ""{0}"" executed", caption))
+            Dim glyph = DXImageExtension.CreateImageSource("image")
+            Return ViewModelSource.Create(Function() New BarButtonInfo(action) With {
+                .Caption = caption,
+                .SmallGlyph = glyph
+            })
         End Function
     End Class
-
     Public Class GroupBarButtonInfo
-        Inherits BarsDemo.BarButtonInfo
-
+        Inherits BarButtonInfo
         Public Sub New()
             MyBase.New(Nothing)
-            Me.Commands = New System.Collections.ObjectModel.ObservableCollection(Of BarsDemo.BarButtonInfo)()
+            Commands = New ObservableCollection(Of BarButtonInfo)()
         End Sub
-
-        Public Overridable Property Commands As ObservableCollection(Of BarsDemo.BarButtonInfo)
+        Public Overridable Property Commands As ObservableCollection(Of BarButtonInfo)
     End Class
 End Namespace

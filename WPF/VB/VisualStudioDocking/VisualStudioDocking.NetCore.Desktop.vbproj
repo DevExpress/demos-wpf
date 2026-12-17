@@ -3,7 +3,7 @@
     <OptionInfer>On</OptionInfer>
     <ProjectGuid>{B04E1BE0-A056-09CF-27CC-3B8E43CEF675}</ProjectGuid>
     <EnableDefaultItems>False</EnableDefaultItems>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>True</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <EnableWindowsTargeting>True</EnableWindowsTargeting>
@@ -28,7 +28,7 @@
     <ErrorReport>prompt</ErrorReport>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <OutputPath>bin\DebugNetCoreDesktop\</OutputPath>
-    <DefineConstants>TRACE,DEBUG,WPF,DEBUGTEST,</DefineConstants>
+    <DefineConstants>TRACE,DEBUG,WPF,DEBUGTEST</DefineConstants>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <WarningLevel>4</WarningLevel>
@@ -37,7 +37,7 @@
     <ErrorReport>prompt</ErrorReport>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <OutputPath>bin\ReleaseNetCoreDesktop\</OutputPath>
-    <DefineConstants>TRACE,WPF,</DefineConstants>
+    <DefineConstants>TRACE,WPF</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
     <Resource Include="Images\AppIcon.ico" />
@@ -109,10 +109,10 @@
     <Resource Include="Images\DX\PivotGridControl.svg" />
     <Resource Include="Images\DX\SchedulerControl.svg" />
     <Resource Include="Images\DX\SpreadsheetControl.svg" />
-    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.2.3" />
     
     
     

@@ -56,7 +56,7 @@
                     <Setter Property="GlyphSize" Value="16,16" />
                 </Style>
             </dxa:AccordionControl.ItemContainerStyle>
-            <dxa:AccordionItem Header="Search" Glyph="{dx:DXImage SvgImages/Find/Find.svg}" IsExpanded="True">
+            <dxa:AccordionItem Header="Search" Glyph="{dx:DXImage binoculars_find, Palette=Neutral}" IsExpanded="True">
                 <StackPanel Style="{StaticResource contentStyle}">
                     <TextBlock Text="File Name Contains:" />
                     <dxe:ButtonEdit Margin="{StaticResource verticalSpacing}"
@@ -87,7 +87,7 @@
                     </Grid>
                 </StackPanel>
             </dxa:AccordionItem>
-            <dxa:AccordionItem Header="Date Modified" Glyph="{dx:DXImage  SvgImages/Scheduling/ListViewAppointment.svg}" IsExpanded="True">
+            <dxa:AccordionItem Header="Date Modified" Glyph="{dx:DXImage calendar_extended_add_appointment}" IsExpanded="True">
                 <StackPanel Style="{StaticResource contentStyle}">
                     <RadioButton Content="Any Date" Command="{Binding SelectDateTimeKindCommand}" CommandParameter="Undefined" IsChecked="True" />
                     <RadioButton Content="Within the last week" Command="{Binding SelectDateTimeKindCommand}" CommandParameter="LastWeek" />
@@ -130,7 +130,7 @@
                     </Grid>
                 </StackPanel>
             </dxa:AccordionItem>
-            <dxa:AccordionItem Header="Advanced options" Glyph="{dx:DXImage SvgImages/Setup/Properties.svg}" IsExpanded="True">
+            <dxa:AccordionItem Header="Advanced options" Glyph="{dx:DXImage settings_gear}" IsExpanded="True">
                 <StackPanel Style="{StaticResource contentStyle}">
                     <dxe:CheckEdit Content="Search subfolders"
                                    IsChecked="{Binding IsSearchSubfolders, Mode=TwoWay}"

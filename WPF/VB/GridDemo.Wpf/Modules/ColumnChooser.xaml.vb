@@ -3,10 +3,8 @@ Imports System.Windows
 Imports System.Windows.Threading
 
 Namespace GridDemo
-
     Public Partial Class ColumnChooser
         Inherits GridDemoModule
-
         Public Sub New()
             InitializeComponent()
             MainWindow.CommonRibbon.ExportGrid = grid
@@ -14,13 +12,12 @@ Namespace GridDemo
             UpdateToggleButtonContent()
             OptionsDataContext = Me
         End Sub
-
         Protected Overrides Sub ShowPopupContent()
             MyBase.ShowPopupContent()
             Dispatcher.BeginInvoke(New Action(AddressOf gridView.ShowColumnChooser), DispatcherPriority.Render, Nothing)
         End Sub
 
-        Private Sub showHideButton_Toggle(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub showHideButton_Toggle(sender As Object, e As RoutedEventArgs)
             UpdateToggleButtonContent()
         End Sub
 

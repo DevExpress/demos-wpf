@@ -2,11 +2,8 @@ Imports System.Collections.ObjectModel
 Imports DevExpress.DemoData.Models
 
 Namespace GridDemo
-
     Public Class DragDropCustomDataViewModel
-
-        Private _Inbox As ObservableCollection(Of GridDemo.SchedulerTask), _Appointments As ObservableCollection(Of GridDemo.Appointment), _Employees As ObservableCollection(Of DevExpress.DemoData.Models.Employee), _AppointmentTypes As ObservableCollection(Of GridDemo.AppointmentType)
-
+        Private _Inbox As System.Collections.ObjectModel.ObservableCollection(Of GridDemo.SchedulerTask), _Appointments As System.Collections.ObjectModel.ObservableCollection(Of GridDemo.Appointment), _Employees As System.Collections.ObjectModel.ObservableCollection(Of DevExpress.DemoData.Models.Employee), _AppointmentTypes As System.Collections.ObjectModel.ObservableCollection(Of GridDemo.AppointmentType)
         Public Sub New()
             Dim provider = New SchedulerTaskProvider()
             Inbox = New ObservableCollection(Of SchedulerTask)(provider.Inbox)
@@ -19,8 +16,7 @@ Namespace GridDemo
             Get
                 Return _Inbox
             End Get
-
-            Private Set(ByVal value As ObservableCollection(Of SchedulerTask))
+            Private Set(value As ObservableCollection(Of SchedulerTask))
                 _Inbox = value
             End Set
         End Property
@@ -29,8 +25,7 @@ Namespace GridDemo
             Get
                 Return _Appointments
             End Get
-
-            Private Set(ByVal value As ObservableCollection(Of Appointment))
+            Private Set(value As ObservableCollection(Of Appointment))
                 _Appointments = value
             End Set
         End Property
@@ -39,8 +34,7 @@ Namespace GridDemo
             Get
                 Return _Employees
             End Get
-
-            Private Set(ByVal value As ObservableCollection(Of Employee))
+            Private Set(value As ObservableCollection(Of Employee))
                 _Employees = value
             End Set
         End Property
@@ -49,8 +43,7 @@ Namespace GridDemo
             Get
                 Return _AppointmentTypes
             End Get
-
-            Private Set(ByVal value As ObservableCollection(Of AppointmentType))
+            Private Set(value As ObservableCollection(Of AppointmentType))
                 _AppointmentTypes = value
             End Set
         End Property

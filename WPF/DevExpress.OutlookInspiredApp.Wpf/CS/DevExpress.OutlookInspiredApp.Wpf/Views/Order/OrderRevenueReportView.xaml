@@ -21,7 +21,7 @@
                                 <dxr:RibbonPageGroup Caption="Actions">
                                     <dxb:BarButtonItem Content="Designer"
                                                    Command="{Binding Path=(dxp:DocumentPreviewControl.ActualViewer).DataContext.ShowDesignerCommand, RelativeSource={RelativeSource Mode=Self}}"
-                                                   LargeGlyph="pack://application:,,,/DevExpress.Xpf.ReportDesigner.v26.1;component/Images/Svg/ReportGroup/Designer.svg" />
+                                                   LargeGlyph="pack://application:,,,/DevExpress.Xpf.ReportDesigner.v26.2;component/Images/Svg/ReportGroup/Designer.svg" />
                                 </dxr:RibbonPageGroup>
                             </dxb:InsertAction>
                         </dxp:DocumentCommandProvider.RibbonActions>

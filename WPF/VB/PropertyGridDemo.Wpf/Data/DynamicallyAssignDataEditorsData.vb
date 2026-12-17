@@ -6,14 +6,10 @@ Imports DevExpress.Xpf.DemoBase.Utils.Security
 Imports DevExpress.Xpf.Editors
 
 Namespace PropertyGridDemo
-
     <MetadataType(GetType(DynamicallyAssignDataEditorsMetadata))>
     Public Class DynamicallyAssignDataEditorsData
-
         Const SimpleEditorsGroup As String = "Simple editors"
-
         Const PopupEditorsGroup As String = "Popup editors"
-
         Const MiscEditorsGroup As String = "Misc editors"
 
         Public Sub New()
@@ -33,20 +29,19 @@ Namespace PropertyGridDemo
         Public Property Code As String
 
         Private ReadOnly passwordData As SensitiveData = SensitiveData.CreateForCurrentUser()
-
         <Display(Name:="PasswordBoxEdit", GroupName:=SimpleEditorsGroup)>
         Public Property Password As String
             Get
                 Return passwordData.Text
             End Get
-
-            Set(ByVal value As String)
+            Set(value As String)
                 passwordData.Text = value
             End Set
         End Property
 
         <Display(Name:="ButtonEdit", GroupName:=SimpleEditorsGroup)>
         Public Property Countries As String
+
 
         <Display(Name:="ComboBoxEdit (with AutoComplete)", Description:="AutoCompleteComboBoxEdit", GroupName:=PopupEditorsGroup)>
         Public Property Country As String
@@ -81,6 +76,7 @@ Namespace PropertyGridDemo
         <Display(Name:="PopupImageEdit", GroupName:=PopupEditorsGroup)>
         Public Property Picture As ImageSource
 
+
         <Display(Name:="TrackBarEdit", GroupName:=MiscEditorsGroup)>
         Public Property UnitsInStock As Double
 
@@ -114,10 +110,8 @@ Namespace PropertyGridDemo
         <Display(Name:="HyperlinkEdit", GroupName:=MiscEditorsGroup)>
         Public Property HyperLink As String
     End Class
-
     Public Module DynamicallyAssignDataEditorsMetadata
-
-        Public Sub BuildMetadata(ByVal builder As MetadataBuilder(Of DynamicallyAssignDataEditorsData))
+        Public Sub BuildMetadata(builder As MetadataBuilder(Of DynamicallyAssignDataEditorsData))
             builder.[Property](Function(x) x.Password).PasswordDataType()
             builder.[Property](Function(x) x.Notes).MultilineTextDataType()
         End Sub

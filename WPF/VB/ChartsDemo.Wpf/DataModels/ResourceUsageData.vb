@@ -5,7 +5,6 @@ Namespace ChartsDemo
 
     Friend Class ResourceUsageData
         Inherits List(Of ResourceUsageDataItem)
-
         Public Sub New()
             Add(New ResourceUsageDataItem(1, 0.21, 0.22, 0.21, 5, 5, 5))
             Add(New ResourceUsageDataItem(2, 0.31, 0.11, 0.02, 7, 7, 20))
@@ -70,20 +69,14 @@ Namespace ChartsDemo
         End Sub
     End Class
 
+
     Friend Class ResourceUsageDataItem
-
         Private ReadOnly secondField As TimeSpan
-
         Private ReadOnly process1CpuUsageField As Double
-
         Private ReadOnly process2CpuUsageField As Double
-
         Private ReadOnly process3CpuUsageField As Double
-
         Private ReadOnly process1MemoryField As Double
-
         Private ReadOnly process2MemoryField As Double
-
         Private ReadOnly process3MemoryField As Double
 
         Public ReadOnly Property Second As TimeSpan
@@ -91,44 +84,38 @@ Namespace ChartsDemo
                 Return secondField
             End Get
         End Property
-
         Public ReadOnly Property Process1CpuUsage As Double
             Get
                 Return process1CpuUsageField
             End Get
         End Property
-
         Public ReadOnly Property Process2CpuUsage As Double
             Get
                 Return process2CpuUsageField
             End Get
         End Property
-
         Public ReadOnly Property Process3CpuUsage As Double
             Get
                 Return process3CpuUsageField
             End Get
         End Property
-
         Public ReadOnly Property Process1Memory As Double
             Get
                 Return process1MemoryField
             End Get
         End Property
-
         Public ReadOnly Property Process2Memory As Double
             Get
                 Return process2MemoryField
             End Get
         End Property
-
         Public ReadOnly Property Process3Memory As Double
             Get
                 Return process3MemoryField
             End Get
         End Property
 
-        Public Sub New(ByVal second As Integer, ByVal process1CpuUsage As Double, ByVal process2CpuUsage As Double, ByVal process3CpuUsage As Double, ByVal process1Memory As Double, ByVal process2Memory As Double, ByVal process3Memory As Double)
+        Public Sub New(second As Integer, process1CpuUsage As Double, process2CpuUsage As Double, process3CpuUsage As Double, process1Memory As Double, process2Memory As Double, process3Memory As Double)
             secondField = TimeSpan.FromSeconds(second)
             process1CpuUsageField = process1CpuUsage
             process2CpuUsageField = process2CpuUsage
@@ -138,4 +125,5 @@ Namespace ChartsDemo
             process3MemoryField = process3Memory
         End Sub
     End Class
+
 End Namespace

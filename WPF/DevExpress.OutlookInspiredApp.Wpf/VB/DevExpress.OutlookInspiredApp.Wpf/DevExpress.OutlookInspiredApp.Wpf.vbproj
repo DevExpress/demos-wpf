@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Project ToolsVersion="16.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+﻿<?xml version="1.0" encoding="utf-8"?><Project ToolsVersion="18.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <OptionInfer>On</OptionInfer>
@@ -13,7 +13,7 @@
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{F184B08F-C81C-45F6-A57F-5ABD9991F28F}</ProjectTypeGuids>
     <ApplicationIcon>Resources\AppIcon.ico</ApplicationIcon>
-    <ConvertToNet8WindowsRazor />
+    <ConvertToNet10WindowsSdkRazor />
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     
   </PropertyGroup>
@@ -41,54 +41,54 @@
     <NoWin32Manifest>true</NoWin32Manifest>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="DevExpress.DevAV.v26.1.Data"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.DemoData.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.DevAV.v26.1.Reports"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Mvvm.v26.1.DataModel"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Mvvm.v26.1.DataModel.EF6">
+    <Reference Include="DevExpress.DevAV.v26.2.Data"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.DemoData.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.DevAV.v26.2.Reports"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Mvvm.v26.2.DataModel"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Mvvm.v26.2.DataModel.EF6">
       <netcore3ignore />
     <HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Mvvm.v26.1.ViewModel"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.PivotGrid.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.DemoBase.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.SpellChecker.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Gauges.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.PivotGrid.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.SpellChecker.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.XtraReports.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Spreadsheet.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Spreadsheet.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Docs.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Charts.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Data.Desktop.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Data.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Drawing.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Images.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Map.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Mvvm.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Office.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Pdf.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Pdf.v26.1.Drawing"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Printing.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.RichEdit.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Charts.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.ReportDesigner.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Controls.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Core.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Docking.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Grid.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Grid.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Grid.v26.1.Extensions"><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Layout.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.LayoutControl.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Map.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Accordion.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.DocumentViewer.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.PdfViewer.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Printing.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Ribbon.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.RichEdit.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.RichEdit.v26.1.Export"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Mvvm.v26.2.ViewModel"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.PivotGrid.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.DemoBase.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.SpellChecker.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Gauges.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.PivotGrid.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.SpellChecker.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraReports.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Spreadsheet.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Spreadsheet.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Docs.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Charts.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Data.Desktop.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Data.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Drawing.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Images.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Map.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Mvvm.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Office.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Pdf.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Pdf.v26.2.Drawing"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Printing.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.RichEdit.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Charts.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.ReportDesigner.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Controls.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Core.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Docking.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v26.2.Extensions"><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Layout.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.LayoutControl.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Map.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Accordion.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.DocumentViewer.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.PdfViewer.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Printing.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Ribbon.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.RichEdit.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.RichEdit.v26.2.Export"><HintPath></HintPath><Private>False</Private></Reference>
     <Reference Include="PresentationCore"><Private>False</Private></Reference>
     <Reference Include="PresentationFramework"><Private>False</Private></Reference>
     <Reference Include="System"><Private>False</Private></Reference>
@@ -132,6 +132,7 @@
     <Compile Include="Behaviors\GridGroupingBehavior.vb" />
     <Compile Include="Behaviors\InvoiceEditBehavior.vb" />
     <Compile Include="Behaviors\MasterDetailRichEditBehavior.vb" />
+    <Compile Include="Behaviors\ModuleFilterPaneBehavior.vb" />
     <Compile Include="Behaviors\SpellCheckerRichEditBehavior.vb" />
     <Compile Include="Behaviors\TreeViewSelectedItemBehavior.vb" />
     <Compile Include="Behaviors\ZoomToFitMapBehavior.vb" />
@@ -158,12 +159,13 @@
     <Compile Include="Converters\CategoryColorConverter.vb" />
     <Compile Include="Converters\HalfValueConverter.vb" />
     <Compile Include="Converters\IntToHoursConverter.vb" />
-    <Compile Include="Converters\ModuleDescriptionToBoolConverter.vb" />
     <Compile Include="Converters\GridHeightConverter.vb" />
     <Compile Include="Converters\PictureConverter.vb" />
     <Compile Include="Common\View\Behaviors\DetailViewSelectorBehavior.vb" />
+    <Compile Include="Converters\EnumToBooleanConverter.vb" />
     <Compile Include="Converters\SelectedFilterItemConverter.vb" />
     <Compile Include="Converters\SelectedItemsConverter.vb" />
+    <Compile Include="Converters\KeepCornersConverter.vb" />
     <Compile Include="DevAVDbDataModel\DesignTimeDevAVDbUnitOfWork.vb" />
     <Compile Include="DevAVDbDataModel\DevAVDbUnitOfWork.vb" />
     <Compile Include="DevAVDbDataModel\IDevAVDbUnitOfWork.vb" />
@@ -601,16 +603,10 @@
     <Resource Include="Resources\Overview-Buy-Normal.png" />
     <Resource Include="Resources\Overview-Getting-Started-Normal.png" />
     <Resource Include="Resources\Overview-Support-Normal.png" />
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="Resources\AppIcon.ico" />
-  </ItemGroup>
-  <ItemGroup>
     <EmbeddedResource Include="clickonce.txt">
       <netcore3ignore />
     </EmbeddedResource>
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="Resources\Orders\Payment.svg" />
     <Resource Include="Resources\Orders\PaymentPaid.svg" />
     <Resource Include="Resources\Orders\PaymentRefund.svg" />
@@ -619,14 +615,10 @@
     <Resource Include="Resources\Orders\ShipmentAwaiting.svg" />
     <Resource Include="Resources\Orders\ShipmentReceived.svg" />
     <Resource Include="Resources\Orders\ShipmentTransit.svg" />
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="Resources\About.svg" />
     <Resource Include="Resources\Buy.svg" />
     <Resource Include="Resources\GettingStarted.svg" />
     <Resource Include="Resources\Support.svg" />
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="Resources\Modules\Customers.svg" />
     <Resource Include="Resources\Modules\Employees.svg" />
     <Resource Include="Resources\Modules\Opportunities.svg" />
@@ -965,38 +957,41 @@ ONLY NETCORE3-->
 <!--ONLY NETCORE3
   <ItemGroup>
     <Content Include="Themes.NetCore.targets"/>
-    <Reference Include="DevExpress.Mvvm.v26.1.DataModel.EFCore">
-      <HintPath>..\..\..\Bin\NETCore\DevExpress.Mvvm.v26.1.DataModel.EFCore.dll</HintPath>
+    <Reference Include="DevExpress.Mvvm.v26.2.DataModel.EFCore">
+      <HintPath>..\..\..\Bin\NETCore\DevExpress.Mvvm.v26.2.DataModel.EFCore.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.AIIntegration.Blazor.Chat.v26.1">
-      <HintPath>..\..\..\Bin\NETCore\DevExpress.AIIntegration.Blazor.Chat.v26.1.dll</HintPath>
+    <Reference Include="DevExpress.AIIntegration.Blazor.Chat.v26.2">
+      <HintPath>..\..\..\Bin\NETCore\DevExpress.AIIntegration.Blazor.Chat.v26.2.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.AIIntegration.Blazor.Chat.WebView.v26.1">
-      <HintPath>..\..\..\Bin\NETCore\DevExpress.AIIntegration.Blazor.Chat.WebView.v26.1.dll</HintPath>
+    <Reference Include="DevExpress.AIIntegration.Blazor.Chat.WebView.v26.2">
+      <HintPath>..\..\..\Bin\NETCore\DevExpress.AIIntegration.Blazor.Chat.WebView.v26.2.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.AIIntegration.Desktop.v26.1">
-      <HintPath>..\..\..\Bin\NETCore\DevExpress.AIIntegration.Desktop.v26.1.dll</HintPath>
+    <Reference Include="DevExpress.AIIntegration.Desktop.v26.2">
+      <HintPath>..\..\..\Bin\NETCore\DevExpress.AIIntegration.Desktop.v26.2.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.AIIntegration.v26.1">
-      <HintPath>..\..\..\Bin\NETCore\DevExpress.AIIntegration.v26.1.dll</HintPath>
+    <Reference Include="DevExpress.AIIntegration.v26.2">
+      <HintPath>..\..\..\Bin\NETCore\DevExpress.AIIntegration.v26.2.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.AIIntegration.Wpf.v26.1">
-      <HintPath>..\..\..\Bin\NETCore\DevExpress.AIIntegration.Wpf.v26.1.dll</HintPath>
+    <Reference Include="DevExpress.AIIntegration.Wpf.v26.2">
+      <HintPath>..\..\..\Bin\NETCore\DevExpress.AIIntegration.Wpf.v26.2.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.AIIntegration.Wpf.Chat.v26.1">
-      <HintPath>..\..\..\Bin\NETCore\DevExpress.AIIntegration.Wpf.Chat.v26.1.dll</HintPath>
+    <Reference Include="DevExpress.AIIntegration.Wpf.Chat.v26.2">
+      <HintPath>..\..\..\Bin\NETCore\DevExpress.AIIntegration.Wpf.Chat.v26.2.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.Blazor.Resources.v26.1">
-      <HintPath>..\..\..\Bin\NETCore\DevExpress.Blazor.Resources.v26.1.dll</HintPath>
+    <Reference Include="DevExpress.AIIntegration.Wpf.Common.v26.2">
+      <HintPath>..\..\..\Bin\NETCore\DevExpress.AIIntegration.Wpf.Common.v26.2.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.Blazor.v26.1">
-      <HintPath>..\..\..\Bin\NETCore\DevExpress.Blazor.v26.1.dll</HintPath>
+    <Reference Include="DevExpress.Blazor.Resources.v26.2">
+      <HintPath>..\..\..\Bin\NETCore\DevExpress.Blazor.Resources.v26.2.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.DataAccess.v26.1.UI">
-      <HintPath>..\..\..\Bin\NETCore\DevExpress.DataAccess.v26.1.UI.dll</HintPath>
+    <Reference Include="DevExpress.Blazor.v26.2">
+      <HintPath>..\..\..\Bin\NETCore\DevExpress.Blazor.v26.2.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.DataAccess.v26.1">
-      <HintPath>..\..\..\Bin\NETCore\DevExpress.DataAccess.v26.1.dll</HintPath>
+    <Reference Include="DevExpress.DataAccess.v26.2.UI">
+      <HintPath>..\..\..\Bin\NETCore\DevExpress.DataAccess.v26.2.UI.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.DataAccess.v26.2">
+      <HintPath>..\..\..\Bin\NETCore\DevExpress.DataAccess.v26.2.dll</HintPath>
     </Reference>
     <PackageReference Include="Microsoft.AspNetCore.Components.Web" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Wpf" />
@@ -1019,14 +1014,33 @@ ONLY NETCORE3-->
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
   </PropertyGroup>
 ONLY NETCORE3-->
+  <!-- The .NET part of the demo hosts the AI chat in a BlazorWebView, so it needs the Windows SDK WinRT projections -
+       that is what the ConvertToNet10WindowsSdkRazor marker above is for: wpf2netcore.py then emits a
+       platform-versioned TargetFramework. CopyLocalLockFileAssemblies=false above suppresses the runtime pack assets
+       the SDK would otherwise copy (see the ReferenceCopyLocalPaths item in
+       Microsoft.NET.Sdk.FrameworkReferenceResolution.targets), so the target below copies the always-copy-local ones:
+       Microsoft.Windows.SDK.NET.dll and WinRT.Runtime.dll. Without them the app dies on the first layout pass in
+       WebView2CompositionControl.TryInitializeD3DImage. -->
+<!--ONLY NETCORE3
+  <Target Name="CopyWindowsSdkProjectionsLocal" AfterTargets="ResolveRuntimePackAssets">
+    <ItemGroup>
+      <ReferenceCopyLocalPaths Include="@(RuntimePackAsset)" Condition="'%(RuntimePackAsset.RuntimePackAlwaysCopyLocal)' == 'true' And '%(RuntimePackAsset.AssetType)' != 'pgodata'" />
+    </ItemGroup>
+  </Target>
+ONLY NETCORE3-->
 <!--ONLY NETCORE3
 <ItemGroup>
-  <PackageReference Include="Azure.AI.OpenAI" />
+  <PackageReference Include="OpenAI" />
   <PackageReference Include="Microsoft.Extensions.AI" />
   <PackageReference Include="Microsoft.Extensions.AI.OpenAI" />
   <PackageReference Include="Microsoft.EntityFrameworkCore" />
   <PackageReference Include="Microsoft.EntityFrameworkCore.Proxies" />
   <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+</ItemGroup>
+ONLY NETCORE3-->
+<!--ONLY NETCORE3
+<ItemGroup>
+  <Compile Include="AzureOpenAIConnection.vb" />
 </ItemGroup>
 ONLY NETCORE3-->
   <!--ONLY NETCORE3

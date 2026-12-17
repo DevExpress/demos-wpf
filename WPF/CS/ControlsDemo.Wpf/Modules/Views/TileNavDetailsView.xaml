@@ -23,7 +23,7 @@
     </dxwui:NavigationPage.Resources>
     <dxwui:PageAdornerControl Header="{Binding DisplayName}" Background="{Binding Color, Converter={StaticResource colorToBrushConverter}}" Foreground="#FFFFFFFF" BackCommand="{Binding BackCommand}">
         <StackPanel VerticalAlignment="Center">
-            <dx:DXImage Source="{Binding ContentImage}" Stretch="None"
+            <dx:DXImage Source="{Binding ContentImage}" Width="64" Height="64"
                         dxb:ImageColorizer.IsEnabled="True"
                         dxb:ImageColorizer.Color="#FFF8F8F8"/>
             <TextBlock Style="{StaticResource viewText}" Text="Use the Back button to move to the root page"/>

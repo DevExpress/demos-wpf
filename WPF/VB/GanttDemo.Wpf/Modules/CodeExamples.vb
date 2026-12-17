@@ -2,14 +2,10 @@ Imports DevExpress.Xpf.DemoBase
 Imports GanttDemo.Examples
 
 Namespace GanttDemo
-
     Public Class CodeExamples
         Inherits ShowcaseBrowserModule
-
         Const path As String = "Modules/Examples"
-
         Const helpPath As String = "/controls-and-libraries/gantt-control/"
-
         Protected Overridable ReadOnly Property NeedChangeEditorsTheme As Boolean
             Get
                 Return False

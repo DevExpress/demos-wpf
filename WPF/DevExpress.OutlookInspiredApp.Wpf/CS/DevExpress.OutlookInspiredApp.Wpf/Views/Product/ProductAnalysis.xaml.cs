@@ -1,6 +1,4 @@
-using System;
 using System.Linq;
-using System.Windows;
 using System.Windows.Controls;
 using DevExpress.DevAV.ViewModels;
 using DevExpress.Spreadsheet;
@@ -11,36 +9,23 @@ namespace DevExpress.DevAV.Views.Product {
         AnalysisPeriod.DatePeriod reportPeriod;
         public ProductAnalysis() {
             InitializeComponent();
-            SubscribeEvents();
             InitializeCurrentDateTimePeriod();
-        }
-
-        void SubscribeEvents() {
-            Loaded += OnLoaded;
-            spreadsheetControl.DocumentLoaded += OnDocumentLoaded;
-        }
-
-        void OnLoaded(object sender, RoutedEventArgs e) {
-            ((Mvvm.ISplashScreenService)splashScreenService).ShowSplashScreen(string.Empty);
             LoadTemplate();
+            LoadAnalysisData();
+        }
+        public ProductAnalysisViewModel ViewModel {
+            get { return (ProductAnalysisViewModel)DataContext; }
         }
         void LoadTemplate() {
             using(var stream = AnalysisTemplatesHelper.GetAnalysisTemplate(AnalysisTemplate.ProductSales))
                 spreadsheetControl.LoadDocument(stream);
         }
-
-        void OnDocumentLoaded(object sender, EventArgs e) {
-            LoadData();
-            ((Mvvm.ISplashScreenService)splashScreenService).HideSplashScreen();
-        }
         void InitializeCurrentDateTimePeriod() {
-            ProductAnalysisViewModel viewModel = (ProductAnalysisViewModel)this.DataContext;
-            var maxDate = viewModel.GetMaxOrdersDate();
+            var maxDate = ViewModel.GetMaxOrdersDate();
             dataPeriod = AnalysisPeriod.CalculateAnalysisPeriod(maxDate);
             reportPeriod = AnalysisPeriod.CalculateReportPeriod(maxDate);
         }
-        void LoadData() {
-            ProductAnalysisViewModel ViewModel = (ProductAnalysisViewModel)this.DataContext;
+        void LoadAnalysisData() {
             spreadsheetControl.Document.BeginUpdate();
             var defName = spreadsheetControl.Document.DefinedNames.GetDefinedName("ReportYear");
             if(defName != null)

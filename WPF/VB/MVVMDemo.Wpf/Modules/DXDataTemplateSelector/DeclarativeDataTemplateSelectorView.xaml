@@ -7,13 +7,13 @@
     <UserControl.Resources>
         <DataTemplate x:Key="adminTemplate">
             <DockPanel>
-                <dx:DXImage Source="pack://application:,,,/MVVMDemo;component/Modules/Behaviors/Images/Admin.svg" Width="16" Height="16" Margin="0,0,4,0"/>
+                <dx:DXImage Source="{dx:DXImage user_best}" Width="16" Height="16" Margin="0,0,4,0"/>
                 <TextBlock FontWeight="Bold" Text="{Binding FullName}"/>
             </DockPanel>
         </DataTemplate>
         <DataTemplate x:Key="moderatorTemplate">
             <DockPanel>
-                <dx:DXImage Source="pack://application:,,,/MVVMDemo;component/Modules/Behaviors/Images/Moderator.svg" Width="16" Height="16" Margin="0,0,4,0"/>
+                <dx:DXImage Source="{dx:DXImage user_lock}" Width="16" Height="16" Margin="0,0,4,0"/>
                 <TextBlock Text="{Binding FullName}"/>
             </DockPanel>
         </DataTemplate>

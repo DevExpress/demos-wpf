@@ -3,7 +3,7 @@
   <PropertyGroup>
     <ProjectGuid>{D4B1A7E6-7BA1-0184-2CE0-545B7C1FCF9E}</ProjectGuid>
     <EnableDefaultItems>False</EnableDefaultItems>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>True</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <EnableWindowsTargeting>True</EnableWindowsTargeting>
@@ -40,19 +40,10 @@
   </PropertyGroup>
   <ItemGroup>
     <Resource Include="Images\VisualStudio.svg" />
-    <Resource Include="Images\Female.svg" />
-    <Resource Include="Images\Male.svg" />
-    <Resource Include="Images\Calc.svg" />
-    <Resource Include="Images\Home.svg" />
-    <Resource Include="Images\Rates.svg" />
-    <Resource Include="Images\Research.svg" />
-    <Resource Include="Images\Statistics.svg" />
-    <Resource Include="Images\System.svg" />
-    <Resource Include="Images\UserManagment.svg" />
-    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.2.3" />
     
     
     

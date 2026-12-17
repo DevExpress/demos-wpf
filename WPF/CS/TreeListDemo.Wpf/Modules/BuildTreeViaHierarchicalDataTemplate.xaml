@@ -164,7 +164,7 @@
                                     Height="16"
                                     VerticalAlignment="Center"
                                     Visibility="{Binding Row.Alert, Converter={StaticResource alertVisibilityConverter}}"
-                                    Source="/TreeListDemo;component/Images/Exclamation_Mark.svg" />
+                                    Source="{dx:DXImage exclamation_mark_circle}" />
                             </StackPanel>
                             <dxe:ListBoxEdit
                                 Grid.Column="3"

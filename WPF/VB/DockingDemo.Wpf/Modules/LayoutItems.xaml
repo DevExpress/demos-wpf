@@ -52,11 +52,11 @@
                     </dxdo:LayoutControlItem>
                 </dxdo:LayoutGroup>
                 <dxdo:LayoutGroup Name="layoutGroup1" GroupBorderStyle="Group" ItemHeight="Auto" Orientation="Vertical" CaptionAlignMode="AlignInGroup">
-                    <dxdo:LayoutControlItem Caption="Image before text" CaptionImage="{dx:SvgImageSource Uri='pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Actions_Info.svg'}" CaptionImageLocation="BeforeText">
+                    <dxdo:LayoutControlItem Caption="Image before text" CaptionImage="{dx:DXImage info}" CaptionImageLocation="BeforeText">
                         <dxe:TextEdit />
                     </dxdo:LayoutControlItem>
                     <dxdo:LayoutControlItem Caption="Image after text"
-                                            CaptionImage="{dx:SvgImageSource Uri='pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Actions_Info.svg'}"
+                                            CaptionImage="{dx:DXImage info}"
                                             CaptionImageLocation="AfterText"
                                             CaptionFormat="{x:Null}">
                         <dxe:TextEdit />

@@ -77,6 +77,7 @@ Rules:
 
         public AIToolsModule() {
             InitializeComponent();
+            MainWindow.CommonRibbon.ChatControl = AiChatControl;
         }
 
         void SetSuggestions(DXTabItem tabItem) {

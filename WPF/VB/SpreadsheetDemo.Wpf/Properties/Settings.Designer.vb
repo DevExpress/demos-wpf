@@ -7,7 +7,9 @@
 '     the code is regenerated.
 ' </auto-generated>
 '------------------------------------------------------------------------------
+
 Namespace SpreadsheetDemo.Properties
+
 
     <Global.System.Runtime.CompilerServices.CompilerGeneratedAttribute()>
     <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "16.4.0.0")>
@@ -16,7 +18,7 @@ Namespace SpreadsheetDemo.Properties
 
         Private Shared defaultInstance As SpreadsheetDemo.Properties.Settings = CType((Global.System.Configuration.ApplicationSettingsBase.Synchronized(New SpreadsheetDemo.Properties.Settings())), SpreadsheetDemo.Properties.Settings)
 
-        Public Shared ReadOnly Property [Default] As Settings
+        Public Shared ReadOnly Property [Default] As SpreadsheetDemo.Properties.Settings
             Get
                 Return SpreadsheetDemo.Properties.Settings.defaultInstance
             End Get
@@ -28,7 +30,7 @@ Namespace SpreadsheetDemo.Properties
         <Global.System.Configuration.DefaultSettingValueAttribute("Provider=Microsoft.Jet.OLEDB.4.0;Data Source=|pathToDb|")>
         Public ReadOnly Property nwindConnectionString As String
             Get
-                Return(CStr((Me("nwindConnectionString"))))
+                Return (CStr((Me("nwindConnectionString"))))
             End Get
         End Property
     End Class

@@ -9,10 +9,8 @@ Imports DevExpress.Xpf.Grid
 Imports DevExpress.Xpf.Printing
 
 Namespace GridDemo
-
     Public MustInherit Class PrintViewModelBase
         Inherits ViewModelBase
-
         Public Property PrintableControl As IPrintableControl
 
         <Command>
@@ -22,7 +20,6 @@ Namespace GridDemo
             Dim service = GetService(Of IDocumentManagerService)()
             service.Documents.[Select](Function(x) TryCast(x.Content, PrintDocumentViewModel)).Where(Function(x) x IsNot Nothing).ForEach(Sub(x) x.CreatePrintableControlLink())
         End Sub
-
         <Command>
         Public Sub OnModuleUnloaded()
             If Not isModuleLoaded Then Return
@@ -31,7 +28,6 @@ Namespace GridDemo
             If service Is Nothing Then Return
             service.Documents.[Select](Function(x) TryCast(x.Content, PrintDocumentViewModel)).Where(Function(x) x IsNot Nothing).ForEach(Sub(x) x.StopPageBuilding())
         End Sub
-
         <Command>
         Public Overridable Sub ReOpenPreviewTabs()
             Dim service = GetService(Of IDocumentManagerService)()
@@ -42,19 +38,18 @@ Namespace GridDemo
 
             ShowPreviewInNewTab()
         End Sub
-
         <Command>
         Public Overridable Sub ShowPreviewInNewTab()
             Dim service = GetService(Of IDocumentManagerService)()
             Dim docVM = New PrintDocumentViewModel(PrintableControl)
             If isModuleLoaded Then docVM.CreatePrintableControlLink()
+
             Dim doc = service.CreateDocument(docVM)
             doc.Title = GetTitle()
             doc.DestroyOnClose = True
             doc.Show()
         End Sub
-
-        Public Sub OnTabClosed(ByVal tabContent As Object)
+        Public Sub OnTabClosed(tabContent As Object)
             CType(tabContent, PrintableControlLink).Dispose()
         End Sub
 
@@ -62,32 +57,26 @@ Namespace GridDemo
 
         Private isModuleLoaded As Boolean
     End Class
-
     Public Class PrintDocumentViewModel
         Inherits ViewModelBase
-
         Public Property PrintableControl As IPrintableControl
-
         Public Property PrintableControlLink As PrintableControlLink
             Get
                 Return printableControlLinkField
             End Get
-
-            Private Set(ByVal value As PrintableControlLink)
+            Private Set(value As PrintableControlLink)
                 SetProperty(printableControlLinkField, value, NameOf(PrintDocumentViewModel.PrintableControlLink))
             End Set
         End Property
 
-        Public Sub New(ByVal printableControl As IPrintableControl)
+        Public Sub New(printableControl As IPrintableControl)
             Me.PrintableControl = printableControl
         End Sub
-
         Public Sub CreatePrintableControlLink()
             If PrintableControlLink IsNot Nothing Then Return
             PrintableControlLink = New PrintableControlLink(PrintableControl)
             PrintableControlLink.CreateDocument(True)
         End Sub
-
         Public Sub StopPageBuilding()
             PrintableControlLink?.StopPageBuilding()
         End Sub
@@ -102,38 +91,34 @@ Namespace GridDemo
             Get
                 Return CType(GetValue(PrintableControlProperty), IPrintableControl)
             End Get
-
-            Set(ByVal value As IPrintableControl)
+            Set(value As IPrintableControl)
                 SetValue(PrintableControlProperty, value)
             End Set
         End Property
 
-        Public Shared ReadOnly PrintableControlProperty As DependencyProperty = DependencyProperty.Register("PrintableControl", GetType(IPrintableControl), GetType(PrintableTabBehavior), New PropertyMetadata(CType(Nothing, PropertyChangedCallback)))
+        Public Shared ReadOnly PrintableControlProperty As DependencyProperty = DependencyProperty.Register("PrintableControl", GetType(IPrintableControl), GetType(PrintableTabBehavior), New PropertyMetadata(Nothing))
 
         Public Property ShowPreviewTab As ICommand
             Get
                 Return CType(GetValue(ShowPreviewTabProperty), ICommand)
             End Get
-
-            Set(ByVal value As ICommand)
+            Set(value As ICommand)
                 SetValue(ShowPreviewTabProperty, value)
             End Set
         End Property
 
-        Public Shared ReadOnly ShowPreviewTabProperty As DependencyProperty = DependencyProperty.Register("ShowPreviewTab", GetType(ICommand), GetType(PrintableTabBehavior), New PropertyMetadata(CType(Nothing, PropertyChangedCallback)))
+        Public Shared ReadOnly ShowPreviewTabProperty As DependencyProperty = DependencyProperty.Register("ShowPreviewTab", GetType(ICommand), GetType(PrintableTabBehavior), New PropertyMetadata(Nothing))
 
         Protected Overrides Sub OnAttached()
             MyBase.OnAttached()
             PrintableControl = AssociatedObject
             AddHandler AssociatedObject.Loaded, AddressOf AssociatedObject_Loaded
         End Sub
-
         Protected Overrides Sub OnDetaching()
             MyBase.OnDetaching()
             PrintableControl = Nothing
         End Sub
-
-        Private Sub AssociatedObject_Loaded(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub AssociatedObject_Loaded(sender As Object, e As RoutedEventArgs)
             RemoveHandler AssociatedObject.Loaded, AddressOf AssociatedObject_Loaded
             ShowPreviewTab?.Execute(Nothing)
         End Sub

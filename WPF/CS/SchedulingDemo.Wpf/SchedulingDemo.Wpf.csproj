@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="16.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project ToolsVersion="18.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
@@ -14,7 +14,7 @@
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <WarningLevel>4</WarningLevel>
     <ApplicationIcon>demoicon.ico</ApplicationIcon>
-    <ConvertToNet8Windows />
+    <ConvertToNet10Windows />
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
@@ -42,72 +42,33 @@
     <NoWin32Manifest>true</NoWin32Manifest>
   </PropertyGroup>
   <ItemGroup>
-    <Resource Include="Images\Cars\CheckUp.svg" />
-    <Resource Include="Images\Cars\Free.svg" />
-    <Resource Include="Images\Cars\Maintance.svg" />
-    <Resource Include="Images\Cars\Rent.svg" />
-    <Resource Include="Images\Cars\Wash.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Dinner.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\CalendarPermission.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Categorize.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\ChangeView.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\DataPanel.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Export.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\FolderPanel.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\NextWeek.svg" />
     <Resource Include="Images\EmployeeWorkSchedule\NoDate.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\PanelBottom.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\PanelOff.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\PanelRight.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Print.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\ResetView.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Today.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\CalendarGroup.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Delete.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Open.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\HighImportance.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\LowImportance.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Save.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\SaveAndClose.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\NextRecord.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\PreviousRecord.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Private.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\iCalendarExport.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\iCalendarImport.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Import.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\OutlookExport.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\OutlookImport.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Reminder.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Forward.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Properties.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\ViewSettings.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\PrivateAppointment.svg" />
-    <Reference Include="DevExpress.Data.Desktop.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Data.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Images.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.DemoData.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Mvvm.v26.1.ViewModel"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Accordion.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Docking.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.DocumentViewer.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Grid.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Grid.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Grid.v26.1.Extensions"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Layout.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.LayoutControl.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.DemoBase.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Core.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Printing.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Ribbon.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Scheduling.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.XtraPrinting.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.XtraReports.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.XtraReports.v26.1.Extensions"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.XtraScheduler.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.XtraScheduler.v26.1.Core.Desktop"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Mvvm.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Printing.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.XtraScheduler.v26.1.Reporting"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Data.Desktop.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Data.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Images.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.DemoData.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Mvvm.v26.2.ViewModel"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Accordion.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Docking.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.DocumentViewer.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v26.2.Extensions"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Layout.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.LayoutControl.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.DemoBase.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Core.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Printing.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Ribbon.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Scheduling.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraPrinting.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraReports.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraReports.v26.2.Extensions"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraScheduler.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraScheduler.v26.2.Core.Desktop"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Mvvm.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Printing.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraScheduler.v26.2.Reporting"><HintPath></HintPath><Private>False</Private></Reference>
     <Reference Include="PresentationFramework.Luna"><Private>False</Private></Reference>
     <Reference Include="System"><Private>False</Private></Reference>
     <Reference Include="System.ComponentModel.DataAnnotations"><Private>False</Private></Reference>

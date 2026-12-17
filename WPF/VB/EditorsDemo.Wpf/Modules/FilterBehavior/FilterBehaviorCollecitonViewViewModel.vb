@@ -6,18 +6,15 @@ Imports System.Linq
 Imports System.Windows.Data
 
 Namespace EditorsDemo.FilterBehavior
-
     Public Class FilterBehaviorCollecitonViewViewModel
         Inherits ViewModelBase
-
-        Private _ProductsView As ICollectionView, _Categories As List(Of String)
+        Private _ProductsView As System.ComponentModel.ICollectionView, _Categories As System.Collections.Generic.List(Of String)
 
         Public Property ProductsView As ICollectionView
             Get
                 Return _ProductsView
             End Get
-
-            Private Set(ByVal value As ICollectionView)
+            Private Set(value As ICollectionView)
                 _ProductsView = value
             End Set
         End Property
@@ -26,15 +23,16 @@ Namespace EditorsDemo.FilterBehavior
             Get
                 Return _Categories
             End Get
-
-            Private Set(ByVal value As List(Of String))
+            Private Set(value As List(Of String))
                 _Categories = value
             End Set
         End Property
 
         Public Sub New()
             Dim context = New NWindContext()
-            Dim products = context.Products.[Select](Function(product) New With {product.ProductName, product.Category.CategoryName, product.Discontinued, .CategoryPicture = product.Category.Icon25}).ToList()
+            Dim products = context.Products.[Select](Function(product) New With {product.ProductName, product.Category.CategoryName, product.Discontinued,
+.CategoryPicture = product.Category.Icon25
+}).ToList()
             ProductsView = New ListCollectionView(products)
             Categories = context.Categories.[Select](Function(category) category.CategoryName).ToList()
         End Sub

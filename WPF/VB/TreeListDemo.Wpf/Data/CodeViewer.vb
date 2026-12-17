@@ -3,7 +3,6 @@ Imports System.Collections
 Imports System.Globalization
 Imports System.IO
 Imports System.Windows
-Imports System.Windows.Controls
 Imports System.Windows.Data
 Imports System.Windows.Media
 Imports System.Windows.Resources
@@ -11,13 +10,11 @@ Imports DevExpress.Xpf.DemoBase.Helpers
 Imports DevExpress.Xpf.DemoBase.Helpers.Internal
 
 Namespace TreeListDemo
-
     Public Class CodeViewer
         Inherits CodeViewPresenter
-
         Public Shared ReadOnly CurrentItemsCollectionProperty As DependencyProperty = DependencyProperty.Register("CurrentItemsCollection", GetType(IEnumerable), GetType(CodeViewer), New PropertyMetadata(New PropertyChangedCallback(AddressOf OnCurrentItemsCollectionChanged)))
 
-        Public Shared Sub OnCurrentItemsCollectionChanged(ByVal o As DependencyObject, ByVal e As DependencyPropertyChangedEventArgs)
+        Public Shared Sub OnCurrentItemsCollectionChanged(o As DependencyObject, e As DependencyPropertyChangedEventArgs)
             CType(o, CodeViewer).OnCurrentItemsCollectionChanged()
         End Sub
 
@@ -25,26 +22,22 @@ Namespace TreeListDemo
             FontFamily = New FontFamily("Consolas")
             FontSize = 13
         End Sub
-
         Public Property CurrentItemsCollection As IEnumerable
             Get
                 Return CType(GetValue(CurrentItemsCollectionProperty), IEnumerable)
             End Get
-
-            Set(ByVal value As IEnumerable)
+            Set(value As IEnumerable)
                 SetValue(CurrentItemsCollectionProperty, value)
             End Set
         End Property
-
-        Private Function LoadSourceCode(ByVal type As Type) As String
-            Dim resourcePath As String = String.Format("/{0};component/Data/DataAnnotations/{1}{2}", type.Assembly.FullName.Split(","c)(0), type.Name, DemoHelper.GetCodeSuffix(type.Assembly))
+        Private Function LoadSourceCode(type As Type) As String
+            Dim resourcePath = String.Format("/{0};component/Data/DataAnnotations/{1}{2}", type.Assembly.FullName.Split(","c)(0), type.Name, DemoHelper.GetCodeSuffix(type.Assembly))
             Dim resource As StreamResourceInfo = Application.GetResourceStream(New Uri(resourcePath, UriKind.Relative))
             If resource Is Nothing Then Return Nothing
             Using reader = New StreamReader(resource.Stream)
                 Return reader.ReadToEnd()
             End Using
         End Function
-
         Private Sub OnCurrentItemsCollectionChanged()
             If CurrentItemsCollection IsNot Nothing Then
                 Dim elementType As Type = CType(New IEnumerableToFirstItemConverter(), IValueConverter).Convert(CurrentItemsCollection, Nothing, Nothing, CultureInfo.CurrentCulture).GetType()

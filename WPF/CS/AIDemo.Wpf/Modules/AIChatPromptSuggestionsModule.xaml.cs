@@ -7,8 +7,8 @@ namespace AIDemo {
     public partial class AIChatPromptSuggestionsModule {
         public AIChatPromptSuggestionsModule() {
             InitializeComponent();
+            MainWindow.CommonRibbon.ChatControl = aiChatControl;
 
-            WarningText = Properties.Resource.EndpointWarning;
             UpdatePromptSuggestions();
         }
 

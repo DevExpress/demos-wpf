@@ -3,7 +3,7 @@
   <PropertyGroup>
     <ProjectGuid>{3A34EBD4-C2F9-0FE3-10E7-BF7AFF7DEC97}</ProjectGuid>
     <EnableDefaultItems>False</EnableDefaultItems>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>True</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <EnableWindowsTargeting>True</EnableWindowsTargeting>
@@ -96,10 +96,10 @@
     <Resource Include="Images\Flags\Paraguay.png" />
     <Resource Include="Images\Flags\Peru.png" />
     <Resource Include="Images\ShapeImage\CentralPark.png" />
-    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.2.3" />
     
     
     
@@ -113,8 +113,6 @@
     
     
   </ItemGroup>
-  <ItemGroup>
-    </ItemGroup>
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -486,7 +484,6 @@
     <Resource Include="Images\PhotoGallery\Athens\Temple-of-Hephaestus.jpg" />
     <Resource Include="Images\PhotoGallery\Athens\Temple-of-Olympian-Zeus.jpg" />
     <Resource Include="Images\PhotoGallery\Athens\Zappeion.jpg" />
-    <Resource Include="Images\PhotoGallery\BackButton.png" />
     <Resource Include="Images\PhotoGallery\Barcelona\Arc-de-Triomf.jpg" />
     <Resource Include="Images\PhotoGallery\Barcelona\Cathedral-of-Santa-Eulalia.jpg" />
     <Resource Include="Images\PhotoGallery\Barcelona\Columbus-Monument.jpg" />
@@ -505,7 +502,6 @@
     <Resource Include="Images\PhotoGallery\Cairo\Egyptian-Museum.jpg" />
     <Resource Include="Images\PhotoGallery\Cairo\Mosque-of-Ibn-Tulun.jpg" />
     <Resource Include="Images\PhotoGallery\CityInformationControl.png" />
-    <Resource Include="Images\PhotoGallery\CitySmallIcon.png" />
     <Resource Include="Images\PhotoGallery\Label.png" />
     <Resource Include="Images\PhotoGallery\London\Buckingham-Palace.jpg" />
     <Resource Include="Images\PhotoGallery\London\St-Pauls-Cathedral.jpg" />
@@ -563,21 +559,7 @@
     <Resource Include="Data\Gpx\Activities.xml" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Images\SportStatistic\clock.svg" />
-    <Resource Include="Images\SportStatistic\heart.svg" />
-    <Resource Include="Images\SportStatistic\ruler.svg" />
-    <Resource Include="Images\SportStatistic\speed.svg" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\Moon.svg" />
-    <Resource Include="Images\Sun.svg" />
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="Images\ShopImage.svg" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\PhotoGallery\NextPlace.svg" />
-    <Resource Include="Images\PhotoGallery\PrevPlace.svg" />
   </ItemGroup>
   <PropertyGroup>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>

@@ -3,7 +3,7 @@
   <PropertyGroup>
     <ProjectGuid>{860412E8-1027-0971-3BE0-5045EDB1BA6B}</ProjectGuid>
     <EnableDefaultItems>False</EnableDefaultItems>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>True</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <EnableWindowsTargeting>True</EnableWindowsTargeting>
@@ -40,72 +40,33 @@
     <DefineConstants>TRACE;WPF;</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <Resource Include="Images\Cars\CheckUp.svg" />
-    <Resource Include="Images\Cars\Free.svg" />
-    <Resource Include="Images\Cars\Maintance.svg" />
-    <Resource Include="Images\Cars\Rent.svg" />
-    <Resource Include="Images\Cars\Wash.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Dinner.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\CalendarPermission.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Categorize.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\ChangeView.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\DataPanel.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Export.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\FolderPanel.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\NextWeek.svg" />
     <Resource Include="Images\EmployeeWorkSchedule\NoDate.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\PanelBottom.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\PanelOff.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\PanelRight.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Print.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\ResetView.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Today.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\CalendarGroup.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Delete.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Open.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\HighImportance.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\LowImportance.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Save.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\SaveAndClose.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\NextRecord.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\PreviousRecord.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Private.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\iCalendarExport.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\iCalendarImport.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Import.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\OutlookExport.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\OutlookImport.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Reminder.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Forward.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\Properties.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\ViewSettings.svg" />
-    <Resource Include="Images\EmployeeWorkSchedule\PrivateAppointment.svg" />
-    <PackageReference Include="DevExpress.Scaffolding.Core" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Scheduling" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Win.Design" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.DXStyle" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.LightGray" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.MetropolisLight" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.MetropolisDark" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2007Black" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2007Blue" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2007Silver" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2010Black" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2010Blue" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2010Silver" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2013" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2013DarkGray" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2013LightGray" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2016Black" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2016BlackSE" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2016Colorful" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2016ColorfulSE" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2016DarkGraySE" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2016White" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2016WhiteSE" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2019Black" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.Office2019DarkGray" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Scaffolding.Core" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Scheduling" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Win.Design" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.DXStyle" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.LightGray" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.MetropolisLight" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.MetropolisDark" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2007Black" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2007Blue" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2007Silver" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2010Black" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2010Blue" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2010Silver" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2013" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2013DarkGray" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2013LightGray" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2016Black" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2016BlackSE" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2016Colorful" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2016ColorfulSE" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2016DarkGraySE" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2016White" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2016WhiteSE" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2019Black" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.Office2019DarkGray" VersionOverride="26.2.3" />
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" />
   </ItemGroup>
   <ItemGroup>
@@ -371,5 +332,5 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.Proxies" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
   </ItemGroup>
-  <ItemGroup><PackageReference Include="DevExpress.Wpf.Themes.Office2019White" VersionOverride="26.1.7" /><PackageReference Include="DevExpress.Wpf.Themes.Office2019HighContrast" VersionOverride="26.1.7" /><PackageReference Include="DevExpress.Wpf.Themes.VS2017Blue" VersionOverride="26.1.7" /><PackageReference Include="DevExpress.Wpf.Themes.VS2017Dark" VersionOverride="26.1.7" /><PackageReference Include="DevExpress.Wpf.Themes.VS2017Light" VersionOverride="26.1.7" /><PackageReference Include="DevExpress.Wpf.Themes.VS2019Blue" VersionOverride="26.1.7" /><PackageReference Include="DevExpress.Wpf.Themes.Win10Light" VersionOverride="26.1.7" /><PackageReference Include="DevExpress.Wpf.Themes.Win10Dark" VersionOverride="26.1.7" /><PackageReference Include="DevExpress.Wpf.Themes.Win11Light" VersionOverride="26.1.7" /><PackageReference Include="DevExpress.Wpf.Themes.Win11Dark" VersionOverride="26.1.7" /><PackageReference Include="DevExpress.Wpf.Themes.VS2019Dark" VersionOverride="26.1.7" /><PackageReference Include="DevExpress.Wpf.Themes.VS2019Light" VersionOverride="26.1.7" /><PackageReference Include="DevExpress.Wpf.Themes.Seven" VersionOverride="26.1.7" /><PackageReference Include="DevExpress.Wpf.Themes.TouchlineDark" VersionOverride="26.1.7" /><PackageReference Include="DevExpress.Wpf.Themes.VS2010" VersionOverride="26.1.7" /><PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.7" /></ItemGroup>
+  <ItemGroup><PackageReference Include="DevExpress.Wpf.Themes.Office2019White" VersionOverride="26.2.3" /><PackageReference Include="DevExpress.Wpf.Themes.Office2019HighContrast" VersionOverride="26.2.3" /><PackageReference Include="DevExpress.Wpf.Themes.VS2017Blue" VersionOverride="26.2.3" /><PackageReference Include="DevExpress.Wpf.Themes.VS2017Dark" VersionOverride="26.2.3" /><PackageReference Include="DevExpress.Wpf.Themes.VS2017Light" VersionOverride="26.2.3" /><PackageReference Include="DevExpress.Wpf.Themes.VS2019Blue" VersionOverride="26.2.3" /><PackageReference Include="DevExpress.Wpf.Themes.Win10Light" VersionOverride="26.2.3" /><PackageReference Include="DevExpress.Wpf.Themes.Win10Dark" VersionOverride="26.2.3" /><PackageReference Include="DevExpress.Wpf.Themes.Win11Light" VersionOverride="26.2.3" /><PackageReference Include="DevExpress.Wpf.Themes.Win11Dark" VersionOverride="26.2.3" /><PackageReference Include="DevExpress.Wpf.Themes.VS2019Dark" VersionOverride="26.2.3" /><PackageReference Include="DevExpress.Wpf.Themes.VS2019Light" VersionOverride="26.2.3" /><PackageReference Include="DevExpress.Wpf.Themes.Seven" VersionOverride="26.2.3" /><PackageReference Include="DevExpress.Wpf.Themes.TouchlineDark" VersionOverride="26.2.3" /><PackageReference Include="DevExpress.Wpf.Themes.VS2010" VersionOverride="26.2.3" /><PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.2.3" /></ItemGroup>
 </Project>

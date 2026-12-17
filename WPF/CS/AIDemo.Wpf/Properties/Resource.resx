@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="EndpointWarning" xml:space="preserve">
-    <value>Note: AI services used for this demo have been rate limited. As such, you may experience performance-related delays when exploring the capabilities of DevExpress AI-powered Extensions. When connected to your own AI model/service without rate limits, DevExpress AI-powered Extensions will perform seamlessly, without artificial delays.</value>
+    <value>AI services used for this demo have been rate limited. As such, you may experience performance-related delays when exploring the capabilities of DevExpress AI-powered Extensions. When connected to your own AI model/service without rate limits, DevExpress AI-powered Extensions will perform seamlessly, without artificial delays.</value>
   </data>
   <data name="TextEditContent" xml:space="preserve">
     <value>In the small town of Eldridge, the old railway station stood like a forgotten relic, its wooden platform creaking under the weight of years. The last train had rolled through over a decade ago, but every Saturday night, Henry would sit on the bench, a faded newspaper in hand, waiting for a train that would never arrive.

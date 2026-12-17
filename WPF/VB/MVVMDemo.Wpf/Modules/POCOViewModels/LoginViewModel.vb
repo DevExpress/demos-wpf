@@ -1,19 +1,15 @@
 Imports DevExpress.Mvvm.POCO
 
 Namespace MVVMDemo.POCOViewModels
-
     Public Class LoginViewModel
-
         '_ These properties will be converted to bindable ones
         Public Overridable Property UserName As String
-
         Public Overridable Property Status As String
 
         '_ LoginCommand will be created for the Login and CanLogin methods: 
         Public Sub Login()
             Status = "User: " & UserName
         End Sub
-
         Public Function CanLogin() As Boolean
             Return Not String.IsNullOrEmpty(UserName)
         End Function

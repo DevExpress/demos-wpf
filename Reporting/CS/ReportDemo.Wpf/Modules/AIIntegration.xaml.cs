@@ -1,6 +1,5 @@
 ﻿using System;
 using System.ClientModel;
-using Azure.AI.OpenAI;
 using DevExpress.AIIntegration;
 using DevExpress.Xpf.Core;
 using DevExpress.XtraReports;

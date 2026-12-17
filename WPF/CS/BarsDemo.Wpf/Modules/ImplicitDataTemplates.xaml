@@ -13,18 +13,18 @@
     <local:BarsDemoModule.Resources>
         <DataTemplate DataType="{x:Type local:CommandModel}">
             <ContentControl>
-                <dxb:BarButtonItem Content="{Binding Caption}" Glyph="{Binding Glyph, Converter={local:DXImageConverter}}" />
+                <dxb:BarButtonItem Content="{Binding Caption}" Glyph="{Binding Glyph}" />
             </ContentControl>
         </DataTemplate>
         <DataTemplate DataType="{x:Type local:GroupModel}">
             <ContentControl>
-                <dxb:BarSubItem Content="{Binding Caption}" Glyph="{Binding Glyph, Converter={local:DXImageConverter}}" ItemLinksSource="{Binding Commands}" />
+                <dxb:BarSubItem Content="{Binding Caption}" Glyph="{Binding Glyph}" ItemLinksSource="{Binding Commands}" />
             </ContentControl>
         </DataTemplate>
         <DataTemplate DataType="{x:Type local:EditorModel}">
             <ContentControl>
                 <dxb:BarEditItem Content="{Binding Caption}"
-                                 Glyph="{Binding Glyph, Converter={local:DXImageConverter}}"
+                                 Glyph="{Binding Glyph}"
                                  EditValue="{Binding EditValue}"
                                  EditSettings="{dxe:TextSettings}"
                                  EditWidth="{Binding RelativeSource={RelativeSource Self}, Path=(dx:ThemeManager.TreeWalker), Converter={local:EditWidthConverter EditWidth=70}}" />

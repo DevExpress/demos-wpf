@@ -15,7 +15,7 @@
     <local:TreeListDemoModule.Resources>
         <local:SummaryIconVisibilityConverter x:Key="summaryIconVisibilityConverter" />
         <DataTemplate x:Key="summTemplate">
-            <dx:DXImage Source="/TreeListDemo;component/Images/Summary.svg"
+            <dx:DXImage Source="{dx:DXImage sum}"
                    Width="16"
                    Height="16"
                    Visibility="{Binding RowData.Row, Converter={StaticResource summaryIconVisibilityConverter}}" />

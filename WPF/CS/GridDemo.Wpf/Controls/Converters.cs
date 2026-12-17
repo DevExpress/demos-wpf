@@ -1,4 +1,6 @@
 using DevExpress.Data.Filtering;
+using DevExpress.IconLibrary;
+using DevExpress.DemoData;
 using DevExpress.Mvvm;
 using DevExpress.Mvvm.UI;
 using DevExpress.Utils;
@@ -30,7 +32,7 @@ namespace GridDemo {
 
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture) {
             var category = value != null ? value.ToString() : string.Empty;
-            return !string.IsNullOrEmpty(category) ? new Uri(string.Format("pack://application:,,,/GridDemo;component/Images/Products/{0}.svg", Clear(category))) : null;
+            return !string.IsNullOrEmpty(category) ? DemoImages.GetProductImage(Clear(category)) : null;
         }
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) {
             throw new NotImplementedException();
@@ -131,23 +133,56 @@ namespace GridDemo {
         }
     }
 
-    public class GroupNameToImageConverterExtension : BaseValueConverter {
-        public static List<string> images = new List<string> { "administration", "inventory", "manufacturing", "quality", "research", "sales" };
-        public static string GetImagePathByGroupName(string groupName) {
-            groupName = groupName.ToLowerInvariant();
-            foreach(string item in images) {
-                if(groupName.Contains(item)) {
-#pragma warning disable DX0025 
-                    return "pack://application:,,,/GridDemo;component/Images/GroupName/" + item + ".svg";
-#pragma warning restore DX0025
-                }
+    public static class DemoImages {
+        public static ImageSource GetProductImage(string category) {
+            switch(category.ToLowerInvariant()) {
+                case "beverages": return DXImageExtension.CreateImageSource("tea");
+                case "condiments": return DXImageExtension.CreateImageSource("salt", palette: IconPalette.Neutral);
+                case "confections": return DXImageExtension.CreateImageSource("cake");
+                case "dairyproducts": return DXImageExtension.CreateImageSource("cheese");
+                case "grainscereals": return DXImageExtension.CreateImageSource("corn");
+                case "meatpoultry": return DXImageExtension.CreateImageSource("meat");
+                case "produce": return DXImageExtension.CreateImageSource("apple");
+                case "seafood": return DXImageExtension.CreateImageSource("fish");
+                default: return null;
             }
-            return groupName;
         }
+        public static ImageSource GetGroupImage(string groupName, IconSize size = IconSize.Default) {
+            groupName = groupName.ToLowerInvariant();
+            if(groupName.Contains("administration"))
+                return DXImageExtension.CreateImageSource("user", palette: IconPalette.Neutral, size: size);
+            if(groupName.Contains("inventory"))
+                return DXImageExtension.CreateImageSource("user_info", size: size);
+            if(groupName.Contains("manufacturing"))
+                return DXImageExtension.CreateImageSource("user_case", size: size);
+            if(groupName.Contains("quality"))
+                return DXImageExtension.CreateImageSource("user_lock", size: size);
+            if(groupName.Contains("research"))
+                return DXImageExtension.CreateImageSource("graduation_cap", palette: IconPalette.Neutral, size: size);
+            if(groupName.Contains("sales"))
+                return DXImageExtension.CreateImageSource("user_green", size: size);
+            return null;
+        }
+        public static ImageSource GetHeaderImage(string name) {
+            switch(name) {
+                case "BirthDate": return DXImageExtension.CreateImageSource("alert", palette: IconPalette.Neutral, size: IconSize.Size16);
+                case "Contacts": return DXImageExtension.CreateImageSource("contact_card", size: IconSize.Size16);
+                case "Country": return DXImageExtension.CreateImageSource("earth", size: IconSize.Size16);
+                case "Description": return DXImageExtension.CreateImageSource("comment", size: IconSize.Size16);
+                case "FullName": return DXImageExtension.CreateImageSource("formatting_rule_equal", size: IconSize.Size16);
+                case "JobTitle": return DXImageExtension.CreateImageSource("user", palette: IconPalette.Neutral, size: IconSize.Size16);
+                case "Orders": return DXImageExtension.CreateImageSource("clipboard_content", palette: IconPalette.Neutral, size: IconSize.Size16);
+                case "PerformanceAttributes": return DXImageExtension.CreateImageSource("gauge_circular_three_fourth", size: IconSize.Size16);
+                case "Phone": return DXImageExtension.CreateImageSource("phone_call", size: IconSize.Size16);
+                default: return null;
+            }
+        }
+    }
+    public class GroupNameToImageConverterExtension : BaseValueConverter {
         public override object Convert(object value, Type targetType, object parameter, CultureInfo culture) {
             if(value == null)
                 return null;
-            return GetImagePathByGroupName((string)value);
+            return DemoImages.GetGroupImage((string)value);
         }
     }
     public class DemoHeaderImageExtension : MarkupExtension {
@@ -158,11 +193,7 @@ namespace GridDemo {
         }
 
         public override object ProvideValue(IServiceProvider serviceProvider) {
-#pragma warning disable DX0025 
-            var path = @"pack://application:,,,/GridDemo;component/Images/HeaderImages/" + imageName.Replace(" ", String.Empty) + ".svg";
-#pragma warning restore DX0025
-            var extension = new SvgImageSourceExtension() { Uri = new Uri(path), Size = new Size(16, 16) };
-            return (ImageSource)extension.ProvideValue(null);
+            return DemoImages.GetHeaderImage(imageName.Replace(" ", String.Empty));
         }
     }
     public class ColumnHeaderTextConverter : IValueConverter {

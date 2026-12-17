@@ -7,9 +7,11 @@
 '     the code is regenerated.
 ' </auto-generated>
 '------------------------------------------------------------------------------
+
 Imports System
 
 Namespace LayoutControlDemo.Properties
+
 
     ''' <summary>
     '''   A strongly-typed resource class, for looking up localized strings, etc.
@@ -41,7 +43,6 @@ Namespace LayoutControlDemo.Properties
                     Dim temp As Global.System.Resources.ResourceManager = New Global.System.Resources.ResourceManager("Resources", GetType(LayoutControlDemo.Properties.Resources).Assembly)
                     LayoutControlDemo.Properties.Resources.resourceMan = temp
                 End If
-
                 Return LayoutControlDemo.Properties.Resources.resourceMan
             End Get
         End Property
@@ -55,8 +56,7 @@ Namespace LayoutControlDemo.Properties
             Get
                 Return LayoutControlDemo.Properties.Resources.resourceCulture
             End Get
-
-            Set(ByVal value As Global.System.Globalization.CultureInfo)
+            Set(value As Global.System.Globalization.CultureInfo)
                 LayoutControlDemo.Properties.Resources.resourceCulture = value
             End Set
         End Property

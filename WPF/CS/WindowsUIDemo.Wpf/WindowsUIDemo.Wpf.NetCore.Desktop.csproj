@@ -3,7 +3,7 @@
   <PropertyGroup>
     <ProjectGuid>{A135BE42-5CB7-0527-10EE-720DBA821FBB}</ProjectGuid>
     <EnableDefaultItems>False</EnableDefaultItems>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>True</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <EnableWindowsTargeting>True</EnableWindowsTargeting>
@@ -39,27 +39,12 @@
     <DefineConstants>TRACE;WPF;</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <Resource Include="Images\Calc.svg" />
-    <Resource Include="Images\Home.svg" />
-    <Resource Include="Images\Rates.svg" />
-    <Resource Include="Images\Statistics.svg" />
-    <Resource Include="Images\Research.svg" />
-    <Resource Include="Images\System.svg" />
-    <Resource Include="Images\UserManagment.svg" />
-    <Resource Include="Images\Hamburger\Mail\Attachment.svg" />
-    <Resource Include="Images\Hamburger\Mail\Delete.svg" />
-    <Resource Include="Images\Hamburger\Mail\Edit.svg" />
-    <Resource Include="Images\Hamburger\Mail\High.svg" />
-    <Resource Include="Images\Hamburger\Mail\Unread.svg" />
     <EmbeddedResource Include="Data\MailDevAv.xml" />
-    <Resource Include="Images\notification-icon.png" />
     <Resource Include="Images\demoicon.ico" />
-    <Resource Include="Images\Hamburger\Folders.png" />
-    <Resource Include="Images\Hamburger\ThemeSelector.png" />
-    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.2.3" />
     
     
     

@@ -1,9 +1,7 @@
 Imports System.Windows
-Imports System.Windows.Controls
 Imports DevExpress.Xpf.DemoBase
 
 Namespace RibbonDemo
-
     <CodeFiles("Modules/RibbonWindow/Views/PainterWindow.xaml;
                  Modules/RibbonWindow/Views/PainterWindow.xaml.(cs);
                  Modules/RibbonWindow/ViewModels/PainterWindowViewModel.(cs);
@@ -28,7 +26,7 @@ Namespace RibbonDemo
             Window.Show()
         End Sub
 
-        Private Sub Button_Click(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub Button_Click(sender As Object, e As RoutedEventArgs)
             ShowPainterWindow()
         End Sub
     End Class

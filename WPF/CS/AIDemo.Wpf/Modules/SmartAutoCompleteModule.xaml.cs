@@ -3,7 +3,6 @@ namespace AIDemo {
         public SmartAutoCompleteModule() {
             InitializeComponent();
 
-            WarningText = Properties.Resource.EndpointWarning;
         }
     }
 

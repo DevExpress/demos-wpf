@@ -2,9 +2,11 @@ using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
+using DevExpress.IconLibrary;
 using DevExpress.Mvvm;
 using DevExpress.Mvvm.DataAnnotations;
 using DevExpress.Mvvm.POCO;
+using DevExpress.Xpf.Core;
 using DevExpress.Xpf.Core.Native;
 
 namespace BarsDemo {
@@ -18,11 +20,12 @@ namespace BarsDemo {
             InitializeAdditionBar();
         }
         void InitializeAdditionBar() {
+            var documentPageAddGlyph = DXImageExtension.CreateImageSource("document_page_add");
             BarViewModel addingBar = ViewModelSource.Create(() => new BarViewModel() { Name = "Addition" });
             Bars.Add(addingBar);
-            var addGroupCommand = ViewModelSource.Create(() => new GroupBarButtonInfo() { Caption = "Add", SmallGlyph = DXImageHelper.GetDXImage("SvgImages/Outlook Inspired/AddFile.svg") });
-            var parentCommand = ViewModelSource.Create(() => new ParentBarButtonInfo(this, MyParentCommandType.CommandCreation) { Caption = "Add Command", SmallGlyph = DXImageHelper.GetDXImage("SvgImages/Outlook Inspired/AddFile.svg") });
-            var parentBar = ViewModelSource.Create(() => new ParentBarButtonInfo(this, MyParentCommandType.BarCreation) { Caption = "Add Bar", SmallGlyph = DXImageHelper.GetDXImage("SvgImages/Outlook Inspired/AddFile.svg") });
+            var addGroupCommand = ViewModelSource.Create(() => new GroupBarButtonInfo() { Caption = "Add", SmallGlyph = documentPageAddGlyph });
+            var parentCommand = ViewModelSource.Create(() => new ParentBarButtonInfo(this, MyParentCommandType.CommandCreation) { Caption = "Add Command", SmallGlyph = documentPageAddGlyph });
+            var parentBar = ViewModelSource.Create(() => new ParentBarButtonInfo(this, MyParentCommandType.BarCreation) { Caption = "Add Bar", SmallGlyph = documentPageAddGlyph });
             addGroupCommand.Commands.Add(parentCommand);
             addGroupCommand.Commands.Add(parentBar);
             addingBar.Commands.Add(addGroupCommand);
@@ -30,13 +33,18 @@ namespace BarsDemo {
             addingBar.Commands.Add(parentBar);
         }
         void InitializeClipboardBar() {
+            var cutGlyph = DXImageExtension.CreateImageSource("cut", palette: IconPalette.Neutral);
+            var copyGlyph = DXImageExtension.CreateImageSource("copy", palette: IconPalette.Neutral);
+            var clipboardContentGlyph = DXImageExtension.CreateImageSource("clipboard_content", palette: IconPalette.Neutral);
+            var selectAllCursorGlyph = DXImageExtension.CreateImageSource("select_all_cursor");
+            var eraserGlyph = DXImageExtension.CreateImageSource("eraser");
             BarViewModel clipboardBar = ViewModelSource.Create(() => new BarViewModel() { Name = "Clipboard" });
             Bars.Add(clipboardBar);
-            var cutCommand = ViewModelSource.Create(() => new BarButtonInfo(cutCommandExecuteFunc) { Caption = "Cut", SmallGlyph = DXImageHelper.GetDXImage("SvgImages/Outlook Inspired/Cut.svg") });
-            var copyCommand = ViewModelSource.Create(() => new BarButtonInfo(copyCommandExecuteFunc) { Caption = "Copy", SmallGlyph = DXImageHelper.GetDXImage("SvgImages/Outlook Inspired/Copy.svg") });
-            var pasteCommand = ViewModelSource.Create(() => new BarButtonInfo(pasteCommandExecuteFunc) { Caption = "Paste", SmallGlyph = DXImageHelper.GetDXImage("SvgImages/Outlook Inspired/Paste.svg") });
-            var selectCommand = ViewModelSource.Create(() => new BarButtonInfo(selectAllCommandExecuteFunc) { Caption = "Select All", SmallGlyph = DXImageHelper.GetDXImage("SvgImages/PDF Viewer/SelectAll.svg") });
-            var blankCommand = ViewModelSource.Create(() => new BarButtonInfo(blankCommandExecuteFunc) { Caption = "Clear Page", SmallGlyph = DXImageHelper.GetDXImage("SvgImages/Icon Builder/Actions_Clear.svg") });
+            var cutCommand = ViewModelSource.Create(() => new BarButtonInfo(cutCommandExecuteFunc) { Caption = "Cut", SmallGlyph = cutGlyph });
+            var copyCommand = ViewModelSource.Create(() => new BarButtonInfo(copyCommandExecuteFunc) { Caption = "Copy", SmallGlyph = copyGlyph });
+            var pasteCommand = ViewModelSource.Create(() => new BarButtonInfo(pasteCommandExecuteFunc) { Caption = "Paste", SmallGlyph = clipboardContentGlyph });
+            var selectCommand = ViewModelSource.Create(() => new BarButtonInfo(selectAllCommandExecuteFunc) { Caption = "Select All", SmallGlyph = selectAllCursorGlyph });
+            var blankCommand = ViewModelSource.Create(() => new BarButtonInfo(blankCommandExecuteFunc) { Caption = "Clear Page", SmallGlyph = eraserGlyph });
             clipboardBar.Commands.Add(cutCommand);
             clipboardBar.Commands.Add(copyCommand);
             clipboardBar.Commands.Add(pasteCommand);

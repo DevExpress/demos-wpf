@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Windows;
 using CommonDemo.Helpers;
+using DevExpress.IconLibrary;
 using DevExpress.Mvvm.DataAnnotations;
 using DevExpress.Utils;
 using DevExpress.Xpf.Core.Native;
@@ -14,10 +15,10 @@ namespace ControlsDemo {
             Icons = new NamedIcon[] {
                 new NamedIcon() {
                     Caption = "Moon",
-                    Icon = ImagesHelper.GetSvgImage("pack://application:,,,/ControlsDemo;component/Images/Moon.svg", new Size(16,16)) },
+                    Icon = ImagesHelper.GetIcon("moon", size: IconSize.Size16) },
                 new NamedIcon() {
                     Caption = "Sun",
-                    Icon = ImagesHelper.GetSvgImage("pack://application:,,,/ControlsDemo;component/Images/Sun.svg", new Size(16,16)) }
+                    Icon = ImagesHelper.GetIcon("sun", size: IconSize.Size16) }
             };
             CustomCategory = "";
             Title = "Title";

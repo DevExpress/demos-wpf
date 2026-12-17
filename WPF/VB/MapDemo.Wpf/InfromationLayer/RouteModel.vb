@@ -11,7 +11,6 @@ Imports DevExpress.Mvvm.DataAnnotations
 Imports DevExpress.Xpf.Map
 
 Namespace MapDemo
-
     Public Enum RouteModelState
         Normal
         Drive
@@ -20,15 +19,10 @@ Namespace MapDemo
     <POCOViewModel>
     Public Class RouteModel
         Inherits ViewModelBase
-
         Private helpersField As ObservableCollection(Of MapItem)
-
         Private waypointsField As List(Of RouteWaypoint)
-
         Private routePathField As List(Of GeoPoint)
-
         Private waypointIndex As Integer
-
         Private searchPushpinsCount As Integer
 
         Public ReadOnly Property Helpers As ObservableCollection(Of MapItem)
@@ -36,27 +30,18 @@ Namespace MapDemo
                 Return helpersField
             End Get
         End Property
-
         Public ReadOnly Property RoutePath As List(Of GeoPoint)
             Get
                 Return routePathField
             End Get
         End Property
-
         Public Overridable Property IsCalculating As Boolean
-
         Public Overridable Property State As RouteModelState
-
         Public Overridable Property DriveModel As DriveModel
-
         Public Overridable Property Navigator As DirectionsNavigation
-
         Public Overridable Property DrivePathDistance As Double
-
         Public Overridable Property RouteInstructions As List(Of RouteInstruction)
-
         Public Overridable Property RoutePushpins As List(Of MapPushpin)
-
         Public ReadOnly Property ActionText As String
             Get
                 If State = RouteModelState.Drive AndAlso DriveModel IsNot Nothing Then
@@ -76,22 +61,17 @@ Namespace MapDemo
                 End If
             End Get
         End Property
-
         Public Overridable Property MapCenter As CoordPoint
-
         Public Overridable Property MapAngle As Double
-
         Public Overridable Property InMotion As Boolean
-
         Public Overridable Property EnableRotation As Boolean
-
         Public ReadOnly Property Waypoints As List(Of RouteWaypoint)
             Get
                 Return waypointsField
             End Get
         End Property
 
-        Public Sub New(ByVal navigator As DirectionsNavigation)
+        Public Sub New(navigator As DirectionsNavigation)
             MapCenter = New GeoPoint(34.158506, -118.255629)
             Me.Navigator = navigator
             helpersField = New ObservableCollection(Of MapItem)()
@@ -105,24 +85,23 @@ Namespace MapDemo
         Private Sub SendRouteRequest()
             IsCalculating = True
             If Waypoints.Count > 1 Then
-                Dim options As AzureRouteOptions = New AzureRouteOptions() With {.InstructionsType = AzureRouteInstructionsType.Text}
+                Dim options As AzureRouteOptions = New AzureRouteOptions() With {
+                    .InstructionsType = AzureRouteInstructionsType.Text
+                }
                 Navigator.RouteProvider.CalculateRoute(Waypoints, options)
             End If
         End Sub
-
         Private Function NextWaypointLetter() As String
-            Dim letter As String = "" & Microsoft.VisualBasic.ChrW(Microsoft.VisualBasic.AscW("A"c) + waypointIndex Mod 26)
+            Dim letter As String = "" & Microsoft.VisualBasic.ChrW(Microsoft.VisualBasic.AscW("A"c) + waypointIndex Mod 26).ToString()
             waypointIndex += 1
             Return letter
         End Function
-
-        Private Sub ExtractRouteInstructions(ByVal result As AzureRouteResult)
+        Private Sub ExtractRouteInstructions(result As AzureRouteResult)
             RouteInstructions.Clear()
-            For Each instruction As AzureRouteInstruction In result.Guidance.Instructions
+            For Each instruction In result.Guidance.Instructions
                 RouteInstructions.Add(New RouteInstruction(instruction.Point, instruction.Message))
             Next
         End Sub
-
         Private Sub BeginDrive()
             If RoutePath.Count > 1 Then
                 StopDrive()
@@ -131,8 +110,7 @@ Namespace MapDemo
                 InMotion = True
             End If
         End Sub
-
-        Private Sub OnCurrentLocationChanged(ByVal sender As Object, ByVal e As System.ComponentModel.PropertyChangedEventArgs)
+        Private Sub OnCurrentLocationChanged(sender As Object, e As ComponentModel.PropertyChangedEventArgs)
             MapCenter = DriveModel.CurrentLocation
             MapAngle = If(EnableRotation, DriveModel.CurrentDirection + 90.0, 0)
         End Sub
@@ -144,10 +122,8 @@ Namespace MapDemo
                 MapCenter = CType(MapCenter, GeoPoint)
                 MapAngle = 0
             End If
-
             InMotion = False
         End Sub
-
         Protected Sub OnStateChanged()
             Select Case State
                 Case RouteModelState.Drive
@@ -155,16 +131,14 @@ Namespace MapDemo
                 Case RouteModelState.Normal
                     StopDrive()
             End Select
-
             RaisePropertyChanged("ActionText")
         End Sub
-
         Private Sub CalculatePathDistance()
             DrivePathDistance = 0
             Dim lastPoint As MapUnit? = Nothing
-            For Each node As GeoPoint In RoutePath
+            For Each node In RoutePath
                 If lastPoint IsNot Nothing Then
-                    Dim currentPoint As MapUnit = Navigator.RouteLayer.GeoPointToMapUnit(node)
+                    Dim currentPoint = Navigator.RouteLayer.GeoPointToMapUnit(node)
                     DrivePathDistance += DriveModel.DistanceBetweenPoints(currentPoint, lastPoint.Value)
                     lastPoint = currentPoint
                 Else
@@ -177,12 +151,12 @@ Namespace MapDemo
             RaisePropertyChanged("ActionText")
         End Sub
 
-        Friend Sub RaiseSearchPushpinsChanged(ByVal count As Integer)
+        Friend Sub RaiseSearchPushpinsChanged(count As Integer)
             searchPushpinsCount = count
             RaisePropertyChanged("ActionText")
         End Sub
 
-        Public Sub AddWaypoint(ByVal description As String, ByVal location As GeoPoint)
+        Public Sub AddWaypoint(description As String, location As GeoPoint)
             Dim waypoint As RouteWaypoint = New RouteWaypoint(description, location)
             If Not waypointsField.Contains(waypoint) Then
                 Dim pushpin As MapPushpin = New MapPushpin()
@@ -195,39 +169,35 @@ Namespace MapDemo
                 waypointsField.Add(waypoint)
                 SendRouteRequest()
             End If
-
             RaisePropertyChanged("ActionText")
             RaisePropertyChanged("Waypoints")
         End Sub
-
-        Public Sub ProcessRouteItems(ByVal items As MapItem())
+        Public Sub ProcessRouteItems(items As MapItem())
             waypointIndex = 0
             RoutePushpins.Clear()
-            For Each item As MapItem In items
+            For Each item In items
                 Dim pushpin As MapPushpin = TryCast(item, MapPushpin)
                 If pushpin IsNot Nothing Then
                     pushpin.Text = NextWaypointLetter()
                     RoutePushpins.Add(pushpin)
                 End If
-
                 Dim polyline As MapPolyline = TryCast(item, MapPolyline)
-                If polyline IsNot Nothing Then polyline.Effect = New DropShadowEffect() With {.Direction = -90, .ShadowDepth = 1}
+                If polyline IsNot Nothing Then polyline.Effect = New DropShadowEffect() With {
+.Direction = -90,
+.ShadowDepth = 1
+}
             Next
-
             Helpers.Clear()
         End Sub
-
-        Public Sub ProcessRouteResult(ByVal result As AzureRouteResult)
+        Public Sub ProcessRouteResult(result As AzureRouteResult)
             If result Is Nothing Then Return
             ExtractRouteInstructions(result)
             RoutePath.Clear()
-            For Each leg As AzureRouteLeg In result.Legs
+            For Each leg In result.Legs
                 RoutePath.AddRange(leg.Points)
             Next
-
             CalculatePathDistance()
         End Sub
-
         Public Sub Clear()
             RoutePath.Clear()
             Helpers.Clear()
@@ -239,7 +209,6 @@ Namespace MapDemo
             RaiseSearchPushpinsChanged(0)
             RaisePropertyChanged("Waypoints")
         End Sub
-
         Public Sub RotationStateChanged()
             EnableRotation = Not EnableRotation
         End Sub
@@ -247,11 +216,10 @@ Namespace MapDemo
 
     Public Class RouteModelStateToButtonTextConverter
         Implements IValueConverter
-
 #Region "IValueConverter Members"
-        Private Function Convert(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.Convert
+        Private Function Convert(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.Convert
             If value IsNot Nothing AndAlso (value.GetType() Is GetType(RouteModelState)) Then
-                Dim state As RouteModelState = CType(value, RouteModelState)
+                Dim state As RouteModelState = value
                 Select Case state
                     Case RouteModelState.Drive
                         Return "Stop"
@@ -259,11 +227,9 @@ Namespace MapDemo
                         Return "Drive"
                 End Select
             End If
-
             Return String.Empty
         End Function
-
-        Private Function ConvertBack(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
+        Private Function ConvertBack(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
             Throw New NotImplementedException()
         End Function
 #End Region
@@ -271,14 +237,12 @@ Namespace MapDemo
 
     Public Class RouteModelNormalStateToBoolConverter
         Implements IValueConverter
-
 #Region "IValueConverter Members"
-        Private Function Convert(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.Convert
+        Private Function Convert(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.Convert
             If value IsNot Nothing AndAlso (value.GetType() Is GetType(RouteModelState)) Then Return CType(value, RouteModelState) = RouteModelState.Normal
             Return False
         End Function
-
-        Private Function ConvertBack(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
+        Private Function ConvertBack(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
             Throw New NotImplementedException()
         End Function
 #End Region
@@ -286,32 +250,26 @@ Namespace MapDemo
 
     Public Class WaypointsCountToDriveAbilityConverter
         Implements IValueConverter
-
 #Region "IValueConverter Members"
-        Private Function Convert(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.Convert
-            If value IsNot Nothing AndAlso (value.GetType() Is GetType(Integer)) Then Return(CInt(value)) > 1
+        Private Function Convert(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.Convert
+            If value IsNot Nothing AndAlso (value.GetType() Is GetType(Integer)) Then Return CInt(value) > 1
             Return False
         End Function
-
-        Private Function ConvertBack(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
+        Private Function ConvertBack(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
             Throw New NotImplementedException()
         End Function
 #End Region
     End Class
-
     Public Class InvertDoubleConverter
         Inherits MarkupExtension
         Implements IValueConverter
-
-        Public Function Convert(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.Convert
+        Public Function Convert(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.Convert
             Return If(TypeOf value Is Double, CDbl(value) * -1R, value)
         End Function
-
-        Public Function ConvertBack(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
+        Public Function ConvertBack(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
             Throw New NotImplementedException()
         End Function
-
-        Public Overrides Function ProvideValue(ByVal serviceProvider As IServiceProvider) As Object
+        Public Overrides Function ProvideValue(serviceProvider As IServiceProvider) As Object
             Return Me
         End Function
     End Class

@@ -64,7 +64,7 @@ Refer to the following help topic for additional information: [WPF Interactive D
 
 ## Prerequisites
 
-Refer to the following DevExpress WPF help topic for information on system requirements (v26.1): [Prerequisites](https://docs.devexpress.com/WPF/8091/prerequisites).
+Refer to the following DevExpress WPF help topic for information on system requirements (v26.2): [Prerequisites](https://docs.devexpress.com/WPF/8091/prerequisites).
 
 > Demo projects targeting .NET Framework 4.6.2+ require the use of the DevExpress Unified Installer on your local machine.
 
@@ -74,7 +74,7 @@ Refer to the following DevExpress WPF help topic for information on system requi
 
 2. Each demo or sample application is a standalone solution. You will find both C# (`WPF/CS`, `WPF/<SampleApp>/CS`) and VB (`WPF/VB`, `WPF/<SampleApp>/VB`) versions in the `WPF` folder. Open the demo solution you want to explore:
 
-    * _&lt;Demo&gt;.NetCore.Desktop.sln_ — targets .NET 8+
+    * _&lt;Demo&gt;.NetCore.Desktop.sln_ — targets .NET 10+
     * _&lt;Demo&gt;.sln_ — targets .NET Framework
 
     For example:

@@ -8,6 +8,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:local="clr-namespace:ChartsDemo"
     xmlns:dxi="http://schemas.devexpress.com/winfx/2008/xaml/core/internal"
+    xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
     mc:Ignorable="d"
     d:DesignHeight="450"
     d:DesignWidth="800">
@@ -40,7 +41,7 @@
                                         Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <Image
-                                    Source="../../Images/1.png"
+                                    Source="{dx:DXImage award, Size=Size32}"
                                     Stretch="None"
                                     VerticalAlignment="Center" />
                                 <TextBlock

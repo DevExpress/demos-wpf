@@ -6,11 +6,9 @@ Imports DevExpress.Mvvm.POCO
 Imports DevExpress.Xpf.Core
 
 Namespace DialogsDemo
-
     Public Class ThemedWindowViewModel
 
-        Private _HeaderItems As ObservableCollection(Of DialogsDemo.BaseHeaderItemModel)
-
+        Private _HeaderItems As System.Collections.ObjectModel.ObservableCollection(Of DialogsDemo.BaseHeaderItemModel)
         Public Sub New()
             PinWindow = True
             ShowTitle = True
@@ -33,26 +31,18 @@ Namespace DialogsDemo
         End Property
 
         Public Overridable Property PinWindow As Boolean
-
         Public Overridable Property ShowTitle As Boolean
-
         Public Overridable Property ShowLeftPanel As Boolean
-
         'public virtual bool ShowIcon { get; set; }
         Public Overridable Property UseGlowColors As Boolean
 
         Public Overridable Property TitleAlignment As WindowTitleAlignment
-
         Public Overridable Property WindowKind As WindowKind
-
+        Public Overridable Property BackdropType As BackdropType?
         Public Overridable Property Title As String
-
         Public Overridable Property Icon As ImageSource
-
         Public Overridable Property ActiveGlowColor As SolidColorBrush
-
         Public Overridable Property InactiveGlowColor As SolidColorBrush
-
         Public Overridable Property ShowPredefinedItems As Boolean
 
         Public Overridable Property Content As BaseThemedWindowContentModel
@@ -61,8 +51,7 @@ Namespace DialogsDemo
             Get
                 Return _HeaderItems
             End Get
-
-            Private Set(ByVal value As ObservableCollection(Of BaseHeaderItemModel))
+            Private Set(value As ObservableCollection(Of BaseHeaderItemModel))
                 _HeaderItems = value
             End Set
         End Property
@@ -76,7 +65,7 @@ Namespace DialogsDemo
             WindowService.Show(Me)
         End Sub
 
-        Public Sub SetWindowKind(ByVal windowKind As String)
+        Public Sub SetWindowKind(windowKind As String)
             Select Case windowKind
                 Case "Normal"
                     Me.WindowKind = DevExpress.Xpf.Core.WindowKind.Normal
@@ -102,18 +91,16 @@ Namespace DialogsDemo
         Public Function CanRemoveHeaderItem() As Boolean
             Return HeaderItems.Count > 3
         End Function
-
         <Command(UseCommandManager:=True)>
         Public Sub RemoveHeaderItem()
             HeaderItems.RemoveAt(0)
         End Sub
 
         Protected Sub OnShowPredefinedItemsChanged()
-            For i As Integer = 1 To 3
+            For i = 1 To 3
                 HeaderItems(HeaderItems.Count - i).IsVisible = ShowPredefinedItems
             Next
         End Sub
-
         Protected Function CreateChildModel(Of TChildModel)() As TChildModel
             Dim model = ViewModelSource(Of TChildModel).Create()
             model.SetParentViewModel(Me)

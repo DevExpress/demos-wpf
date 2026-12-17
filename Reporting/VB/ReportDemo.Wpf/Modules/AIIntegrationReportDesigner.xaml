@@ -4,33 +4,32 @@
                         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                         xmlns:local="clr-namespace:ReportWpfDemo"
+                        xmlns:dxdb="http://schemas.devexpress.com/winfx/2008/xaml/demobase"
                         xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
                         xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
-                        xmlns:dxdai="http://schemas.devexpress.com/winfx/2008/xaml/dataaccess/internal"
                         mc:Ignorable="d" d:DesignHeight="450" d:DesignWidth="800"
                         x:Name="Root">
     <local:ReportModuleBase.DataContext>
         <local:AIIntegrationModuleViewModel />
     </local:ReportModuleBase.DataContext>
 
-    <DockPanel HorizontalAlignment="Center"
-               VerticalAlignment="Center"
+    <DockPanel VerticalAlignment="Top"
                LastChildFill="True"
-               Margin="32">
+               Margin="64">
 
         <TextBlock Text="AI-powered Report Designer"
                    DockPanel.Dock="Top"
-                   HorizontalAlignment="Center"
-                   FontSize="18"
+                   HorizontalAlignment="Left"
+                   FontSize="16"
                    FontWeight="Bold" />
 
         <dx:SimpleButton Content="Run Designer"
                          DockPanel.Dock="Bottom"
-                         Click="ButtonBase_OnClick"
-                         HorizontalAlignment="Center" />
+                         HorizontalAlignment="Left"
+                         Padding="6"
+                         Click="ButtonBase_OnClick" />
 
         <ListBox ItemsSource="{Binding Path=FeatureItems, ElementName=Root}"
-                 Margin="16"
                  BorderThickness="0"
                  Background="Transparent"
                  ScrollViewer.VerticalScrollBarVisibility="Auto"
@@ -60,26 +59,25 @@
 
             <ListBox.ItemsPanel>
                 <ItemsPanelTemplate>
-                    <dxdai:AlignWrapPanel Orientation="Horizontal" HorizontalContentAlignment="Center"/>
+                    <dxdb:OffsetWrapPanel HorizontalItemOffset="64" VerticalRowOffset="32" Margin="0,32,0,32"/>
                 </ItemsPanelTemplate>
             </ListBox.ItemsPanel>
 
             <ListBox.ItemTemplate>
                 <DataTemplate>
-                    <Border Margin="16">
-                        <StackPanel MaxWidth="250">
-                            <TextBlock Text="{Binding Title}" HorizontalAlignment="Center" />
-                            <dx:DXImage Source="{Binding ThumbImage}"
-                                        RenderOptions.BitmapScalingMode="HighQuality"
-                                        Margin="0,16,0,24" />
+                    <Border >
+                        <StackPanel Width="250">
+                            <TextBlock Text="{Binding Title}"
+                                       HorizontalAlignment="Left"
+                                       FontWeight="Bold" />
                             <TextBlock Text="{Binding Description}"
                                        TextWrapping="Wrap"
-                                       HorizontalAlignment="Stretch"
-                                       TextAlignment="Center" />
+                                       HorizontalAlignment="Left"
+                                       TextAlignment="Left" />
                             <dxe:HyperlinkEdit Text="Learn More"
                                                AllowAutoNavigate="True"
                                                NavigationUrl="{Binding Link}"
-                                               HorizontalAlignment="Center" />
+                                               HorizontalAlignment="Left" />
                         </StackPanel>
                     </Border>
                 </DataTemplate>

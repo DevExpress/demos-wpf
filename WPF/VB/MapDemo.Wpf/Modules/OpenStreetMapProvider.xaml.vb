@@ -1,19 +1,15 @@
 Imports DevExpress.Xpf.Map
 
 Namespace MapDemo
-
     Public Partial Class OpenStreetMapProvider
         Inherits MapDemoModule
-
         Public Sub New()
             InitializeComponent()
         End Sub
-
-        Private Sub overlayLayerKind_SelectedIndexChanged(ByVal sender As Object, ByVal e As System.Windows.RoutedEventArgs)
+        Private Sub overlayLayerKind_SelectedIndexChanged(sender As Object, e As System.Windows.RoutedEventArgs)
             MoveMap(overlayLayerKind.SelectedIndex)
         End Sub
-
-        Private Sub MoveMap(ByVal index As Integer)
+        Private Sub MoveMap(index As Integer)
             Select Case index
                 Case 0
                     map.CenterPoint = New GeoPoint(50.067, 14.417)
@@ -37,8 +33,7 @@ Namespace MapDemo
                     Exit Select
             End Select
         End Sub
-
-        Private Sub OnWebRequest(ByVal sender As Object, ByVal e As MapWebRequestEventArgs)
+        Private Sub OnWebRequest(sender As Object, e As MapWebRequestEventArgs)
             e.UserAgent = "DevExpress Map Demo"
         End Sub
     End Class

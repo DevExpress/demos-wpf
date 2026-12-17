@@ -2,10 +2,8 @@ Imports System.Windows
 Imports System.Windows.Controls
 
 Namespace EditorsDemo
-
     Public Partial Class SeparatorControl
         Inherits UserControl
-
         Public Shared ReadOnly HeaderProperty As DependencyProperty
 
         Shared Sub New()
@@ -21,8 +19,7 @@ Namespace EditorsDemo
             Get
                 Return CStr(GetValue(HeaderProperty))
             End Get
-
-            Set(ByVal value As String)
+            Set(value As String)
                 SetValue(HeaderProperty, value)
             End Set
         End Property

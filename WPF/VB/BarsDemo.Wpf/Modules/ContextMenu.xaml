@@ -13,44 +13,44 @@
             <dxb:BarButtonItem x:Name="bCut"
                                CategoryName="Edit"
                                Content="Cut"
-                               Glyph="{dx:DXImage SvgImages/Outlook Inspired/Cut.svg}"
+                               Glyph="{dx:DXImage cut, Palette=Neutral}"
                                KeyGesture="Ctrl+X"
                                Command="{Binding ElementName=edit, Path=CutCommand}" />
             <dxb:BarButtonItem x:Name="bCopy"
                                CategoryName="Edit"
                                Content="Copy"
-                               Glyph="{dx:DXImage SvgImages/Outlook Inspired/Copy.svg}"
+                               Glyph="{dx:DXImage copy, Palette=Neutral}"
                                KeyGesture="Ctrl+C"
                                Command="{Binding ElementName=edit, Path=CopyCommand}" />
             <dxb:BarButtonItem x:Name="bPaste"
                                CategoryName="Edit"
                                Content="Paste"
-                               Glyph="{dx:DXImage SvgImages/Outlook Inspired/Paste.svg}"
+                               Glyph="{dx:DXImage clipboard_content, Palette=Neutral}"
                                KeyGesture="Ctrl+V"
                                Command="{Binding ElementName=edit, Path=PasteCommand}" />
             <dxb:BarItemLinkSeparator />
             <dxb:BarButtonItem x:Name="bUndo"
                                CategoryName="Edit"
                                Content="Undo"
-                               Glyph="{dx:DXImage SvgImages/Outlook Inspired/Undo.svg}"
+                               Glyph="{dx:DXImage arrow_undo}"
                                Command="{x:Static ApplicationCommands.Undo}" />
             <dxb:BarButtonItem x:Name="bRedo"
                                CategoryName="Edit"
                                Content="Redo"
-                               Glyph="{dx:DXImage SvgImages/Outlook Inspired/Redo.svg}"
+                               Glyph="{dx:DXImage arrow_redo}"
                                Command="{x:Static ApplicationCommands.Redo}" />
             <dxb:BarItemLinkSeparator />
             <dxb:BarButtonItem x:Name="bSelectAll"
                                CategoryName="Edit"
                                Content="Select All"
                                KeyGesture="Ctrl+A"
-                               Glyph="{dx:DXImage SvgImages/PDF Viewer/SelectAll.svg}"
+                               Glyph="{dx:DXImage select_all_cursor}"
                                Command="{Binding ElementName=edit, Path=SelectAllCommand}"
                                BarItemDisplayMode="ContentAndGlyph" />
             <dxb:BarButtonItem x:Name="bClear"
                                CategoryName="Edit"
                                Content="Clear"
-                               Glyph="{dx:DXImage SvgImages/Icon Builder/Actions_Clear.svg}"
+                               Glyph="{dx:DXImage eraser}"
                                Command="{Binding ElementName=edit, Path=ClearCommand}"
                                BarItemDisplayMode="ContentAndGlyph" />
         </dxb:ToolBarControl>

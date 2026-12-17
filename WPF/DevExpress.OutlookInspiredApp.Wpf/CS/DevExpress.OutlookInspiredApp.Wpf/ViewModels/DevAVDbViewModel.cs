@@ -12,6 +12,7 @@ using DevExpress.Mvvm;
 using DevExpress.Mvvm.DataAnnotations;
 using DevExpress.Mvvm.POCO;
 using DevExpress.Mvvm.ViewModel;
+using DevExpress.Xpf.Accordion;
 using DevExpress.Xpf.Core;
 
 namespace DevExpress.DevAV.ViewModels {
@@ -36,7 +37,7 @@ namespace DevExpress.DevAV.ViewModels {
         protected DevAVDbViewModel()
             : base(UnitOfWorkSource.GetUnitOfWorkFactory()) {
             SetIsDebug();
-            NavigationPaneVisibility = NavigationPaneVisibility.Normal;
+            IsPaneOpen = true;
             CreateNotificationsInfo();
             MetadataLocator.Default = MetadataLocator.Create()
                 .AddMetadata<EmployeeTaskStatusWithExternalMetadata>()
@@ -77,11 +78,42 @@ namespace DevExpress.DevAV.ViewModels {
             timer.Start();
         }
 
+        public virtual AccordionPaneDisplayMode PaneDisplayMode { get; set; }
+        public virtual bool IsPaneHidden { get; set; }
+        public virtual bool IsPaneOpen { get; set; }
+        public virtual AccordionPaneState ActivePaneState { get; set; }
+        public AccordionPaneDisplayMode ActualPaneDisplayMode { get { return IsPaneHidden ? AccordionPaneDisplayMode.Minimal : PaneDisplayMode; } }
+        protected void OnPaneDisplayModeChanged() {
+            IsPaneHidden = false;
+            this.RaisePropertyChanged(x => x.ActualPaneDisplayMode);
+        }
+        protected void OnIsPaneHiddenChanged() {
+            this.RaisePropertyChanged(x => x.ActualPaneDisplayMode);
+        }
+        
+        
+        public void TogglePane(AccordionPaneState paneState) {
+            if(paneState == AccordionPaneState.Inline)
+                IsPaneHidden = true;
+            else if(paneState == AccordionPaneState.Overlay)
+                IsPaneOpen = false;
+            else {
+                IsPaneHidden = false;
+                IsPaneOpen = true;
+            }
+        }
+
         public override void SaveLogicalLayout() { }
         public override bool RestoreLogicalLayout() {
             return false;
         }
 
+        protected override void OnSelectedModuleChanged(DevAVDbModuleDescription oldModule) {
+            
+            if(ActivePaneState == AccordionPaneState.Overlay)
+                IsPaneOpen = false;
+            base.OnSelectedModuleChanged(oldModule);
+        }
         protected override void OnActiveModuleChanged(DevAVDbModuleDescription oldModule) {
             base.OnActiveModuleChanged(oldModule);
             if(ActiveModule != null && ActiveModule.FilterTreeViewModel != null)
@@ -174,11 +206,6 @@ namespace DevExpress.DevAV.ViewModels {
         ImageSource EmployeeIcon { get { return (ImageSource)new SvgImageSourceExtension() { Uri = new Uri(ResourcePathHeader + "NewEmploye.svg") }.ProvideValue(null); } }
         ImageSource CustomerIcon { get { return (ImageSource)new SvgImageSourceExtension() { Uri = new Uri(ResourcePathHeader + "NewCustomer.svg") }.ProvideValue(null); } }
         ImageSource OpportunitiesIcon { get { return (ImageSource)new SvgImageSourceExtension() { Uri = new Uri(ResourcePathHeader + "NewOpportunities.svg") }.ProvideValue(null); } }
-
-        [Command]
-        public void ToggleAccordion() {
-            NavigationPaneVisibility = NavigationPaneVisibility == NavigationPaneVisibility.Normal ? NavigationPaneVisibility.Off : NavigationPaneVisibility.Normal;
-        }
     }
 
     public partial class DevAVDbModuleDescription : ModuleDescription<DevAVDbModuleDescription> {

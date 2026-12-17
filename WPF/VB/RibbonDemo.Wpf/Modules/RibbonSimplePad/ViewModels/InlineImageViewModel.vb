@@ -1,4 +1,3 @@
-Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
 Imports System.Windows.Media
 Imports DevExpress.Mvvm.DataAnnotations
@@ -26,30 +25,20 @@ Namespace RibbonDemo
         <Display(Name:="Down arrow border")>
         DownArrow
     End Enum
-
     <POCOViewModel>
     Public Class InlineImageViewModel
-
         Public Overridable Property ImageSource As String
-
         Public Overridable Property Color As Color
-
         Public Overridable Property Scale As Double
-
         Public Overridable Property ShapeType As InlineImageBorderType
-
         Public Overridable Property BorderWeight As Double
-
         Public Overridable Property HasBorder As Boolean
-
         Protected Sub OnShapeTypeChanged()
             HasBorder = ShapeType <> InlineImageBorderType.None
         End Sub
-
         Protected Sub New()
         End Sub
-
-        Public Shared Function Create(ByVal imageSource As String) As InlineImageViewModel
+        Public Shared Function Create(imageSource As String) As InlineImageViewModel
             Dim viewModel As InlineImageViewModel = ViewModelSource.Create(Function() New InlineImageViewModel())
             viewModel.Scale = 1
             viewModel.ShapeType = InlineImageBorderType.None

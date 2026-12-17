@@ -1,7 +1,6 @@
 Imports System
 
 Namespace PivotGridDemo
-
     Public Enum MoonPhase
         NewMoon
         WaxingCrescentMoon
@@ -12,34 +11,30 @@ Namespace PivotGridDemo
         LastQuarterMoon
         WaningCrescentMoon
     End Enum
-
     Public Module MoonPhaseCalculator
+        Public Function CalculateMoonPhase([date] As Date) As MoonPhase
+            Dim year = [date].Year
+            Dim month = [date].Month
+            Dim day = [date].Day
+            Dim moonCycle = 29.53
+            Dim daysInMonth = 30.6
+            Dim daysInYear = 365.25
+            Dim phasesCount = 8
 
-        Public Function CalculateMoonPhase(ByVal [date] As Date) As MoonPhase
-            Dim year As Integer = [date].Year
-            Dim month As Integer = [date].Month
-            Dim day As Integer = [date].Day
-            Dim moonCycle As Double = 29.53
-            Dim daysInMonth As Double = 30.6
-            Dim daysInYear As Double = 365.25
-            Dim phasesCount As Integer = 8
             If month < 3 Then
                 year -= 1
                 month += 12
             End If
-
             month += 1
-            Dim totalDaysElapsed As Double = daysInYear * year + daysInMonth * month + day - 694039.09
-            Dim phase As Double = totalDaysElapsed / moonCycle
-            Dim result As Integer = CInt(Math.Round(GetFracPart(phase) * phasesCount))
+            Dim totalDaysElapsed = daysInYear * year + daysInMonth * month + day - 694039.09
+            Dim phase = totalDaysElapsed / moonCycle
+            Dim result As Integer = Math.Round(GetFracPart(phase) * phasesCount)
             Return MoonPhaseFromInt(result Mod phasesCount)
         End Function
-
-        Private Function GetFracPart(ByVal value As Double) As Double
+        Private Function GetFracPart(value As Double) As Double
             Return value - Math.Floor(value)
         End Function
-
-        Private Function MoonPhaseFromInt(ByVal phase As Integer) As MoonPhase
+        Private Function MoonPhaseFromInt(phase As Integer) As MoonPhase
             Select Case phase
                 Case 0
                     Return MoonPhase.NewMoon

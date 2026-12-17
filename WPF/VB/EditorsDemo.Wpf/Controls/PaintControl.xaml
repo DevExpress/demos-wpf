@@ -8,64 +8,7 @@
              xmlns:local="clr-namespace:EditorsDemo"
              mc:Ignorable="d"
              d:DesignHeight="300" d:DesignWidth="300">
-    <UserControl.Resources>
-        <dx:ColorToBrushConverter x:Key="ColorToBrushConverter" />
-        <local:PaletteCollectionConverter x:Key="PaletteCollectionConverter" />
-        <Style x:Key="paletteColorsStyle" TargetType="ListBox">
-            <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Background" Value="{x:Null}" />
-            <Setter Property="ItemsPanel">
-                <Setter.Value>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Horizontal" />
-                    </ItemsPanelTemplate>
-                </Setter.Value>
-            </Setter>
-            <Setter Property="ItemContainerStyle">
-                <Setter.Value>
-                    <Style TargetType="ListBoxItem">
-                        <Setter Property="Margin" Value="1,0,1,0" />
-                        <Setter Property="Template">
-                            <Setter.Value>
-                                <ControlTemplate>
-                                    <Rectangle Fill="{Binding Converter={StaticResource ColorToBrushConverter}}" Width="12" Height="12" Stroke="Gray" StrokeThickness="1" />
-                                </ControlTemplate>
-                            </Setter.Value>
-                        </Setter>
-                    </Style>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <dx:DXImage x:Key="textButtonContent" 
-                    Source="/DevExpress.Images.v26.1;component/SvgImages/DiagramIcons/Symbols/symbols5.svg"
-                    Width="16" Height="16"/>
-        <ControlTemplate TargetType="RadioButton" x:Key="radioToggle">
-            <ToggleButton Content="{TemplateBinding Content}" IsChecked="{Binding IsChecked, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
-        </ControlTemplate>
-        <DataTemplate x:Key="itemTemplate">
-            <StackPanel Orientation="Horizontal" Margin="0,1,0,1">
-                <ListBox ItemsSource="{Binding Converter={StaticResource PaletteCollectionConverter}}" Margin="6,0,0,0" Style="{StaticResource paletteColorsStyle}"/>
-                <TextBlock Text="{Binding Name}" Margin="6,0,6,0"/>
-            </StackPanel>
-        </DataTemplate>
-        <DataTemplate x:Key="smallItemTemplate">
-            <StackPanel Orientation="Horizontal" Margin="0,1,0,1">
-                <TextBlock Text="{Binding Name}" Margin="6,0,6,0"/>
-            </StackPanel>
-        </DataTemplate>
-        <Style TargetType="{x:Type dxe:ComboBoxEdit}">
-            <Setter Property="FocusPopupOnOpen" Value="True" />
-        </Style>
-    </UserControl.Resources>
     <Grid>
-        <Grid.Resources>
-
-        </Grid.Resources>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
-
         <Grid Background="White" >
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
@@ -110,38 +53,10 @@
                             <!--#endregion-->
                         </Grid>
                     </GroupBox>
-                    <GroupBox Header="Font Properties" Margin="0,12,0,0" Foreground="Black">
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition />
-                                <RowDefinition />
-                                <RowDefinition />
-                            </Grid.RowDefinitions>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition />
-                                <ColumnDefinition Width="100" />
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Text="Size: " VerticalAlignment="Center" x:Name="fontSizeLabel" />
-                            <dxe:ComboBoxEdit x:Name="fontSizeEdit" Grid.Column="1" IsTextEditable="False" SelectedIndex="4" AutomationProperties.LabeledBy="{Binding ElementName=fontSizeLabel}"/>
-                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Family: " VerticalAlignment="Center" Margin="0,6,0,0" x:Name="fontFamilyLabel"/>
-                            <dxe:ComboBoxEdit Grid.Row="1" Grid.Column="1" x:Name="fontFamilyEdit" Margin="0,6,0,0" IsTextEditable="False" SelectedIndex="0" AutomationProperties.LabeledBy="{Binding ElementName=fontFamilyLabel}"/>
-                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Color: " VerticalAlignment="Center" Margin="0,6,0,0" x:Name="fontColorLabel" />
-                            <!--#region !-->
-                            <dxe:PopupColorEdit Grid.Row="2" Grid.Column="1" x:Name="fontColorEdit" Margin="0,6,0,0" Color="Black" Palettes="{Binding ElementName=palettes, Path=EditValue, Mode=TwoWay}" 
-                                            ShowDefaultColorButton="{Binding Path=ShowAutomaticButton, ElementName=paintControl}"
-                                            ShowNoColorButton="{Binding Path=ShowNoColorButton, ElementName=paintControl}"
-                                            ShowMoreColorsButton="{Binding Path=ShowMoreColorsButton, ElementName=paintControl}"
-                                            ChipSize="{Binding Path=ChipSize, ElementName=paintControl}"
-                                            ColorChanged="fontColorEdit_ColorChanged"
-                                                AutomationProperties.LabeledBy="{Binding ElementName=fontColorLabel}"/>
-                            <!--#endregion-->
-                        </Grid>
-                    </GroupBox>
                     <!--#region !-->
                     <GroupBox Margin="0,12,0,0">
                         <dxe:ColorEdit x:Name="swatchesEdit"
                             Color="#ff396ba7" 
-                            Palettes="{Binding Path=EditValue, Mode=TwoWay, ElementName=palettesCombo}" 
                             ShowDefaultColorButton="{Binding Path=ShowAutomaticButton, ElementName=paintControl}"
                             ShowNoColorButton="{Binding Path=ShowNoColorButton, ElementName=paintControl}"
                             ShowMoreColorsButton="{Binding Path=ShowMoreColorsButton, ElementName=paintControl}"
@@ -151,48 +66,5 @@
                 </StackPanel>
             </ScrollViewer>
         </Grid>
-        <StackPanel Grid.Row="1" Background="#FFE6E6E6">
-            <Border BorderBrush="Gray" BorderThickness="0,1,0,0"/>
-            <Grid Margin="8" VerticalAlignment="Center" x:Name="grid" SizeChanged="panel_SizeChanged">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition/>
-                </Grid.ColumnDefinitions>
-                <StackPanel x:Name="leftPanel" Orientation="Horizontal" Grid.Column="0" HorizontalAlignment="Left">
-                    <Border Name="currentColor" BorderBrush="DarkGray"  BorderThickness="1" Width="40" Background="{Binding Path=Tool.Color, Converter={StaticResource ColorToBrushConverter}, ElementName=paintControl}"/>
-                    <RadioButton Template="{StaticResource radioToggle}" 
-                                 GroupName="tool" x:Name="textToolButton" 
-                                 Margin="16,0,0,0" IsThreeState="False" 
-                                 Checked="OnToolChanged" 
-                                 ToolTipService.ToolTip="Text" >
-                        <dx:DXImage Source="/DevExpress.Images.v26.1;component/SvgImages/DiagramIcons/Symbols/symbols5.svg" 
-                                    Width="16" Height="16"/>
-                    </RadioButton>
-                    <RadioButton Template="{StaticResource radioToggle}" 
-                                 GroupName="tool" x:Name="penToolButton" 
-                                 Margin="6,0,0,0" IsThreeState="False" 
-                                 IsChecked="True" 
-                                 Checked="OnToolChanged" 
-                                 ToolTipService.ToolTip="Pen">
-                       <dx:DXImage Source="/DevExpress.Images.v26.1;component/SvgImages/RichEdit/PenColor.svg" 
-                                   Width="16" Height="16"/>
-                    </RadioButton>
-                    <Border BorderBrush="Gray" BorderThickness="1,0,0,0" Margin="6,0,0,0" Height="16"/>
-                    <dx:SimpleButton x:Name="resetButton" 
-                                     Margin="6,0,0,0" 
-                                     ToolTipService.ToolTip="Clear" 
-                                     Click="resetButton_Click" 
-                                     Glyph="/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Actions_Delete.svg"/>
-                    <dx:SimpleButton x:Name="saveButton" Margin="6,0,0,0" 
-                                     ToolTipService.ToolTip="Save" 
-                                     Click="saveButton_Click" 
-                                     Glyph="/DevExpress.Images.v26.1;component/SvgImages/Save/Save.svg"/>
-                </StackPanel>
-                <StackPanel x:Name="rightPanel" Orientation="Horizontal" Grid.Column="1" HorizontalAlignment="Right">
-                    <TextBlock x:Name="palettesTxt" Foreground="Black" Text="Palettes:  " VerticalAlignment="Center"/>
-                    <dxe:ComboBoxEdit x:Name="palettesCombo" ApplyItemTemplateToSelectedItem="True" IsTextEditable="False" SelectedIndex="11" Padding="2,0,0,0" ItemTemplate="{StaticResource itemTemplate}" AutomationProperties.LabeledBy="{Binding ElementName=palettesTxt}"/>
-                </StackPanel>
-            </Grid>
-        </StackPanel>
     </Grid>
 </UserControl>

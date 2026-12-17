@@ -1,4 +1,3 @@
-using DevExpress.Mvvm;
 using DevExpress.Mvvm.DataAnnotations;
 using DevExpress.Mvvm.POCO;
 using DevExpress.Xpf.Bars;
@@ -20,7 +19,7 @@ using System.Windows.Shapes;
 namespace EditorsDemo {
     public partial class SVGImageModule {
         public SVGImageModule() {
-            MetadataLocator.Default = MetadataLocator.Create().AddMetadata<EnumMetadataBuilder>();
+            MetadataLocator.Default = MetadataLocator.Create().AddMetadata<HorizontalAlignmentMetadata>();
             InitializeComponent();
         }
 
@@ -28,21 +27,12 @@ namespace EditorsDemo {
             editor.EditValue = 1;
         }
     }
-    public class EnumMetadataBuilder {
+    public class HorizontalAlignmentMetadata {
         public static void BuildMetadata(EnumMetadataBuilder<HorizontalAlignment> builder) {
-            builder
-                .Member(HorizontalAlignment.Center)
-                    .ImageUri("pack://application:,,,/Images/Svg/CenterAlignment.svg")
-                .EndMember()
-                .Member(HorizontalAlignment.Left)
-                    .ImageUri("pack://application:,,,/Images/Svg/LeftAlignment.svg")
-                .EndMember()
-                .Member(HorizontalAlignment.Right)
-                    .ImageUri("pack://application:,,,/Images/Svg/RightAlignment.svg")
-                .EndMember()
-                .Member(HorizontalAlignment.Stretch)
-                    .ImageUri("pack://application:,,,/Images/Svg/StretchAlignment.svg")
-                .EndMember();
+            builder.Member(HorizontalAlignment.Left).Icon("text_align_left").IconPalette("Neutral");
+            builder.Member(HorizontalAlignment.Center).Icon("text_align_center").IconPalette("Neutral");
+            builder.Member(HorizontalAlignment.Right).Icon("text_align_right").IconPalette("Neutral");
+            builder.Member(HorizontalAlignment.Stretch).Icon("text_align_justify").IconPalette("Neutral");
         }
     }
 }

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="17.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project ToolsVersion="18.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
@@ -13,7 +13,7 @@
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <WarningLevel>4</WarningLevel>
-    <ConvertToNet8Windows />
+    <ConvertToNet10WindowsSdkRazor />
     <PlatformTarget>AnyCPU</PlatformTarget>
     <Prefer32Bit>true</Prefer32Bit>
     <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
@@ -44,65 +44,67 @@
     <ApplicationIcon>demoicon.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="DevExpress.AIIntegration.Desktop.v26.1">
+    <Reference Include="DevExpress.AIIntegration.Desktop.v26.2">
       <SpecificVersion>False</SpecificVersion>
       <HintPath></HintPath>
     <Private>False</Private></Reference>
-    <Reference Include="DevExpress.AIIntegration.v26.1">
+    <Reference Include="DevExpress.AIIntegration.v26.2">
       <SpecificVersion>False</SpecificVersion>
       <HintPath></HintPath>
     <Private>False</Private></Reference>
-    <Reference Include="DevExpress.AIIntegration.Reporting.Common.v26.1">
+    <Reference Include="DevExpress.AIIntegration.Reporting.Common.v26.2">
       <SpecificVersion>False</SpecificVersion>
       <HintPath></HintPath>
     <Private>False</Private></Reference>
-    <Reference Include="DevExpress.AIIntegration.Printing.v26.1">
+    <Reference Include="DevExpress.AIIntegration.Printing.v26.2">
       <SpecificVersion>False</SpecificVersion>
       <HintPath></HintPath>
     <Private>False</Private></Reference>
-    <Reference Include="DevExpress.AIIntegration.Wpf.v26.1">
+    <Reference Include="DevExpress.AIIntegration.Wpf.Common.v26.2">
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.AIIntegration.Wpf.Printing.v26.2">
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.AIIntegration.Wpf.Reporting.v26.2">
       <SpecificVersion>False</SpecificVersion>
       <HintPath></HintPath>
     <Private>False</Private></Reference>
-    <Reference Include="DevExpress.AIIntegration.Wpf.Reporting.v26.1">
+    <Reference Include="DevExpress.Data.Desktop.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Data.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Drawing.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.DataAccess.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.DemoData.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Images.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Printing.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Charts.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Office.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.RichEdit.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Utils.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Core.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Controls.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.DemoBase.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Diagram.v26.2">
       <SpecificVersion>False</SpecificVersion>
       <HintPath></HintPath>
     <Private>False</Private></Reference>
-    <Reference Include="DevExpress.Data.Desktop.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Data.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Drawing.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.DataAccess.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.DemoData.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Images.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Printing.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Charts.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Office.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.RichEdit.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Utils.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Core.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Controls.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.DemoBase.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Diagram.v26.1">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath></HintPath>
-    <Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.DocumentViewer.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Layout.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Docking.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Printing.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.ReportDesigner.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Ribbon.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.XtraCharts.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.PivotGrid.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.XtraPivotGrid.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.XtraReports.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.XtraRichEdit.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.DemoReports.v26.1">
+    <Reference Include="DevExpress.Xpf.DocumentViewer.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Layout.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Docking.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Printing.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.ReportDesigner.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Ribbon.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraCharts.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.PivotGrid.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraPivotGrid.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraReports.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraRichEdit.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.DemoReports.v26.2">
       <Private>True</Private>
-    <HintPath>..\..\Bin\DevExpress.DemoReports.v26.1.dll</HintPath></Reference>
-    <Reference Include="DevExpress.Xpf.LayoutControl.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Mvvm.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.DataAccess.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
+    <HintPath>..\..\Bin\DevExpress.DemoReports.v26.2.dll</HintPath></Reference>
+    <Reference Include="DevExpress.Xpf.LayoutControl.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Mvvm.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.DataAccess.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
   </ItemGroup>
   <ItemGroup>
     <Reference Include="PresentationFramework.Luna"><Private>False</Private></Reference>
@@ -139,6 +141,7 @@
     <Compile Include="AIOperations\AIDemoException.cs" />
     <Compile Include="AIOperations\AIExceptionHandler.cs" />
     <Compile Include="AIOperations\AIServicesRegistration.cs" />
+    <Compile Include="AIOperations\AzureOpenAIConnection.cs" />
     <Compile Include="AIOperations\PromoteHttpStatusErrorsPipelineTransport.cs" />
     <Compile Include="App.xaml.cs">
       <DependentUpon>App.xaml</DependentUpon>
@@ -274,25 +277,39 @@
     <Resource Include="demoicon.ico" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Azure.AI.OpenAI" />
+    <PackageReference Include="OpenAI" />
 	<PackageReference Include="Microsoft.Agents.AI.Workflows" />
     <PackageReference Include="Microsoft.Extensions.AI.OpenAI" />
+    <PackageReference Include="System.Text.Json">
+       <netcore3ignore />
+    </PackageReference>
     <PackageReference Include="Microsoft.Extensions.AI" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection">
+      <netcore3ignore />
+    </PackageReference>
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\AIReports\AILocalizationGuide.png" />
+    <Resource Include="Resources\AIReports\AILocalizationGuideDark.png" />
     <Resource Include="Resources\AIReports\AILocalizationThumb.png" />
     <Resource Include="Resources\AIReports\AIModificationChatGuide.png" />
+    <Resource Include="Resources\AIReports\AIModificationChatGuideDark.png" />
     <Resource Include="Resources\AIReports\AIModificationChatThumb.png" />
     <Resource Include="Resources\AIReports\AIReportWizardGuide.png" />
+    <Resource Include="Resources\AIReports\AIReportWizardGuideDark.png" />
     <Resource Include="Resources\AIReports\AIReportWizardThumb.png" />
     <Resource Include="Resources\AIReports\AITestDataGuide.png" />
+    <Resource Include="Resources\AIReports\AITestDataGuideDark.png" />
     <Resource Include="Resources\AIReports\AITestDataThumb.png" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\AIReports\AIExpressionGuide.png" />
+    <Resource Include="Resources\AIReports\AIExpressionGuideDark.png" />
     <Resource Include="Resources\AIReports\AIExpressionThumb.png" />
+    <Resource Include="Resources\AIReports\AITroubleshooterGuide.png" />
+    <Resource Include="Resources\AIReports\AITroubleshooterGuideDark.png" />
+    <Resource Include="Resources\AIReports\AIOptimizerGuide.png" />
+    <Resource Include="Resources\AIReports\AIOptimizerGuideDark.png" />
   </ItemGroup>
   <Target Name="SourceCode" BeforeTargets="PreBuildEvent"><ItemGroup><Resource Include="@(Page)" /></ItemGroup><ItemGroup><Resource Include="@(Compile)" /></ItemGroup></Target>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
@@ -303,6 +320,42 @@
 	<RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
 	<ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
   </PropertyGroup>
+  ONLY NETCORE3-->
+  <!--ONLY NETCORE3
+  <ItemGroup>
+    <Reference Include="DevExpress.AIIntegration.Wpf.Chat.v26.2">
+      <HintPath>..\..\..\Bin\NETCore\DevExpress.AIIntegration.Wpf.Chat.v26.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.AIIntegration.Blazor.Chat.v26.2">
+      <HintPath>..\..\..\Bin\NETCore\DevExpress.AIIntegration.Blazor.Chat.v26.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.AIIntegration.Blazor.Chat.WebView.v26.2">
+      <HintPath>..\..\..\Bin\NETCore\DevExpress.AIIntegration.Blazor.Chat.WebView.v26.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Blazor.Resources.v26.2">
+      <HintPath>..\..\..\Bin\NETCore\DevExpress.Blazor.Resources.v26.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Blazor.v26.2">
+      <HintPath>..\..\..\Bin\NETCore\DevExpress.Blazor.v26.2.dll</HintPath>
+    </Reference>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Wpf" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  ONLY NETCORE3-->
+  <!--ONLY NETCORE3
+  <Target Name="wwwrootPublish" BeforeTargets="Build" Condition="$(DEMO_REMOVE)==''">
+    <Exec Command="xcopy /E /I /Y /R ..\..\..\Blazor\DevExpress.Blazor\wwwroot\* wwwroot\_content\DevExpress.Blazor\" ContinueOnError="true" />
+    <Exec Command="xcopy /E /I /Y /R ..\..\..\Blazor\DevExpress.Blazor.Themes.Fluent\wwwroot\* wwwroot\_content\DevExpress.Blazor.Themes.Fluent\" ContinueOnError="true" />
+    <Exec Command="xcopy /E /I /Y /R ..\..\..\Blazor\DevExpress.Blazor\wwwroot\* &quot;$(OutDir)wwwroot\_content\DevExpress.Blazor\&quot;" ContinueOnError="true" />
+    <Exec Command="xcopy /E /I /Y /R ..\..\..\Blazor\DevExpress.Blazor.Themes.Fluent\wwwroot\* &quot;$(OutDir)wwwroot\_content\DevExpress.Blazor.Themes.Fluent\&quot;" ContinueOnError="true" />
+  </Target>
+  ONLY NETCORE3-->
+  <!--ONLY NETCORE3
+  <Target Name="CopyWindowsSdkProjectionsLocal" AfterTargets="ResolveRuntimePackAssets">
+    <ItemGroup>
+      <ReferenceCopyLocalPaths Include="@(RuntimePackAsset)" Condition="'%(RuntimePackAsset.RuntimePackAlwaysCopyLocal)' == 'true' And '%(RuntimePackAsset.AssetType)' != 'pgodata'" />
+    </ItemGroup>
+  </Target>
   ONLY NETCORE3-->
   <!--ONLY NETCORE3
   <Import Project="Demo.targets"/>

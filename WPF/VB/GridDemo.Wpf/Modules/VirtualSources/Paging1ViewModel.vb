@@ -5,20 +5,18 @@ Imports DevExpress.Xpf.Data
 Imports System.Threading.Tasks
 
 Namespace GridDemo.VirtualSources
-
     Public Class Paging1ViewModel
         Inherits ViewModelBase
-
         <Command>
-        Public Sub FetchIssues(ByVal args As FetchPageAsyncArgs)
+        Public Sub FetchIssues(args As FetchPageAsyncArgs)
             args.Result = FetchPageAsync(args)
         End Sub
-
-        Private Shared Async Function FetchPageAsync(ByVal args As FetchPageAsyncArgs) As Task(Of FetchRowsResult)
-            Dim page As Integer = args.Skip \ args.Take
-            Dim sortOrder As IssueSortOrder = IssueSortOrder.Default
+        Private Shared Async Function FetchPageAsync(args As FetchPageAsyncArgs) As Task(Of FetchRowsResult)
+            Dim page = args.Skip \ args.Take
+            Dim sortOrder = IssueSortOrder.Default
             Dim filter As IssueFilter = Nothing
             Dim issues = Await GetIssuesPageAsync(page:=page, pageSize:=args.Take, sortOrder:=sortOrder, filter:=filter)
+
             Return New FetchRowsResult(rows:=issues, hasMoreRows:=issues.Length = args.Take)
         End Function
     End Class

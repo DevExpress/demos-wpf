@@ -1,8 +1,6 @@
 Namespace GridDemo
-
     Public Partial Class DataGroupSummaries
         Inherits GridDemoModule
-
         Public Sub New()
             InitializeComponent()
             MainWindow.CommonRibbon.ExportGrid = grid

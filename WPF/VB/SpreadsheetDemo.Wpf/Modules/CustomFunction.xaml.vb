@@ -2,17 +2,15 @@ Imports System
 Imports System.Collections.Generic
 Imports System.Globalization
 Imports DevExpress.Docs.Text
-Imports DevExpress.Spreadsheet
 Imports DevExpress.Spreadsheet.Functions
 
 Namespace SpreadsheetDemo
-
     Public Partial Class CustomFunction
         Inherits SpreadsheetDemoModule
-
         Public Sub New()
             InitializeComponent()
             MainWindow.CommonRibbon.Init(Nothing)
+
             RegisterCustomFunction()
             spreadsheetControl1.LoadDocument(DemoUtils.GetRelativePath("NumberInWords_template.xlsx"))
             AddHandler spreadsheetControl1.CellValueChanged, AddressOf spreadsheetControl1_CellValueChanged
@@ -23,8 +21,8 @@ Namespace SpreadsheetDemo
             If Not spreadsheetControl1.Document.GlobalCustomFunctions.Contains(CType(customFunction, ICustomFunction).Name) Then spreadsheetControl1.Document.GlobalCustomFunctions.Add(customFunction)
         End Sub
 
-        Private Sub spreadsheetControl1_CellValueChanged(ByVal sender As Object, ByVal e As DevExpress.XtraSpreadsheet.SpreadsheetCellEventArgs)
-            Dim sheet As Worksheet = spreadsheetControl1.Document.Worksheets(0)
+        Private Sub spreadsheetControl1_CellValueChanged(sender As Object, e As DevExpress.XtraSpreadsheet.SpreadsheetCellEventArgs)
+            Dim sheet = spreadsheetControl1.Document.Worksheets(0)
             If Equals(e.SheetName, sheet.Name) AndAlso e.RowIndex = 3 AndAlso e.ColumnIndex = 2 Then
                 sheet.Columns(2).AutoFit()
                 sheet.Columns(4).AutoFit()
@@ -36,11 +34,8 @@ End Namespace
 Public Class NumberInWordsFunction
     Inherits Object
     Implements ICustomFunction
-
     Const functionName As String = "SPELLNUMBER"
-
     Private ReadOnly functionParameters As ParameterInfo()
-
     Private Shared cultureInfoParamTable As List(Of CultureInfo) = CreateCultureInfoParamTable()
 
     Public Sub New()
@@ -52,35 +47,35 @@ Public Class NumberInWordsFunction
             Return functionName
         End Get
     End Property
-
     Private ReadOnly Property Parameters As ParameterInfo() Implements IFunction.Parameters
         Get
             Return functionParameters
         End Get
     End Property
-
     Private ReadOnly Property ReturnType As ParameterType Implements IFunction.ReturnType
         Get
             Return ParameterType.Value
         End Get
     End Property
-
     Private ReadOnly Property Volatile As Boolean Implements IFunction.Volatile
         Get
             Return True
         End Get
     End Property
 
-    Private Function Evaluate(ByVal parameters As IList(Of ParameterValue), ByVal context As EvaluationContext) As ParameterValue Implements IFunction.Evaluate
-        Dim isOrdinal As Boolean = False
-        Dim numberValue As ParameterValue = parameters(0)
+    Private Function Evaluate(parameters As IList(Of ParameterValue), context As EvaluationContext) As ParameterValue Implements IFunction.Evaluate
+        Dim isOrdinal = False
+        Dim numberValue = parameters(0)
         If numberValue.IsError Then Return numberValue
-        Dim cultureValue As ParameterValue = parameters(1)
+
+        Dim cultureValue = parameters(1)
         If cultureValue.IsError Then Return cultureValue
         If cultureValue.NumericValue < 1 OrElse cultureValue.NumericValue > cultureInfoParamTable.Count Then Return ParameterValue.ErrorNumber
+
         If parameters.Count = 3 Then
-            Dim ordinalValue As ParameterValue = parameters(1)
+            Dim ordinalValue = parameters(1)
             If ordinalValue.IsError Then Return ordinalValue
+
             isOrdinal = ordinalValue.BooleanValue
         End If
 
@@ -90,20 +85,18 @@ Public Class NumberInWordsFunction
         Catch __unusedOverflowException1__ As OverflowException
             Return ParameterValue.ErrorNumber
         End Try
-
         If number < 0 Then Return ParameterValue.ErrorNumber
-        Dim culture As CultureInfo = cultureInfoParamTable(CInt(cultureValue.NumericValue) - 1)
+
+        Dim culture = cultureInfoParamTable(CInt(cultureValue.NumericValue) - 1)
         If isOrdinal Then
             Return NumberInWords.Ordinal.ConvertToText(number, culture)
         Else
             Return NumberInWords.Cardinal.ConvertToText(number, culture)
         End If
     End Function
-
-    Private Function GetName(ByVal culture As CultureInfo) As String Implements IFunction.GetName
+    Private Function GetName(culture As CultureInfo) As String Implements IFunction.GetName
         Return functionName
     End Function
-
     Private Shared Function CreateCultureInfoParamTable() As List(Of CultureInfo)
         Dim result As List(Of CultureInfo) = New List(Of CultureInfo)()
         result.Add(CultureInfo.GetCultureInfo("en-US"))

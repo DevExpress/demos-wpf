@@ -30,7 +30,7 @@
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <dx:DXImage Margin="8,12,12,12" Source="{dx:DXImage SvgImages/Export/ExportToRTF.svg}" />
+                    <dx:DXImage Margin="8,12,12,12" Source="{dx:DXImage document_rtf}" />
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                         <ContentControl
                             Content="{Binding Caption}" />

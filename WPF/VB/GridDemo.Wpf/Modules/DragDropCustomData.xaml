@@ -55,7 +55,7 @@
                         <dxg:GridControl.Columns>
                             <dxg:GridColumn FieldName="Priority" Width="2*">
                                 <dxg:GridColumn.EditSettings>
-                                    <dxe:ComboBoxEditSettings ItemsSource="{dxe:EnumItemsSource EnumType=dd:IssuePriority, AllowImages=False}"
+                                    <dxe:ComboBoxEditSettings ItemsSource="{dxe:EnumItemsSource EnumType=dd:IssuePriority, AllowImages=False, UseNumericEnumValue=False}"
                                                               ApplyItemTemplateToSelectedItem="True"
                                                               IsTextEditable="False"
                                                               HorizontalContentAlignment="Stretch"
@@ -63,7 +63,7 @@
                                 </dxg:GridColumn.EditSettings>
                             </dxg:GridColumn>
                             <dxg:GridColumn FieldName="TotalHours"
-                                            Image="/GridDemo;component/Images/HeaderImages/Duration.svg"
+                                            Image="{dx:DXImage clock_work_time, Size=Size16}"
                                             HeaderToolTip="Duration"
                                             ImageAlignment="Center"
                                             AllowColumnFiltering="False"

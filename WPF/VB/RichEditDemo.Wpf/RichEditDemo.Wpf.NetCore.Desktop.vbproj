@@ -3,7 +3,7 @@
     <OptionInfer>On</OptionInfer>
     <ProjectGuid>{E35ECB41-1F46-04B6-3D81-EF2A02BE08BA}</ProjectGuid>
     <EnableDefaultItems>False</EnableDefaultItems>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>True</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <EnableWindowsTargeting>True</EnableWindowsTargeting>
@@ -28,7 +28,7 @@
     <ErrorReport>prompt</ErrorReport>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <OutputPath>bin\DebugNetCoreDesktop\</OutputPath>
-    <DefineConstants>TRACE,DEBUG,WPF,DEBUGTEST,</DefineConstants>
+    <DefineConstants>TRACE,DEBUG,WPF,DEBUGTEST</DefineConstants>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <WarningLevel>4</WarningLevel>
@@ -37,21 +37,14 @@
     <ErrorReport>prompt</ErrorReport>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <OutputPath>bin\ReleaseNetCoreDesktop\</OutputPath>
-    <DefineConstants>TRACE,WPF,</DefineConstants>
+    <DefineConstants>TRACE,WPF</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <Resource Include="Images\About.svg" />
-    <Resource Include="Images\NewComment.svg" />
-    <Resource Include="Images\InsertDocumentProperty.svg" />
-    <Resource Include="Images\DocumentStatistics_16x16.png" />
-    <Resource Include="Images\DocumentStatistics_32x32.png" />
-    <Resource Include="Images\SpellCheckAsYouType_16x16.png" />
-    <Resource Include="Images\SpellCheckAsYouType_32x32.png" />
-    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Document.Processor" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Document.Processor" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.2.3" />
     
     
     
@@ -263,19 +256,7 @@
     <Resource Include="demoicon.ico" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Images\ribbon-application-32x32.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\CustomizeMergeField_16x16.png" />
-    <Resource Include="Images\CustomizeMergeField_32x32.png" />
-    <Resource Include="Images\SmallAbout.png" />
-  </ItemGroup>
-  <ItemGroup>
     <EmbeddedResource Include="smile.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\MergeToNewDocument_16x16.png" />
-    <Resource Include="Images\MergeToNewDocument_32x32.png" />
   </ItemGroup>
   <PropertyGroup>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>

@@ -2,9 +2,7 @@ Imports System.Collections.Generic
 Imports DevExpress.Data.Utils
 
 Namespace ChartsDemo
-
     Public Class NumericArgumentDataGenerator
-
         Const PointCount As Integer = 500000
 
         Public Function Generate() As List(Of NumericPoint)
@@ -12,26 +10,23 @@ Namespace ChartsDemo
             Dim argument As Double = 1
             Dim random As NonCryptographicRandom = New NonCryptographicRandom(0)
             Dim points = New List(Of NumericPoint)()
-            For i As Integer = 0 To PointCount - 1
+            For i = 0 To PointCount - 1
                 points.Add(New NumericPoint(argument, value))
-                value +=(random.NextDouble() * 10.0 - 5.0)
+                value += (random.NextDouble() * 10.0 - 5.0)
                 argument += 1
             Next
-
             Return points
         End Function
     End Class
 
     Public Class NumericPoint
-
         Private _Argument As Double, _Value As Double
 
         Public Property Argument As Double
             Get
                 Return _Argument
             End Get
-
-            Private Set(ByVal value As Double)
+            Private Set(value As Double)
                 _Argument = value
             End Set
         End Property
@@ -40,15 +35,15 @@ Namespace ChartsDemo
             Get
                 Return _Value
             End Get
-
-            Private Set(ByVal value As Double)
+            Private Set(value As Double)
                 _Value = value
             End Set
         End Property
 
-        Public Sub New(ByVal argument As Double, ByVal value As Double)
+        Public Sub New(argument As Double, value As Double)
             Me.Argument = argument
             Me.Value = value
         End Sub
     End Class
+
 End Namespace

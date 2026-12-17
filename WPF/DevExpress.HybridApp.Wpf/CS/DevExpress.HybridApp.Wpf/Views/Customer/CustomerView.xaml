@@ -17,7 +17,7 @@
     xmlns:viewmodel="clr-namespace:DevExpress.DevAV.ViewModels"
     mc:Ignorable="d"
     xmlns:commonView="clr-namespace:DevExpress.DevAV.Common.View"
-    xmlns:devav="clr-namespace:DevExpress.DevAV;assembly=DevExpress.DevAV.v26.1.Data"
+    xmlns:devav="clr-namespace:DevExpress.DevAV;assembly=DevExpress.DevAV.v26.2.Data"
     xmlns:localDevav="clr-namespace:DevExpress.DevAV"
     d:DesignHeight="649" d:DesignWidth="1163"
     DataContext="{dxmvvm:ViewModelSource viewmodel:CustomerViewModel}">

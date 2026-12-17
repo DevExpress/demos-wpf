@@ -1,66 +1,56 @@
-Imports System
 Imports System.Collections.Generic
 Imports System.Linq
 Imports DevExpress.Data.Utils
 Imports DevExpress.DemoData.Models
 
 Namespace GridDemo
-
     Public Module GroupIntervalData
-
-        Public rnd As DevExpress.Data.Utils.NonCryptographicRandom = DevExpress.Data.Utils.NonCryptographicRandom.[Default]
-
-        Public ReadOnly Property Invoices As List(Of DevExpress.DemoData.Models.Invoice)
+        Public rnd As NonCryptographicRandom = NonCryptographicRandom.Default
+        Public ReadOnly Property Invoices As List(Of Invoice)
             Get
-                Dim lInvoices = DevExpress.DemoData.Models.NWindContext.Create().Invoices.ToList()
+                Dim lInvoices = NWindContext.Create().Invoices.ToList()
                 For Each invoice In lInvoices
-                    invoice.OrderDate = GridDemo.GroupIntervalData.GetDate(True)
+                    invoice.OrderDate = GetDate(True)
                 Next
-
                 Return lInvoices
             End Get
         End Property
-
-        Public ReadOnly Property Products As List(Of GridDemo.ProductInfo)
+        Public ReadOnly Property Products As List(Of ProductInfo)
             Get
-                Const rowCount As Integer = 1000
-                Dim lProducts = DevExpress.DemoData.Models.NWindContext.Create().Products.ToList()
-                Dim shuffledProducts = New System.Collections.Generic.List(Of GridDemo.ProductInfo)()
-                For i As Integer = 0 To rowCount - 1
-                    Dim product As DevExpress.DemoData.Models.Product = lProducts(GridDemo.GroupIntervalData.rnd.[Next](lProducts.Count - 1))
-                    shuffledProducts.Add(New GridDemo.ProductInfo() With {.ProductName = product.ProductName, .UnitPrice = product.UnitPrice, .Count = GridDemo.GroupIntervalData.GetCount(), .OrderDate = GridDemo.GroupIntervalData.GetDate(False)})
+                Const rowCount = 1000
+                Dim lProducts = NWindContext.Create().Products.ToList()
+                Dim shuffledProducts = New List(Of ProductInfo)()
+                For i = 0 To rowCount - 1
+                    Dim product = lProducts(rnd.Next(lProducts.Count - 1))
+                    shuffledProducts.Add(New ProductInfo() With {
+                        .ProductName = product.ProductName,
+                        .UnitPrice = product.UnitPrice,
+                        .Count = GetCount(),
+                        .OrderDate = GetDate(False)
+                    })
                 Next
-
                 Return shuffledProducts
             End Get
         End Property
-
-        Private Function GetDate(ByVal range As Boolean) As DateTime
-            Dim result As System.DateTime = System.DateTime.Now
-            Dim r As Integer = GridDemo.GroupIntervalData.rnd.[Next](20)
+        Private Function GetDate(range As Boolean) As Date
+            Dim result = Date.Now
+            Dim r = rnd.Next(20)
             If range Then
-                If r > 1 Then result = result.AddDays(GridDemo.GroupIntervalData.rnd.[Next](80) - 40)
-                If r > 18 Then result = result.AddMonths(GridDemo.GroupIntervalData.rnd.[Next](18))
+                If r > 1 Then result = result.AddDays(rnd.Next(80) - 40)
+                If r > 18 Then result = result.AddMonths(rnd.Next(18))
             Else
-                result = result.AddDays(GridDemo.GroupIntervalData.rnd.[Next](r * 30) - r * 15)
+                result = result.AddDays(rnd.Next(r * 30) - r * 15)
             End If
-
             Return result
         End Function
-
         Private Function GetCount() As Decimal
-            Return GridDemo.GroupIntervalData.rnd.[Next](50) + 10
+            Return rnd.Next(50) + 10
         End Function
     End Module
-
     Public Class ProductInfo
-
         Public Property ProductName As String
-
         Public Property UnitPrice As Decimal?
-
         Public Property Count As Decimal
-
-        Public Property OrderDate As DateTime
+        Public Property OrderDate As Date
     End Class
 End Namespace

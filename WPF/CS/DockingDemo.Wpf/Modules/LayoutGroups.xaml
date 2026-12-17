@@ -124,7 +124,7 @@
                                   CaptionLocation="Top"
                                   CaptionOrientation="Vertical"
                                   CaptionAlignMode="AlignInGroup">
-                    <dxdo:LayoutControlItem Caption="Item1" CaptionImage="{dx:SvgImageSource Uri='pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Actions_Info.svg'}">
+                    <dxdo:LayoutControlItem Caption="Item1" CaptionImage="{dx:DXImage info}">
                         <Button Content="Button" />
                     </dxdo:LayoutControlItem>
                     <dxdo:LayoutControlItem Caption="Item2">
@@ -142,7 +142,7 @@
                     <dxdo:LayoutControlItem Caption="Item1">
                         <Button Content="Button" />
                     </dxdo:LayoutControlItem>
-                    <dxdo:LayoutGroup Caption="Group" Orientation="Vertical" CaptionImage="{dx:SvgImageSource Uri='pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Actions_Info.svg'}">
+                    <dxdo:LayoutGroup Caption="Group" Orientation="Vertical" CaptionImage="{dx:DXImage info}">
                         <dxdo:LayoutControlItem Caption="Item2">
                             <Button Content="Button" />
                         </dxdo:LayoutControlItem>
@@ -156,7 +156,7 @@
                                   CaptionLocation="Left"
                                   CaptionAlignMode="AlignInGroup"
                                   ItemHeight="Auto">
-                    <dxdo:LayoutControlItem Caption="Item1" CaptionImage="{dx:SvgImageSource Uri='pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Actions_Info.svg'}">
+                    <dxdo:LayoutControlItem Caption="Item1" CaptionImage="{dx:DXImage info}">
                         <Button Content="Button" />
                     </dxdo:LayoutControlItem>
                     <dxdo:LayoutControlItem Caption="Item2">
@@ -175,7 +175,7 @@
                     <dxdo:LayoutControlItem Caption="Item1">
                         <Button Content="Button" />
                     </dxdo:LayoutControlItem>
-                    <dxdo:LayoutGroup Caption="Group" Orientation="Vertical" CaptionImage="{dx:SvgImageSource Uri='pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Actions_Info.svg'}">
+                    <dxdo:LayoutGroup Caption="Group" Orientation="Vertical" CaptionImage="{dx:DXImage info}">
                         <dxdo:LayoutControlItem Caption="Item2">
                             <Button Content="Button" />
                         </dxdo:LayoutControlItem>

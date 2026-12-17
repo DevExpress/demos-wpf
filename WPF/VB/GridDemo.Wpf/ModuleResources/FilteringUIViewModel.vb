@@ -1,21 +1,17 @@
 Imports System.Collections.Generic
-Imports System.ComponentModel.DataAnnotations
 Imports System.Linq
 Imports DevExpress.DemoData.Models.Vehicles
 Imports DevExpress.Mvvm.POCO
 
 Namespace GridDemo
-
     Public Class FilteringUIViewModel
-
-        Private _Vehicles As IEnumerable(Of DevExpress.DemoData.Models.Vehicles.Model), _Trademarks As IEnumerable(Of DevExpress.DemoData.Models.Vehicles.Trademark), _TransmissionTypes As IEnumerable(Of DevExpress.DemoData.Models.Vehicles.TransmissionType), _BodyStyles As IEnumerable(Of DevExpress.DemoData.Models.Vehicles.BodyStyle), _DoorTypes As Integer()
+        Private _Vehicles As System.Collections.Generic.IEnumerable(Of DevExpress.DemoData.Models.Vehicles.Model), _Trademarks As System.Collections.Generic.IEnumerable(Of DevExpress.DemoData.Models.Vehicles.Trademark), _TransmissionTypes As System.Collections.Generic.IEnumerable(Of DevExpress.DemoData.Models.Vehicles.TransmissionType), _BodyStyles As System.Collections.Generic.IEnumerable(Of DevExpress.DemoData.Models.Vehicles.BodyStyle), _DoorTypes As Integer()
 
         Public Property Vehicles As IEnumerable(Of Model)
             Get
                 Return _Vehicles
             End Get
-
-            Private Set(ByVal value As IEnumerable(Of Model))
+            Private Set(value As IEnumerable(Of Model))
                 _Vehicles = value
             End Set
         End Property
@@ -24,8 +20,7 @@ Namespace GridDemo
             Get
                 Return _Trademarks
             End Get
-
-            Private Set(ByVal value As IEnumerable(Of Trademark))
+            Private Set(value As IEnumerable(Of Trademark))
                 _Trademarks = value
             End Set
         End Property
@@ -34,8 +29,7 @@ Namespace GridDemo
             Get
                 Return _TransmissionTypes
             End Get
-
-            Private Set(ByVal value As IEnumerable(Of TransmissionType))
+            Private Set(value As IEnumerable(Of TransmissionType))
                 _TransmissionTypes = value
             End Set
         End Property
@@ -44,8 +38,7 @@ Namespace GridDemo
             Get
                 Return _BodyStyles
             End Get
-
-            Private Set(ByVal value As IEnumerable(Of BodyStyle))
+            Private Set(value As IEnumerable(Of BodyStyle))
                 _BodyStyles = value
             End Set
         End Property
@@ -54,8 +47,7 @@ Namespace GridDemo
             Get
                 Return _DoorTypes
             End Get
-
-            Private Set(ByVal value As Integer())
+            Private Set(value As Integer())
                 _DoorTypes = value
             End Set
         End Property

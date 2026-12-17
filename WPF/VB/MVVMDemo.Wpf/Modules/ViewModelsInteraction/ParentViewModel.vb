@@ -2,10 +2,8 @@ Imports DevExpress.Mvvm
 Imports DevExpress.Mvvm.DataAnnotations
 
 Namespace MVVMDemo.ViewModelsInteraction
-
     Public Class ParentViewModel
         Inherits ViewModelBase
-
         <Command>
         Public Sub ShowDetail()
             Dim service As IDialogService = ServiceContainer.GetService(Of IDialogService)()

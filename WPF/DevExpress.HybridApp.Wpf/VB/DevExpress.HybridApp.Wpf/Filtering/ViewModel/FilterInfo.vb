@@ -1,4 +1,6 @@
 Imports System.Collections.Generic
+Imports System.ComponentModel
+Imports DevExpress.Xpf.Core
 
 Namespace DevExpress.DevAV.ViewModels
 
@@ -9,6 +11,9 @@ Namespace DevExpress.DevAV.ViewModels
         Public Property FilterCriteria As String
 
         Public Property ImageUri As String
+
+        <DefaultValue(BadgeKind.Information)>
+        Public Property BadgeKind As BadgeKind = BadgeKind.Information
     End Class
 
     Public Class FilterInfoList

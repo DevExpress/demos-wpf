@@ -6,39 +6,33 @@ Imports System.Xml.Serialization
 Imports DevExpress.Utils
 
 Namespace DevExpress.Diagram.Demos
-
     Public Class TournamentViewModel
-
         Public Sub New()
             Dim originalGames As List(Of Game) = New List(Of Game)()
-            For i As Integer = 0 To TournamentsData.Teams.Count - 1 - 1 Step 2
+            For i = 0 To TournamentsData.Teams.Count - 1 - 1 Step 2
                 Dim first = TournamentsData.Teams(i)
                 Dim second = TournamentsData.Teams(i + 1)
                 originalGames.Add(gameFactory.Invoke(CreateId(first, second), first, second))
             Next
-
             GenerateTable(originalGames)
         End Sub
-
         Shared Sub New()
             gameFactory = Mvvm.POCO.ViewModelSource.Factory(Of Integer, TeamData, TeamData, Game)(Function(id, first, second) New Game(id, first, second))
         End Sub
-
         Private Shared gameFactory As Func(Of Integer, TeamData, TeamData, Game)
-
         Private ReadOnly gamesField As List(Of Game) = New List(Of Game)()
-
         Private ReadOnly gamePairs As List(Of GamePair) = New List(Of GamePair)()
-
         Private ReadOnly relationshipsField As List(Of TournamentRelationInfo) = New List(Of TournamentRelationInfo)()
 
-        Private Sub GenerateTable(ByVal games As List(Of Game))
+        Private Sub GenerateTable(games As List(Of Game))
             If games.Count = 0 Then Return
             gamesField.AddRange(games)
             If games.Count = 1 Then Return
+
             Dim newGamePairs As List(Of GamePair) = New List(Of GamePair)()
             Dim gamePairFactory = Mvvm.POCO.ViewModelSource.Factory(Of Game, Game, Game, GamePair)(Function(f, s, child) New GamePair(f, s, child))
-            For i As Integer = 0 To games.Count - 1 - 1 Step 2
+
+            For i = 0 To games.Count - 1 - 1 Step 2
                 Dim first = games(i)
                 Dim second = games(i + 1)
                 Dim gamePair = gamePairFactory.Invoke(first, second, gameFactory.Invoke(CreateId(first, second), Nothing, Nothing))
@@ -46,22 +40,18 @@ Namespace DevExpress.Diagram.Demos
                 relationshipsField.Add(New TournamentRelationInfo(gamePair.Result, first))
                 relationshipsField.Add(New TournamentRelationInfo(gamePair.Result, second))
             Next
-
             Dim newGames = newGamePairs.[Select](Function(game) game.Result).ToList()
             gamePairs.AddRange(newGamePairs)
             GenerateTable(newGames)
         End Sub
-
-        Private Shared Function CreateId(ByVal first As IID, ByVal second As IID) As Integer
+        Private Shared Function CreateId(first As IID, second As IID) As Integer
             Return first.Id * 100 + second.Id * 10
         End Function
-
         Public ReadOnly Property Games As IEnumerable(Of Game)
             Get
                 Return gamesField
             End Get
         End Property
-
         Public ReadOnly Property Relationships As IEnumerable(Of TournamentRelationInfo)
             Get
                 Return relationshipsField
@@ -71,62 +61,49 @@ Namespace DevExpress.Diagram.Demos
 
     Public MustInherit Class DataPair(Of T As Class)
         Implements IID
-
-        Protected Sub New(ByVal id As Integer, ByVal first As T, ByVal second As T, ByVal result As T)
+        Protected Sub New(id As Integer, first As T, second As T, result As T)
             Me.Id = id
             Me.Result = result
             Me.First = first
             Me.Second = second
         End Sub
-
         Public Property Id As Integer Implements IID.Id
-
         Public Overridable Property First As T
-
         Public Overridable Property Second As T
-
         Public Overridable Property Result As T
 
-        Protected Sub OnFirstChanged(ByVal oldValue As T)
+        Protected Sub OnFirstChanged(oldValue As T)
             If oldValue IsNot Nothing Then UnsubscribeEvents(oldValue)
             If First IsNot Nothing Then SubscribeEvents(First)
             UpdatedResult(First)
         End Sub
-
-        Protected Sub OnSecondChanged(ByVal oldValue As T)
+        Protected Sub OnSecondChanged(oldValue As T)
             If oldValue IsNot Nothing Then UnsubscribeEvents(oldValue)
             If Second IsNot Nothing Then SubscribeEvents(Second)
             UpdatedResult(Second)
         End Sub
-
-        Private Sub SubscribeEvents(ByVal data As T)
+        Private Sub SubscribeEvents(data As T)
             Dim notifyObject = TryCast(data, INotifyPropertyChanged)
             If notifyObject Is Nothing Then Return
             AddHandler notifyObject.PropertyChanged, AddressOf NotifyObject_PropertyChanged
         End Sub
-
-        Private Sub UnsubscribeEvents(ByVal data As T)
+        Private Sub UnsubscribeEvents(data As T)
             Dim notifyObject = TryCast(data, INotifyPropertyChanged)
             If notifyObject Is Nothing Then Return
             RemoveHandler notifyObject.PropertyChanged, AddressOf NotifyObject_PropertyChanged
         End Sub
-
-        Private Sub NotifyObject_PropertyChanged(ByVal sender As Object, ByVal e As PropertyChangedEventArgs)
+        Private Sub NotifyObject_PropertyChanged(sender As Object, e As PropertyChangedEventArgs)
             UpdatedResult(TryCast(sender, T))
         End Sub
-
-        Protected Overridable Sub UpdatedResult(ByVal sender As T)
+        Protected Overridable Sub UpdatedResult(sender As T)
         End Sub
     End Class
-
     Public Class GamePair
         Inherits DataPair(Of Game)
-
-        Public Sub New(ByVal first As Game, ByVal second As Game, ByVal child As Game)
+        Public Sub New(first As Game, second As Game, child As Game)
             MyBase.New(0, first, second, child)
         End Sub
-
-        Protected Overrides Sub UpdatedResult(ByVal pair As Game)
+        Protected Overrides Sub UpdatedResult(pair As Game)
             MyBase.UpdatedResult(pair)
             If pair Is Nothing Then Return
             If pair Is First Then
@@ -138,38 +115,29 @@ Namespace DevExpress.Diagram.Demos
             End If
         End Sub
     End Class
-
     Public Class Game
         Inherits DataPair(Of TeamData)
-
-        Public Sub New(ByVal id As Integer, ByVal first As TeamData, ByVal second As TeamData)
+        Public Sub New(id As Integer, first As TeamData, second As TeamData)
             MyBase.New(id, first, second, Nothing)
             Team1Score = GetTeamScoreString(first)
             Team2Score = GetTeamScoreString(second)
         End Sub
-
         Public Overridable Property Team1Score As String
-
         Public Overridable Property Team2Score As String
-
         Protected Sub OnTeam1ScoreChanged()
             UpdatedResult(First)
         End Sub
-
         Protected Sub OnTeam2ScoreChanged()
             UpdatedResult(Second)
         End Sub
-
-        Private Shared Function GetTeamScoreString(ByVal data As TeamData) As String
+        Private Shared Function GetTeamScoreString(data As TeamData) As String
             Return If(data Is Nothing, Nothing, data.Score)
         End Function
-
-        Private Shared Function GetTeamScoreNumericValue(ByVal stringScore As String) As Integer?
-            Dim tempScore As Integer = 0
+        Private Shared Function GetTeamScoreNumericValue(stringScore As String) As Integer?
+            Dim tempScore = 0
             Return If(Equals(stringScore, Nothing) OrElse Not Integer.TryParse(stringScore, tempScore), Nothing, New Integer?(tempScore))
         End Function
-
-        Protected Overrides Sub UpdatedResult(ByVal data As TeamData)
+        Protected Overrides Sub UpdatedResult(data As TeamData)
             MyBase.UpdatedResult(data)
             Dim team1Score = GetTeamScoreNumericValue(Me.Team1Score)
             Dim team2Score = GetTeamScoreNumericValue(Me.Team2Score)
@@ -180,19 +148,13 @@ Namespace DevExpress.Diagram.Demos
             End If
         End Sub
     End Class
-
     '
     Public Interface IID
-
         Property Id As Integer
-
     End Interface
-
     Public Class TournamentRelationInfo
-
-        Private _Source As Game, _Target As Game
-
-        Public Sub New(ByVal source As Game, ByVal target As Game)
+        Private _Source As DevExpress.Diagram.Demos.Game, _Target As DevExpress.Diagram.Demos.Game
+        Public Sub New(source As Game, target As Game)
             Me.Source = source
             Me.Target = target
         End Sub
@@ -201,8 +163,7 @@ Namespace DevExpress.Diagram.Demos
             Get
                 Return _Source
             End Get
-
-            Private Set(ByVal value As Game)
+            Private Set(value As Game)
                 _Source = value
             End Set
         End Property
@@ -211,40 +172,29 @@ Namespace DevExpress.Diagram.Demos
             Get
                 Return _Target
             End Get
-
-            Private Set(ByVal value As Game)
+            Private Set(value As Game)
                 _Target = value
             End Set
         End Property
     End Class
-
     Public Class TeamData
         Implements IID
-
         Public Property Id As Integer Implements IID.Id
-
         Public Property Name As String
-
         Public Overridable Property Score As String
-
         Public Property ImageData As Byte()
     End Class
-
     '
     <XmlRoot("Teams")>
     Public Class Teams
         Inherits List(Of TeamData)
-
     End Class
-
     Public Module TournamentsData
-
         Sub New()
             Using stream = GetDataStream("TournamentBracket.xml")
                 Teams = SafeXml.Deserialize(Of Teams)(stream)
             End Using
         End Sub
-
         Public ReadOnly Teams As Teams
     End Module
 End Namespace

@@ -6,7 +6,6 @@ namespace AIDemo {
         public TextEditModule() {
             InitializeComponent();
 
-            WarningText = Properties.Resource.EndpointWarning;
             mainTextEdit.EditValue = Properties.Resource.TextEditContent;
 
             var bitmapImage = new BitmapImage();

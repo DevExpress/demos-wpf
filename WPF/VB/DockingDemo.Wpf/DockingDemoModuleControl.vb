@@ -1,16 +1,13 @@
-Imports System.Diagnostics
 Imports System.Linq
 Imports System.Windows
 Imports DevExpress.Xpf.DemoBase
 Imports DevExpress.Xpf.Docking
 
 Namespace DockingDemo
-
     Public Class DockingDemoModule
         Inherits DemoModule
 
         Private _IsModuleLoaded As Boolean
-
         Public Shared ReadOnly ShouldRestoreOnActivateProperty As DependencyProperty = DependencyProperty.RegisterAttached("ShouldRestoreOnActivate", GetType(Boolean), GetType(DockingDemoModule))
 
         Public Sub New()
@@ -22,37 +19,31 @@ Namespace DockingDemo
             Get
                 Return _IsModuleLoaded
             End Get
-
-            Private Set(ByVal value As Boolean)
+            Private Set(value As Boolean)
                 _IsModuleLoaded = value
             End Set
         End Property
 
-        Public Shared Function GetShouldRestoreOnActivate(ByVal target As DependencyObject) As Boolean
-            Return CBool(target.GetValue(ShouldRestoreOnActivateProperty))
+        Public Shared Function GetShouldRestoreOnActivate(target As DependencyObject) As Boolean
+            Return target.GetValue(ShouldRestoreOnActivateProperty)
         End Function
-
-        Public Shared Sub SetShouldRestoreOnActivate(ByVal target As DependencyObject, ByVal value As Boolean)
+        Public Shared Sub SetShouldRestoreOnActivate(target As DependencyObject, value As Boolean)
             target.SetValue(ShouldRestoreOnActivateProperty, value)
         End Sub
-
         Protected Overrides Sub HidePopupContent()
             Dim containerList = DevExpress.Mvvm.UI.LayoutTreeHelper.GetVisualChildren(Me).OfType(Of DockLayoutManager)()
             For Each container In containerList
                 HideFloatGroups(container)
             Next
-
             MyBase.HidePopupContent()
         End Sub
-
-        Protected Overridable Sub OnLoaded(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Protected Overridable Sub OnLoaded(sender As Object, e As RoutedEventArgs)
             If IsModuleLoaded Then Return
             Dim containerList = DevExpress.Mvvm.UI.LayoutTreeHelper.GetVisualChildren(Me).OfType(Of DockLayoutManager)()
             For Each container In containerList
                 HideFloatGroups(container)
             Next
         End Sub
-
         Protected Overrides Sub ShowPopupContent()
             MyBase.ShowPopupContent()
             Dim containerList = DevExpress.Mvvm.UI.LayoutTreeHelper.GetVisualChildren(Me).OfType(Of DockLayoutManager)()
@@ -60,8 +51,7 @@ Namespace DockingDemo
                 ShowFloatGroups(container)
             Next
         End Sub
-
-        Private Sub HideFloatGroups(ByVal dockLayoutManager As DockLayoutManager)
+        Private Sub HideFloatGroups(dockLayoutManager As DockLayoutManager)
             If dockLayoutManager.IsDisposing Then Return
             For Each floatGroup As FloatGroup In dockLayoutManager.FloatGroups
                 If floatGroup.IsOpen Then
@@ -70,12 +60,10 @@ Namespace DockingDemo
                 End If
             Next
         End Sub
-
-        Private Sub OnModuleLoaded(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub OnModuleLoaded(sender As Object, e As RoutedEventArgs)
             IsModuleLoaded = True
         End Sub
-
-        Private Sub ShowFloatGroups(ByVal dockLayoutManager As DockLayoutManager)
+        Private Sub ShowFloatGroups(dockLayoutManager As DockLayoutManager)
             If dockLayoutManager.IsDisposing Then Return
             For Each floatGroup As FloatGroup In dockLayoutManager.FloatGroups
                 If GetShouldRestoreOnActivate(floatGroup) Then

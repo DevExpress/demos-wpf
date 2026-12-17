@@ -33,14 +33,14 @@
                            ToolbarShowMode="{Binding ToolbarShowMode, Mode=TwoWay}"
                            PageCategoryAlignment="{Binding PageCategoryAlignment, Mode=TwoWay}">
             <dxr:RibbonControl.ToolbarItems>
-                <dxb:BarButtonItem Glyph="{dx:DXImage SvgImages/Outlook Inspired/Undo.svg}" Command="{Binding UndoCommand, ElementName=paintControl}" Content="Undo" />
-                <dxb:BarButtonItem Glyph="{dx:DXImage SvgImages/Outlook Inspired/Redo.svg}" Command="{Binding RedoCommand, ElementName=paintControl}" Content="Redo" />
+                <dxb:BarButtonItem Glyph="{dx:DXImage arrow_undo}" Command="{Binding UndoCommand, ElementName=paintControl}" Content="Undo" />
+                <dxb:BarButtonItem Glyph="{dx:DXImage arrow_redo}" Command="{Binding RedoCommand, ElementName=paintControl}" Content="Redo" />
             </dxr:RibbonControl.ToolbarItems>
             <dxr:RibbonControl.ApplicationMenu>
                 <dxr:ApplicationMenu>
                     <dxb:BarButtonItem x:Name="biClose"
                                        Content="Close window"
-                                       LargeGlyph="{dx:DXImage SvgImages/Outlook Inspired/Close.svg}"
+                                       LargeGlyph="{dx:DXImage close_circle}"
                                        Command="{Binding CloseWindowCommand}" />
                 </dxr:ApplicationMenu>
             </dxr:RibbonControl.ApplicationMenu>
@@ -70,10 +70,10 @@
                     </dxb:BarEditItem>
                     <dxb:BarItemLinkSeparator />
                     <dxb:BarCheckItem Content="Brush Tool"                                      
-                                      Glyph="{dx:DXImage SvgImages/Icon Builder/Actions_Edit.svg}"
+                                      Glyph="{dx:DXImage edit_pen}"
                                       IsChecked="{Binding IsBrushToolSelected, ElementName=paintControl}" />
                     <dxb:BarCheckItem Content="Type Tool"
-                                      Glyph="{dx:DXImage SvgImages/Dashboards/EditNames.svg}"
+                                      Glyph="{dx:DXImage text_case_uppercase_edit}"
                                       IsChecked="{Binding IsTextToolSelected, ElementName=paintControl}" />
                 </dxr:RibbonPageGroup>
             </dxr:RibbonPage>
@@ -175,7 +175,7 @@
                         </dxb:BarSplitButtonItem>
                     </dxr:RibbonPageGroup>
                     <dxr:RibbonPageGroup Caption="Themes">
-                        <dxr:RibbonGalleryBarItem Content="Theme" Glyph="{dx:DXImage Image=Colors_16x16.png}">
+                        <dxr:RibbonGalleryBarItem Content="Theme" Glyph="{dx:DXImage color_palette}">
                             <dxmvvm:Interaction.Behaviors>
                                 <dxr:RibbonGalleryItemThemeSelectorBehavior />
                             </dxmvvm:Interaction.Behaviors>

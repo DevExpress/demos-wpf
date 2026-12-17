@@ -3,7 +3,7 @@
     <OptionInfer>On</OptionInfer>
     <ProjectGuid>{6EEC7ACE-371F-075E-3B95-8B39FF4B2FCC}</ProjectGuid>
     <EnableDefaultItems>False</EnableDefaultItems>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>True</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <EnableWindowsTargeting>True</EnableWindowsTargeting>
@@ -28,7 +28,7 @@
     <ErrorReport>prompt</ErrorReport>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <OutputPath>bin\DebugNetCoreDesktop\</OutputPath>
-    <DefineConstants>TRACE,DEBUG,WPF,DEBUGTEST,</DefineConstants>
+    <DefineConstants>TRACE,DEBUG,WPF,DEBUGTEST</DefineConstants>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <WarningLevel>4</WarningLevel>
@@ -37,13 +37,13 @@
     <ErrorReport>prompt</ErrorReport>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <OutputPath>bin\ReleaseNetCoreDesktop\</OutputPath>
-    <DefineConstants>TRACE,WPF,</DefineConstants>
+    <DefineConstants>TRACE,WPF</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.2.3" />
     
     
     
@@ -51,8 +51,6 @@
     
     
     
-  </ItemGroup>
-  <ItemGroup>
   </ItemGroup>
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml">
@@ -301,20 +299,8 @@
     <Resource Include="Images\Interactivity\Arrows.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Images\LinearRanges\Cloudy.png" />
-    <Resource Include="Images\LinearRanges\Rainy.png" />
-    <Resource Include="Images\LinearRanges\Snowy.png" />
-    <Resource Include="Images\LinearRanges\Sunny.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\SymbolAnimation\First.png" />
     <Resource Include="Images\SymbolAnimation\Knob.png" />
-    <Resource Include="Images\SymbolAnimation\Last.png" />
     <Resource Include="Images\SymbolAnimation\Marker.png" />
-    <Resource Include="Images\SymbolAnimation\Next.png" />
-    <Resource Include="Images\SymbolAnimation\Pause.png" />
-    <Resource Include="Images\SymbolAnimation\Play.png" />
-    <Resource Include="Images\SymbolAnimation\Previous.png" />
     <Resource Include="Images\SymbolAnimation\Volume.png" />
   </ItemGroup>
   <ItemGroup>

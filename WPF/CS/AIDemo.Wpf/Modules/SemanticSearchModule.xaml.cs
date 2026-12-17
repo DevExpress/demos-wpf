@@ -10,7 +10,6 @@ namespace AIDemo {
     public partial class SemanticSearchModule {
         public SemanticSearchModule() {
             InitializeComponent();
-            WarningText = Properties.Resource.EndpointWarning;
             SemanticSearchDataHelper.Load();
             gridControl.ItemsSource = SemanticSearchDataHelper.Movies;
             InitializeVectorStore();

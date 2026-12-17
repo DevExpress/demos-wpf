@@ -12,6 +12,7 @@ using System.Windows.Data;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Xml.Serialization;
+using DevExpress.IconLibrary;
 using DevExpress.Utils;
 using DevExpress.Xpf.Core;
 using DevExpress.Xpf.DemoBase.Helpers;
@@ -230,8 +231,8 @@ namespace TreeListDemo {
         static List<ImageSource> PriorityImages;
         static PriorityIconConverter() {
             PriorityImages = new List<ImageSource>();
-            PriorityImages.Add(ImageHelper.GetSvgImage("Flag_Yellow"));
-            PriorityImages.Add(ImageHelper.GetSvgImage("Flag_Red"));
+            PriorityImages.Add(ImageHelper.GetImage("flag_yellow"));
+            PriorityImages.Add(ImageHelper.GetImage("flag_red"));
         }
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture) {
             int status = (int)value;
@@ -249,8 +250,8 @@ namespace TreeListDemo {
         static List<ImageSource> TaskImages;
         static EmployeeTaskImageSelector() {
             TaskImages = new List<ImageSource>();
-            TaskImages.Add(ImageHelper.GetSvgImage("Task"));
-            TaskImages.Add(ImageHelper.GetSvgImage("Note"));
+            TaskImages.Add(ImageHelper.GetImage("clipboard_task_list"));
+            TaskImages.Add(ImageHelper.GetImage("notepad", IconPalette.Neutral));
         }
         public override ImageSource Select(TreeListRowData rowData) {
             if(rowData.Level == 0) return TaskImages[0];

@@ -41,13 +41,13 @@
                                    CustomExpand="OnCustomExpand">
             <dxprg:CategoryDefinition Path="Misc" Visibility="Collapsed" />
             <dxprg:CategoryDefinition Path="FillnLine"
-                                      Glyph="{dx:QualifiedImage Uri=../Images/Icons/TabbedViewModule/FillnLine_32x32.png}"
+                                      Glyph="{dx:DXImage color_fill}"
                                       ColorizeGlyph="{DXBinding '@s.($dx:ThemeManager.TreeWalker).ThemeName.Contains(`Metropolis`)'}" />
             <dxprg:CategoryDefinition Path="Effects"
-                                      Glyph="{dx:QualifiedImage Uri=../Images/Icons/TabbedViewModule/Effects_32x32.png}"
+                                      Glyph="{dx:DXImage sparkle}"
                                       ColorizeGlyph="{DXBinding '@s.($dx:ThemeManager.TreeWalker).ThemeName.Contains(`Metropolis`)'}" />
             <dxprg:CategoryDefinition Path="SeriesOptions"
-                                      Glyph="{dx:QualifiedImage Uri=../Images/Icons/TabbedViewModule/SeriesOptions_32x32.png}"
+                                      Glyph="{dx:DXImage chart_series}"
                                       ColorizeGlyph="{DXBinding '@s.($dx:ThemeManager.TreeWalker).ThemeName.Contains(`Metropolis`)'}" />
         </dxprg:PropertyGridControl>
     </Grid>

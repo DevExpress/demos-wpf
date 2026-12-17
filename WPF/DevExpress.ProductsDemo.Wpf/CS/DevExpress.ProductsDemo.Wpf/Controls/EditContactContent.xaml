@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
              xmlns:dxlc="http://schemas.devexpress.com/winfx/2008/xaml/layoutcontrol"
-             xmlns:devav="clr-namespace:DevExpress.DevAV;assembly=DevExpress.DevAV.v26.1.Data"
+             xmlns:devav="clr-namespace:DevExpress.DevAV;assembly=DevExpress.DevAV.v26.2.Data"
              mc:Ignorable="d"
              d:DesignHeight="300" d:DesignWidth="600">
     <Grid Margin="10">

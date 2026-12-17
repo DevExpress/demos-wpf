@@ -9,6 +9,7 @@
         xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
         xmlns:dxr="http://schemas.devexpress.com/winfx/2008/xaml/ribbon"
         xmlns:dxdo="http://schemas.devexpress.com/winfx/2008/xaml/docking"
+        xmlns:dxdot="http://schemas.devexpress.com/winfx/2008/xaml/docking/themekeys"
         xmlns:dxp="http://schemas.devexpress.com/winfx/2008/xaml/printing"
         xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm"
         xmlns:viewmodel="clr-namespace:DevExpress.DevAV.ViewModels"
@@ -289,7 +290,8 @@
                                             <RowDefinition Height="*"/>
                                             <RowDefinition Height="Auto"/>
                                         </Grid.RowDefinitions>
-                                        <Border Grid.RowSpan="2" Width="64" Height="64" DockPanel.Dock="Left" BorderThickness="1" BorderBrush="Gray" Background="White" Margin="0,0,10,0">
+                                        <Border Grid.RowSpan="2" Width="64" Height="64" DockPanel.Dock="Left" BorderThickness="1" BorderBrush="Gray" Background="White" Margin="0,0,10,0"
+                                                Tag="{DynamicResource {dxdot:DockPaneElementsThemeKey ResourceKey=CaptionCornerRadius}}" CornerRadius="{Binding Tag, RelativeSource={RelativeSource Self}, Converter={local:KeepCornersConverter}, ConverterParameter=TopLeft}">
                                             <Image Source="{Binding SelectedEntity.Customer.Logo}" Stretch="Fill"/>
                                         </Border>
                                         <TextBlock Grid.Column="1" TextBlock.FontSize="22" Text="{Binding SelectedEntity.Customer.Name}"/>

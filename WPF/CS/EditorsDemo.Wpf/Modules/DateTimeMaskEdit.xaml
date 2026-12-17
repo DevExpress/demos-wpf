@@ -115,6 +115,63 @@
                                   Mask="d, dddd"
                                   AutomationProperties.LabeledBy="{Binding ElementName=dayLabel}"/>
                 </Grid>
+                <TextBlock Text="Value types" FontWeight="SemiBold" Margin="0,16,0,0" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="3*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition />
+                        <RowDefinition />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="DateTimeOffset:" Grid.Column="0" Grid.Row="0" Margin="0,4,0,0" VerticalAlignment="Center" x:Name="dateTimeOffsetLabel" />
+                    <TextBlock Text="Time zone (Tokyo):" Grid.Column="0" Grid.Row="1" Margin="0,4,0,0" VerticalAlignment="Center" x:Name="timeZoneLabel" />
+                    <dxe:TextEdit Grid.Column="1"
+                                  Grid.Row="0"
+                                  Margin="0,4,0,0"
+                                  x:Name="dateTimeOffset"
+                                  GotFocus="EditorGotFocus"
+                                  MaskType="DateTimeOffset"
+                                  Mask="MM/dd/yyyy HH:mm zzz"
+                                  MaskUseAsDisplayFormat="True"
+                                  AutomationProperties.LabeledBy="{Binding ElementName=dateTimeOffsetLabel}"/>
+                    <dxe:TextEdit Grid.Column="1"
+                                  Grid.Row="1"
+                                  Margin="0,4,0,0"
+                                  x:Name="timeZone"
+                                  GotFocus="EditorGotFocus"
+                                  MaskType="DateTimeOffset"
+                                  Mask="MM/dd/yyyy HH:mm zzz"
+                                  MaskUseAsDisplayFormat="True"
+                                  AutomationProperties.LabeledBy="{Binding ElementName=timeZoneLabel}"/>
+                </Grid>
+                <Grid x:Name="dateOnlyTimeOnlyPanel">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="3*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition />
+                        <RowDefinition />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="DateOnly:" Grid.Column="0" Grid.Row="0" Margin="0,4,0,0" VerticalAlignment="Center" x:Name="dateOnlyLabel" />
+                    <TextBlock Text="TimeOnly:" Grid.Column="0" Grid.Row="1" Margin="0,4,0,0" VerticalAlignment="Center" x:Name="timeOnlyLabel" />
+                    <dxe:TextEdit Grid.Column="1"
+                                  Grid.Row="0"
+                                  Margin="0,4,0,0"
+                                  x:Name="dateOnly"
+                                  GotFocus="EditorGotFocus"
+                                  MaskUseAsDisplayFormat="True"
+                                  AutomationProperties.LabeledBy="{Binding ElementName=dateOnlyLabel}"/>
+                    <dxe:TextEdit Grid.Column="1"
+                                  Grid.Row="1"
+                                  Margin="0,4,0,0"
+                                  x:Name="timeOnly"
+                                  GotFocus="EditorGotFocus"
+                                  MaskUseAsDisplayFormat="True"
+                                  AutomationProperties.LabeledBy="{Binding ElementName=timeOnlyLabel}"/>
+                </Grid>
             </StackPanel>
         </Grid>
     </DockPanel>

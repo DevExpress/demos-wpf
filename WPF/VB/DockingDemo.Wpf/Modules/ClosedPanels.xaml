@@ -90,16 +90,16 @@
                         </dxdo:LayoutPanel>
                     </dxdo:LayoutGroup>
                     <dxdo:DockLayoutManager.ClosedPanels>
-                        <dxdo:LayoutPanel Caption="Panel1" CaptionImage="{dx:SvgImageSource Uri='pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/Outlook Inspired/New.svg'}">
+                        <dxdo:LayoutPanel Caption="Panel1" CaptionImage="{dx:DXImage document, Palette=Neutral}">
                             <TextBlock Style="{StaticResource PanelText}" Text="1" />
                         </dxdo:LayoutPanel>
-                        <dxdo:LayoutPanel Caption="Panel2" CaptionImage="{dx:SvgImageSource Uri='pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/Outlook Inspired/New.svg'}">
+                        <dxdo:LayoutPanel Caption="Panel2" CaptionImage="{dx:DXImage document, Palette=Neutral}">
                             <TextBlock Style="{StaticResource PanelText}" Text="2" />
                         </dxdo:LayoutPanel>
-                        <dxdo:LayoutPanel Caption="Panel3" CaptionImage="{dx:SvgImageSource Uri='pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/Outlook Inspired/New.svg'}">
+                        <dxdo:LayoutPanel Caption="Panel3" CaptionImage="{dx:DXImage document, Palette=Neutral}">
                             <TextBlock Style="{StaticResource PanelText}" Text="3" />
                         </dxdo:LayoutPanel>
-                        <dxdo:LayoutPanel Caption="Panel4" CaptionImage="{dx:SvgImageSource Uri='pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/Outlook Inspired/New.svg'}">
+                        <dxdo:LayoutPanel Caption="Panel4" CaptionImage="{dx:DXImage document, Palette=Neutral}">
                             <TextBlock Style="{StaticResource PanelText}" Text="4" />
                         </dxdo:LayoutPanel>
                     </dxdo:DockLayoutManager.ClosedPanels>

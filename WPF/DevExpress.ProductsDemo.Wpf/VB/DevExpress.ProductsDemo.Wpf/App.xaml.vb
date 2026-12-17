@@ -20,7 +20,6 @@ Namespace ProductsDemo
         Public Sub New()
             Call ExceptionHelper.Initialize()
             DevExpress.Images.ImagesAssemblyLoader.Load()
-            AssemblyResolver.Subscribe()
             ApplicationThemeHelper.ApplicationThemeName = DemoStartupOptions.ActualDefaultTheme.Name
             Call DemoRunner.ShowApplicationSplashScreen()
             Call Theme.RegisterPredefinedPaletteThemes()

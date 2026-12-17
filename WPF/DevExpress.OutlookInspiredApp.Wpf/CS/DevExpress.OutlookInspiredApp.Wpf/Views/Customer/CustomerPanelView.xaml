@@ -3,6 +3,8 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
+    xmlns:dxdot="http://schemas.devexpress.com/winfx/2008/xaml/docking/themekeys"
+    xmlns:local="clr-namespace:DevExpress.DevAV"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
     d:DesignHeight="663" d:DesignWidth="1183">
@@ -13,7 +15,8 @@
             <RowDefinition/>
         </Grid.RowDefinitions>
         <DockPanel Margin="0,0,0,5">
-            <Border Width="80" Height="80" DockPanel.Dock="Left" BorderThickness="1" BorderBrush="Black" Margin="0,0,15,0">
+            <Border Width="80" Height="80" DockPanel.Dock="Left" BorderThickness="1" BorderBrush="Black" Margin="0,0,15,0"
+                    Tag="{DynamicResource {dxdot:DockPaneElementsThemeKey ResourceKey=CaptionCornerRadius}}" CornerRadius="{Binding Tag, RelativeSource={RelativeSource Self}, Converter={local:KeepCornersConverter}, ConverterParameter=TopLeft}">
                 <Image Source="{Binding Logo}" Stretch="Fill"/>
             </Border>
             <StackPanel>

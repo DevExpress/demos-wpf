@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Windows.Data;
 using System.Windows.Markup;
+using System.Windows.Media;
+using DevExpress.Xpf.Core;
 using System.Xml.Serialization;
 using DevExpress.Xpf.DemoBase.Helpers;
 
@@ -36,16 +38,16 @@ namespace DialogsDemo {
         public override object Convert(object value, Type targetType, object parameter, CultureInfo culture) {
             if(value == null)
                 return null;
-            return GetImagePathByGender((string)value);
+            return GetImageByGender((string)value);
         }
 
-        public static string GetImagePathByGender(string genderName) {
+        public static ImageSource GetImageByGender(string genderName) {
             genderName = genderName.ToLowerInvariant();
             if(genderName == "m")
-                return "pack://application:,,,/DialogsDemo;component/Images/ThemedWindow/Gender/Male.svg";
+                return DXImageExtension.CreateImageSource("user_male");
             if(genderName == "f")
-                return "pack://application:,,,/DialogsDemo;component/Images/ThemedWindow/Gender/Female.svg";
-            return genderName;
+                return DXImageExtension.CreateImageSource("user_female");
+            return null;
         }
     }
 

@@ -1,19 +1,15 @@
 Imports System.Collections.Generic
-Imports System.ComponentModel.DataAnnotations
 Imports System.Linq
 
 Namespace ChartsDemo
-
     Public Class SalesDataViewModel
-
-        Private _Sales As List(Of ChartsDemo.DevAVDataItem), _Companies As List(Of String)
+        Private _Sales As System.Collections.Generic.List(Of ChartsDemo.DevAVDataItem), _Companies As System.Collections.Generic.List(Of String)
 
         Public Property Sales As List(Of DevAVDataItem)
             Get
                 Return _Sales
             End Get
-
-            Private Set(ByVal value As List(Of DevAVDataItem))
+            Private Set(value As List(Of DevAVDataItem))
                 _Sales = value
             End Set
         End Property
@@ -22,11 +18,11 @@ Namespace ChartsDemo
             Get
                 Return _Companies
             End Get
-
-            Private Set(ByVal value As List(Of String))
+            Private Set(value As List(Of String))
                 _Companies = value
             End Set
         End Property
+
 
         Public Sub New()
             Sales = New DevAVBranchesSales().GetList()

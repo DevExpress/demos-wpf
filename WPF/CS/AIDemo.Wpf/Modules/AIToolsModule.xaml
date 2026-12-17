@@ -143,13 +143,11 @@
             x:Name="AiChatControl"
             Grid.Column="1"
             ChatResponseProviderServiceKey="{x:Static local:AIToolsModule.ToolsChatResponseProviderServiceKey}"
-            ShowHeader="True"
-            HeaderText="AI Assistant"
-            IncludeFunctionCallInfo="True"
+            VisibleContentType="All"
             ResponseReceived="OnResponseReceived"
             BorderBrush="Transparent"
             BorderThickness="1"
-            Background="{LWThemeValue Default=Brush.Editor.Background, Win11Dark=Brush.Ribbon.Background,Win11Light=Brush.Ribbon.Background}"
+
             Initialized="AiChatControl_Initialized" />
     </Grid>
 </dxdb:DemoModule>

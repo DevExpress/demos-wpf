@@ -6,6 +6,7 @@ using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Markup;
 using System.Windows.Media;
+using DevExpress.Xpf.Core;
 using DevExpress.Xpf.Core.Native;
 using DevExpress.Xpf.DemoBase.DataClasses;
 using DevExpress.Xpf.LayoutControl;
@@ -66,10 +67,10 @@ namespace LayoutControlDemo {
                 return null;
             var genderName = ((string)value).ToLowerInvariant();
             if(genderName == "m")
-                return "pack://application:,,,/LayoutControlDemo;component/Images/Male.svg";
+                return DXImageExtension.CreateImageSource("user_male");
             if(genderName == "f")
-                return "pack://application:,,,/LayoutControlDemo;component/Images/Female.svg";
-            return genderName;
+                return DXImageExtension.CreateImageSource("user_female");
+            return null;
         }
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) {
             throw new NotImplementedException();

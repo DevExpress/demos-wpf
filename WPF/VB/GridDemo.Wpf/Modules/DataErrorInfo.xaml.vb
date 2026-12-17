@@ -1,18 +1,17 @@
 Imports System.Collections.Generic
 
 Namespace GridDemo
-
     ''' <summary>
     ''' Interaction logic for DataErrorInfo.xaml
     ''' </summary>
     <DevExpress.Xpf.DemoBase.CodeFile("ModuleResources/DataErrorInfoClasses.(cs)")>
     Public Partial Class DataErrorInfo
         Inherits GridDemoModule
-
         Public Sub New()
             InitializeComponent()
             MainWindow.CommonRibbon.ExportGrid = grid
             MainWindow.CommonRibbon.ReportService = rmsDataErrorInfo
+
             Dim persons As List(Of PersonInfo) = New List(Of PersonInfo)()
             persons.Add(New PersonInfo("John", "", "123 Home Lane, Homesville", "(555)956-15-47", "none"))
             persons.Add(New PersonInfo("Henry", "McAllister", "436 1st Ave, Cleveland", "(555)941-24-32", "@hotbox.com"))

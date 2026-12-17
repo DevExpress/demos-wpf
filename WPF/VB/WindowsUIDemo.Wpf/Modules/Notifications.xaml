@@ -6,8 +6,8 @@
                            xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm"
                            xmlns:dxlc="http://schemas.devexpress.com/winfx/2008/xaml/layoutcontrol"
                            xmlns:local="clr-namespace:WindowsUIDemo"
-                           xmlns:helpers="clr-namespace:DevExpress.Xpf.DemoBase.Helpers;assembly=DevExpress.Xpf.DemoBase.v26.1"
-                           xmlns:utils="clr-namespace:DevExpress.Utils;assembly=DevExpress.Data.Desktop.v26.1"
+                           xmlns:helpers="clr-namespace:DevExpress.Xpf.DemoBase.Helpers;assembly=DevExpress.Xpf.DemoBase.v26.2"
+                           xmlns:utils="clr-namespace:DevExpress.Utils;assembly=DevExpress.Data.Desktop.v26.2"
                            xmlns:sys="clr-namespace:System;assembly=mscorlib"
                            xmlns:win="clr-namespace:System.Windows;assembly=PresentationCore"
                            ModuleLoaded="OnModuleLoaded"
@@ -22,7 +22,13 @@
                     <ColumnDefinition />
                 </Grid.ColumnDefinitions>
                 <Border Background="#FF3D3D3D" CornerRadius="10,0,0,10">
-                    <Image Source="pack://application:,,,/WindowsUIDemo;component/Images/notification-icon.png" Stretch="None" Width="100" Height="100" />
+                    <dx:DXImage Source="{dx:DXImage alert, Palette=Neutral}" Width="64" Height="64" Margin="18">
+                        <dx:WpfSvgPalette.Palette>
+                            <dx:WpfSvgPalette>
+                                <SolidColorBrush x:Key="BlackColor" Color="White" />
+                            </dx:WpfSvgPalette>
+                        </dx:WpfSvgPalette.Palette>
+                    </dx:DXImage>
                 </Border>
                 <Border Grid.Column="1" CornerRadius="0,10,10,0" Background="{Binding Background}">
                     <StackPanel Margin="10">
@@ -218,7 +224,13 @@
                                 <ColumnDefinition />
                             </Grid.ColumnDefinitions>
                             <Border Background="#FF3D3D3D" CornerRadius="10,0,0,10">
-                                <Image Source="pack://application:,,,/WindowsUIDemo;component/Images/notification-icon.png" Stretch="None" Width="100" Height="100" />
+                                        <dx:DXImage Source="{dx:DXImage alert, Palette=Neutral}" Width="64" Height="64" Margin="18">
+                                    <dx:WpfSvgPalette.Palette>
+                                        <dx:WpfSvgPalette>
+                                            <SolidColorBrush x:Key="BlackColor" Color="White" />
+                                        </dx:WpfSvgPalette>
+                                    </dx:WpfSvgPalette.Palette>
+                                </dx:DXImage>
                             </Border>
                             <Border Grid.Column="1" CornerRadius="0,10,10,0" Background="{Binding CustomNotificationBackgroundBrush}">
                                 <StackPanel Margin="10">

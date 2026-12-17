@@ -7,7 +7,6 @@ using DevExpress.Xpf.Core;
 namespace DevExpress.DevAV {
     public partial class MainWindow : ThemedWindow {
         public MainWindow() {
-            ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
             App.Test(this);
             InitializeComponent();
             if(Height > SystemParameters.VirtualScreenHeight || Width > SystemParameters.VirtualScreenWidth)

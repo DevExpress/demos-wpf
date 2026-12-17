@@ -7,214 +7,244 @@ Imports DevExpress.Data.Utils
 Namespace ChartsDemo
 
     Public Class DevAVSaleItem
+        Private ReadOnly saleItemsField As List(Of DevAVSaleItem) = New List(Of DevAVSaleItem)()
 
-        Private ReadOnly saleItemsField As System.Collections.Generic.List(Of ChartsDemo.DevAVSaleItem) = New System.Collections.Generic.List(Of ChartsDemo.DevAVSaleItem)()
-
-        Public Property OrderDate As DateTime
-
+        Public Property OrderDate As Date
         Public Property Product As String
-
         Public Property Company As String
-
         Public Property Month As String
-
         Public Property Income As Double
-
         Public Property Revenue As Double
-
         Public Property Category As String
-
-        Public ReadOnly Property SaleItems As List(Of ChartsDemo.DevAVSaleItem)
+        Public ReadOnly Property SaleItems As List(Of DevAVSaleItem)
             Get
-                Return Me.saleItemsField
+                Return saleItemsField
             End Get
         End Property
-
         Public ReadOnly Property TotalIncome As Double
             Get
                 Dim total As Double = 0
-                For Each saleItem As ChartsDemo.DevAVSaleItem In Me.SaleItems
+                For Each saleItem In SaleItems
                     total += saleItem.Income
                 Next
-
                 Return total
             End Get
         End Property
+
     End Class
 
+
     Public Class DevAVSales
-
         Private ReadOnly companies As String() = New String() {"DevAV North", "DevAV South", "DevAV West", "DevAV East", "DevAV Central"}
+        Private categorizedProductsField As Dictionary(Of String, List(Of String))
+        Private ReadOnly rnd As NonCryptographicRandom = New NonCryptographicRandom(2019)
+        Private endDate As Date
 
-        Private categorizedProductsField As System.Collections.Generic.Dictionary(Of String, System.Collections.Generic.List(Of String))
-
-        Private ReadOnly rnd As DevExpress.Data.Utils.NonCryptographicRandom = New DevExpress.Data.Utils.NonCryptographicRandom(2019)
-
-        Private endDate As System.DateTime
-
-        Private ReadOnly Property CategorizedProducts As Dictionary(Of String, System.Collections.Generic.List(Of String))
+        Private ReadOnly Property CategorizedProducts As Dictionary(Of String, List(Of String))
             Get
-                If Me.categorizedProductsField Is Nothing Then
-                    Me.categorizedProductsField = New System.Collections.Generic.Dictionary(Of String, System.Collections.Generic.List(Of String))()
-                    Me.categorizedProductsField("Cell Phones") = New System.Collections.Generic.List(Of String)() From {"Smartphones", "Mobile Phones", "Smart Watches", "Sim Cards"}
-                    Me.categorizedProductsField("Computers") = New System.Collections.Generic.List(Of String)() From {"PCs", "Laptops", "Tablets", "Printers"}
-                    Me.categorizedProductsField("TV, Audio") = New System.Collections.Generic.List(Of String)() From {"TVs", "Home Audio", "Headphones", "DVD Players"}
-                    Me.categorizedProductsField("Car Electronics") = New System.Collections.Generic.List(Of String)() From {"GPS Units", "Radars", "Car Alarms", "Car Accessories"}
-                    Me.categorizedProductsField("Power Devices") = New System.Collections.Generic.List(Of String)() From {"Batteries", "Chargers", "Converters", "Testers", "AC/DC Adapters"}
-                    Me.categorizedProductsField("Photo") = New System.Collections.Generic.List(Of String)() From {"Cameras", "Camcorders", "Binoculars", "Flashes", "Tripodes"}
+                If categorizedProductsField Is Nothing Then
+                    categorizedProductsField = New Dictionary(Of String, List(Of String))()
+                    categorizedProductsField("Cell Phones") = New List(Of String)() From {
+                        "Smartphones",
+                        "Mobile Phones",
+                        "Smart Watches",
+                        "Sim Cards"
+                    }
+                    categorizedProductsField("Computers") = New List(Of String)() From {
+                        "PCs",
+                        "Laptops",
+                        "Tablets",
+                        "Printers"
+                    }
+                    categorizedProductsField("TV, Audio") = New List(Of String)() From {
+                        "TVs",
+                        "Home Audio",
+                        "Headphones",
+                        "DVD Players"
+                    }
+                    categorizedProductsField("Car Electronics") = New List(Of String)() From {
+                        "GPS Units",
+                        "Radars",
+                        "Car Alarms",
+                        "Car Accessories"
+                    }
+                    categorizedProductsField("Power Devices") = New List(Of String)() From {
+                        "Batteries",
+                        "Chargers",
+                        "Converters",
+                        "Testers",
+                        "AC/DC Adapters"
+                    }
+                    categorizedProductsField("Photo") = New List(Of String)() From {
+                        "Cameras",
+                        "Camcorders",
+                        "Binoculars",
+                        "Flashes",
+                        "Tripodes"
+                    }
                 End If
-
-                Return Me.categorizedProductsField
+                Return categorizedProductsField
             End Get
         End Property
 
         Public Sub New()
-            Dim now As System.DateTime = System.DateTime.Now
-            Me.endDate = New System.DateTime(now.Year, now.Month, 1)
+            Dim now = Date.Now
+            endDate = New Date(now.Year, now.Month, 1)
         End Sub
 
-        Public Function GetProductsByMonths() As List(Of ChartsDemo.DevAVSaleItem)
-            Dim rnd As DevExpress.Data.Utils.NonCryptographicRandom = New DevExpress.Data.Utils.NonCryptographicRandom(1)
-            Dim items As System.Collections.Generic.List(Of ChartsDemo.DevAVSaleItem) = New System.Collections.Generic.List(Of ChartsDemo.DevAVSaleItem)()
-            For Each company As String In Me.companies
-                For Each product As String In Me.CategorizedProducts("Photo")
-                    Dim dateTime As System.DateTime = New System.DateTime(System.DateTime.Now.Year, 12, 01)
-                    For i As Integer = 0 To 12 - 1
-                        Dim income As Integer = rnd.[Next](20, 100)
-                        Dim revenue As Integer = income + rnd.[Next](20, 50)
-                        items.Add(New ChartsDemo.DevAVSaleItem() With {.Company = company, .Product = product, .Month = dateTime.AddMonths(CInt((1))).ToString("MMMM", System.Globalization.CultureInfo.InvariantCulture), .Income = income, .Revenue = revenue})
+        Public Function GetProductsByMonths() As List(Of DevAVSaleItem)
+            Dim rnd As NonCryptographicRandom = New NonCryptographicRandom(1)
+            Dim items As List(Of DevAVSaleItem) = New List(Of DevAVSaleItem)()
+            For Each company In companies
+                For Each product In CategorizedProducts("Photo")
+                    Dim dateTime As Date = New Date(Date.Now.Year, 12, 01)
+                    For i = 0 To 11
+                        Dim income = rnd.Next(20, 100)
+                        Dim revenue = income + rnd.Next(20, 50)
+                        items.Add(New DevAVSaleItem() With {
+                            .Company = company,
+                            .Product = product,
+                            .Month = dateTime.AddMonths(1).ToString("MMMM", CultureInfo.InvariantCulture),
+                            .Income = income,
+                            .Revenue = revenue
+                        })
                         dateTime = dateTime.AddMonths(1)
                     Next
                 Next
             Next
-
             Return items
         End Function
-
-        Public Function GetProductsByCompany(ByVal companyIndex As Integer) As List(Of ChartsDemo.DevAVSaleItem)
-            Dim rnd As DevExpress.Data.Utils.NonCryptographicRandom = New DevExpress.Data.Utils.NonCryptographicRandom(companyIndex)
-            Dim items As System.Collections.Generic.List(Of ChartsDemo.DevAVSaleItem) = New System.Collections.Generic.List(Of ChartsDemo.DevAVSaleItem)()
-            For Each category As String In Me.CategorizedProducts.Keys
-                For Each product As String In Me.CategorizedProducts(category)
-                    Dim income As Integer = rnd.[Next](20, 100)
-                    Dim revenue As Integer = income + rnd.[Next](20, 50)
-                    items.Add(New ChartsDemo.DevAVSaleItem() With {.Company = Me.companies(companyIndex), .Product = product, .Income = income, .Revenue = revenue, .Category = category})
+        Public Function GetProductsByCompany(companyIndex As Integer) As List(Of DevAVSaleItem)
+            Dim rnd As NonCryptographicRandom = New NonCryptographicRandom(companyIndex)
+            Dim items As List(Of DevAVSaleItem) = New List(Of DevAVSaleItem)()
+            For Each category In CategorizedProducts.Keys
+                For Each product In CategorizedProducts(category)
+                    Dim income = rnd.Next(20, 100)
+                    Dim revenue = income + rnd.Next(20, 50)
+                    items.Add(New DevAVSaleItem() With {
+                        .Company = companies(companyIndex),
+                        .Product = product,
+                        .Income = income,
+                        .Revenue = revenue,
+                        .Category = category
+                    })
                 Next
             Next
-
             Return items
         End Function
-
         Public Function GetSalesMixByRegion() As DataTable
-            Dim table As System.Data.DataTable = New System.Data.DataTable()
-            table.Columns.AddRange(New System.Data.DataColumn() {New System.Data.DataColumn("ProductCategory", GetType(String)), New System.Data.DataColumn("Region", GetType(String)), New System.Data.DataColumn("Sales", GetType(Decimal))})
+            Dim table As DataTable = New DataTable()
+            table.Columns.AddRange(New DataColumn() {New DataColumn("ProductCategory", GetType(String)), New DataColumn("Region", GetType(String)), New DataColumn("Sales", GetType(Decimal))})
+
             table.Rows.Add("Video players", "Asia", 853R)
             table.Rows.Add("Video players", "Australia", 321R)
             table.Rows.Add("Video players", "Europe", 655R)
             table.Rows.Add("Video players", "North America", 1325R)
             table.Rows.Add("Video players", "South America", 653R)
+
             table.Rows.Add("Automation", "Asia", 172R)
             table.Rows.Add("Automation", "Australia", 255R)
             table.Rows.Add("Automation", "Europe", 981R)
             table.Rows.Add("Automation", "North America", 963R)
             table.Rows.Add("Automation", "South America", 123R)
+
             table.Rows.Add("Monitors", "Asia", 1011R)
             table.Rows.Add("Monitors", "Australia", 359R)
             table.Rows.Add("Monitors", "Europe", 721R)
             table.Rows.Add("Monitors", "North America", 565R)
             table.Rows.Add("Monitors", "South America", 532R)
+
             table.Rows.Add("Projectors", "Asia", 998R)
             table.Rows.Add("Projectors", "Australia", 222R)
             table.Rows.Add("Projectors", "Europe", 865R)
             table.Rows.Add("Projectors", "North America", 787R)
             table.Rows.Add("Projectors", "South America", 332R)
+
             table.Rows.Add("Televisions", "Asia", 1356R)
             table.Rows.Add("Televisions", "Australia", 232R)
             table.Rows.Add("Televisions", "Europe", 1323R)
             table.Rows.Add("Televisions", "North America", 1125R)
             table.Rows.Add("Televisions", "South America", 865R)
+
             Return table
         End Function
-
-        Public Function GetProductsIncome() As List(Of ChartsDemo.DevAVSaleItem)
-            Dim rnd As DevExpress.Data.Utils.NonCryptographicRandom = New DevExpress.Data.Utils.NonCryptographicRandom(1)
-            Dim items As System.Collections.Generic.List(Of ChartsDemo.DevAVSaleItem) = New System.Collections.Generic.List(Of ChartsDemo.DevAVSaleItem)()
-            For i As Integer = 0 To 50 - 1
-                For Each product As String In Me.CategorizedProducts("Photo")
-                    items.Add(New ChartsDemo.DevAVSaleItem() With {.Product = product, .Income = rnd.[Next](20, 100)})
+        Public Function GetProductsIncome() As List(Of DevAVSaleItem)
+            Dim rnd As NonCryptographicRandom = New NonCryptographicRandom(1)
+            Dim items As List(Of DevAVSaleItem) = New List(Of DevAVSaleItem)()
+            For i = 0 To 49
+                For Each product In CategorizedProducts("Photo")
+                    items.Add(New DevAVSaleItem() With {
+                        .Product = product,
+                        .Income = rnd.Next(20, 100)
+                    })
                 Next
             Next
-
             Return items
         End Function
-
-        Public Function GetCategoriesIncome() As List(Of ChartsDemo.DevAVSaleItem)
-            Dim rnd As DevExpress.Data.Utils.NonCryptographicRandom = New DevExpress.Data.Utils.NonCryptographicRandom(4)
-            Dim categoryItems As System.Collections.Generic.List(Of ChartsDemo.DevAVSaleItem) = New System.Collections.Generic.List(Of ChartsDemo.DevAVSaleItem)()
-            For Each category As String In Me.CategorizedProducts.Keys
-                Dim categoryItem As ChartsDemo.DevAVSaleItem = New ChartsDemo.DevAVSaleItem() With {.Category = category}
-                For Each product As String In Me.CategorizedProducts(category)
-                    Dim year As Integer = System.DateTime.Now.Year - 1
-                    Dim dateTime As System.DateTime = New System.DateTime(year, 1, 1)
-                    For i As Integer = 0 To 12 - 1
-                        categoryItem.SaleItems.Add(New ChartsDemo.DevAVSaleItem() With {.Category = category, .Product = product, .OrderDate = dateTime.AddMonths(i), .Income = System.Math.Round(rnd.NextDouble() * 50 + 20, 2)})
+        Public Function GetCategoriesIncome() As List(Of DevAVSaleItem)
+            Dim rnd As NonCryptographicRandom = New NonCryptographicRandom(4)
+            Dim categoryItems As List(Of DevAVSaleItem) = New List(Of DevAVSaleItem)()
+            For Each category In CategorizedProducts.Keys
+                Dim categoryItem As DevAVSaleItem = New DevAVSaleItem() With {
+                    .Category = category
+                }
+                For Each product In CategorizedProducts(category)
+                    Dim year = Date.Now.Year - 1
+                    Dim dateTime As Date = New Date(year, 1, 1)
+                    For i = 0 To 11
+                        categoryItem.SaleItems.Add(New DevAVSaleItem() With {
+                            .Category = category,
+                            .Product = product,
+                            .OrderDate = dateTime.AddMonths(i),
+                            .Income = Math.Round(rnd.NextDouble() * 50 + 20, 2)
+                        })
                     Next
                 Next
-
                 categoryItems.Add(categoryItem)
             Next
-
             Return categoryItems
         End Function
-
-        Private Function GenerateSalesForProduct(ByVal companyFactor As Double, ByVal categoryFactor As Double) As List(Of ChartsDemo.DevAVMonthlyIncome)
-            Dim data As System.Collections.Generic.List(Of ChartsDemo.DevAVMonthlyIncome) = New System.Collections.Generic.List(Of ChartsDemo.DevAVMonthlyIncome)()
-            Dim year As Integer = System.DateTime.Now.Year - 1
-            Dim baseDate As System.DateTime = New System.DateTime(year, 1, 1)
-            Dim maxIncome As Integer = Me.rnd.[Next](60, 140)
-            For i As Integer = 0 To 1000 - 1
-                If i Mod 100 = 0 Then maxIncome = System.Math.Max(40, Me.rnd.[Next](maxIncome - 20, maxIncome + 20))
-                Dim month As System.DateTime = Me.endDate.AddDays(-i - 1)
-                Dim income As Double = Me.rnd.[Next](20, maxIncome) * companyFactor * categoryFactor
-                Dim monthlyIncome As ChartsDemo.DevAVMonthlyIncome = New ChartsDemo.DevAVMonthlyIncome(month, income)
+        Private Function GenerateSalesForProduct(companyFactor As Double, categoryFactor As Double) As List(Of DevAVMonthlyIncome)
+            Dim data As List(Of DevAVMonthlyIncome) = New List(Of DevAVMonthlyIncome)()
+            Dim year = Date.Now.Year - 1
+            Dim baseDate As Date = New Date(year, 1, 1)
+            Dim maxIncome = rnd.Next(60, 140)
+            For i = 0 To 999
+                If i Mod 100 = 0 Then maxIncome = Math.Max(40, rnd.Next(maxIncome - 20, maxIncome + 20))
+                Dim month = endDate.AddDays(-i - 1)
+                Dim income = rnd.Next(20, maxIncome) * companyFactor * categoryFactor
+                Dim monthlyIncome As DevAVMonthlyIncome = New DevAVMonthlyIncome(month, income)
                 data.Add(monthlyIncome)
             Next
-
             Return data
         End Function
-
-        Private Function GenerateCategoryProducts(ByVal categoryProductsPair As System.Collections.Generic.KeyValuePair(Of String, System.Collections.Generic.List(Of String)), ByVal companyFactor As Double, ByVal categoryFactor As Double) As List(Of ChartsDemo.DevAVProduct)
-            Dim products As System.Collections.Generic.List(Of ChartsDemo.DevAVProduct) = New System.Collections.Generic.List(Of ChartsDemo.DevAVProduct)()
-            For Each productName As String In categoryProductsPair.Value
-                Dim sales As System.Collections.Generic.List(Of ChartsDemo.DevAVMonthlyIncome) = Me.GenerateSalesForProduct(companyFactor, categoryFactor)
-                Dim product As ChartsDemo.DevAVProduct = New ChartsDemo.DevAVProduct(productName, sales)
+        Private Function GenerateCategoryProducts(categoryProductsPair As KeyValuePair(Of String, List(Of String)), companyFactor As Double, categoryFactor As Double) As List(Of DevAVProduct)
+            Dim products As List(Of DevAVProduct) = New List(Of DevAVProduct)()
+            For Each productName In categoryProductsPair.Value
+                Dim sales = GenerateSalesForProduct(companyFactor, categoryFactor)
+                Dim product As DevAVProduct = New DevAVProduct(productName, sales)
                 products.Add(product)
             Next
-
             Return products
         End Function
-
-        Private Function GenerateBranchSales(ByVal companyFactor As Double) As List(Of ChartsDemo.DevAVProductCategory)
-            Dim categories As System.Collections.Generic.List(Of ChartsDemo.DevAVProductCategory) = New System.Collections.Generic.List(Of ChartsDemo.DevAVProductCategory)()
-            For Each categoryProductsPair In Me.CategorizedProducts
-                Dim categoryFactor As Double = Me.rnd.NextDouble() * 0.6 + 1
-                Dim products As System.Collections.Generic.List(Of ChartsDemo.DevAVProduct) = Me.GenerateCategoryProducts(categoryProductsPair, companyFactor, categoryFactor)
-                Dim category As ChartsDemo.DevAVProductCategory = New ChartsDemo.DevAVProductCategory(categoryProductsPair.Key, products)
+        Private Function GenerateBranchSales(companyFactor As Double) As List(Of DevAVProductCategory)
+            Dim categories As List(Of DevAVProductCategory) = New List(Of DevAVProductCategory)()
+            For Each categoryProductsPair In CategorizedProducts
+                Dim categoryFactor As Double = rnd.NextDouble() * 0.6 + 1
+                Dim products = GenerateCategoryProducts(categoryProductsPair, companyFactor, categoryFactor)
+                Dim category As DevAVProductCategory = New DevAVProductCategory(categoryProductsPair.Key, products)
                 categories.Add(category)
             Next
-
             Return categories
         End Function
-
-        Friend Function GetHierarchicalSalesData() As List(Of ChartsDemo.DevAVBranch)
-            Dim data As System.Collections.Generic.List(Of ChartsDemo.DevAVBranch) = New System.Collections.Generic.List(Of ChartsDemo.DevAVBranch)()
-            For Each branchName As String In Me.companies
-                Dim companyFactor As Double = Me.rnd.NextDouble() * 0.6 + 1
-                Dim categories As System.Collections.Generic.List(Of ChartsDemo.DevAVProductCategory) = Me.GenerateBranchSales(companyFactor)
-                Dim branch As ChartsDemo.DevAVBranch = New ChartsDemo.DevAVBranch(branchName, categories)
+        Friend Function GetHierarchicalSalesData() As List(Of DevAVBranch)
+            Dim data As List(Of DevAVBranch) = New List(Of DevAVBranch)()
+            For Each branchName In companies
+                Dim companyFactor As Double = rnd.NextDouble() * 0.6 + 1
+                Dim categories = GenerateBranchSales(companyFactor)
+                Dim branch As DevAVBranch = New DevAVBranch(branchName, categories)
                 data.Add(branch)
             Next
-
             Return data
         End Function
     End Class

@@ -6,21 +6,15 @@ Imports DevExpress.Xpf.Core
 Imports DevExpress.Xpf.PivotGrid
 
 Namespace PivotGridDemo
-
     'TODO demo is too commplex - let's think how to simplify
     Public Partial Class OLAPBrowser
         Inherits PivotGridDemoModule
 
         Const YearFieldName As String = "[Date].[Calendar].[Calendar Year]"
-
         Const CategoryFieldName As String = "[Product].[Product].[Product]"
-
         Const TotalCostFieldName As String = "[Measures].[Total Product Cost]"
-
         Const FreightFieldName As String = "[Measures].[Freight Cost]"
-
         Const QuantityOrderFieldName As String = "[Measures].[Order Quantity]"
-
         Protected Const DefaultFieldWidth As Integer = 90
 
         Public Shared ReadOnly Property UseXmlaConnection As Boolean
@@ -40,32 +34,28 @@ Namespace PivotGridDemo
 
         Private Shared Function GetSampleFileName() As String
             If UseXmlaConnection Then Return "https://demos.devexpress.com/Services/OLAP/msmdpump.dll"
-            Dim sampleFileName As String = Path.GetFullPath(DataFilesHelper.FindFile("AdventureWorks.cub", DataFilesHelper.DataPath))
+            Dim sampleFileName = Path.GetFullPath(DataFilesHelper.FindFile("AdventureWorks.cub", DataFilesHelper.DataPath))
             If File.Exists(sampleFileName) Then
                 Try
                     File.SetAttributes(sampleFileName, FileAttributes.Normal)
                 Catch
                 End Try
             End If
-
             Return sampleFileName
         End Function
 
         Private Function PivotConnectionString() As String
             Return pivotGrid.OlapConnectionString
         End Function
-
         Public Sub New()
             InitializeComponent()
             MainWindow.CommonRibbon.ExportPivotGrid = pivotGrid
         End Sub
-
-        Private Async Sub PivotGridDemoModule_Loaded(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Async Sub PivotGridDemoModule_Loaded(sender As Object, e As RoutedEventArgs)
             pivotGrid.ShowLoadingPanel = True
             Await InitPivotGrid(Await GetSampleConnectionString())
             pivotGrid.ShowLoadingPanel = False
         End Sub
-
         Private Function IsSampleCube() As Boolean
             Return pivotGrid.OlapConnectionString.Contains("Cube Name=Adventure Works")
         End Function
@@ -73,12 +63,11 @@ Namespace PivotGridDemo
         Private Sub InitPivotLayoutSampleOlapDB()
             If pivotGrid.Fields.Count = 0 OrElse Not IsSampleCube() Then Return
             pivotGrid.BeginUpdate()
-            Dim fieldProduct As PivotGridField = pivotGrid.Fields(CategoryFieldName), fieldYear As PivotGridField = pivotGrid.Fields(YearFieldName), fieldTotalCost As PivotGridField = pivotGrid.Fields(TotalCostFieldName), fieldFreightCost As PivotGridField = pivotGrid.Fields(FreightFieldName), fieldOrderQuantity As PivotGridField = pivotGrid.Fields(QuantityOrderFieldName)
+            Dim fieldProduct = pivotGrid.Fields(CategoryFieldName), fieldYear = pivotGrid.Fields(YearFieldName), fieldTotalCost = pivotGrid.Fields(TotalCostFieldName), fieldFreightCost = pivotGrid.Fields(FreightFieldName), fieldOrderQuantity = pivotGrid.Fields(QuantityOrderFieldName)
             If fieldProduct Is Nothing OrElse fieldYear Is Nothing OrElse fieldTotalCost Is Nothing OrElse fieldFreightCost Is Nothing OrElse fieldOrderQuantity Is Nothing Then
                 pivotGrid.EndUpdateAsync()
                 Return
             End If
-
             fieldProduct.Area = FieldArea.RowArea
             fieldYear.Area = FieldArea.ColumnArea
             fieldYear.SortOrder = FieldSortOrder.Descending
@@ -95,12 +84,11 @@ Namespace PivotGridDemo
             pivotGrid.EndUpdateAsync()
         End Sub
 
-        Private Async Function InitPivotGrid(ByVal connectionString As String) As Task(Of Boolean)
+        Private Async Function InitPivotGrid(connectionString As String) As Task(Of Boolean)
             If String.IsNullOrWhiteSpace(connectionString) Then
                 pivotGrid.DataSource = Nothing
                 Return True
             End If
-
             If Equals(PivotConnectionString(), connectionString) Then Return True
             pivotGrid.OlapConnectionString = Nothing
             pivotGrid.BeginUpdate()
@@ -113,13 +101,11 @@ Namespace PivotGridDemo
                 Await pivotGrid.RetrieveFieldsAsync(FieldArea.FilterArea, False)
                 InitPivotLayoutSampleOlapDB()
             End If
-
             Return True
         End Function
 
         Private dialog As DataSourceDialog
-
-        Private Sub OnShowConnectionClick(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub OnShowConnectionClick(sender As Object, e As RoutedEventArgs)
             If pivotGrid Is Nothing OrElse pivotGrid.IsAsyncInProgress Then Return
             dialog = New DataSourceDialog()
             Dim pars As FloatingContainerParameters = New FloatingContainerParameters()
@@ -130,7 +116,7 @@ Namespace PivotGridDemo
             Call FloatingContainer.ShowDialogContent(dialog, Me, New Size(600, 230), pars)
         End Sub
 
-        Private Async Sub DialogClosed(ByVal close As Boolean?)
+        Private Async Sub DialogClosed(close As Boolean?)
             Call Application.Current.MainWindow.Activate()
             If dialog Is Nothing Then Return
             Dim connectionString As String = dialog.GetConnectionString()
@@ -139,7 +125,6 @@ Namespace PivotGridDemo
             If String.IsNullOrWhiteSpace(connectionString) Then
                 Return
             End If
-
             Await InitPivotGrid(connectionString)
         End Sub
     End Class

@@ -34,7 +34,7 @@ namespace ProductsDemo.Modules {
                 source.Add(firstChar);
             }
             source.Sort();
-            source.Insert(0, "ALL");
+            source.Insert(0, "All");
             IndexBarSource = source;
         }
         void UpdateFilteredItemsSource() {

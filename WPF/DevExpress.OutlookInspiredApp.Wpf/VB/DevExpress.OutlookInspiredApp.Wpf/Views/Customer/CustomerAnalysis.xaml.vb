@@ -1,6 +1,4 @@
-Imports System
 Imports System.Linq
-Imports System.Windows
 Imports System.Windows.Controls
 Imports DevExpress.DevAV.ViewModels
 Imports DevExpress.Spreadsheet
@@ -16,19 +14,16 @@ Namespace DevExpress.DevAV.Views.Customer
 
         Public Sub New()
             Me.InitializeComponent()
-            SubscribeEvents()
             InitializeCurrentDateTimePeriod()
-        End Sub
-
-        Private Sub SubscribeEvents()
-            AddHandler Loaded, AddressOf OnLoaded
-            AddHandler Me.spreadsheetControl.DocumentLoaded, AddressOf Me.OnDocumentLoaded
-        End Sub
-
-        Private Sub OnLoaded(ByVal sender As Object, ByVal e As RoutedEventArgs)
-            CType(Me.splashScreenService, Mvvm.ISplashScreenService).ShowSplashScreen(String.Empty)
             LoadTemplate()
+            LoadAnalysisData()
         End Sub
+
+        Public ReadOnly Property ViewModel As CustomerAnalysisViewModel
+            Get
+                Return CType(DataContext, CustomerAnalysisViewModel)
+            End Get
+        End Property
 
         Private Sub LoadTemplate()
             Using stream = GetAnalysisTemplate(AnalysisTemplate.CustomerSales)
@@ -36,23 +31,16 @@ Namespace DevExpress.DevAV.Views.Customer
             End Using
         End Sub
 
-        Private Sub OnDocumentLoaded(ByVal sender As Object, ByVal e As EventArgs)
-            LoadData()
-            CType(Me.splashScreenService, Mvvm.ISplashScreenService).HideSplashScreen()
-        End Sub
-
         Private Sub InitializeCurrentDateTimePeriod()
-            Dim viewModel As CustomerAnalysisViewModel = CType(DataContext, CustomerAnalysisViewModel)
-            Dim maxDate = viewModel.GetMaxOrdersDate()
+            Dim maxDate = ViewModel.GetMaxOrdersDate()
             dataPeriod = CalculateAnalysisPeriod(maxDate)
             reportPeriod = CalculateReportPeriod(maxDate)
         End Sub
 
-        Private Sub LoadData()
-            Dim ViewModel As CustomerAnalysisViewModel = CType(DataContext, CustomerAnalysisViewModel)
+        Private Sub LoadAnalysisData()
             Me.spreadsheetControl.Document.BeginUpdate()
             Dim defName = Me.spreadsheetControl.Document.DefinedNames.GetDefinedName("ReportYear")
-            If defName IsNot Nothing Then defName.RefersTo = "=" & reportPeriod.End.Year.ToString(Globalization.CultureInfo.InvariantCulture)
+            If defName IsNot Nothing Then defName.RefersTo = "=" & reportPeriod.End.Year.ToString(System.Globalization.CultureInfo.InvariantCulture)
             Dim salesReportWorksheet = Me.spreadsheetControl.Document.Worksheets("Sales Report")
             Dim salesReportItems = ViewModel.GetSalesReport(dataPeriod.Start, dataPeriod.End).ToList()
             Dim frCustomers = salesReportItems.[Select](Function(i) i.CustomerName).Distinct().OrderBy(Function(i) i).ToList()

@@ -43,68 +43,68 @@
             </dx:DXTabControl.View>
             <dx:DXTabItem
                 Header="Area"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_Area.svg', Size='16,16'}">                
+                Glyph="{dx:DXImage chart_area, Size=Size16}">                
                 <local:AreaTab
                     IsModuleLoaded="{Binding ElementName=demoModule, Path=IsModuleLoaded}" />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Step Area"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_StepArea.svg', Size='16,16'}">                
+                Glyph="{dx:DXImage chart_step_area, Size=Size16}">                
                 <local:StepAreaTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Spline Area"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_SplineArea.svg', Size='16,16'}">                
+                Glyph="{dx:DXImage chart_spline_area, Size=Size16}">                
                 <local:SplineAreaTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Stacked Area"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_AreaStacked.svg', Size='16,16'}">                
+                Glyph="{dx:DXImage chart_area_stack, Size=Size16}">                
                 <local:StackedAreaTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Stacked Step Area"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_AreaStepStacked.svg', Size='16,16'}">                
+                Glyph="{dx:DXImage chart_step_stack_area, Size=Size16}">                
                 <local:StackedStepAreaTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Stacked Spline Area"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_SplineAreaStacked.svg', Size='16,16'}">                
+                Glyph="{dx:DXImage chart_spline_area_stack, Size=Size16}">                
                 <local:StackedSplineAreaTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Full-Stacked Area"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_AreaStacked100%.svg', Size='16,16'}">                
+                Glyph="{dx:DXImage chart_area_full_stack, Size=Size16}">                
                 <local:FullStackedAreaTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Full-Stacked Step Area"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_AreaStepStacked100%.svg', Size='16,16'}">                
+                Glyph="{dx:DXImage chart_step_full_stack_area, Size=Size16}">                
                 <local:FullStackedStepAreaTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Full-Stacked Spline Area"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_SplineAreaStacked100%.svg', Size='16,16'}">                
+                Glyph="{dx:DXImage chart_spline_area_full_stack, Size=Size16}">                
                 <local:FullStackedSplineAreaTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Range Area"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_RangeArea.svg', Size='16,16'}">                
+                Glyph="{dx:DXImage chart_range_area, Size=Size16}">                
                 <local:RangeAreaTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="3D Area"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_Area3D.svg', Size='16,16'}">                
+                Glyph="{dx:DXImage chart_area_3d, Size=Size16}">                
                 <local:Area3DTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="3D Stacked Area"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_Area3DStacked.svg', Size='16,16'}">                
+                Glyph="{dx:DXImage chart_area_stack_3d, Size=Size16}">                
                 <local:StackedArea3DTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="3D Full-Stacked Area"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_Area3DStacked100%.svg', Size='16,16'}">                
+                Glyph="{dx:DXImage chart_area_full_stack_3d, Size=Size16}">                
                 <local:FullStackedArea3DTab />
             </dx:DXTabItem>
         </dx:DXTabControl>

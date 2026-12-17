@@ -54,16 +54,16 @@
                 <dxb:InsertAction Index="2" ContainerName="{x:Static dxre:DefaultBarItemNames.RibbonPage_File}">
                     <dxr:RibbonPageGroup Caption="Demo">
                         <dxb:BarButtonItem Content="About" 
-                                           LargeGlyph="/RichEditDemo;component/Images/About.svg"
-                                           Glyph="/RichEditDemo;component/Images/About.svg"
+                                           LargeGlyph="{dx:DXImage info}"
+                                           Glyph="{dx:DXImage info}"
                                            ItemClick="About_ItemClick" />
                     </dxr:RibbonPageGroup>
                 </dxb:InsertAction>
                 <dxb:InsertAction Index="7" ContainerName="{x:Static dxre:DefaultBarItemNames.RibbonPage_Insert}">
                     <dxr:RibbonPageGroup Caption="Comments">
                         <dxb:BarButtonItem Content="Comment"
-                                           LargeGlyph="/RichEditDemo;component/Images/NewComment.svg"
-                                           Glyph="/RichEditDemo;component/Images/NewComment.svg"
+                                           LargeGlyph="{dx:DXImage comment_new}"
+                                           Glyph="{dx:DXImage comment_new}"
                                            Command="{Binding RelativeSource={RelativeSource Self}, Path=(dxre:RichEditControl.RichEdit).CommandProvider.NewComment}" />
                     </dxr:RibbonPageGroup>
                 </dxb:InsertAction>

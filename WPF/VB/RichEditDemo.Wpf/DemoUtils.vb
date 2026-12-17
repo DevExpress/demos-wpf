@@ -7,31 +7,24 @@ Imports DevExpress.XtraRichEdit.Services
 Imports FormsApplication = System.Windows.Forms.Application
 
 Namespace RichEditDemo
-
     Public Class DemoUtils
-
-        Public Shared Function GetRelativePath(ByVal fileName As String) As String
+        Public Shared Function GetRelativePath(fileName As String) As String
             fileName = Path.Combine("Data", fileName)
             Return DataFilesHelper.GetRelativeFilePath(fileName)
         End Function
-
-        Public Shared Sub ShowErrorMessage(ByVal message As String)
+        Public Shared Sub ShowErrorMessage(message As String)
             ThemedMessageBox.Show(FormsApplication.ProductName, message, MessageBoxButton.OK, MessageBoxImage.Error)
         End Sub
     End Class
-
     Friend NotInheritable Class UserAccountService
         Implements IUserAccountService
-
         Private Shared userName As String
-
         Private Function GetUserName() As String Implements IUserAccountService.GetUserName
             Return If(userName, Function()
-                userName = GetCurrentUserName()
-                Return userName
-            End Function())
+                                    userName = GetCurrentUserName()
+                                    Return userName
+                                End Function())
         End Function
-
         Private Function GetCurrentUserName() As String
             Try
                 Return SystemInformation.UserName

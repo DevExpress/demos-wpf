@@ -5,14 +5,12 @@ Imports System.IO
 Imports DevExpress.Utils
 
 Namespace ChartsDemo
-
     Friend Module CsvReader
-
-        Friend Function ReadFinancialData(ByVal fileName As String) As List(Of FinancialDataPoint)
-            Dim longFileName As String = String.Empty
+        Friend Function ReadFinancialData(fileName As String) As List(Of FinancialDataPoint)
+            Dim longFileName = String.Empty
             Dim reader As StreamReader
             Dim dataSource = New List(Of FinancialDataPoint)()
-            Dim stream As Stream = AssemblyHelper.GetEmbeddedResourceStream(GetType(CsvReader).Assembly, fileName, False)
+            Dim stream = AssemblyHelper.GetEmbeddedResourceStream(GetType(CsvReader).Assembly, fileName, False)
             Try
                 reader = New StreamReader(stream)
                 While Not reader.EndOfStream
@@ -25,18 +23,17 @@ Namespace ChartsDemo
                     point.Close = Double.Parse(values(1), CultureInfo.InvariantCulture)
                     dataSource.Add(point)
                 End While
+
             Catch
                 Throw New Exception("It's impossible to load " & fileName)
             End Try
-
             Return dataSource
         End Function
-
-        Friend Function ReadCarbonData(ByVal fileName As String) As List(Of CarbonContributionDataPoint)
-            Dim longFileName As String = String.Empty
+        Friend Function ReadCarbonData(fileName As String) As List(Of CarbonContributionDataPoint)
+            Dim longFileName = String.Empty
             Dim reader As StreamReader
             Dim dataSource = New List(Of CarbonContributionDataPoint)()
-            Dim stream As Stream = AssemblyHelper.GetEmbeddedResourceStream(GetType(CsvReader).Assembly, fileName, False)
+            Dim stream = AssemblyHelper.GetEmbeddedResourceStream(GetType(CsvReader).Assembly, fileName, False)
             Try
                 reader = New StreamReader(stream)
                 While Not reader.EndOfStream
@@ -48,10 +45,10 @@ Namespace ChartsDemo
                     point.Factor = values(2)
                     dataSource.Add(point)
                 End While
+
             Catch
                 Throw New Exception("It's impossible to load " & fileName)
             End Try
-
             Return dataSource
         End Function
     End Module

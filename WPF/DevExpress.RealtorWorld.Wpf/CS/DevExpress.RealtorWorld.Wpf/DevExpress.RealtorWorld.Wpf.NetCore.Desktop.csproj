@@ -3,7 +3,7 @@
   <PropertyGroup>
     <ProjectGuid>{740740BF-41CF-0228-2A67-8DDDC63402E8}</ProjectGuid>
     <EnableDefaultItems>False</EnableDefaultItems>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>True</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <EnableWindowsTargeting>True</EnableWindowsTargeting>
@@ -39,9 +39,9 @@
     <DefineConstants>TRACE;REALTORWORLDDEMO;WPF;</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.2.3" />
     
     
     
@@ -261,8 +261,6 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
-    </ItemGroup>
-  <ItemGroup>
     <Resource Include="Images\Back.png" />
     <Resource Include="Images\AppIcon.ico" />
     <Resource Include="Images\UserManagment.png" />
@@ -276,7 +274,6 @@
     <Resource Include="Images\UnderConstruction.png" />
     <Resource Include="Images\ZillowLogo.png" />
   </ItemGroup>
-  <ItemGroup Condition=" '$(Configuration)' == 'ClickOnce Debug' OR '$(Configuration)' == 'ClickOnce Release'" />
   <ItemGroup>
     
   </ItemGroup>

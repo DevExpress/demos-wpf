@@ -1,155 +1,156 @@
 Imports System
-Imports System.Collections.Generic
 Imports System.Collections.ObjectModel
 Imports System.IO
 Imports System.Linq
 Imports System.Text
 Imports CommonDemo.Helpers
-Imports DevExpress.Internal
-Imports DevExpress.Mvvm
 Imports DevExpress.Mvvm.DataAnnotations
 Imports DevExpress.Security
 Imports DevExpress.Xpf.Core
-Imports DevExpress.Xpf.DemoBase.Helpers
 Imports DevExpress.Xpf.Dialogs
 Imports DialogsDemo.Helpers
 
 Namespace DialogsDemo
-
     Public Class FileDialogsViewModel
-
         Const MaxFileSize As Integer = 10 * 1024 * 1024 ' 10 MB
-
         Private ReadOnly Property DefaultPhotoGalleryPath As String
             Get
-                Return DialogsDemo.Helpers.DialogsDemoHelper.GetPhotosPath("Photos")
+                Return GetPhotosPath("Photos")
             End Get
         End Property
-
         Public ReadOnly Property AdditionalPhotosPath As String
             Get
-                Return DialogsDemo.Helpers.DialogsDemoHelper.GetPhotosPath("AdditionalPhotos")
+                Return GetPhotosPath("AdditionalPhotos")
             End Get
         End Property
-
         Private ReadOnly Property DefaultPhotoExtension As String
             Get
                 Return ".jpg"
             End Get
         End Property
 
-        <DevExpress.Mvvm.DataAnnotations.BindablePropertyAttribute>
-        Public Overridable Property Photos As ObservableCollection(Of CommonDemo.Helpers.PhotoData)
-
-        <DevExpress.Mvvm.DataAnnotations.BindablePropertyAttribute>
+        <BindableProperty>
+        Public Overridable Property Photos As ObservableCollection(Of PhotoData)
+        <BindableProperty>
         Public Overridable Property CurrentPhoto As PhotoData
 
-        <DevExpress.Mvvm.DataAnnotations.BindablePropertyAttribute>
+        <BindableProperty>
         Public Overridable Property DefaultExt As String
-
-        <DevExpress.Mvvm.DataAnnotations.BindablePropertyAttribute>
+        <BindableProperty>
         Public Overridable Property GalleryDirectory As String
 
         Public ReadOnly Property Filters As Filters
             Get
-                Return DialogsDemo.Helpers.FiltersHelper.PhotoFilters
+                Return PhotoFilters
             End Get
         End Property
-
         Public Property Extensions As String()
 
         Public Sub New()
-            Me.UpdateExtensions()
-            Me.UpdateGallery(Me.DefaultPhotoGalleryPath)
+            UpdateExtensions()
+            UpdateGallery(DefaultPhotoGalleryPath)
         End Sub
 
         Private Sub UpdateExtensions()
-            Me.Extensions = New String() {"JPG", "PNG", "BMP", "JPEG"}
-            Me.DefaultExt = Me.Extensions.FirstOrDefault()
+            Extensions = New String() {"JPG", "PNG", "BMP", "JPEG"}
+            DefaultExt = Extensions.FirstOrDefault()
         End Sub
-
-        Private Sub UpdateGallery(ByVal path As String)
-            Me.GalleryDirectory = System.IO.Path.GetFullPath(path)
-            Me.Photos = New System.Collections.ObjectModel.ObservableCollection(Of CommonDemo.Helpers.PhotoData)(CommonDemo.Helpers.ImageHelper.GetJPGPhotos(Me.GalleryDirectory))
-            Me.CurrentPhoto = Me.Photos.FirstOrDefault()
+        Private Sub UpdateGallery(path As String)
+            GalleryDirectory = IO.Path.GetFullPath(path)
+            Photos = New ObservableCollection(Of PhotoData)(GetJPGPhotos(GalleryDirectory))
+            CurrentPhoto = Photos.FirstOrDefault()
         End Sub
 
         Public Sub ChangeGalleryDirectory()
-            Dim folderBrowser = Me.GetFolderBrowserDialog()
+            Dim folderBrowser = GetFolderBrowserDialog()
             If folderBrowser.ShowDialog().Value Then
-                Me.UpdateGallery(folderBrowser.FileName)
+                UpdateGallery(folderBrowser.FileName)
             End If
         End Sub
-
         Public Sub UploadPhotos()
-            Dim openDialog = Me.GetOpenDialog()
+            Dim openDialog = GetOpenDialog()
             If openDialog.ShowDialog().Value Then
                 For Each file In openDialog.FileNames
-                    If Not Me.CheckUploadingFile(file) Then
-                        Me.ShowMessage("Error", String.Format("The file '{0}' is not valid.", file))
+                    If Not CheckUploadingFile(file) Then
+                        ShowMessage("Error", String.Format("The file '{0}' is not valid.", file))
                         Continue For
                     End If
 
-                    Me.Photos.Add(CommonDemo.Helpers.ImageHelper.GetJPGPhoto(file))
-                    Dim fileInGalleryPath As String = System.IO.Path.Combine(Me.GalleryDirectory, System.IO.Path.GetFileName(file))
-                    If DevExpress.Security.SafePath.IsRooted(Me.GalleryDirectory, fileInGalleryPath) Then Me.CopyPhoto(file, fileInGalleryPath, uploading:=True)
+                    Photos.Add(GetJPGPhoto(file))
+                    Dim fileInGalleryPath = Path.Combine(GalleryDirectory, Path.GetFileName(file))
+                    If SafePath.IsRooted(GalleryDirectory, fileInGalleryPath) Then CopyPhoto(file, fileInGalleryPath, uploading:=True)
                 Next
             End If
         End Sub
 
-        Private Function CheckUploadingFile(ByVal file As String) As Boolean
+        Private Function CheckUploadingFile(file As String) As Boolean
             ' Normalize Unicode
-            Dim decoded As String = System.Uri.UnescapeDataString(file)
-            decoded = decoded.Normalize(System.Text.NormalizationForm.FormC)
+            Dim decoded = Uri.UnescapeDataString(file)
+            decoded = decoded.Normalize(NormalizationForm.FormC)
+
             ' Check for UNC path
             If decoded.StartsWith("//") OrElse decoded.StartsWith("\\") Then Return False
+
             ' Check decoded name and check if file exists
-            If decoded.Length = 0 OrElse Not System.IO.File.Exists(decoded) Then Return False
+            If decoded.Length = 0 OrElse Not IO.File.Exists(decoded) Then Return False
+
             ' Check extension
-            Dim ext As String = System.IO.Path.GetExtension(decoded)
-            If String.IsNullOrEmpty(ext) OrElse Not Me.Extensions.Contains(ext.Substring(CInt((1))).ToUpperInvariant()) Then Return False
+            Dim ext = Path.GetExtension(decoded)
+            If String.IsNullOrEmpty(ext) OrElse Not Extensions.Contains(ext.Substring(1).ToUpperInvariant()) Then Return False
+
             ' Check file size
-            If New System.IO.FileInfo(CStr((decoded))).Length > DialogsDemo.FileDialogsViewModel.MaxFileSize Then Return False
+            If New FileInfo(decoded).Length > MaxFileSize Then Return False
+
             Return True
         End Function
 
         Public Sub DownloadPhoto()
-            Dim saveDialog = Me.GetSaveDialog()
+            Dim saveDialog = GetSaveDialog()
             If saveDialog.ShowDialog().Value Then
                 Dim file = saveDialog.FileName
-                Me.CopyPhoto(System.IO.Path.Combine(Me.GalleryDirectory, Me.CurrentPhoto.PhotoName & Me.DefaultPhotoExtension), file, uploading:=False)
+                CopyPhoto(Path.Combine(GalleryDirectory, CurrentPhoto.PhotoName & DefaultPhotoExtension), file, uploading:=False)
             End If
         End Sub
-
         Public Function CanDownloadPhoto() As Boolean
-            Return Me.CurrentPhoto IsNot Nothing
+            Return CurrentPhoto IsNot Nothing
         End Function
 
-        Private Sub CopyPhoto(ByVal sourceFilePath As String, ByVal destFileName As String, ByVal uploading As Boolean)
+        Private Sub CopyPhoto(sourceFilePath As String, destFileName As String, uploading As Boolean)
             Try
-                Dim path As String = If(uploading, destFileName, sourceFilePath)
-                If Not DevExpress.Security.SafePath.IsRooted(Me.GalleryDirectory, path) Then Throw New System.UnauthorizedAccessException("Access to the specified path is denied.")
-                Call System.IO.File.Copy(sourceFilePath, destFileName, True)
-            Catch e As System.Exception
-                Me.ShowMessage("Error", e.Message)
+                Dim path = If(uploading, destFileName, sourceFilePath)
+                If Not SafePath.IsRooted(GalleryDirectory, path) Then Throw New UnauthorizedAccessException("Access to the specified path is denied.")
+                File.Copy(sourceFilePath, destFileName, True)
+            Catch e As Exception
+                ShowMessage("Error", e.Message)
             End Try
         End Sub
 
-        Private Sub ShowMessage(ByVal title As String, ByVal message As String)
-            Call DevExpress.Xpf.Core.ThemedMessageBox.Show(title, message)
+        Private Sub ShowMessage(title As String, message As String)
+            ThemedMessageBox.Show(title, message)
         End Sub
 
 #Region "dialogs"
         Private Function GetOpenDialog() As DXOpenFileDialog
-            Return New DevExpress.Xpf.Dialogs.DXOpenFileDialog() With {.InitialDirectory = Me.AdditionalPhotosPath, .Filter = Me.Filters.GetFilterString(), .Title = "DX Open Dialog", .Multiselect = True}
+            Return New DXOpenFileDialog() With {
+                .InitialDirectory = AdditionalPhotosPath,
+                .Filter = Filters.GetFilterString(),
+                .Title = "DX Open Dialog",
+                .Multiselect = True
+            }
         End Function
-
         Private Function GetSaveDialog() As DXSaveFileDialog
-            Return New DevExpress.Xpf.Dialogs.DXSaveFileDialog() With {.InitialDirectory = Me.AdditionalPhotosPath, .DefaultExt = Me.DefaultExt, .Title = "DX Save Dialog"}
+            Return New DXSaveFileDialog() With {
+                .InitialDirectory = AdditionalPhotosPath,
+                .DefaultExt = DefaultExt,
+                .Title = "DX Save Dialog"
+            }
         End Function
-
         Private Function GetFolderBrowserDialog() As DXOpenFileDialog
-            Return New DevExpress.Xpf.Dialogs.DXOpenFileDialog() With {.InitialDirectory = DialogsDemo.Helpers.DialogsDemoHelper.GetPhotosPath(String.Empty), .Title = "DX Open folder Dialog", .OpenFileDialogMode = DevExpress.Xpf.Dialogs.OpenFileDialogMode.Folders}
+            Return New DXOpenFileDialog() With {
+                .InitialDirectory = GetPhotosPath(String.Empty),
+                .Title = "DX Open folder Dialog",
+                .OpenFileDialogMode = OpenFileDialogMode.Folders
+            }
         End Function
 #End Region
     End Class

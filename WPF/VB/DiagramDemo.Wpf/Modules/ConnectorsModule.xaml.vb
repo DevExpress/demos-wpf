@@ -1,8 +1,6 @@
 Namespace DiagramDemo
-
     Public Partial Class ConnectorsModule
         Inherits DiagramDemoModule
-
         Public Sub New()
             InitializeComponent()
             MainWindow.InitCommonRibbon(diagramControl)

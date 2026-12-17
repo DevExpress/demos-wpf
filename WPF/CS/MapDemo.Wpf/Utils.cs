@@ -442,17 +442,9 @@ namespace MapDemo {
 
     public class PhotoGalleryResources {
         public ImageSource CityInformationControlSource { get { return new BitmapImage(new Uri("/MapDemo;component/Images/PhotoGallery/CityInformationControl.png", UriKind.RelativeOrAbsolute)); } }
-        public ImageSource LabelControlImageSource { get { return new BitmapImage(new Uri("/MapDemo;component/Images/PhotoGallery/Label.png", UriKind.RelativeOrAbsolute)); } }
-        public ImageSource PlaceInfoControlPrevImageSource { get { return GetSvgImage("pack://application:,,,/MapDemo;component/Images/PhotoGallery/PrevPlace.svg", new Size(16, 16)); } }
-        public ImageSource PlaceInfoControlNextImageSource { get { return GetSvgImage("pack://application:,,,/MapDemo;component/Images/PhotoGallery/NextPlace.svg", new Size(16, 16)); } }
 
         public PhotoGalleryResources() {
         }
-        static ImageSource GetSvgImage(string imagePath, Size imageSize) {
-            var extension = new DevExpress.Xpf.Core.SvgImageSourceExtension() { Uri = new Uri(imagePath), Size = imageSize };
-            return (ImageSource)extension.ProvideValue(null);
-        }
-
     }
     public static class HotelRoomTooltipHelper {
         #region inner class

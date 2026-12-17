@@ -44,13 +44,13 @@
             </dx:DXTabControl.View>
             <dx:DXTabItem
                 Header="Stock"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_Stock.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_stock_high_low_close, Size=Size16}">
                 <local:StockTab
                     IsModuleLoaded="{Binding ElementName=demoModule, Path=IsModuleLoaded}" />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="CandleStick"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_CandleStick.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_stock_candlestick, Size=Size16}">
                 <local:CandleStickTab />
             </dx:DXTabItem>
         </dx:DXTabControl>

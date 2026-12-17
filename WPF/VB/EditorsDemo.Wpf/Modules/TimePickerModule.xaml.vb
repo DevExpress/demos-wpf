@@ -1,8 +1,7 @@
-Namespace EditorsDemo
 
+Namespace EditorsDemo
     Public Partial Class TimePickerModule
         Inherits EditorsDemoModule
-
         Public Sub New()
             InitializeComponent()
             DateEditWithNavigatorAndTimePicker.DateTime = Date.Now

@@ -2,17 +2,12 @@ Imports DevExpress.Mvvm.UI
 Imports System.Windows.Controls
 
 Namespace GanttDemo
-
     Public Interface IScrollToEndService
-
         Sub ScrollToEnd()
-
     End Interface
-
     Public Class ScrollToEndService
         Inherits ServiceBase
         Implements IScrollToEndService
-
         Private ReadOnly Property ActualScrollViewer As ScrollViewer
             Get
                 Return TryCast(AssociatedObject, ScrollViewer)

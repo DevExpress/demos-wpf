@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Media;
 using DevExpress.Data.Utils;
+using DevExpress.IconLibrary;
 using DevExpress.DemoData.Helpers;
 using DevExpress.Utils;
+using DevExpress.Xpf.Core;
 using DevExpress.Xpf.DemoBase.DataClasses;
 
 namespace NavigationDemo {
@@ -76,6 +78,7 @@ namespace NavigationDemo {
         public static IList<ContactItem> ContactsData { get { return contactsData; } }
         public static IDictionary<NavigationId, IList<MailItem>> MailData { get { return mailData; } }
 
+        static readonly Dictionary<string, ImageSource> icons = new Dictionary<string, ImageSource>();
         static IList<JournalItem> journalData = CreateJournalData();
         static IList<NotesItem> notesData = CreateNotesData();
         static IList<TasksItem> tasksData = CreateTasksData();
@@ -124,8 +127,33 @@ namespace NavigationDemo {
         static IList<MailItem> CreateEmptyMailCollection() {
             return new List<MailItem>();
         }
-        public static Uri GetIcon(string id) {
-            return new Uri("/NavigationDemo;component/Images/Navigation/" + id + ".svg", UriKind.RelativeOrAbsolute);
+        public static ImageSource GetIcon(string id) {
+            ImageSource icon;
+            if(!icons.TryGetValue(id, out icon)) {
+                icon = CreateIcon(id);
+                icons.Add(id, icon);
+            }
+            return icon;
+        }
+        static ImageSource CreateIcon(string id) {
+            switch(id) {
+                case "Calendar": return DXImageExtension.CreateImageSource("calendar", palette: IconPalette.Neutral);
+                case "Contacts": return DXImageExtension.CreateImageSource("contact_card");
+                case "DeletedItems": return DXImageExtension.CreateImageSource("table_row_delete");
+                case "Drafts": return DXImageExtension.CreateImageSource("layout_view_draft");
+                case "FolderList": return DXImageExtension.CreateImageSource("folder_open");
+                case "Inbox": return DXImageExtension.CreateImageSource("mail_inbox", palette: IconPalette.Neutral);
+                case "Journal": return DXImageExtension.CreateImageSource("book");
+                case "Mail": return DXImageExtension.CreateImageSource("mail");
+                case "Notes": return DXImageExtension.CreateImageSource("notepad", palette: IconPalette.Neutral);
+                case "Outbox": return DXImageExtension.CreateImageSource("document_sent");
+                case "PersonalFolders": return DXImageExtension.CreateImageSource("home");
+                case "SentItems": return DXImageExtension.CreateImageSource("send", palette: IconPalette.Neutral);
+                case "Shortcuts": return DXImageExtension.CreateImageSource("document_settings");
+                case "Tasks": return DXImageExtension.CreateImageSource("clipboard_task_list");
+                case "TextBox": return DXImageExtension.CreateImageSource("text_box");
+                default: return null;
+            }
         }
     }
     public class JournalItem {
@@ -157,13 +185,13 @@ namespace NavigationDemo {
             Image = NavigationPaneData.GetIcon("Tasks");
             Date = DateTime.Now;
         }
-        public TasksItem(Uri image, bool check, string subject, DateTime date) {
+        public TasksItem(ImageSource image, bool check, string subject, DateTime date) {
             Image = image;
             Check = check;
             Subject = subject;
             Date = date;
         }
-        public Uri Image { get; set; }
+        public ImageSource Image { get; set; }
         public bool Check { get; set; }
         public string Subject { get; set; }
         public DateTime Date { get; set; }
@@ -184,7 +212,7 @@ namespace NavigationDemo {
         public int Importance { get; set; }
         public bool HasAttachment { get; set; }
         public bool IsRead { get; set; }
-        public Uri Image { get; set; }
+        public ImageSource Image { get; set; }
         public string Subject { get; set; }
         public string From { get; set; }
         public string To { get; set; }

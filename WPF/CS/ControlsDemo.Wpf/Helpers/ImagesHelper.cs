@@ -6,6 +6,7 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using DevExpress.Data.Utils;
+using DevExpress.IconLibrary;
 
 namespace CommonDemo.Helpers {
     public static class ImagesHelper {
@@ -38,9 +39,8 @@ namespace CommonDemo.Helpers {
         public static ImageSource GetWebIcon(string icon) {
             return new BitmapImage(new Uri(@"/ControlsDemo;component/Images/TabControl/" + icon, UriKind.Relative));
         }
-        public static ImageSource GetSvgImage(string imagePath, Size imageSize) {
-            var extension = new SvgImageSourceExtension() { Uri = new Uri(imagePath), Size = imageSize };
-            return (ImageSource)extension.ProvideValue(null);
+        public static ImageSource GetIcon(string icon, IconPalette palette = IconPalette.Default, IconSize size = IconSize.Default) {
+            return DXImageExtension.CreateImageSource(icon, palette: palette, size: size);
         }
         static ImagesHelper() {
             string londonUriPath = @"/ControlsDemo;component/Images/Photos/London/";
@@ -70,7 +70,7 @@ namespace CommonDemo.Helpers {
             };
             NaturePhotos = naturePhotos;
 
-            GroupIcon = GetSvgImage("pack://application:,,,/ControlsDemo;component/Images/TabControl/GroupIcon.svg", new Size(24, 24));
+            GroupIcon = GetIcon("settings_gear", IconPalette.Neutral);
         }
         
     }

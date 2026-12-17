@@ -36,19 +36,19 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <dxr:RibbonControl x:Name="RibbonControl" ApplicationButtonLargeIcon="/RibbonDemo;component/Images/ribbon-application-32x32.png">
+        <dxr:RibbonControl x:Name="RibbonControl" ApplicationButtonLargeIcon="{dx:DXImage app_default_icon}">
             <dxmvvm:Interaction.Behaviors>
                 <local:BackstageViewService />
                 <dxmvvm:EventToCommand EventName="BackstageOpened" Command="{Binding BackstageOpenedCommand}" />
             </dxmvvm:Interaction.Behaviors>
             <dxr:RibbonControl.ApplicationMenu>
                 <dxr:BackstageViewControl KeyboardNavigation.TabNavigation="Local">
-                    <dxr:BackstageTabItem Content="Home" Glyph="pack://application:,,,/RibbonDemo;component/Images/Icons/Home_16x16.svg">
+                    <dxr:BackstageTabItem Content="Home" Glyph="{dx:DXImage home, Palette=Neutral}">
                         <dxr:BackstageTabItem.ControlPane >
                             <ContentControl Template="{StaticResource HomeControlPaneTemplate}" SnapsToDevicePixels="True" IsTabStop="False" Focusable="False" />
                         </dxr:BackstageTabItem.ControlPane>
                     </dxr:BackstageTabItem>
-                    <dxr:BackstageTabItem Content="New" Glyph="pack://application:,,,/RibbonDemo;component/Images/Icons/New_16x16.svg">
+                    <dxr:BackstageTabItem Content="New" Glyph="{dx:DXImage document, Palette=Neutral}">
                         <dxr:BackstageTabItem.ControlPane>
                             <ContentControl Template="{StaticResource NewControlPaneTemplate}" SnapsToDevicePixels="True" IsTabStop="False" Focusable="False"/>
                         </dxr:BackstageTabItem.ControlPane>
@@ -65,7 +65,7 @@
             </dxr:RibbonControl.ApplicationMenu>
             <dxr:RibbonControl.PageHeaderItems>
                 <dxb:BarButtonItem Name="eDescription"
-                                   Glyph="{dx:DXImage SvgImages/Icon Builder/Actions_Info.svg}"
+                                   Glyph="{dx:DXImage info}"
                                    Command="{Binding NavigateToHomeSiteCommand}" />
                 <dxb:BarItemLink BarItemName="ribbonStyleItem" RibbonStyle="SmallWithText" />
             </dxr:RibbonControl.PageHeaderItems>
@@ -76,31 +76,31 @@
                 <dxb:BarItemLink BarItemName="bCopy" />
             </dxr:RibbonControl.ToolbarItems>
             <dxr:RibbonPage Caption="Format Text">
-                <dxr:RibbonPageGroup Caption="Clipboard" ShowCaptionButton="False" SmallGlyph="{dx:DXImage SvgImages/Outlook Inspired/Paste.svg}">
+                <dxr:RibbonPageGroup Caption="Clipboard" ShowCaptionButton="False" SmallGlyph="{dx:DXImage clipboard_content, Palette=Neutral}">
                     <dxb:BarButtonItem Name="bPaste"
                                        Content="Paste"
-                                       Glyph="{dx:DXImage SvgImages/Outlook Inspired/Paste.svg}"
-                                       MediumGlyph="pack://application:,,,/RibbonDemo;component/Images/Icons/Paste_20x20.svg"
+                                       Glyph="{dx:DXImage clipboard_content, Palette=Neutral}"
+                                       MediumGlyph="{dx:DXImage clipboard_content, Palette=Neutral}"
                                        Hint="Inserts the contents of the Clipboard at the insertion point."
                                        KeyGesture="Ctrl+V"
                                        Command="{Binding ElementName=richControl, Path=PasteCommand}"
                                        RibbonStyle="Large" />
                     <dxb:BarButtonItem Name="bCut"
                                        Content="Cut"
-                                       Glyph="{dx:DXImage SvgImages/Outlook Inspired/Cut.svg}"
-                                       MediumGlyph="pack://application:,,,/RibbonDemo;component/Images/Icons/Cut_20x20.svg"
+                                       Glyph="{dx:DXImage cut, Palette=Neutral}"
+                                       MediumGlyph="{dx:DXImage cut, Palette=Neutral}"
                                        KeyGesture="Ctrl+X"
                                        Command="{Binding ElementName=richControl, Path=CutCommand}"
                                        RibbonStyle="SmallWithText" />
                     <dxb:BarButtonItem Name="bCopy"
                                        Content="Copy"
-                                       Glyph="{dx:DXImage SvgImages/Outlook Inspired/Copy.svg}"
-                                       MediumGlyph="pack://application:,,,/RibbonDemo;component/Images/Icons/Copy_20x20.svg"
+                                       Glyph="{dx:DXImage copy, Palette=Neutral}"
+                                       MediumGlyph="{dx:DXImage copy, Palette=Neutral}"
                                        KeyGesture="Ctrl+C"
                                        Command="{Binding ElementName=richControl, Path=CopyCommand}"
                                        RibbonStyle="SmallWithText" />
                 </dxr:RibbonPageGroup>
-                <dxr:RibbonPageGroup Caption="Font" ShowCaptionButton="False" SmallGlyph="{dx:DXImage SvgImages/RichEdit/ChangeFontStyle.svg}">
+                <dxr:RibbonPageGroup Caption="Font" ShowCaptionButton="False" SmallGlyph="{dx:DXImage text_style}">
                     <dxr:BarButtonGroup Name="bgFont">
                         <dxb:BarEditItem EditWidth="{Binding RelativeSource={RelativeSource Self}, Path=(dx:ThemeManager.TreeWalker), Converter={local:EditWidthConverter EditWidth=120}}"
                                          Content="Font Family"
@@ -120,23 +120,23 @@
                         </dxb:BarEditItem>
                     </dxr:BarButtonGroup>
                     <dxr:BarButtonGroup Name="bgFontSizeChange">
-                        <dxb:BarButtonItem Content="Grow Font" Glyph="{dx:DXImage SvgImages/Outlook Inspired/FontSizeIncrease.svg}" Command="{Binding GrowFontCommand}" />
-                        <dxb:BarButtonItem Content="Shrink Font" Glyph="{dx:DXImage SvgImages/Outlook Inspired/FontSizeDecrease.svg}" Command="{Binding ShrinkFontCommand}" />
+                        <dxb:BarButtonItem Content="Grow Font" Glyph="{dx:DXImage font_increase}" Command="{Binding GrowFontCommand}" />
+                        <dxb:BarButtonItem Content="Shrink Font" Glyph="{dx:DXImage font_decrease}" Command="{Binding ShrinkFontCommand}" />
                     </dxr:BarButtonGroup>
                     <dxr:BarButtonGroup RibbonStyle="SmallWithoutText">
                         <dxb:BarCheckItem Content="Bold"
-                                          Glyph="{dx:DXImage SvgImages/Outlook Inspired/Bold.svg}"
-                                          MediumGlyph="pack://application:,,,/RibbonDemo;component/Images/Icons/Bold_20x20.svg"
+                                          Glyph="{dx:DXImage text_font_bold, Palette=Neutral}"
+                                          MediumGlyph="{dx:DXImage text_font_bold, Palette=Neutral}"
                                           KeyGesture="Ctrl+B"
                                           IsChecked="{Binding ElementName=richControl, Path=IsBold, Mode=TwoWay}" />
                         <dxb:BarCheckItem Content="Italic"
-                                          Glyph="{dx:DXImage SvgImages/Outlook Inspired/Italic.svg}"
-                                          MediumGlyph="pack://application:,,,/RibbonDemo;component/Images/Icons/Italic_20x20.svg"
+                                          Glyph="{dx:DXImage text_font_italic, Palette=Neutral}"
+                                          MediumGlyph="{dx:DXImage text_font_italic, Palette=Neutral}"
                                           KeyGesture="Ctrl+I"
                                           IsChecked="{Binding ElementName=richControl, Path=IsItalic, Mode=TwoWay}" />
                         <dxb:BarCheckItem Content="Underline"
-                                          Glyph="{dx:DXImage SvgImages/Outlook Inspired/Underline.svg}"
-                                          MediumGlyph="pack://application:,,,/RibbonDemo;component/Images/Icons/Underline_20x20.svg"
+                                          Glyph="{dx:DXImage text_font_underline, Palette=Neutral}"
+                                          MediumGlyph="{dx:DXImage text_font_underline, Palette=Neutral}"
                                           KeyGesture="Ctrl+U"
                                           IsChecked="{Binding ElementName=richControl, Path=IsUnderline, Mode=TwoWay}" />
                     </dxr:BarButtonGroup>
@@ -145,7 +145,7 @@
                             <dxb:BarSplitButtonItem.GlyphTemplate>
                                 <DataTemplate>
                                     <Canvas Width="16" Height="16">
-                                        <dx:DXImage Source="pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/RichEdit/Highlight.svg" Width="16" Height="16"/>
+                                        <dx:DXImage Source="{dx:DXImage highlight_office}" Width="16" Height="16"/>
                                         <Border Width="14" Height="2" Canvas.Left="1" Canvas.Top="13">
                                             <Border.Background>
                                                 <SolidColorBrush Color="{Binding Source={x:Reference richControl}, Path=SelectionTextBackgroundColor}" />
@@ -157,7 +157,7 @@
                             <dxb:BarSplitButtonItem.MediumGlyphTemplate>
                                 <DataTemplate>
                                     <Canvas Width="20" Height="20">
-                                        <dx:DXImage Source="pack://application:,,,/RibbonDemo;component/Images/Icons/Highlight_20x20.svg" Width="20" Height="20"/>
+                                        <dx:DXImage Source="{dx:DXImage highlight_office}" Width="20" Height="20"/>
                                         <Border Width="14" Height="2" Canvas.Left="3" Canvas.Top="17">
                                             <Border.Background>
                                                 <SolidColorBrush Color="{Binding Source={x:Reference richControl}, Path=SelectionTextBackgroundColor}" />
@@ -180,7 +180,7 @@
                             <dxb:BarSplitButtonItem.GlyphTemplate>
                                 <DataTemplate>
                                     <Canvas Width="16" Height="16">
-                                        <dx:DXImage Source="pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/RichEdit/FontColor.svg" Width="16" Height="16"/>
+                                        <dx:DXImage Source="{dx:DXImage text_color}" Width="16" Height="16"/>
                                         <Border Width="14" Height="2" Canvas.Left="1" Canvas.Top="13">
                                             <Border.Background>
                                                 <SolidColorBrush Color="{Binding Source={x:Reference richControl}, Path=SelectionTextColor}" />
@@ -192,7 +192,7 @@
                             <dxb:BarSplitButtonItem.MediumGlyphTemplate>
                                 <DataTemplate>
                                     <Canvas Width="20" Height="20">
-                                        <dx:DXImage Source="pack://application:,,,/RibbonDemo;component/Images/Icons/FontColor_20x20.svg" Width="20" Height="20"/>
+                                        <dx:DXImage Source="{dx:DXImage text_color}" Width="20" Height="20"/>
                                         <Border Width="14" Height="2" Canvas.Left="3" Canvas.Top="17">
                                             <Border.Background>
                                                 <SolidColorBrush Color="{Binding Source={x:Reference richControl}, Path=SelectionTextColor}" />
@@ -218,30 +218,30 @@
                                           Content="Left"
                                           GroupIndex="1"
                                           KeyGesture="Ctrl+L"
-                                          Glyph="{dx:DXImage SvgImages/Outlook Inspired/AlignLeft.svg}"
-                                          MediumGlyph="pack://application:,,,/RibbonDemo;component/Images/Icons/AlignLeft_20x20.svg"
+                                          Glyph="{dx:DXImage text_align_left, Palette=Neutral}"
+                                          MediumGlyph="{dx:DXImage text_align_left, Palette=Neutral}"
                                           IsChecked="{Binding ElementName=richControl, Path=IsLeftAlignment, Mode=TwoWay}" />
                         <dxb:BarCheckItem Name="bCenter"
                                           Content="Center"
                                           GroupIndex="1"
                                           KeyGesture="Ctrl+E"
-                                          Glyph="{dx:DXImage SvgImages/Outlook Inspired/AlignCenter.svg}"
-                                          MediumGlyph="pack://application:,,,/RibbonDemo;component/Images/Icons/AlignCenter_20x20.svg"
+                                          Glyph="{dx:DXImage text_align_center, Palette=Neutral}"
+                                          MediumGlyph="{dx:DXImage text_align_center, Palette=Neutral}"
                                           IsChecked="{Binding ElementName=richControl, Path=IsCenterAlignment, Mode=TwoWay}" />
                         <dxb:BarCheckItem Name="bRight"
                                           Content="Right"
                                           GroupIndex="1"
                                           KeyGesture="Ctrl+R"
-                                          Glyph="{dx:DXImage SvgImages/Outlook Inspired/AlignRight.svg}"
-                                          MediumGlyph="pack://application:,,,/RibbonDemo;component/Images/Icons/AlignRight_20x20.svg"
+                                          Glyph="{dx:DXImage text_align_right, Palette=Neutral}"
+                                          MediumGlyph="{dx:DXImage text_align_right, Palette=Neutral}"
                                           IsChecked="{Binding ElementName=richControl, Path=IsRightAlignment, Mode=TwoWay}" />
                     </dxr:BarButtonGroup>
                     <dxr:BarButtonGroup>
                         <dxb:BarSplitCheckItem Content="Start a list"
                                                KeyGesture="Ctrl+Shift+L"
                                                Hint="Click the arrow to choose different list styles"
-                                               Glyph="{dx:DXImage SvgImages/Outlook Inspired/ListBullets.svg}"
-                                               MediumGlyph="pack://application:,,,/RibbonDemo;component/Images/Icons/ListBullets_20x20.svg"
+                                               Glyph="{dx:DXImage list_bullet}"
+                                               MediumGlyph="{dx:DXImage list_bullet}"
                                                IsChecked="{Binding ElementName=richControl, Path=IsList, Mode=TwoWay}">
                             <dxb:BarSplitCheckItem.PopupControl>
                                 <dxr:GalleryDropDownPopupMenu x:Name="pmMarkerType" InitialVisibleColCount="5">
@@ -268,20 +268,20 @@
                     <dxr:BarButtonGroup>
                         <dxb:BarButtonItem Content="Increase Indent"
                                            KeyGesture="Ctrl+Shift+Right"
-                                           Glyph="{dx:DXImage SvgImages/Outlook Inspired/IndentIncrease.svg}"
-                                           MediumGlyph="pack://application:,,,/RibbonDemo;component/Images/Icons/IndentIncrease_20x20.svg"
+                                           Glyph="{dx:DXImage text_indent_increase}"
+                                           MediumGlyph="{dx:DXImage text_indent_increase}"
                                            IsEnabled="False" />
                         <dxb:BarButtonItem Content="Decrease Indent"
                                            KeyGesture="Ctrl+Shift+Left"
-                                           Glyph="{dx:DXImage SvgImages/Outlook Inspired/IndentDecrease.svg}"
-                                           MediumGlyph="pack://application:,,,/RibbonDemo;component/Images/Icons/IndentDecrease_20x20.svg"
+                                           Glyph="{dx:DXImage text_indent_decrease}"
+                                           MediumGlyph="{dx:DXImage text_indent_decrease}"
                                            IsEnabled="False" />
                     </dxr:BarButtonGroup>
                 </dxr:RibbonPageGroup>
-                <dxr:RibbonPageGroup Caption="Insert" ShowCaptionButton="False" SmallGlyph="{dx:DXImage SvgImages/RichEdit/InsertImage.svg}">
+                <dxr:RibbonPageGroup Caption="Insert" ShowCaptionButton="False" SmallGlyph="{dx:DXImage image}">
                     <dxr:RibbonGalleryBarItem Content="Insert Image"
-                                              Glyph="{dx:DXImage SvgImages/RichEdit/InsertImage.svg}"
-                                              MediumGlyph="pack://application:,,,/RibbonDemo;component/Images/Icons/InsertImage_20x20.svg">
+                                              Glyph="{dx:DXImage image}"
+                                              MediumGlyph="{dx:DXImage image}">
                         <dxr:RibbonGalleryBarItem.DropDownGallery>
                             <dxb:Gallery IsItemCaptionVisible="False"
                                          IsGroupCaptionVisible="False"
@@ -332,18 +332,18 @@
                 </dxr:RibbonPageGroup>
                 <dxr:RibbonPageGroup Caption="Editing"
                                      ShowCaptionButton="False"
-                                     Glyph="{dx:DXImage SvgImages/Outlook Inspired/Find.svg}">
+                                     Glyph="{dx:DXImage binoculars_find, Palette=Neutral}">
                     <dxb:BarButtonItem Content="Clear Text"
-                                       Glyph="{dx:DXImage SvgImages/Spreadsheet/ClearAll.svg}"
-                                       MediumGlyph="pack://application:,,,/RibbonDemo;component/Images/Icons/ClearAll_20x20.svg"
+                                       Glyph="{dx:DXImage eraser}"
+                                       MediumGlyph="{dx:DXImage eraser}"
                                        Command="{Binding ElementName=richControl, Path=ClearCommand}"
                                        RibbonStyle="All" />
                     <dxb:BarButtonItem Content="Select All"
                                        KeyGesture="Ctrl+A"
                                        Hint="Selects all text in the document."
                                        Command="{Binding ElementName=richControl, Path=SelectAllCommand}"
-                                       Glyph="{dx:DXImage SvgImages/PDF Viewer/SelectAll.svg}"
-                                       MediumGlyph="pack://application:,,,/RibbonDemo;component/Images/Icons/SelectAll_20x20.svg"
+                                       Glyph="{dx:DXImage select_all_cursor}"
+                                       MediumGlyph="{dx:DXImage select_all_cursor}"
                                        RibbonStyle="All" />
                 </dxr:RibbonPageGroup>
             </dxr:RibbonPage>
@@ -361,8 +361,8 @@
                                          EditWidth="{Binding RelativeSource={RelativeSource Self}, Path=(dx:ThemeManager.TreeWalker), Converter={local:EditWidthConverter EditWidth=60}}"
                                          Content="Scale:"
                                          Hint="Image scale"
-                                         Glyph="{dx:DXImage SvgImages/Outlook Inspired/Icon_Scale.svg}"
-                                         MediumGlyph="pack://application:,,,/RibbonDemo;component/Images/Icons/Icon_Scale_20x20.svg"
+                                         Glyph="{dx:DXImage scale}"
+                                         MediumGlyph="{dx:DXImage scale}"
                                          EditValue="{Binding SelectedImage.Scale, Converter={StaticResource ImageScaleValueConverter}, Mode=TwoWay}">
                             <dxb:BarEditItem.EditSettings>
                                 <dxe:ComboBoxEditSettings PopupMaxHeight="250" IsTextEditable="False" ItemsSource="{Binding ImageScaleValueArray}" />
@@ -372,8 +372,8 @@
                                          EditWidth="{Binding RelativeSource={RelativeSource Self}, Path=(dx:ThemeManager.TreeWalker), Converter={local:EditWidthConverter EditWidth=60}}"
                                          Content="Thickness:"
                                          Hint="Image border thickness"
-                                         Glyph="pack://application:,,,/RibbonDemo;component/Images/Icons/Thickness.svg"
-                                         MediumGlyph="pack://application:,,,/RibbonDemo;component/Images/Icons/Thickness_20x20.svg"
+                                         Glyph="{dx:DXImage line_thickness, Palette=Neutral}"
+                                         MediumGlyph="{dx:DXImage line_thickness, Palette=Neutral}"
                                          EditValue="{Binding SelectedImage.BorderWeight, Mode=TwoWay}"
                                          IsEnabled="{Binding SelectedImage.HasBorder}">
                             <dxb:BarEditItem.EditSettings>
@@ -420,8 +420,8 @@
                             </dxb:BarSplitButtonItem.PopupControl>
                         </dxb:BarSplitButtonItem>
                         <dxr:RibbonGalleryBarItem Content="Border Style"
-                                                  Glyph="pack://application:,,,/RibbonDemo;component/Images/Icons/BorderStyle_20x20.svg"
-                                                  MediumGlyph="pack://application:,,,/RibbonDemo;component/Images/Icons/BorderStyle_20x20.svg"
+                                                  Glyph="{dx:DXImage shapes}"
+                                                  MediumGlyph="{dx:DXImage shapes}"
                                                   >
                             <dxr:RibbonGalleryBarItem.DropDownGallery>
                                 <dxb:Gallery IsGroupCaptionVisible="False"

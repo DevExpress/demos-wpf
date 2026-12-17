@@ -8,6 +8,7 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Shell;
 using CommonDemo.Helpers;
+using DevExpress.IconLibrary;
 using DevExpress.Mvvm;
 using DevExpress.Mvvm.POCO;
 using DevExpress.Utils;
@@ -19,10 +20,10 @@ namespace ControlsDemo {
             overlayIcons = new NamedIcon[] {
                 new NamedIcon () {
                     Caption = "Moon",
-                    Icon = ImagesHelper.GetSvgImage("pack://application:,,,/ControlsDemo;component/Images/Moon.svg", new Size(16,16)) },
+                    Icon = ImagesHelper.GetIcon("moon", size: IconSize.Size16) },
                 new NamedIcon () {
                     Caption = "Sun",
-                    Icon = ImagesHelper.GetSvgImage("pack://application:,,,/ControlsDemo;component/Images/Sun.svg", new Size(16,16)) }
+                    Icon = ImagesHelper.GetIcon("sun", size: IconSize.Size16) }
             };
             buttonProperties = new ObservableCollection<bool> { true, true, true, false, true };
             buttonProperties.CollectionChanged += ButtonPropertyChanged;
@@ -64,12 +65,12 @@ namespace ControlsDemo {
             if(ThumbButtonsCreate) {
                 TaskbarButtonService.ThumbButtonInfos.Add(new TaskbarThumbButtonInfo {
                     Description = "Zoom out",
-                    ImageSource = ImagesHelper.GetSvgImage("pack://application:,,,/ControlsDemo;component/Images/TaskbarServices/ZoomOut.svg", new Size(32, 32)),
+                    ImageSource = ImagesHelper.GetIcon("zoom_out"),
                     Action = () => DecreaseThumbnailClipMarginMultipliyer()
                 });
                 TaskbarButtonService.ThumbButtonInfos.Add(new TaskbarThumbButtonInfo {
                     Description = "Zoom in",
-                    ImageSource = ImagesHelper.GetSvgImage("pack://application:,,,/ControlsDemo;component/Images/TaskbarServices/ZoomIn.svg", new Size(32, 32)),
+                    ImageSource = ImagesHelper.GetIcon("zoom_in"),
                     Action = () => IncreaseThumbnailClipMarginMultipliyer()
                 });
                 SetButtonsProperties();

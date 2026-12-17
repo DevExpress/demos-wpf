@@ -4,25 +4,26 @@
                          xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
                          xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
                          xmlns:local="clr-namespace:EditorsDemo"
-                         xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
-                         xmlns:dxdb="http://schemas.devexpress.com/winfx/2008/xaml/demobase">
+                         xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid">
+    <local:EditorsDemoModule.DataContext>
+        <local:SpinEditModuleViewModel />
+    </local:EditorsDemoModule.DataContext>
     <local:EditorsDemoModule.Resources>
-        <dxdb:NWindDataLoader x:Key="NWindDataLoader" />
         <DataTemplate x:Key="min">
             <dx:DXImage Width="16" Height="16"
-                        Source="/DevExpress.Images.v26.1;component/SvgImages/Arrows/First.svg"/>
+                        Source="{dx:DXImage first_item}"/>
         </DataTemplate>
         <DataTemplate x:Key="down">
             <dx:DXImage Width="16" Height="16"
-                        Source="/DevExpress.Images.v26.1;component/SvgImages/Arrows/Prev.svg"/>
+                        Source="{dx:DXImage previous_item}"/>
         </DataTemplate>
         <DataTemplate x:Key="up">
             <dx:DXImage Width="16" Height="16"
-                        Source="/DevExpress.Images.v26.1;component/SvgImages/Arrows/Next.svg"/>
+                        Source="{dx:DXImage next_item}"/>
         </DataTemplate>
         <DataTemplate x:Key="max">
             <dx:DXImage Width="16" Height="16"
-                        Source="/DevExpress.Images.v26.1;component/SvgImages/Arrows/Last.svg"/>
+                        Source="{dx:DXImage last_item}"/>
         </DataTemplate>
     </local:EditorsDemoModule.Resources>
 
@@ -138,8 +139,8 @@
                 <RowDefinition Height="0.25*" />
                 <RowDefinition Height="0.75*" />
             </Grid.RowDefinitions>
-            <dxe:SpinEdit x:Name="editor" Value="8" MinValue="-10" MaxValue="10" MaxWidth="300" VerticalAlignment="Center" />
-            <dxg:GridControl Grid.Row="1" Margin="32,0,32,32" ItemsSource="{Binding Path=OrderDetails, Source={StaticResource NWindDataLoader}}">
+            <dxe:SpinEdit x:Name="editor" Value="8" MinValue="-10" MaxValue="10" MaxWidth="300" VerticalAlignment="Center" IsTextEditable="True" />
+            <dxg:GridControl Grid.Row="1" Margin="32,0,32,32" ItemsSource="{Binding OrderDetails}">
                 <dxg:GridControl.Columns>
                     <dxg:GridColumn Name="colOrderID" FieldName="OrderID" Header="ID" Width="*" MinWidth="30" />
                     <dxg:GridColumn Name="colProductID" FieldName="ProductID" AllowEditing="False" Header="Product" Width="3*">
@@ -149,7 +150,7 @@
                                                       AllowDefaultButton="False"
                                                       ValueMember="ProductID"
                                                       DisplayMember="ProductName"
-                                                      ItemsSource="{Binding Products, Source={StaticResource NWindDataLoader}}" />
+                                                      ItemsSource="{Binding Products}" />
                         </dxg:GridColumn.EditSettings>
                     </dxg:GridColumn>
                     <dxg:GridColumn Name="colUnitPrice" FieldName="UnitPrice" Width="3*">

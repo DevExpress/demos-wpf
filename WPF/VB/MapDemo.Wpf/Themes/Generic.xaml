@@ -126,11 +126,11 @@
                                 <ColumnDefinition/>
                                 <ColumnDefinition/>
                             </Grid.ColumnDefinitions>
-                            <dx:DXImage Source="pack://application:,,,/MapDemo;component/Images/SportStatistic/clock.svg" Width="32" Height="32" Grid.Row="0" Grid.Column="0" Stretch="None"/>
-                            <dx:DXImage Source="pack://application:,,,/MapDemo;component/Images/SportStatistic/ruler.svg" Width="32" Height="32" Grid.Row="1" Grid.Column="0" Stretch="None" VerticalAlignment="Center"/>
-                            <dx:DXImage Source="pack://application:,,,/MapDemo;component/Images/SportStatistic/heart.svg" Width="32" Height="32" Grid.Row="2" Grid.Column="0" Stretch="None" VerticalAlignment="Center" 
+                            <dx:DXImage Source="{dx:DXImage clock_red}" Width="32" Height="32" Grid.Row="0" Grid.Column="0" Stretch="None"/>
+                            <dx:DXImage Source="{dx:DXImage ruler_horizontal}" Width="32" Height="32" Grid.Row="1" Grid.Column="0" Stretch="None" VerticalAlignment="Center"/>
+                            <dx:DXImage Source="{dx:DXImage shape_heart}" Width="32" Height="32" Grid.Row="2" Grid.Column="0" Stretch="None" VerticalAlignment="Center" 
                                         Visibility="{Binding Path=AverageHeartRate, Converter={dxmvvm:NumericToVisibilityConverter}}"/>
-                            <dx:DXImage Source="pack://application:,,,/MapDemo;component/Images/SportStatistic/speed.svg" Width="32" Height="32" Grid.Row="3" Grid.Column="0" Stretch="None" VerticalAlignment="Center"/>
+                            <dx:DXImage Source="{dx:DXImage gauge_circular_half}" Width="32" Height="32" Grid.Row="3" Grid.Column="0" Stretch="None" VerticalAlignment="Center"/>
                             <StackPanel Orientation="Vertical" Grid.Row="0" Grid.Column="1" Margin="5,5,0,5">
                                 <TextBlock Text="Duration"/>
                                 <TextBlock Text="{Binding Path=Duration}" FontWeight="Bold" />

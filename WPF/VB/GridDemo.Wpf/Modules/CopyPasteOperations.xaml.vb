@@ -1,5 +1,4 @@
 Imports System
-Imports System.Collections
 Imports System.Collections.Generic
 Imports System.ComponentModel
 Imports System.IO
@@ -14,447 +13,381 @@ Imports DevExpress.Utils
 Imports DevExpress.Xpf.Grid
 
 Namespace GridDemo
-
-    <DevExpress.Xpf.DemoBase.CodeFileAttribute("ModuleResources/CopyPasteTemplates.xaml")>
-    <DevExpress.Xpf.DemoBase.CodeFileAttribute("ModuleResources/CopyPasteClasses.(cs)")>
+    <DevExpress.Xpf.DemoBase.CodeFile("ModuleResources/CopyPasteTemplates.xaml")>
+    <DevExpress.Xpf.DemoBase.CodeFile("ModuleResources/CopyPasteClasses.(cs)")>
     Public Partial Class CopyPasteOperations
-        Inherits GridDemo.GridDemoModule
-
-        Public Shared ReadOnly PasteCompetedEvent As System.Windows.RoutedEvent
+        Inherits GridDemoModule
+        Public Shared ReadOnly PasteCompetedEvent As RoutedEvent
 
         Friend Property Counter As Integer
-
-        Public Shared ReadOnly PastUnderFocusedRowProperty As System.Windows.DependencyProperty
-
-        Public Shared ReadOnly FocusedGridProperty As System.Windows.DependencyProperty
-
+        Public Shared ReadOnly PastUnderFocusedRowProperty As DependencyProperty
+        Public Shared ReadOnly FocusedGridProperty As DependencyProperty
         Shared Sub New()
-            GridDemo.CopyPasteOperations.PastUnderFocusedRowProperty = System.Windows.DependencyProperty.Register("PastUnderFocusedRow", GetType(Boolean), GetType(GridDemo.CopyPasteOperations), New System.Windows.PropertyMetadata(True))
-            GridDemo.CopyPasteOperations.FocusedGridProperty = System.Windows.DependencyProperty.Register("FocusedGrid", GetType(GridDemo.FocusedGrid), GetType(GridDemo.CopyPasteOperations), New System.Windows.PropertyMetadata(GridDemo.FocusedGrid.None, Sub(d, e) CType(d, GridDemo.CopyPasteOperations).UpdateAnimationTarget()))
-            GridDemo.CopyPasteOperations.PasteCompetedEvent = System.Windows.EventManager.RegisterRoutedEvent("PasteCompeted", System.Windows.RoutingStrategy.Direct, GetType(System.Windows.RoutedEventHandler), GetType(GridDemo.CopyPasteOperations))
+            PastUnderFocusedRowProperty = DependencyProperty.Register("PastUnderFocusedRow", GetType(Boolean), GetType(CopyPasteOperations), New PropertyMetadata(True))
+            FocusedGridProperty = DependencyProperty.Register("FocusedGrid", GetType(FocusedGrid), GetType(CopyPasteOperations), New PropertyMetadata(FocusedGrid.None, Sub(d, e) CType(d, CopyPasteOperations).UpdateAnimationTarget()))
+            PasteCompetedEvent = EventManager.RegisterRoutedEvent("PasteCompeted", RoutingStrategy.Direct, GetType(RoutedEventHandler), GetType(CopyPasteOperations))
         End Sub
-
         Public Custom Event PasteCompeted As RoutedEventHandler
-            AddHandler(ByVal value As RoutedEventHandler)
-                Me.[AddHandler](GridDemo.CopyPasteOperations.PasteCompetedEvent, value)
+            AddHandler(value As RoutedEventHandler)
+                [AddHandler](PasteCompetedEvent, value)
             End AddHandler
-
-            RemoveHandler(ByVal value As RoutedEventHandler)
-                Me.[RemoveHandler](GridDemo.CopyPasteOperations.PasteCompetedEvent, value)
+            RemoveHandler(value As RoutedEventHandler)
+                [RemoveHandler](PasteCompetedEvent, value)
             End RemoveHandler
-
-            RaiseEvent(ByVal sender As System.Object, ByVal e As Global.System.Windows.RoutedEventArgs)
+            RaiseEvent(sender As Object, e As RoutedEventArgs)
             End RaiseEvent
         End Event
-
         Public Property PastUnderFocusedRow As Boolean
             Get
-                Return CBool(Me.GetValue(GridDemo.CopyPasteOperations.PastUnderFocusedRowProperty))
+                Return GetValue(PastUnderFocusedRowProperty)
             End Get
-
-            Set(ByVal value As Boolean)
-                Me.SetValue(GridDemo.CopyPasteOperations.PastUnderFocusedRowProperty, value)
+            Set(value As Boolean)
+                SetValue(PastUnderFocusedRowProperty, value)
             End Set
         End Property
-
         Public Property FocusedGrid As FocusedGrid
             Get
-                Return CType(Me.GetValue(GridDemo.CopyPasteOperations.FocusedGridProperty), GridDemo.FocusedGrid)
+                Return GetValue(FocusedGridProperty)
             End Get
-
-            Set(ByVal value As FocusedGrid)
-                Me.SetValue(GridDemo.CopyPasteOperations.FocusedGridProperty, value)
+            Set(value As FocusedGrid)
+                SetValue(FocusedGridProperty, value)
             End Set
         End Property
-
-        Private animationElements As System.Collections.Generic.Dictionary(Of Integer, GridDemo.RowsAnimationElement) = New System.Collections.Generic.Dictionary(Of Integer, GridDemo.RowsAnimationElement)()
-
-        Private firstList As System.ComponentModel.BindingList(Of GridDemo.CopyPasteOutlookData) = New System.ComponentModel.BindingList(Of GridDemo.CopyPasteOutlookData)()
-
-        Private secondList As System.ComponentModel.BindingList(Of GridDemo.CopyPasteOutlookData) = New System.ComponentModel.BindingList(Of GridDemo.CopyPasteOutlookData)()
-
-        Private GridDictionary As System.Collections.Generic.Dictionary(Of GridDemo.FocusedGrid, DevExpress.Xpf.Grid.GridControl) = New System.Collections.Generic.Dictionary(Of GridDemo.FocusedGrid, DevExpress.Xpf.Grid.GridControl)()
-
+        Private animationElements As Dictionary(Of Integer, RowsAnimationElement) = New Dictionary(Of Integer, RowsAnimationElement)()
+        Private firstList As BindingList(Of CopyPasteOutlookData) = New BindingList(Of CopyPasteOutlookData)()
+        Private secondList As BindingList(Of CopyPasteOutlookData) = New BindingList(Of CopyPasteOutlookData)()
+        Private GridDictionary As Dictionary(Of FocusedGrid, GridControl) = New Dictionary(Of FocusedGrid, GridControl)()
         Public Sub New()
-            Me.Counter = 0
-            Me.InitializeComponent()
-            Me.OptionsDataContext = Me
-            Me.DemoContentGrid.DataContext = Me
-            Dim list = GridDemo.OutlookDataGenerator.CreateOutlookDataList(10)
+            Counter = 0
+            InitializeComponent()
+            OptionsDataContext = Me
+            DemoContentGrid.DataContext = Me
+            Dim list = CreateOutlookDataList(10)
             Dim objectForCopying As Object() = list.ToArray()
-            For i As Integer = 0 To objectForCopying.Length - 1
-                Me.firstList.Add(GridDemo.CopyPasteOutlookData.ConvertOutlookDataToCopyPasteOutlookData(CType(objectForCopying(i), GridDemo.OutlookData), Me))
+            For i = 0 To objectForCopying.Length - 1
+                firstList.Add(CopyPasteOutlookData.ConvertOutlookDataToCopyPasteOutlookData(CType(objectForCopying(i), OutlookData), Me))
             Next
+            firstGrid.ItemsSource = firstList
+            secondGrid.ItemsSource = secondList
+            allowCopyingtoClipboardCheckEdit.IsChecked = True
+            copyHeaderCheckEdit.IsChecked = True
 
-            Me.firstGrid.ItemsSource = Me.firstList
-            Me.secondGrid.ItemsSource = Me.secondList
-            Me.allowCopyingtoClipboardCheckEdit.IsChecked = True
-            Me.copyHeaderCheckEdit.IsChecked = True
-            AddHandler Me.firstGrid.PreviewMouseDown, New System.Windows.Input.MouseButtonEventHandler(AddressOf Me.firstGrid_PreviewMouseDown)
-            AddHandler Me.secondGrid.PreviewMouseDown, New System.Windows.Input.MouseButtonEventHandler(AddressOf Me.secondGrid_PreviewMouseDown)
-            Me.GridDictionary.Add(GridDemo.FocusedGrid.First, Me.firstGrid)
-            Me.GridDictionary.Add(GridDemo.FocusedGrid.Second, Me.secondGrid)
+            AddHandler firstGrid.PreviewMouseDown, New MouseButtonEventHandler(AddressOf firstGrid_PreviewMouseDown)
+            AddHandler secondGrid.PreviewMouseDown, New MouseButtonEventHandler(AddressOf secondGrid_PreviewMouseDown)
+            GridDictionary.Add(FocusedGrid.First, firstGrid)
+            GridDictionary.Add(FocusedGrid.Second, secondGrid)
         End Sub
-
-        Private Sub firstGrid_PreviewMouseDown(ByVal sender As Object, ByVal e As System.Windows.Input.MouseButtonEventArgs)
-            Me.FocusedGrid = GridDemo.FocusedGrid.First
+        Private Sub firstGrid_PreviewMouseDown(sender As Object, e As MouseButtonEventArgs)
+            FocusedGrid = FocusedGrid.First
         End Sub
-
-        Private Sub secondGrid_PreviewMouseDown(ByVal sender As Object, ByVal e As System.Windows.Input.MouseButtonEventArgs)
-            Me.FocusedGrid = GridDemo.FocusedGrid.Second
+        Private Sub secondGrid_PreviewMouseDown(sender As Object, e As MouseButtonEventArgs)
+            FocusedGrid = FocusedGrid.Second
         End Sub
-
-        Friend Delegate Sub Action(ByVal view As DevExpress.Xpf.Grid.TableView, ByVal list As System.ComponentModel.BindingList(Of GridDemo.CopyPasteOutlookData))
-
-        Private Function CompareForDeleteList(ByVal x As Integer, ByVal y As Integer) As Integer
+        Friend Delegate Sub Action(view As TableView, list As BindingList(Of CopyPasteOutlookData))
+        Private Function CompareForDeleteList(x As Integer, y As Integer) As Integer
             If x > y Then
                 Return -1
             ElseIf x < y Then
                 Return 1
             End If
-
             Return 0
         End Function
-
         Protected Overrides Sub HidePopupContent()
-            If Me.secondGrid IsNot Nothing Then Me.secondGrid.View.HideColumnChooser()
+            If secondGrid IsNot Nothing Then secondGrid.View.HideColumnChooser()
             MyBase.HidePopupContent()
         End Sub
-
-        Private Sub CopyingRows(ByVal view As DevExpress.Xpf.Grid.TableView, ByVal list As System.ComponentModel.BindingList(Of GridDemo.CopyPasteOutlookData))
+        Private Sub CopyingRows(view As TableView, list As BindingList(Of CopyPasteOutlookData))
             If view IsNot Nothing Then
                 If view.Grid.SelectedItems.Count <> 0 Then
                     view.Grid.CopySelectedItemsToClipboard()
-                ElseIf view.FocusedRowHandle <> DevExpress.Xpf.Grid.DataControlBase.InvalidRowHandle Then
+                ElseIf view.FocusedRowHandle <> DataControlBase.InvalidRowHandle Then
                     view.Grid.CopyRowsToClipboard(New Integer() {view.FocusedRowHandle})
                 End If
 
-                Dim clipboardDataObject As System.Windows.IDataObject = Me.GetClipboardDataObject()
-                Dim str As String = DevExpress.Data.Utils.SafeClipboardWpf.FromDataObject(Of String)(clipboardDataObject, System.Windows.DataFormats.Text, forceSerialization:=True)
-                Dim xmlStr As String = Me.ToXmlString(view.Grid.SelectedItems.OfType(Of GridDemo.CopyPasteOutlookData)().ToArray())
+                Dim clipboardDataObject As IDataObject = GetClipboardDataObject()
+                Dim str = SafeClipboardWpf.FromDataObject(Of String)(clipboardDataObject, DataFormats.Text, forceSerialization:=True)
+                Dim xmlStr As String = ToXmlString(view.Grid.SelectedItems.OfType(Of CopyPasteOutlookData)().ToArray())
+
                 Dim portableDataObject = New DevExpress.Portable.Input.PortableDataObject()
                 Dim dataObject = portableDataObject.ToPlatform()
-                Call DevExpress.Data.Utils.SafeClipboardWpf.ToDataObject(xmlStr, GridDemo.CopyPasteOperations.DataFormatXml, dataObject)
-                Call DevExpress.Data.Utils.SafeClipboardWpf.ToDataObject(str, System.Windows.DataFormats.Text, dataObject)
-                Call DevExpress.Data.Utils.SafeClipboardWpf.ToDataObject(str, System.Windows.DataFormats.StringFormat, dataObject)
-                Call DevExpress.Data.Utils.SafeClipboardWpf.Instance.SetDataObject(portableDataObject)
+
+                SafeClipboardWpf.ToDataObject(xmlStr, DataFormatXml, dataObject)
+                SafeClipboardWpf.ToDataObject(str, DataFormats.Text, dataObject)
+                SafeClipboardWpf.ToDataObject(str, DataFormats.StringFormat, dataObject)
+                SafeClipboardWpf.Instance.SetDataObject(portableDataObject)
             Else
-                Me.textEdit.Copy()
+                textEdit.Copy()
             End If
         End Sub
-
-        Private Sub RemoveRow(ByVal view As DevExpress.Xpf.Grid.TableView, ByVal rowHandle As Integer)
-            Me.RemoveAnimationElement(view.Grid.GetListIndexByRowHandle(rowHandle))
+        Private Sub RemoveRow(view As TableView, rowHandle As Integer)
+            RemoveAnimationElement(view.Grid.GetListIndexByRowHandle(rowHandle))
             view.DeleteRow(rowHandle)
         End Sub
-
-        Private Sub DeleteRows(ByVal view As DevExpress.Xpf.Grid.TableView, ByVal list As System.ComponentModel.BindingList(Of GridDemo.CopyPasteOutlookData))
+        Private Sub DeleteRows(view As TableView, list As BindingList(Of CopyPasteOutlookData))
             If view IsNot Nothing Then
                 If view.Grid.SelectedItems.Count <> 0 Then
                     view.Grid.BeginDataUpdate()
-                    Dim selectedList As System.Collections.Generic.List(Of Integer) = New System.Collections.Generic.List(Of Integer)(view.Grid.GetSelectedRowHandles())
-                    selectedList.Sort(New Global.System.Comparison(Of System.Int32)(AddressOf Me.CompareForDeleteList))
-                    For Each row As Integer In selectedList
-                        Me.RemoveRow(view, row)
+                    Dim selectedList As List(Of Integer) = New List(Of Integer)(view.Grid.GetSelectedRowHandles())
+                    selectedList.Sort(New Comparison(Of Integer)(AddressOf CompareForDeleteList))
+                    For Each row In selectedList
+                        RemoveRow(view, row)
                     Next
-
                     view.Grid.EndDataUpdate()
-                ElseIf view.FocusedRowHandle <> DevExpress.Xpf.Grid.DataControlBase.InvalidRowHandle Then
-                    Me.RemoveRow(view, view.FocusedRowHandle)
+                ElseIf view.FocusedRowHandle <> DataControlBase.InvalidRowHandle Then
+                    RemoveRow(view, view.FocusedRowHandle)
                 End If
             Else
-                Me.textEdit.Delete()
+                textEdit.Delete()
             End If
         End Sub
-
-        Private Sub CutRows(ByVal view As DevExpress.Xpf.Grid.TableView, ByVal list As System.ComponentModel.BindingList(Of GridDemo.CopyPasteOutlookData))
-            Me.CopyingRows(view, Nothing)
-            Me.DeleteRows(view, Nothing)
+        Private Sub CutRows(view As TableView, list As BindingList(Of CopyPasteOutlookData))
+            CopyingRows(view, Nothing)
+            DeleteRows(view, Nothing)
         End Sub
-
         Private ReadOnly maxAnimationRowsField As Integer = 30
-
         Friend ReadOnly Property MaxAnimationRows As Integer
             Get
-                Return Me.maxAnimationRowsField
+                Return maxAnimationRowsField
             End Get
         End Property
-
-        Friend Sub PasteRowsWithoutAnimation(ByRef positionNewRow As Integer, ByVal view As DevExpress.Xpf.Grid.GridViewBase, ByVal list As System.ComponentModel.BindingList(Of GridDemo.CopyPasteOutlookData), ByVal objectsForCopy As Object(), ByVal start As Integer, ByVal [end] As Integer)
+        Friend Sub PasteRowsWithoutAnimation(ByRef positionNewRow As Integer, view As GridViewBase, list As BindingList(Of CopyPasteOutlookData), objectsForCopy As Object(), start As Integer, [end] As Integer)
             view.Grid.BeginDataUpdate()
-            Me.PasteRowsWithAnimation(positionNewRow, view, list, objectsForCopy, start, [end])
+            PasteRowsWithAnimation(positionNewRow, view, list, objectsForCopy, start, [end])
             view.Grid.EndDataUpdate()
         End Sub
-
-        Private Sub PasteRowsWithAnimation(ByRef positionNewRow As Integer, ByVal view As DevExpress.Xpf.Grid.GridViewBase, ByVal list As System.ComponentModel.BindingList(Of GridDemo.CopyPasteOutlookData), ByVal objectsForCopy As Object(), ByVal start As Integer, ByVal [end] As Integer)
-            Dim insertToEndOfRows As Boolean = view.FocusedRowHandle = DevExpress.Xpf.Grid.GridControl.InvalidRowHandle
-            For i As Integer = start To [end] - 1
-                Dim obj As GridDemo.CopyPasteOutlookData = CType(objectsForCopy(i), GridDemo.CopyPasteOutlookData)
-                obj.UniqueID = System.Threading.Interlocked.Increment(Me.Counter)
-                If i = Me.maxAnimationRowsField - 1 Then
-                    Me.pasteWithoutAnimation = New GridDemo.PasteHelper() With {.List = list, .ObjectsForCopy = objectsForCopy, .Owner = Me, .PositionNewRow = positionNewRow, .View = view}
+        Private Sub PasteRowsWithAnimation(ByRef positionNewRow As Integer, view As GridViewBase, list As BindingList(Of CopyPasteOutlookData), objectsForCopy As Object(), start As Integer, [end] As Integer)
+            Dim insertToEndOfRows = view.FocusedRowHandle = DataControlBase.InvalidRowHandle
+            For i = start To [end] - 1
+                Dim obj = CType(objectsForCopy(i), CopyPasteOutlookData)
+                obj.UniqueID = Threading.Interlocked.Increment(Counter)
+                If i = maxAnimationRowsField - 1 Then
+                    pasteWithoutAnimation = New PasteHelper() With {
+                        .List = list,
+                        .ObjectsForCopy = objectsForCopy,
+                        .Owner = Me,
+                        .PositionNewRow = positionNewRow,
+                        .View = view
+                    }
                 End If
-
-                If Me.PastUnderFocusedRow AndAlso (list.Count <> 0) AndAlso Not insertToEndOfRows Then
+                If PastUnderFocusedRow AndAlso list.Count <> 0 AndAlso Not insertToEndOfRows Then
                     list.Insert(positionNewRow, obj)
-                    Me.positionsNewRowsList.Add(positionNewRow)
+                    positionsNewRowsList.Add(positionNewRow)
                     positionNewRow += 1
                 Else
                     list.Add(obj)
-                    Me.positionsNewRowsList.Add(list.Count - 1)
+                    positionsNewRowsList.Add(list.Count - 1)
                 End If
             Next
         End Sub
-
-        Private positionsNewRowsList As System.Collections.Generic.List(Of Integer) = New System.Collections.Generic.List(Of Integer)()
-
+        Private positionsNewRowsList As List(Of Integer) = New List(Of Integer)()
         Private isPasting As Boolean = False
-
-        Private pasteWithoutAnimation As GridDemo.PasteHelper = Nothing
-
-        Private animationTarget As GridDemo.FocusedGrid = GridDemo.FocusedGrid.None
-
+        Private pasteWithoutAnimation As PasteHelper = Nothing
+        Private animationTarget As FocusedGrid = FocusedGrid.None
         Private Sub UpdateAnimationTarget()
-            If Not Me.animation Then Me.animationTarget = Me.FocusedGrid
+            If Not animation Then animationTarget = FocusedGrid
         End Sub
-
-        Private Sub PasteRows(ByVal view As DevExpress.Xpf.Grid.GridViewBase, ByVal list As System.ComponentModel.BindingList(Of GridDemo.CopyPasteOutlookData))
+        Private Sub PasteRows(view As GridViewBase, list As BindingList(Of CopyPasteOutlookData))
             If view IsNot Nothing Then
-                Me.positionsNewRowsList.Clear()
-                Me.pasteWithoutAnimation = Nothing
-                Me.animation = True
-                Me.StartPasteForCanCommands()
-                Dim clipboardDataObject As System.Windows.IDataObject = Me.GetClipboardDataObject()
-                Dim xmlStr As String = DevExpress.Data.Utils.SafeClipboardWpf.FromDataObject(Of String)(clipboardDataObject, GridDemo.CopyPasteOperations.DataFormatXml, forceSerialization:=True)
-                Dim objectsForCopy As GridDemo.CopyPasteOutlookData() = Me.FromXmlString(xmlStr)
-                Dim positionNewRow As Integer = If(view.FocusedRowHandle = DevExpress.Xpf.Grid.DataControlBase.InvalidRowHandle, 0, view.Grid.GetListIndexByRowHandle(view.FocusedRowHandle) + 1)
-                If Me.maxAnimationRowsField > objectsForCopy.Length Then
-                    Me.PasteRowsWithAnimation(positionNewRow, view, list, objectsForCopy, 0, objectsForCopy.Length)
+                positionsNewRowsList.Clear()
+                pasteWithoutAnimation = Nothing
+                animation = True
+                StartPasteForCanCommands()
+                Dim clipboardDataObject As IDataObject = GetClipboardDataObject()
+                Dim xmlStr = SafeClipboardWpf.FromDataObject(Of String)(clipboardDataObject, DataFormatXml, forceSerialization:=True)
+                Dim objectsForCopy = FromXmlString(xmlStr)
+                Dim positionNewRow = If(view.FocusedRowHandle = DataControlBase.InvalidRowHandle, 0, view.Grid.GetListIndexByRowHandle(view.FocusedRowHandle) + 1)
+                If maxAnimationRowsField > objectsForCopy.Length Then
+                    PasteRowsWithAnimation(positionNewRow, view, list, objectsForCopy, 0, objectsForCopy.Length)
                 Else
-                    Me.PasteRowsWithAnimation(positionNewRow, view, list, objectsForCopy, 0, Me.maxAnimationRowsField)
+                    PasteRowsWithAnimation(positionNewRow, view, list, objectsForCopy, 0, maxAnimationRowsField)
                 End If
-
-                Me.Dispatcher.BeginInvoke(New System.Action(AddressOf Me.AnimationRowsOfPasted), System.Windows.Threading.DispatcherPriority.Background)
+                Dispatcher.BeginInvoke(New System.Action(AddressOf AnimationRowsOfPasted), DispatcherPriority.Background)
             Else
-                Me.textEdit.Paste()
+                textEdit.Paste()
             End If
         End Sub
-
         Private Sub StartPasteForCanCommands()
-            Me.Cursor = System.Windows.Input.Cursors.Wait
-            Me.isPasting = True
-            Call System.Windows.Input.CommandManager.InvalidateRequerySuggested()
+            Cursor = Cursors.Wait
+            isPasting = True
+            Call CommandManager.InvalidateRequerySuggested()
         End Sub
-
         Friend Sub EndPasteForCanCommands()
-            Me.Cursor = System.Windows.Input.Cursors.Arrow
-            Me.isPasting = False
-            Call System.Windows.Input.CommandManager.InvalidateRequerySuggested()
+            Cursor = Cursors.Arrow
+            isPasting = False
+            Call CommandManager.InvalidateRequerySuggested()
         End Sub
-
         Private Sub AnimationRowsOfPasted()
-            For i As Integer = 0 To Me.positionsNewRowsList.Count - 1
-                If i = (Me.positionsNewRowsList.Count - 1) Then
-                    Me.StartAnimation(Me.positionsNewRowsList(i), Me.pasteWithoutAnimation)
-                    If Me.pasteWithoutAnimation Is Nothing Then Me.EndPasteForCanCommands()
+            For i = 0 To positionsNewRowsList.Count - 1
+                If i = positionsNewRowsList.Count - 1 Then
+                    StartAnimation(positionsNewRowsList(i), pasteWithoutAnimation)
+                    If pasteWithoutAnimation Is Nothing Then EndPasteForCanCommands()
                 Else
-                    Me.StartAnimation(Me.positionsNewRowsList(i), Nothing)
+                    StartAnimation(positionsNewRowsList(i), Nothing)
                 End If
             Next
-
-            Me.animation = False
-            Me.UpdateAnimationTarget()
+            animation = False
+            UpdateAnimationTarget()
         End Sub
-
-        Private Sub StartAnimation(ByVal positionNewRow As Integer, ByVal pasteWithoutAnimation As GridDemo.PasteHelper)
-            Dim addingStoryboard As System.Windows.Media.Animation.Storyboard = Me.GetStoryboard("newRowStoryboard")
-            Dim colorStoryboard As System.Windows.Media.Animation.Storyboard = Me.GetStoryboard("newRowColorStoryboard")
+        Private Sub StartAnimation(positionNewRow As Integer, pasteWithoutAnimation As PasteHelper)
+            Dim addingStoryboard = GetStoryboard("newRowStoryboard")
+            Dim colorStoryboard = GetStoryboard("newRowColorStoryboard")
             If pasteWithoutAnimation IsNot Nothing Then
                 pasteWithoutAnimation.ColorStoryboard = colorStoryboard
-                AddHandler colorStoryboard.Completed, New System.EventHandler(AddressOf pasteWithoutAnimation.ColorStoryboardCompleted)
+                AddHandler colorStoryboard.Completed, New EventHandler(AddressOf pasteWithoutAnimation.ColorStoryboardCompleted)
             End If
-
-            If Me.positionsNewRowsList(Me.positionsNewRowsList.Count - 1) = positionNewRow Then
-                Dim pasteHelper As GridDemo.PasteCompetedHelper = New GridDemo.PasteCompetedHelper() With {.Owner = Me, .ColorStoryboard = colorStoryboard}
-                AddHandler colorStoryboard.Completed, New System.EventHandler(AddressOf pasteHelper.ColorStoryboardCompleted)
+            If positionsNewRowsList(positionsNewRowsList.Count - 1) = positionNewRow Then
+                Dim pasteHelper As PasteCompetedHelper = New PasteCompetedHelper() With {
+                    .Owner = Me,
+                    .ColorStoryboard = colorStoryboard
+                }
+                AddHandler colorStoryboard.Completed, New EventHandler(AddressOf pasteHelper.ColorStoryboardCompleted)
             End If
-
-            Me.StartStoryboard(addingStoryboard, positionNewRow, GridDemo.RowsAnimationElement.NewRowsProgressProperty)
-            Me.StartStoryboard(colorStoryboard, positionNewRow, GridDemo.RowsAnimationElement.NewRowsColorProperty)
+            StartStoryboard(addingStoryboard, positionNewRow, RowsAnimationElement.NewRowsProgressProperty)
+            StartStoryboard(colorStoryboard, positionNewRow, RowsAnimationElement.NewRowsColorProperty)
         End Sub
-
-        Friend Sub RaisePasteCompetedEvent(ByVal e As System.Windows.RoutedEventArgs)
-            Me.[RaiseEvent](e)
+        Friend Sub RaisePasteCompetedEvent(e As RoutedEventArgs)
+            [RaiseEvent](e)
         End Sub
-
-        Private Sub StartStoryboard(ByVal storyboard As System.Windows.Media.Animation.Storyboard, ByVal indexElement As Integer, ByVal [property] As System.Windows.DependencyProperty)
-            Call System.Windows.Media.Animation.Storyboard.SetTargetProperty(storyboard, New System.Windows.PropertyPath([property].Name))
-            storyboard.Begin(Me.GetAnimationElement(indexElement), System.Windows.Media.Animation.HandoffBehavior.SnapshotAndReplace)
+        Private Sub StartStoryboard(storyboard As Storyboard, indexElement As Integer, [property] As DependencyProperty)
+            Call Storyboard.SetTargetProperty(storyboard, New PropertyPath([property].Name))
+            storyboard.Begin(GetAnimationElement(indexElement), HandoffBehavior.SnapshotAndReplace)
         End Sub
-
-        Private Function GetStoryboard(ByVal resourceKey As String) As Storyboard
-            Return CType(Me.FindResource(CObj((resourceKey))), System.Windows.Media.Animation.Storyboard).Clone()
+        Private Function GetStoryboard(resourceKey As String) As Storyboard
+            Return CType(FindResource(resourceKey), Storyboard).Clone()
         End Function
-
-        Private Sub CommandExecute(ByVal actionForCommand As GridDemo.CopyPasteOperations.Action)
-            If Me.IsFocusedTextEdit() Then
+        Private Sub CommandExecute(actionForCommand As Action)
+            If IsFocusedTextEdit() Then
                 actionForCommand(Nothing, Nothing)
             Else
-                Select Case Me.FocusedGrid
-                    Case GridDemo.FocusedGrid.First
-                        actionForCommand(CType(Me.firstGrid.View, DevExpress.Xpf.Grid.TableView), Me.firstList)
-                    Case GridDemo.FocusedGrid.Second
-                        actionForCommand(CType(Me.secondGrid.View, DevExpress.Xpf.Grid.TableView), Me.secondList)
+                Select Case FocusedGrid
+                    Case FocusedGrid.First
+                        actionForCommand(CType(firstGrid.View, TableView), firstList)
+                    Case FocusedGrid.Second
+                        actionForCommand(CType(secondGrid.View, TableView), secondList)
                 End Select
             End If
         End Sub
-
         Private Function IsFocusedTextEdit() As Boolean
-            Return Me.textEdit IsNot Nothing AndAlso Me.textEdit.IsKeyboardFocusWithin
+            Return textEdit IsNot Nothing AndAlso textEdit.IsKeyboardFocusWithin
         End Function
-
-        Private Function IsSelectRows(ByVal view As DevExpress.Xpf.Grid.TableView) As Boolean
-            Return view.Grid.SelectedItems.Count <> 0 OrElse view.FocusedRowHandle <> DevExpress.Xpf.Grid.DataControlBase.InvalidRowHandle
+        Private Function IsSelectRows(view As TableView) As Boolean
+            Return view.Grid.SelectedItems.Count <> 0 OrElse view.FocusedRowHandle <> DataControlBase.InvalidRowHandle
         End Function
-
         Private Function CanExecuteOutputCommands() As Boolean
-            If Me.IsFocusedTextEdit() Then Return(Me.textEdit.SelectionLength <> 0)
-            Return Me.FocusedGrid <> GridDemo.FocusedGrid.None AndAlso Me.IsSelectRows(CType(Me.GridDictionary(CType((Me.FocusedGrid), GridDemo.FocusedGrid)).View, DevExpress.Xpf.Grid.TableView))
+            If IsFocusedTextEdit() Then Return textEdit.SelectionLength <> 0
+            Return FocusedGrid <> FocusedGrid.None AndAlso IsSelectRows(CType(GridDictionary(FocusedGrid).View, TableView))
         End Function
-
         Private Function CanExecuteInputCommands() As Boolean
-            If Me.isPasting Then Return False
-            Dim dataObject As System.Windows.IDataObject = Me.GetClipboardDataObject()
-            Dim textStr As String = DevExpress.Data.Utils.SafeClipboardWpf.FromDataObject(Of String)(dataObject, System.Windows.DataFormats.Text, forceSerialization:=True)
-            If Me.IsFocusedTextEdit() Then
+            If isPasting Then Return False
+            Dim dataObject As IDataObject = GetClipboardDataObject()
+            Dim textStr = SafeClipboardWpf.FromDataObject(Of String)(dataObject, DataFormats.Text, forceSerialization:=True)
+            If IsFocusedTextEdit() Then
                 Return Not String.IsNullOrEmpty(textStr)
             End If
-
-            If Me.FocusedGrid <> GridDemo.FocusedGrid.None Then
-                Dim xmlStr As String = DevExpress.Data.Utils.SafeClipboardWpf.FromDataObject(Of String)(dataObject, GridDemo.CopyPasteOperations.DataFormatXml, forceSerialization:=True)
+            If FocusedGrid <> FocusedGrid.None Then
+                Dim xmlStr = SafeClipboardWpf.FromDataObject(Of String)(dataObject, DataFormatXml, forceSerialization:=True)
                 Return Not String.IsNullOrEmpty(xmlStr) AndAlso Not String.IsNullOrEmpty(textStr)
             End If
-
             Return False
         End Function
-
         Private Function CanCopyCommands() As Boolean
-            If Me.IsFocusedTextEdit() Then Return(Me.textEdit.SelectionLength <> 0)
-            If Me.FocusedGrid <> GridDemo.FocusedGrid.None Then Return Me.GridDictionary(CType((Me.FocusedGrid), GridDemo.FocusedGrid)).ClipboardCopyMode <> DevExpress.Xpf.Grid.ClipboardCopyMode.None
+            If IsFocusedTextEdit() Then Return textEdit.SelectionLength <> 0
+            If FocusedGrid <> FocusedGrid.None Then Return GridDictionary(FocusedGrid).ClipboardCopyMode <> ClipboardCopyMode.None
             Return False
         End Function
 
         Private Function GetClipboardDataObject() As IDataObject
-            Return DevExpress.Data.Utils.SafeClipboardWpf.Instance.GetDataObject().ToPlatform()
+            Return SafeClipboardWpf.Instance.GetDataObject().ToPlatform()
         End Function
 
-        Private Sub CopyCommandBinding_Executed(ByVal sender As Object, ByVal e As System.Windows.Input.ExecutedRoutedEventArgs)
-            Me.CommandExecute(New Global.GridDemo.CopyPasteOperations.Action(AddressOf Me.CopyingRows))
+        Private Sub CopyCommandBinding_Executed(sender As Object, e As ExecutedRoutedEventArgs)
+            CommandExecute(New Action(AddressOf CopyingRows))
         End Sub
-
-        Private Sub CutCommandBinding_Executed(ByVal sender As Object, ByVal e As System.Windows.Input.ExecutedRoutedEventArgs)
-            Me.CommandExecute(New Global.GridDemo.CopyPasteOperations.Action(AddressOf Me.CutRows))
+        Private Sub CutCommandBinding_Executed(sender As Object, e As ExecutedRoutedEventArgs)
+            CommandExecute(New Action(AddressOf CutRows))
         End Sub
-
-        Private Sub PasteCommandBinding_Executed(ByVal sender As Object, ByVal e As System.Windows.Input.ExecutedRoutedEventArgs)
-            Me.CommandExecute(New Global.GridDemo.CopyPasteOperations.Action(AddressOf Me.PasteRows))
+        Private Sub PasteCommandBinding_Executed(sender As Object, e As ExecutedRoutedEventArgs)
+            CommandExecute(New Action(AddressOf PasteRows))
         End Sub
-
-        Private Sub DeleteCommandBinding_Executed(ByVal sender As Object, ByVal e As System.Windows.Input.ExecutedRoutedEventArgs)
-            Me.CommandExecute(New Global.GridDemo.CopyPasteOperations.Action(AddressOf Me.DeleteRows))
+        Private Sub DeleteCommandBinding_Executed(sender As Object, e As ExecutedRoutedEventArgs)
+            CommandExecute(New Action(AddressOf DeleteRows))
         End Sub
-
-        Private Sub CopyCommandBinding_CanExecute(ByVal sender As Object, ByVal e As System.Windows.Input.CanExecuteRoutedEventArgs)
-            e.CanExecute = Me.CanExecuteOutputCommands()
-            If e.CanExecute Then e.CanExecute = Me.CanCopyCommands()
+        Private Sub CopyCommandBinding_CanExecute(sender As Object, e As CanExecuteRoutedEventArgs)
+            e.CanExecute = CanExecuteOutputCommands()
+            If e.CanExecute Then e.CanExecute = CanCopyCommands()
+            e.Handled = True
+        End Sub
+        Private Sub CutCommandBinding_CanExecute(sender As Object, e As CanExecuteRoutedEventArgs)
+            e.CanExecute = CanExecuteOutputCommands()
+            If e.CanExecute Then e.CanExecute = CanCopyCommands()
+            e.Handled = True
+        End Sub
+        Private Sub PasteCommandBinding_CanExecute(sender As Object, e As CanExecuteRoutedEventArgs)
+            e.CanExecute = CanExecuteInputCommands()
+            e.Handled = True
+        End Sub
+        Private Sub DeleteCommandBinding_CanExecute(sender As Object, e As CanExecuteRoutedEventArgs)
+            e.CanExecute = CanExecuteOutputCommands()
             e.Handled = True
         End Sub
 
-        Private Sub CutCommandBinding_CanExecute(ByVal sender As Object, ByVal e As System.Windows.Input.CanExecuteRoutedEventArgs)
-            e.CanExecute = Me.CanExecuteOutputCommands()
-            If e.CanExecute Then e.CanExecute = Me.CanCopyCommands()
-            e.Handled = True
-        End Sub
-
-        Private Sub PasteCommandBinding_CanExecute(ByVal sender As Object, ByVal e As System.Windows.Input.CanExecuteRoutedEventArgs)
-            e.CanExecute = Me.CanExecuteInputCommands()
-            e.Handled = True
-        End Sub
-
-        Private Sub DeleteCommandBinding_CanExecute(ByVal sender As Object, ByVal e As System.Windows.Input.CanExecuteRoutedEventArgs)
-            e.CanExecute = Me.CanExecuteOutputCommands()
-            e.Handled = True
-        End Sub
-
-        Private Sub Grid_CustomUnboundColumnData(ByVal sender As Object, ByVal e As DevExpress.Xpf.Grid.GridColumnDataEventArgs)
+        Private Sub Grid_CustomUnboundColumnData(sender As Object, e As GridColumnDataEventArgs)
             If e.Column IsNot Nothing AndAlso Equals(e.Column.FieldName, "AnimationElement") Then
-                Dim index As Integer = Me.GetIndexForAnimationElements(e.ListSourceRowIndex, e.Source.Equals(Me.secondGrid))
-                e.Value = Me.GetAnimationElementCore(index)
+                Dim index = GetIndexForAnimationElements(e.ListSourceRowIndex, e.Source.Equals(secondGrid))
+                e.Value = GetAnimationElementCore(index)
             End If
         End Sub
-
-        Private Function GetIndexForAnimationElements(ByVal index As Integer) As Integer
-            Return Me.GetIndexForAnimationElements(index, Me.animationTarget = GridDemo.FocusedGrid.Second)
+        Private Function GetIndexForAnimationElements(index As Integer) As Integer
+            Return GetIndexForAnimationElements(index, animationTarget = FocusedGrid.Second)
         End Function
-
-        Private Function GetIndexForAnimationElements(ByVal index As Integer, ByVal isSecondGrid As Boolean) As Integer
-            Return If(isSecondGrid, Me.secondList(CInt((index))).UniqueID, Me.firstList(CInt((index))).UniqueID)
+        Private Function GetIndexForAnimationElements(index As Integer, isSecondGrid As Boolean) As Integer
+            Return If(isSecondGrid, secondList(index).UniqueID, firstList(index).UniqueID)
         End Function
-
         Private animation As Boolean = False
-
-        Private Function GetAnimationElement(ByVal index As Integer) As RowsAnimationElement
-            Return Me.GetAnimationElementCore(Me.GetIndexForAnimationElements(index))
+        Private Function GetAnimationElement(index As Integer) As RowsAnimationElement
+            Return GetAnimationElementCore(GetIndexForAnimationElements(index))
         End Function
+        Private Function GetAnimationElementCore(index As Integer) As RowsAnimationElement
+            Dim result As RowsAnimationElement = Nothing
+            If animationElements.TryGetValue(index, result) Then Return result
 
-        Private Function GetAnimationElementCore(ByVal index As Integer) As RowsAnimationElement
-            Dim result As GridDemo.RowsAnimationElement = Nothing
-            If Me.animationElements.TryGetValue(index, result) Then Return result
-            result = New GridDemo.RowsAnimationElement()
-            Me.animationElements.Add(index, result)
-            If Me.animation Then result.NewRowsProgress = 0
+            result = New RowsAnimationElement()
+            animationElements.Add(index, result)
+            If animation Then result.NewRowsProgress = 0
             Return result
         End Function
-
-        Private Sub RemoveAnimationElement(ByVal index As Integer)
-            index = Me.GetIndexForAnimationElements(index)
-            Me.animationElements.Remove(index)
+        Private Sub RemoveAnimationElement(index As Integer)
+            index = GetIndexForAnimationElements(index)
+            animationElements.Remove(index)
         End Sub
-
-        Private Sub allowCopyingtoClipboardCheckEdit_Checked(ByVal sender As Object, ByVal e As System.Windows.RoutedEventArgs)
-            Me.SetPropertyToGrids(DevExpress.Xpf.Grid.ClipboardCopyMode.[Default])
+        Private Sub allowCopyingtoClipboardCheckEdit_Checked(sender As Object, e As RoutedEventArgs)
+            SetPropertyToGrids(ClipboardCopyMode.Default)
         End Sub
-
-        Private Sub allowCopyingtoClipboardCheckEdit_Unchecked(ByVal sender As Object, ByVal e As System.Windows.RoutedEventArgs)
-            Me.SetPropertyToGrids(DevExpress.Xpf.Grid.ClipboardCopyMode.None)
+        Private Sub allowCopyingtoClipboardCheckEdit_Unchecked(sender As Object, e As RoutedEventArgs)
+            SetPropertyToGrids(ClipboardCopyMode.None)
         End Sub
-
-        Private Sub copyHeaderCheckEdit_Checked(ByVal sender As Object, ByVal e As System.Windows.RoutedEventArgs)
-            Me.SetPropertyToGrids(DevExpress.Xpf.Grid.ClipboardCopyMode.IncludeHeader)
+        Private Sub copyHeaderCheckEdit_Checked(sender As Object, e As RoutedEventArgs)
+            SetPropertyToGrids(ClipboardCopyMode.IncludeHeader)
         End Sub
-
-        Private Sub copyHeaderCheckEdit_Unchecked(ByVal sender As Object, ByVal e As System.Windows.RoutedEventArgs)
-            Me.SetPropertyToGrids(DevExpress.Xpf.Grid.ClipboardCopyMode.ExcludeHeader)
+        Private Sub copyHeaderCheckEdit_Unchecked(sender As Object, e As RoutedEventArgs)
+            SetPropertyToGrids(ClipboardCopyMode.ExcludeHeader)
         End Sub
-
-        Private Sub SetPropertyToGrids(ByVal copyMode As DevExpress.Xpf.Grid.ClipboardCopyMode)
-            Me.firstGrid.ClipboardCopyMode = copyMode
-            Me.secondGrid.ClipboardCopyMode = copyMode
+        Private Sub SetPropertyToGrids(copyMode As ClipboardCopyMode)
+            firstGrid.ClipboardCopyMode = copyMode
+            secondGrid.ClipboardCopyMode = copyMode
         End Sub
 
 #Region "Xml serialization"
         Const DataFormatXml As String = "Xml"
-
-        Private Function ToXmlString(ByVal array As GridDemo.CopyPasteOutlookData()) As String
-            Using stringWriter = New System.IO.StringWriter()
-                Call DevExpress.Utils.SafeXml.Serialize(Of GridDemo.CopyPasteOutlookData())(stringWriter, array)
+        Private Function ToXmlString(array As CopyPasteOutlookData()) As String
+            Using stringWriter = New StringWriter()
+                SafeXml.Serialize(Of CopyPasteOutlookData())(stringWriter, array)
                 Return stringWriter.ToString()
             End Using
         End Function
-
-        Private Function FromXmlString(ByVal str As String) As GridDemo.CopyPasteOutlookData()
-            Using stringReader = New System.IO.StringReader(str)
-                Return DevExpress.Utils.SafeXml.Deserialize(Of GridDemo.CopyPasteOutlookData())(str)
+        Private Function FromXmlString(str As String) As CopyPasteOutlookData()
+            Using stringReader = New StringReader(str)
+                Return SafeXml.Deserialize(Of CopyPasteOutlookData())(str)
             End Using
         End Function
 #End Region

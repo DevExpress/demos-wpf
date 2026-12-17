@@ -34,7 +34,7 @@
                 <TextBlock Text="{Binding Path=Name}" />
                 <dx:DXImage Grid.Column="1" Width="16" Height="16">
                     <Image.Source>
-                        <MultiBinding Converter="{utils:DeltaValueToImageSourceConverter NegativeImageSource='pack://application:,,,/NavigationDemo;component/Images/Triangle_Down.svg', PositiveImageSource='pack://application:,,,/NavigationDemo;component/Images/Triangle_Up.svg'}">
+                        <MultiBinding Converter="{utils:DeltaValueToImageSourceConverter NegativeImageSource={dx:DXImage triangle_down}, PositiveImageSource={dx:DXImage triangle_up}}">
                             <Binding Path="Items[0].DeltaPrice" />
                             <Binding Path="Items[0].DeltaChange" />
                             <Binding ElementName="StockIndicatorModeSelector" Path="EditValue" />

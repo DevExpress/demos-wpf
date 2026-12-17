@@ -1,7 +1,6 @@
 Imports DevExpress.Xpf.DemoBase
 
 Namespace BarsDemo
-
     <CodeFile("Layouts/RootViewTemplate.xaml")>
     <CodeFile("Layouts/Window1.xaml")>
     <CodeFile("Layouts/Window1.xaml.(cs)")>
@@ -9,7 +8,6 @@ Namespace BarsDemo
     <CodeFile("Layouts/Window2.xaml.(cs)")>
     Public Partial Class DockMerging
         Inherits BarsDemoModule
-
         Public Sub New()
             InitializeComponent()
         End Sub

@@ -12,6 +12,7 @@ Imports DevExpress.Mvvm
 Imports DevExpress.Mvvm.Native
 Imports DevExpress.Mvvm.POCO
 Imports DevExpress.Mvvm.ViewModel
+Imports DevExpress.Xpf.Core
 
 Namespace DevExpress.DevAV.ViewModels
 
@@ -50,10 +51,10 @@ Namespace DevExpress.DevAV.ViewModels
             Me.UpdateFilters()
             Me.StaticCategoryName = settings.StaticFiltersTitle
             Me.CustomCategoryName = settings.CustomFiltersTitle
-            Me.CategoriesProp = New System.Collections.ObjectModel.ObservableCollection(Of DevExpress.DevAV.ViewModels.FilterCategory)() From {New DevExpress.DevAV.ViewModels.FilterCategory(Me.StaticCategoryName, Me, Me.StaticFilters), New DevExpress.DevAV.ViewModels.FilterCategory(Me.CustomCategoryName, Me, Me.CustomFilters, isCustom:=True)}
+            Me.Categories = New System.Collections.ObjectModel.ObservableCollection(Of DevExpress.DevAV.ViewModels.FilterCategory)() From {New DevExpress.DevAV.ViewModels.FilterCategory(Me.StaticCategoryName, Me, Me.StaticFilters), New DevExpress.DevAV.ViewModels.FilterCategory(Me.CustomCategoryName, Me, Me.CustomFilters, isCustom:=True)}
         End Sub
 
-        Public Overridable Property CategoriesProp As ObservableCollection(Of DevExpress.DevAV.ViewModels.FilterCategory)
+        Public Overridable Property Categories As ObservableCollection(Of DevExpress.DevAV.ViewModels.FilterCategory) Implements Global.DevExpress.DevAV.ViewModels.IFilterTreeViewModel.Categories
 
         Public Overridable Property StaticFilters As ObservableCollection(Of DevExpress.DevAV.ViewModels.FilterItem)
 
@@ -116,6 +117,7 @@ Namespace DevExpress.DevAV.ViewModels
         Private allowFiltersContextMenuField As Boolean
 
         Public Sub DeleteCustomFilter(ByVal filterItem As DevExpress.DevAV.ViewModels.FilterItem)
+            If Me.SelectedItem Is filterItem Then Me.ResetToAll()
             Me.CustomFilters.Remove(filterItem)
             Me.SaveCustomFilters()
         End Sub
@@ -194,7 +196,7 @@ Namespace DevExpress.DevAV.ViewModels
 
         Private Function CreateFilterItems(ByVal filters As System.Collections.Generic.IEnumerable(Of DevExpress.DevAV.ViewModels.FilterInfo)) As ObservableCollection(Of DevExpress.DevAV.ViewModels.FilterItem)
             If filters Is Nothing Then Return New System.Collections.ObjectModel.ObservableCollection(Of DevExpress.DevAV.ViewModels.FilterItem)()
-            Return New System.Collections.ObjectModel.ObservableCollection(Of DevExpress.DevAV.ViewModels.FilterItem)(filters.[Select](Function(x) Me.CreateFilterItem(x.Name, DevExpress.Data.Filtering.CriteriaOperator.Parse(x.FilterCriteria), x.ImageUri)))
+            Return New System.Collections.ObjectModel.ObservableCollection(Of DevExpress.DevAV.ViewModels.FilterItem)(filters.[Select](Function(x) Me.CreateFilterItem(x.Name, DevExpress.Data.Filtering.CriteriaOperator.Parse(x.FilterCriteria), x.ImageUri, x.BadgeKind)))
         End Function
 
         Const NewFilterName As String = "New Filter"
@@ -218,7 +220,7 @@ Namespace DevExpress.DevAV.ViewModels
         End Sub
 
         Private Function SaveToSettings(ByVal filters As System.Collections.ObjectModel.ObservableCollection(Of DevExpress.DevAV.ViewModels.FilterItem)) As FilterInfoList
-            Return New DevExpress.DevAV.ViewModels.FilterInfoList(filters.[Select](Function(fi) New DevExpress.DevAV.ViewModels.FilterInfo With {.Name = fi.Name, .FilterCriteria = DevExpress.Data.Filtering.CriteriaOperator.ToString(fi.FilterCriteria), .ImageUri = fi.ImageUri}))
+            Return New DevExpress.DevAV.ViewModels.FilterInfoList(filters.[Select](Function(fi) New DevExpress.DevAV.ViewModels.FilterInfo With {.Name = fi.Name, .FilterCriteria = DevExpress.Data.Filtering.CriteriaOperator.ToString(fi.FilterCriteria), .ImageUri = fi.ImageUri, .BadgeKind = fi.BadgeKind}))
         End Function
 
         Private Sub UpdateFilters(ByVal message As DevExpress.Mvvm.ViewModel.EntityMessage(Of TEntity, TPrimaryKey))
@@ -264,8 +266,8 @@ Namespace DevExpress.DevAV.ViewModels
             Return viewModel
         End Function
 
-        Private Function CreateFilterItem(ByVal name As String, ByVal filterCriteria As DevExpress.Data.Filtering.CriteriaOperator, ByVal imageUri As String) As FilterItem
-            Return DevExpress.DevAV.ViewModels.FilterItem.Create(Me.GetEntityCount(filterCriteria), name, filterCriteria, imageUri, Me)
+        Private Function CreateFilterItem(ByVal name As String, ByVal filterCriteria As DevExpress.Data.Filtering.CriteriaOperator, ByVal imageUri As String, ByVal Optional badgeKind As DevExpress.Xpf.Core.BadgeKind = DevExpress.Xpf.Core.BadgeKind.Information) As FilterItem
+            Return DevExpress.DevAV.ViewModels.FilterItem.Create(Me.GetEntityCount(filterCriteria), name, filterCriteria, imageUri, Me, badgeKind)
         End Function
 
         Private Function GetEntityCount(ByVal criteria As DevExpress.Data.Filtering.CriteriaOperator) As Integer
@@ -280,12 +282,6 @@ Namespace DevExpress.DevAV.ViewModels
         Private ReadOnly Property FilterDialogService As IDialogService
             Get
                 Return Me.GetRequiredService(Of DevExpress.Mvvm.IDialogService)("FilterDialogService")
-            End Get
-        End Property
-
-        Private ReadOnly Property Categories As ObservableCollection(Of DevExpress.DevAV.ViewModels.FilterCategory) Implements Global.DevExpress.DevAV.ViewModels.IFilterTreeViewModel.Categories
-            Get
-                Return Me.CategoriesProp
             End Get
         End Property
     End Class

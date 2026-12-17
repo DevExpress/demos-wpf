@@ -4,10 +4,8 @@ Imports System.Linq
 Imports System.Windows.Controls
 
 Namespace GridDemo.Filtering
-
     Public Partial Class DateRangeElementRangeControlTemplate
         Inherits UserControl
-
         Public Sub New()
             InitializeComponent()
             grid.ItemsSource = NWindDataProvider.InvoicesUpToDate.Where(Function(x) x.OrderDate.HasValue AndAlso x.OrderDate.Value >= Date.Today.AddDays(-20))

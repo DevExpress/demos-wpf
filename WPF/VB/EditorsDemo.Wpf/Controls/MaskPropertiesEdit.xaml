@@ -52,12 +52,7 @@
                     Grid.Row="1" x:Name="txtEditMask" LostFocus="txtEditMask_LostFocus"
                           AutomationProperties.LabeledBy="{Binding ElementName=lblEditMask}"/>
             <TextBlock VerticalAlignment="Center" x:Name="lblMaskType" Margin="0,6,6,0" Grid.Column="0" Grid.Row="2" Text="Mask type: " />
-            <dxe:ComboBoxEdit Margin="0,6,0,0" IsTextEditable="False" Grid.Column="1" Grid.Row="2" x:Name="cbMaskType" SelectedIndexChanged="cbMaskType_SelectedIndexChanged" VerticalAlignment="Center" AutomationProperties.LabeledBy="{Binding ElementName=lblMaskType}">
-                <dxe:ComboBoxEdit.Items>
-                    <sys:String>DateTime</sys:String>
-                    <sys:String>DateTimeAdvancingCaret</sys:String>
-                </dxe:ComboBoxEdit.Items>
-            </dxe:ComboBoxEdit>
+            <dxe:ComboBoxEdit Margin="0,6,0,0" IsTextEditable="False" Grid.Column="1" Grid.Row="2" x:Name="cbMaskType" SelectedIndexChanged="cbMaskType_SelectedIndexChanged" VerticalAlignment="Center" AutomationProperties.LabeledBy="{Binding ElementName=lblMaskType}" />
             <TextBlock VerticalAlignment="Center" x:Name="lblPlaceHolder" Margin="0,6,6,0" Grid.Column="0" Grid.Row="3" Text="Placeholder: " />
             <dxe:TextEdit VerticalAlignment="Center"
                     Margin="0,6,0,0"

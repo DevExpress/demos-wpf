@@ -4,23 +4,20 @@ Imports System.Collections.Generic
 Imports System.Linq
 #If NET
 Imports Microsoft.EntityFrameworkCore
-
 #Else
 using System.Data.Entity;
 #End If
-Namespace EditorsDemo.FilterBehavior
 
+Namespace EditorsDemo.FilterBehavior
     Public Class FilterBehaviorListBoxEditViewModel
         Inherits ViewModelBase
-
-        Private _Products As IList(Of DevExpress.DemoData.Models.Product), _Categories As List(Of String)
+        Private _Products As System.Collections.Generic.IList(Of DevExpress.DemoData.Models.Product), _Categories As System.Collections.Generic.List(Of String)
 
         Public Property Products As IList(Of Product)
             Get
                 Return _Products
             End Get
-
-            Private Set(ByVal value As IList(Of Product))
+            Private Set(value As IList(Of Product))
                 _Products = value
             End Set
         End Property
@@ -29,8 +26,7 @@ Namespace EditorsDemo.FilterBehavior
             Get
                 Return _Categories
             End Get
-
-            Private Set(ByVal value As List(Of String))
+            Private Set(value As List(Of String))
                 _Categories = value
             End Set
         End Property

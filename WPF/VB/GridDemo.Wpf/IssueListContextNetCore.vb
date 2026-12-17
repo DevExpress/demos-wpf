@@ -1,5 +1,4 @@
 Imports System.Collections.ObjectModel
-Imports System.ComponentModel.DataAnnotations.Schema
 Imports System.IO
 Imports DevExpress.DemoData.Models.Mapping
 Imports DevExpress.Xpf.DemoCenterBase
@@ -10,11 +9,8 @@ Imports DevExpress.DemoData.Models
 Imports DevExpress.Mvvm.DataAnnotations
 
 Namespace DevExpress.DemoData.Models
-
     Public Partial Class Department
-
         Public Property ID As Long
-
         Public Property Name As String
     End Class
 End Namespace
@@ -23,13 +19,9 @@ Namespace DevExpress.DemoData
 
     Public Class IssueDataLoader
         Inherits DataLoaderBase
-
         Private itemsLoaded As Boolean = False
-
         Private projectsLoaded As Boolean = False
-
         Private usersLoaded As Boolean = False
-
         Private context As IssueListContext = New IssueListContext()
 
         Public ReadOnly Property Items As ObservableCollection(Of Item)
@@ -38,14 +30,12 @@ Namespace DevExpress.DemoData
                 Return context.Items.Local.ToObservableCollection()
             End Get
         End Property
-
         Public ReadOnly Property Projects As ObservableCollection(Of Project)
             Get
                 LoadIfNeed(projectsLoaded, context.Projects)
                 Return context.Projects.Local.ToObservableCollection()
             End Get
         End Property
-
         Public ReadOnly Property Users As ObservableCollection(Of User)
             Get
                 LoadIfNeed(usersLoaded, context.Users)
@@ -53,26 +43,19 @@ Namespace DevExpress.DemoData
             End Get
         End Property
     End Class
-
     Public Enum IssueType
         Request
         Bug
     End Enum
 
-    Friend Module IssuePriorityHelper
-
-        Public Const CellMergingImagesPath As String = "pack://application:,,,/GridDemo;component/Images/CellMerging/"
-    End Module
-
     Public Enum IssuePriority
-        <Image(CellMergingImagesPath & "Low.svg")>
+        <Image("bar_rating_1", Size:="16")>
         Low
-        <Image(CellMergingImagesPath & "Medium.svg")>
+        <Image("bar_rating_3", Size:="16")>
         Medium
-        <Image(CellMergingImagesPath & "High.svg")>
+        <Image("bar_rating_4", Size:="16")>
         High
     End Enum
-
     Public Enum Status
         [New]
         Postponed
@@ -83,81 +66,55 @@ End Namespace
 
 ' Item.cs
 Namespace DevExpress.DemoData.Models
-
     Public Partial Class Item
-
         Public Property ID As Long
-
         Public Property Name As String
-
         Public Property Type As IssueType
-
         Public Property ProjectID As Long?
-
         Public Property Priority As IssuePriority?
-
         Public Property Status As Status?
-
         Public Property CreatorID As Long?
-
         Public Property CreatedDate As Date?
-
         Public Property OwnerID As Long?
-
         Public Property ModifiedDate As Date?
-
         Public Property FixedDate As Date?
-
         Public Property Description As String
-
         Public Property Resolution As String
     End Class
 End Namespace
 
 ' mainContext.cs
 Namespace DevExpress.DemoData.Models
-
     Public Partial Class IssueListContext
         Inherits DbContext
-
         Public Sub New()
             MyBase.New()
             Call SetFilePath()
             If Not Equals(filePath, DemoRunner.DBFileFailedString) Then connectionString = String.Format("Data Source={0}", filePath)
         End Sub
-
-        Protected Overrides Sub OnConfiguring(ByVal optionsBuilder As DbContextOptionsBuilder)
+        Protected Overrides Sub OnConfiguring(optionsBuilder As DbContextOptionsBuilder)
             optionsBuilder.UseLazyLoadingProxies.UseSqlite(connectionString)
         End Sub
-
         Private connectionString As String
 
         Private Shared defaultContext As IssueListContext
-
         Public Shared ReadOnly Property [Default] As IssueListContext
             Get
                 Return If(defaultContext, Function()
-                    defaultContext = New IssueListContext()
-                    Return defaultContext
-                End Function())
+                                              defaultContext = New IssueListContext()
+                                              Return defaultContext
+                                          End Function())
             End Get
         End Property
 
         Public Property Departments As DbSet(Of Department)
-
         Public Property Items As DbSet(Of Item)
-
         Public Property Projects As DbSet(Of Project)
-
         Public Property ProjectTeams As DbSet(Of ProjectTeam)
-
         Public Property Schedulers As DbSet(Of Scheduler)
-
         Public Property Tasks As DbSet(Of Task)
-
         Public Property Users As DbSet(Of User)
-
-        Protected Overrides Sub OnModelCreating(ByVal modelBuilder As DbModelBuilder)
+        Protected Overrides Sub OnModelCreating(modelBuilder As DbModelBuilder)
             modelBuilder.ApplyConfiguration(New DepartmentMap())
             modelBuilder.ApplyConfiguration(New ItemMap())
             modelBuilder.ApplyConfiguration(New ProjectMap())
@@ -168,7 +125,6 @@ Namespace DevExpress.DemoData.Models
         End Sub
 
         Private Shared filePath As String
-
         Private Shared Sub SetFilePath()
             If Equals(filePath, Nothing) Then filePath = DemoRunner.GetDBFileSafe("issue-list.db")
             Try
@@ -176,6 +132,7 @@ Namespace DevExpress.DemoData.Models
                 If attributes.HasFlag(FileAttributes.ReadOnly) Then
                     File.SetAttributes(filePath, attributes And Not FileAttributes.ReadOnly)
                 End If
+
             Catch
             End Try
         End Sub
@@ -184,113 +141,69 @@ End Namespace
 
 ' Project.cs
 Namespace DevExpress.DemoData.Models
-
     Public Partial Class Project
-
         Public Property ID As Long
-
         Public Property Name As String
-
         Public Property ManagerID As Long?
     End Class
 End Namespace
 
 ' ProjectTeam.cs
 Namespace DevExpress.DemoData.Models
-
     Public Partial Class ProjectTeam
-
         Public Property ID As Long
-
         Public Property ProjectID As Long?
-
         Public Property UserID As Long?
-
         Public Property [Function] As String
     End Class
 End Namespace
 
 ' Scheduler.cs
 Namespace DevExpress.DemoData.Models
-
     Public Partial Class Scheduler
-
         Public Property ID As Long
-
         Public Property ProjectID As Long?
-
         Public Property UserID As Long?
-
         Public Property Sunday As Short?
-
         Public Property Monday As Short?
-
         Public Property Tuesday As Short?
-
         Public Property Wednesday As Short?
-
         Public Property Thursday As Short?
-
         Public Property Friday As Short?
-
         Public Property Saturday As Short?
     End Class
 End Namespace
 
 ' Task.cs
 Namespace DevExpress.DemoData.Models
-
     Public Partial Class Task
-
         Public Property ID As Long
-
         Public Property Name As String
-
         Public Property ParentID As Long
-
         Public Property UserID As Long
-
         Public Property StartDate As Date?
-
         Public Property EndDate As Date?
-
         Public Property Done As Boolean
-
         Public Property Priority As Long?
-
         Public Property Complete As Double?
     End Class
 End Namespace
 
 ' User.cs
 Namespace DevExpress.DemoData.Models
-
     Public Partial Class User
-
         Public Property ID As Long
-
         Public Property FirstName As String
-
         Public Property MiddleName As String
-
         Public Property LastName As String
-
         Public Property Country As String
-
         Public Property PostalCode As String
-
         Public Property City As String
-
         Public Property Address As String
-
         Public Property Phone As String
-
         Public Property Fax As String
-
         Public Property Email As String
-
         Public Property HomePage As String
-
         Public Property DepartmentID As Long?
 
         Public ReadOnly Property FullName As String
@@ -303,11 +216,9 @@ End Namespace
 
 ' DepartmentMap.cs
 Namespace DevExpress.DemoData.Models.Mapping
-
     Public Class DepartmentMap
         Implements IEntityTypeConfiguration(Of Department)
-
-        Public Sub Configure(ByVal builder As EntityTypeBuilder(Of Department)) Implements IEntityTypeConfiguration(Of Department).Configure
+        Public Sub Configure(builder As EntityTypeBuilder(Of Department)) Implements IEntityTypeConfiguration(Of Department).Configure
             ' Primary Key
             builder.HasKey(Function(t) t.ID)
             ' Properties
@@ -323,13 +234,12 @@ End Namespace
 
 ' ItemMap.cs
 Namespace DevExpress.DemoData.Models.Mapping
-
     Public Class ItemMap
         Implements IEntityTypeConfiguration(Of Item)
-
-        Public Sub Configure(ByVal builder As EntityTypeBuilder(Of Item)) Implements IEntityTypeConfiguration(Of Item).Configure
+        Public Sub Configure(builder As EntityTypeBuilder(Of Item)) Implements IEntityTypeConfiguration(Of Item).Configure
             ' Primary Key
-            builder.HasKey(Function(t) New With {t.ID})
+            builder.HasKey(Function(t) New With {t.ID
+            })
             ' Properties
             builder.Property(Function(t) t.ID).ValueGeneratedNever()
             builder.Property(Function(t) t.Name).HasMaxLength(50)
@@ -356,11 +266,9 @@ End Namespace
 
 ' ProjectMap.cs
 Namespace DevExpress.DemoData.Models.Mapping
-
     Public Class ProjectMap
         Implements IEntityTypeConfiguration(Of Project)
-
-        Public Sub Configure(ByVal builder As EntityTypeBuilder(Of Project)) Implements IEntityTypeConfiguration(Of Project).Configure
+        Public Sub Configure(builder As EntityTypeBuilder(Of Project)) Implements IEntityTypeConfiguration(Of Project).Configure
             ' Primary Key
             builder.HasKey(Function(t) t.ID)
             ' Properties
@@ -377,11 +285,9 @@ End Namespace
 
 ' ProjectTeamMap.cs
 Namespace DevExpress.DemoData.Models.Mapping
-
     Public Class ProjectTeamMap
         Implements IEntityTypeConfiguration(Of ProjectTeam)
-
-        Public Sub Configure(ByVal builder As EntityTypeBuilder(Of ProjectTeam)) Implements IEntityTypeConfiguration(Of ProjectTeam).Configure
+        Public Sub Configure(builder As EntityTypeBuilder(Of ProjectTeam)) Implements IEntityTypeConfiguration(Of ProjectTeam).Configure
             ' Primary Key
             builder.HasKey(Function(t) t.ID)
             ' Properties
@@ -399,11 +305,9 @@ End Namespace
 
 ' SchedulerMap.cs
 Namespace DevExpress.DemoData.Models.Mapping
-
     Public Class SchedulerMap
         Implements IEntityTypeConfiguration(Of Scheduler)
-
-        Public Sub Configure(ByVal builder As EntityTypeBuilder(Of Scheduler)) Implements IEntityTypeConfiguration(Of Scheduler).Configure
+        Public Sub Configure(builder As EntityTypeBuilder(Of Scheduler)) Implements IEntityTypeConfiguration(Of Scheduler).Configure
             ' Primary Key
             builder.HasKey(Function(t) t.ID)
             ' Properties
@@ -426,13 +330,12 @@ End Namespace
 
 ' TaskMap.cs
 Namespace DevExpress.DemoData.Models.Mapping
-
     Public Class TaskMap
         Implements IEntityTypeConfiguration(Of Task)
-
-        Public Sub Configure(ByVal builder As EntityTypeBuilder(Of Task)) Implements IEntityTypeConfiguration(Of Task).Configure
+        Public Sub Configure(builder As EntityTypeBuilder(Of Task)) Implements IEntityTypeConfiguration(Of Task).Configure
             ' Primary Key
-            builder.HasKey(Function(t) New With {t.ID, t.Name, t.ParentID, t.UserID, t.Done})
+            builder.HasKey(Function(t) New With {t.ID, t.Name, t.ParentID, t.UserID, t.Done
+            })
             ' Properties
             builder.Property(Function(t) t.ID).ValueGeneratedNever()
             builder.Property(Function(t) t.Name).IsRequired().HasMaxLength(50)
@@ -455,11 +358,9 @@ End Namespace
 
 ' UserMap.cs
 Namespace DevExpress.DemoData.Models.Mapping
-
     Public Class UserMap
         Implements IEntityTypeConfiguration(Of User)
-
-        Public Sub Configure(ByVal builder As EntityTypeBuilder(Of User)) Implements IEntityTypeConfiguration(Of User).Configure
+        Public Sub Configure(builder As EntityTypeBuilder(Of User)) Implements IEntityTypeConfiguration(Of User).Configure
             ' Primary Key
             builder.HasKey(Function(t) t.ID)
             ' Properties

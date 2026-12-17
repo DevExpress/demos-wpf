@@ -17,7 +17,7 @@ Namespace PivotGridDemo
             ResetLayout()
         End Sub
 
-        Private Sub Button_Click(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub Button_Click(sender As Object, e As RoutedEventArgs)
             pivotGrid.ShowPrintPreview(Window.GetWindow(Me))
         End Sub
 
@@ -40,7 +40,7 @@ Namespace PivotGridDemo
             fieldSales.FilterValues.Clear()
         End Sub
 
-        Private Sub templatesList_SelectedIndexChanged(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub templatesList_SelectedIndexChanged(sender As Object, e As RoutedEventArgs)
             If Not IsInitialized Then Return
             ResetLayout()
             If templatesList.SelectedIndex = 1 Then

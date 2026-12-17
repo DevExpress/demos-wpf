@@ -19,12 +19,12 @@
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
                         <dxb:MainMenuControl BarItemDisplayMode="ContentAndGlyph" Caption="MainMenu" AllowCustomizationMenu="False">
-                            <dxb:BarSubItem Content="File" Glyph="{dx:DXImage SvgImages/Icon Builder/Actions_Home.svg}">
-                                <dxb:BarButtonItem Content="New" Glyph="{dx:DXImage SvgImages/Outlook Inspired/New.svg}"/>
-                                <dxb:BarButtonItem Content="Open" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Open.svg}"/>
-                                <dxb:BarButtonItem Content="Save" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Save.svg}"/>
+                            <dxb:BarSubItem Content="File" Glyph="{dx:DXImage home}">
+                                <dxb:BarButtonItem Content="New" Glyph="{dx:DXImage document, Palette=Neutral}"/>
+                                <dxb:BarButtonItem Content="Open" Glyph="{dx:DXImage folder_open}"/>
+                                <dxb:BarButtonItem Content="Save" Glyph="{dx:DXImage save, Palette=Neutral}"/>
                             </dxb:BarSubItem>
-                            <dxb:BarSubItem dxb:MergingProperties.Name="settings" Content="Settings" Glyph="{dx:DXImage SvgImages/Scheduling/ViewSettings.svg}"/>
+                            <dxb:BarSubItem dxb:MergingProperties.Name="settings" Content="Settings" Glyph="{dx:DXImage settings_gear_multiple}"/>
                             <dxb:BarEditItem x:Name="bMergeStyle" Content="Merge Style:" Alignment="Far" EditValue="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=(dxb:MergingProperties.ToolBarMergeStyle), Mode=TwoWay}">
                                 <dxb:BarEditItem.EditSettings>
                                     <dxe:ComboBoxEditSettings>

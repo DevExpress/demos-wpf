@@ -1,20 +1,16 @@
 Imports DevExpress.Mvvm
 
 Namespace MVVMDemo.Services.DocumentManager
-
     Public Class DetailViewModel
         Implements ISupportParameter
-
         Public Overridable Property Person As PersonInfo
 
         Private _Parameter As Object
-
         Private Property Parameter As Object Implements ISupportParameter.Parameter
             Get
                 Return _Parameter
             End Get
-
-            Set(ByVal value As Object)
+            Set(value As Object)
                 _Parameter = value
                 Person = CType(_Parameter, PersonInfo)
             End Set

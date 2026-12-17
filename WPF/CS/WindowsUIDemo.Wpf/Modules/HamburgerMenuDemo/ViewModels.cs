@@ -3,8 +3,11 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
+using System.Windows.Media;
+using DevExpress.IconLibrary;
 using DevExpress.Mvvm;
 using DevExpress.Mvvm.DataAnnotations;
+using DevExpress.Xpf.Core;
 using DevExpress.Xpf.Grid;
 using DevExpress.Xpf.WindowsUI;
 
@@ -12,19 +15,19 @@ namespace WindowsUIDemo {
     #region HamburgerMenuItemsModels 
     public abstract class BottomBarItemViewModelBase : BindableBase {
         HamburgerMenuBottomBarItemPlacement _placement = HamburgerMenuBottomBarItemPlacement.Left;
-        Uri _icon = null;
+        ImageSource _icon = null;
 
         public HamburgerMenuBottomBarItemPlacement Placement {
             get { return _placement; }
             set { SetProperty(ref _placement, value, "Placement"); }
         }
-        public Uri Icon {
+        public ImageSource Icon {
             get { return _icon; }
             set { SetProperty(ref _icon, value, "Icon"); }
         }
 
         public BottomBarItemViewModelBase(string icon) {
-            Icon = HamburgerItemViewModelBase.GetIconUriFromName(icon);
+            Icon = HamburgerItemViewModelBase.GetIconFromName(icon);
         }
     }
     public class BottomBarNavigationItemModel : BottomBarItemViewModelBase {
@@ -67,7 +70,7 @@ namespace WindowsUIDemo {
     public abstract class HamburgerItemViewModelBase : BindableBase {
         Type _navigationTargetType = null;
         object _content = null;
-        Uri _icon = null;
+        ImageSource _icon = null;
         HamburgerMenuItemPlacement _placement = HamburgerMenuItemPlacement.Top;
 
         public Type NavigationTargetType {
@@ -78,7 +81,7 @@ namespace WindowsUIDemo {
             get { return _content; }
             set { SetProperty(ref _content, value, "Content"); }
         }
-        public Uri Icon {
+        public ImageSource Icon {
             get { return _icon; }
             set { SetProperty(ref _icon, value, "Icon"); }
         }
@@ -90,10 +93,12 @@ namespace WindowsUIDemo {
             Placement = HamburgerMenuItemPlacement.Top;
         }
 
-        internal static Uri GetIconUriFromName(string name) {
-            if(string.IsNullOrEmpty(name))
-                return null;
-            return new Uri(string.Format("pack://application:,,,/WindowsUIDemo;component/Images/Hamburger/{0}.png", name), UriKind.Absolute);
+        internal static ImageSource GetIconFromName(string name) {
+            switch(name) {
+                case "Folders": return DXImageExtension.CreateImageSource("folder", palette: IconPalette.Neutral);
+                case "ThemeSelector": return DXImageExtension.CreateImageSource("color_palette", palette: IconPalette.Neutral);
+                default: return null;
+            }
         }
     }
     public abstract class HamburgerSubMenuItemViewModelBase : HamburgerItemViewModelBase {
@@ -119,14 +124,14 @@ namespace WindowsUIDemo {
 
         public HamburgerSubMenuItemViewModel(object content, string icon, IList<HamburgerSubItemViewModel> items) {
             Content = content;
-            Icon = GetIconUriFromName(icon);
+            Icon = GetIconFromName(icon);
             _items = new ReadOnlyCollection<HamburgerSubItemViewModel>(items);
         }
     }
     public class HamburgerThemeSwitcherItemViewModel : HamburgerSubMenuItemViewModelBase {
         public HamburgerThemeSwitcherItemViewModel(object content, string icon) {
             Content = content;
-            Icon = GetIconUriFromName(icon);
+            Icon = GetIconFromName(icon);
         }
     }
     public abstract class HamburgerItemWithCommand : HamburgerItemViewModelBase {
@@ -202,7 +207,7 @@ namespace WindowsUIDemo {
 
         public HamburgerNavigationItemViewModel(object content, string icon, Type navigationTargetType, ICommand command = null) {
             Content = content;
-            Icon = GetIconUriFromName(icon);
+            Icon = GetIconFromName(icon);
             NavigationTargetType = navigationTargetType;
             Command = command;
         }

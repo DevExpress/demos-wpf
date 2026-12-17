@@ -5,7 +5,6 @@ namespace AIDemo {
         public PdfViewerModule() {
             InitializeComponent();
 
-            WarningText = Properties.Resource.EndpointWarning;
 
             var assembly = typeof(ReportViewerModule).Assembly;
             var documentStream = assembly.GetManifestResourceStream(

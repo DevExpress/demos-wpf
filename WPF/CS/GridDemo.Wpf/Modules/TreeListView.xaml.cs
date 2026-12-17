@@ -1,4 +1,5 @@
 using DevExpress.Xpf.Core;
+using DevExpress.IconLibrary;
 using DevExpress.Xpf.DemoBase.DataClasses;
 using DevExpress.Xpf.Grid;
 using System;
@@ -24,8 +25,7 @@ namespace GridDemo {
             Employee empl = (rowData.Row as Employee);
             if(empl == null || string.IsNullOrEmpty(empl.GroupName))
                 return null;
-            var extension = new SvgImageSourceExtension() { Uri = new Uri(GroupNameToImageConverterExtension.GetImagePathByGroupName(empl.GroupName)), Size = new System.Windows.Size(16, 16) };
-            return (ImageSource)extension.ProvideValue(null);
+            return DemoImages.GetGroupImage(empl.GroupName, IconSize.Size16);
         }
     }
 }

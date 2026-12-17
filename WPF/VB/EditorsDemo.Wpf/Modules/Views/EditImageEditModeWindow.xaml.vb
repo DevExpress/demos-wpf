@@ -3,10 +3,8 @@ Imports DevExpress.Mvvm
 Imports DevExpress.Xpf.Editors
 
 Namespace EditorsDemo.Modules.Views
-
     Public Partial Class EditImageEditModeWindow
-
-        Public Sub New(ByVal imageSource As ImageSource)
+        Public Sub New(imageSource As ImageSource)
             InitializeComponent()
             ImageEdit.Source = imageSource
         End Sub
@@ -17,10 +15,18 @@ Namespace EditorsDemo.Modules.Views
             End Get
         End Property
 
-        Private Sub OnCustomEditMenuItems(ByVal sender As Object, ByVal e As CustomEditMenuItemsEventArgs)
+        Private Sub OnCustomEditMenuItems(sender As Object, e As CustomEditMenuItemsEventArgs)
             e.EditMenuItems.Add(New ImageEditToolSeparatorInfo())
-            e.EditMenuItems.Add(New ImageEditToolButtonInfo With {.Glyph = ImageEditToolButtonHelper.ImageIdToImageSource("ok"), .ToolTip = EditorLocalizer.GetString(EditorStringId.OK), .Command = New DelegateCommand(AddressOf Confirm)})
-            e.EditMenuItems.Add(New ImageEditToolButtonInfo With {.Glyph = ImageEditToolButtonHelper.ImageIdToImageSource("cancel"), .ToolTip = EditorLocalizer.GetString(EditorStringId.Cancel), .Command = New DelegateCommand(AddressOf Close)})
+            e.EditMenuItems.Add(New ImageEditToolButtonInfo With {
+                .Glyph = ImageEditToolButtonHelper.ImageIdToImageSource("ok"),
+                .ToolTip = EditorLocalizer.GetString(EditorStringId.OK),
+                .Command = New DelegateCommand(AddressOf Confirm)
+            })
+            e.EditMenuItems.Add(New ImageEditToolButtonInfo With {
+                .Glyph = ImageEditToolButtonHelper.ImageIdToImageSource("cancel"),
+                .ToolTip = EditorLocalizer.GetString(EditorStringId.Cancel),
+                .Command = New DelegateCommand(AddressOf Close)
+            })
         End Sub
 
         Private Sub Confirm()

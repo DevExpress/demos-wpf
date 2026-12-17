@@ -3,14 +3,15 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using System.Xml.Linq;
+using DevExpress.IconLibrary;
+using DevExpress.Xpf.Core;
 
 namespace ChartsDemo {
     public class FinancialDataLoader {
-        readonly ImageSource positiveDynamic = new BitmapImage(new Uri("/ChartsDemo;component/Images/ArrowUp.png", UriKind.Relative));
-        readonly ImageSource negativeDynamic = new BitmapImage(new Uri("/ChartsDemo;component/Images/ArrowDown.png", UriKind.Relative));
-        readonly ImageSource zeroDynamic = new BitmapImage(new Uri("/ChartsDemo;component/Images/ZeroDynamic.png", UriKind.Relative));
+        readonly ImageSource positiveDynamic = DXImageExtension.CreateImageSource("indicator_arrow_up", size: IconSize.Size16);
+        readonly ImageSource negativeDynamic = DXImageExtension.CreateImageSource("indicator_arrow_down", size: IconSize.Size16);
+        readonly ImageSource zeroDynamic = DXImageExtension.CreateImageSource("diamond", palette: IconPalette.Neutral, size: IconSize.Size16);
 
         StockDynamic GetStockDynamic(decimal previousPointValue, decimal currentPointValue) {
             if (previousPointValue < currentPointValue)

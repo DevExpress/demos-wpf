@@ -1,10 +1,8 @@
 Imports DevExpress.Xpf.Spreadsheet
 
 Namespace SpreadsheetDemo
-
     Public Partial Class DataValidation
         Inherits SpreadsheetDemoModule
-
         Public Sub New()
             InitializeComponent()
             MainWindow.CommonRibbon.Init(spreadsheetControl1)

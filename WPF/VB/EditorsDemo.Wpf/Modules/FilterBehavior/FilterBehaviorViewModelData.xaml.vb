@@ -7,18 +7,16 @@ Namespace EditorsDemo.FilterBehavior
 
     Public Partial Class FilterBehaviorViewModelData
         Inherits UserControl
-
         Private ReadOnly Property ViewModel As FilterBehaviorViewModelDataViewModel
             Get
                 Return CType(DataContext, FilterBehaviorViewModelDataViewModel)
             End Get
         End Property
-
         Public Sub New()
             InitializeComponent()
         End Sub
 
-        Private Sub filterBehavior_ActualFilterCriteriaChanged(ByVal sender As Object, ByVal e As EventArgs)
+        Private Sub filterBehavior_ActualFilterCriteriaChanged(sender As Object, e As EventArgs)
             If ReferenceEquals(filterBehavior.ActualFilterCriteria, Nothing) Then
                 ViewModel.SetFilter(Nothing)
             Else
@@ -28,7 +26,7 @@ Namespace EditorsDemo.FilterBehavior
             End If
         End Sub
 
-        Private Sub filterBehavior_CustomUniqueValues(ByVal sender As Object, ByVal e As CustomUniqueValuesEventArgs)
+        Private Sub filterBehavior_CustomUniqueValues(sender As Object, e As CustomUniqueValuesEventArgs)
             If Not Equals(e.FieldName, "CategoryName") Then Throw New InvalidOperationException()
             e.CountedValues = ViewModel.GetCategoryUniqueValues()
         End Sub

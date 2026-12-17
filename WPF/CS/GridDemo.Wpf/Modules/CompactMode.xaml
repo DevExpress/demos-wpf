@@ -123,7 +123,7 @@
                                     AllowResizing="False"
                                     CellTemplate="{StaticResource AttachmentCellTemplate}"
                                     FieldName="HasAttachment"
-                                    Image="/GridDemo;component/Images/Mail/Attachment.svg"
+                                    Image="{dx:DXImage paper_clip, Palette=Neutral}"
                                     ImageAlignment="Center"
                                     GroupValueTemplate="{StaticResource AttachmentGroupValueTemplate}" />
                     <dxg:GridColumn Width="Auto" FieldName="Employee.FullName" Header="From" />

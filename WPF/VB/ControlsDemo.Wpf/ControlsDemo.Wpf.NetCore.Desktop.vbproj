@@ -3,7 +3,7 @@
     <OptionInfer>On</OptionInfer>
     <ProjectGuid>{51BCB48A-D55B-0DF1-2863-E334AEFB12B3}</ProjectGuid>
     <EnableDefaultItems>False</EnableDefaultItems>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>True</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <EnableWindowsTargeting>True</EnableWindowsTargeting>
@@ -28,7 +28,7 @@
     <ErrorReport>prompt</ErrorReport>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <OutputPath>bin\DebugNetCoreDesktop\</OutputPath>
-    <DefineConstants>TRACE,DEBUG,WPF,DEBUGTEST,</DefineConstants>
+    <DefineConstants>TRACE,DEBUG,WPF,DEBUGTEST</DefineConstants>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <WarningLevel>4</WarningLevel>
@@ -37,71 +37,10 @@
     <ErrorReport>prompt</ErrorReport>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <OutputPath>bin\ReleaseNetCoreDesktop\</OutputPath>
-    <DefineConstants>TRACE,WPF,</DefineConstants>
+    <DefineConstants>TRACE,WPF</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
     <Resource Include="Images\WizardControl\Logo.svg" />
-    <Resource Include="Images\GalleryPhotoViewer\RotateClockwise.svg" />
-    <Resource Include="Images\GalleryPhotoViewer\RotateCounterclockwise.svg" />
-    <Resource Include="Images\GalleryPhotoViewer\Next.svg" />
-    <Resource Include="Images\GalleryPhotoViewer\Play.svg" />
-    <Resource Include="Images\GalleryPhotoViewer\Previous.svg" />
-    <Resource Include="Images\GalleryPhotoViewer\Print.svg" />
-    <Resource Include="Images\GalleryPhotoViewer\Size_1x1.svg" />
-    <Resource Include="Images\GalleryPhotoViewer\Size_Auto.svg" />
-    <Resource Include="Images\GalleryPhotoViewer\Size_Horizontal.svg" />
-    <Resource Include="Images\TabControl\GroupIcon.svg" />
-    <Resource Include="Images\TaskbarServices\ZoomIn.svg" />
-    <Resource Include="Images\TaskbarServices\ZoomOut.svg" />
-    <Resource Include="Images\Moon.svg" />
-    <Resource Include="Images\Sun.svg" />
-    <Resource Include="Images\Calc.svg" />
-    <Resource Include="Images\Rates.svg" />
-    <Resource Include="Images\Research.svg" />
-    <Resource Include="Images\Statistics.svg" />
-    <Resource Include="Images\System.svg" />
-    <Resource Include="Images\UserManagment.svg" />
-    <Resource Include="Images\Home.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement01.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement02.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement03.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement04.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement05.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement06.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement07.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement08.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement09.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement10.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement11.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement12.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement13.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement14.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement15.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement16.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\subItemElement17.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement01.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement03.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement05.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement06.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement07.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement08.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement10.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement11.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement12.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement13.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement15.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement17.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement18.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement19.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement20.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement21.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement22.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement23.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement02.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement04.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement09.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement14.Glyph.svg" />
-    <Resource Include="Images\TileNavPane\itemElement16.Glyph.svg" />
     <Resource Include="Images\Background.jpg" />
     <EmbeddedResource Include="Modules\Badges\MailDevAv.xml">
       <SubType>Designer</SubType>
@@ -121,10 +60,10 @@
     <Resource Include="Images\WizardControl\Not-so-fast!.png" />
     <Resource Include="Images\WizardControl\wizard-image.png" />
     <Resource Include="Images\WizardControl\devexpress123.png" />
-    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.2.3" />
     
     
     

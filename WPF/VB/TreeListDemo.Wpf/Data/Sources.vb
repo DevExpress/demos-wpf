@@ -4,96 +4,69 @@ Imports System.Collections.Generic
 Imports System.Collections.ObjectModel
 Imports System.ComponentModel
 Imports System.Globalization
-Imports System.IO
 Imports System.Linq
-Imports System.Reflection
 Imports System.Windows.Data
 Imports System.Windows.Media
 Imports System.Xml.Serialization
+Imports DevExpress.IconLibrary
 Imports DevExpress.Utils
 Imports DevExpress.Xpf.DemoBase.Helpers
 Imports DevExpress.Xpf.Grid.TreeList
 
 Namespace TreeListDemo
-
     <XmlRoot("Countries")>
     Public Class CountriesData
         Inherits List(Of Country)
-
         Private Shared dataSourceField As IList = Nothing
-
         Public Shared ReadOnly Property DataSource As IList
             Get
                 If dataSourceField IsNot Nothing Then Return dataSourceField
-                Dim assembly As Assembly = GetType(CountriesData).Assembly
-                Dim stream As Stream = AssemblyHelper.GetEmbeddedResourceStream(assembly, DemoHelper.GetPath("Data/", assembly) & "Countries.xml", True)
+                Dim assembly = GetType(CountriesData).Assembly
+                Dim stream = AssemblyHelper.GetEmbeddedResourceStream(assembly, DemoHelper.GetPath("Data/", assembly) & "Countries.xml", True)
                 Dim s As XmlSerializer = New XmlSerializer(GetType(CountriesData), New XmlRootAttribute("Countries"))
                 dataSourceField = CType(s.Deserialize(stream), IList)
                 Return dataSourceField
             End Get
         End Property
     End Class
-
     Public Class Country
-
         Public Property Name As String
-
         Public Property Flag As Byte()
     End Class
 
     Public Class SpaceObjectData
         Inherits List(Of SpaceObjects)
-
         Public Shared ReadOnly Property DataSource As IList(Of SpaceObjects)
             Get
-                Dim assembly As Assembly = GetType(SpaceObjectData).Assembly
-                Dim stream As Stream = AssemblyHelper.GetEmbeddedResourceStream(assembly, DemoHelper.GetPath("Data/", assembly) & "SpaceObjects.xml", True)
+                Dim assembly = GetType(SpaceObjectData).Assembly
+                Dim stream = AssemblyHelper.GetEmbeddedResourceStream(assembly, DemoHelper.GetPath("Data/", assembly) & "SpaceObjects.xml", True)
                 Dim s As XmlSerializer = New XmlSerializer(GetType(SpaceObjectData), New XmlRootAttribute("NewDataSet"))
                 Return CType(s.Deserialize(stream), List(Of SpaceObjects))
             End Get
         End Property
     End Class
-
     Public Class SpaceObjects
-
         Public Property ObjectId As Integer
-
         Public Property ParentId As Integer
-
         Public Property Name As String
-
         Public Property WikiPage As String
-
         Public Property ImageData As Byte()
-
         Public Property ImageHint As String
-
         Public Property MeanRadiusInKM As Single
-
         Public Property MeanRadiusByEarth As String
-
         Public Property Volume10pow9KM3 As String
-
         Public Property VolumeRByEarth As Single
-
         Public Property Mass10pow21kg As Single
-
         Public Property MassByEarth As Single
-
         Public Property DensitygBycm3 As Single
-
         Public Property SurfaceGravitymBys2 As Single
-
         Public Property SurfaceGravityByEarth As Single
-
         Public Property TypeOfObject As String
-
         Public Property IsExpanded As Boolean
     End Class
 
     Public Class SalesData
-
-        Public Sub New(ByVal id As Integer, ByVal regionId As Integer, ByVal region As String, ByVal marchSales As Decimal, ByVal septemberSales As Decimal, ByVal marchSalesPrev As Decimal, ByVal septermberSalesPrev As Decimal, ByVal marketShare As Double)
+        Public Sub New(id As Integer, regionId As Integer, region As String, marchSales As Decimal, septemberSales As Decimal, marchSalesPrev As Decimal, septermberSalesPrev As Decimal, marketShare As Double)
             Me.ID = id
             Me.RegionID = regionId
             Me.Region = region
@@ -103,26 +76,16 @@ Namespace TreeListDemo
             SeptemberSalesPrev = septermberSalesPrev
             Me.MarketShare = marketShare
         End Sub
-
         Public Property ID As Integer
-
         Public Property RegionID As Integer
-
         Public Property Region As String
-
         Public Property MarchSales As Decimal
-
         Public Property SeptemberSales As Decimal
-
         Public Property MarchSalesPrev As Decimal
-
         Public Property SeptemberSalesPrev As Decimal
-
         Public Property MarketShare As Double
     End Class
-
     Public Class SalesDataGenerator
-
         Public Shared Function CreateData() As List(Of SalesData)
             Dim sales As List(Of SalesData) = New List(Of SalesData)()
             sales.Add(New SalesData(0, -1, "Western Europe", 30540, 33000, 32220, 35500, .70))
@@ -144,6 +107,7 @@ Namespace TreeListDemo
             sales.Add(New SalesData(16, 0, "Spain", 12900, 10300, 14300, 14900, .82))
             sales.Add(New SalesData(17, 0, "Switzerland", 9323, 10730, 7244, 9400, .14))
             sales.Add(New SalesData(18, 0, "United Kingdom", 14580, 13967, 15200, 16900, .91))
+
             sales.Add(New SalesData(19, -1, "Eastern Europe", 22500, 24580, 21225, 22698, .62))
             sales.Add(New SalesData(20, 19, "Albania", 2400, 2725, 2140, 2610, .42))
             sales.Add(New SalesData(21, 19, "Belarus", 7315, 18800, 8240, 17480, .34))
@@ -161,6 +125,7 @@ Namespace TreeListDemo
             sales.Add(New SalesData(34, 19, "Serbia", 12730, 12420, 12935, 12800, .8))
             sales.Add(New SalesData(35, 19, "Slovakia", 11420, 11365, 12225, 12520, .74))
             sales.Add(New SalesData(36, 19, "Slovenia", 7300, 6950, 7280, 7010, .51))
+
             sales.Add(New SalesData(37, -1, "North America", 31400, 32800, 30300, 31940, .84))
             sales.Add(New SalesData(38, 37, "Antigua and Barbuda", 950, 840, 800, 825, .68))
             sales.Add(New SalesData(39, 37, "Bahamas", 2850, 2740, 3000, 2925, .75))
@@ -173,6 +138,8 @@ Namespace TreeListDemo
             sales.Add(New SalesData(46, 37, "Dominican Republic", 5450, 5800, 5600, 5200, .2))
             sales.Add(New SalesData(47, 37, "Mexico", 12400, 12650, 12700, 12850, .65))
             sales.Add(New SalesData(48, 37, "USA", 31400, 32800, 30300, 31940, .87))
+
+
             sales.Add(New SalesData(49, -1, "South America", 16380, 17590, 15400, 16680, .32))
             sales.Add(New SalesData(50, 49, "Argentina", 16380, 17590, 15400, 16680, .88))
             sales.Add(New SalesData(51, 49, "Bolivia", 4380, 5590, 5400, 5680, .92))
@@ -181,6 +148,7 @@ Namespace TreeListDemo
             sales.Add(New SalesData(54, 49, "Colombia", 24400, 25780, 25300, 26750, .72))
             sales.Add(New SalesData(55, 49, "Peru", 19300, 18980, 19400, 19550, .81))
             sales.Add(New SalesData(56, 49, "Venezuela", 6300, 6980, 6400, 6550, .2))
+
             sales.Add(New SalesData(57, -1, "Asia", 20388, 22547, 22500, 25756, .52))
             sales.Add(New SalesData(58, 57, "India", 4642, 5320, 4200, 6470, .44))
             sales.Add(New SalesData(59, 57, "Japan", 9457, 12859, 8300, 8733, .70))
@@ -191,28 +159,23 @@ Namespace TreeListDemo
     <XmlRoot("EmployeeTasks")>
     Public Class EmployeedTasks
         Inherits List(Of EmployeeTask)
-
         Private Shared dataSourceField As IList(Of EmployeeTask) = Nothing
-
         Private Shared editableDataSourceField As ObservableCollection(Of EmployeeTask)
-
         Private Shared employeeNamesField As List(Of String)
-
         Public Shared ReadOnly Property DataSource As IList(Of EmployeeTask)
             Get
                 If dataSourceField IsNot Nothing Then Return dataSourceField
                 dataSourceField = GetEmployeeTasks()
                 Return dataSourceField
             End Get
-        End Property
 
+        End Property
         Private Shared Function GetEmployeeTasks() As IList(Of EmployeeTask)
-            Dim assembly As Assembly = GetType(EmployeedTasks).Assembly
-            Dim stream As Stream = AssemblyHelper.GetEmbeddedResourceStream(assembly, DemoHelper.GetPath("Data/", assembly) & "EmployeeTasks.xml", True)
+            Dim assembly = GetType(EmployeedTasks).Assembly
+            Dim stream = AssemblyHelper.GetEmbeddedResourceStream(assembly, DemoHelper.GetPath("Data/", assembly) & "EmployeeTasks.xml", True)
             Dim s As XmlSerializer = New XmlSerializer(GetType(EmployeedTasks), New XmlRootAttribute("EmployeeTasks"))
             Return CType(s.Deserialize(stream), IList(Of EmployeeTask))
         End Function
-
         Public Shared ReadOnly Property EditableDataSource As ObservableCollection(Of EmployeeTask)
             Get
                 If editableDataSourceField IsNot Nothing Then Return editableDataSourceField
@@ -220,7 +183,6 @@ Namespace TreeListDemo
                 Return editableDataSourceField
             End Get
         End Property
-
         Public Shared ReadOnly Property EmployeeNames As List(Of String)
             Get
                 If employeeNamesField IsNot Nothing Then Return employeeNamesField
@@ -232,91 +194,78 @@ Namespace TreeListDemo
 
     Public Class EmployeeTask
         Implements IEditableObject
-
         Public Sub New()
-            Status = -1
-            Priority = Status
+            Priority = CSharpImpl.__Assign(Status, -1)
         End Sub
-
         Public Property ID As Integer
-
         Public Property ParentID As Integer
-
         Public Property Name As String
-
         Public Property Description As String
-
         Public Property Employee As String
-
         Public Property StartDate As Date
-
         Public Property DueDate As Date
-
         Public Property Priority As Integer
-
         Public ReadOnly Property HasDescription As Boolean
             Get
                 Return Not String.IsNullOrEmpty(Description)
             End Get
         End Property
-
         Public ReadOnly Property IsCompleted As Boolean
             Get
                 Return Status = 100
             End Get
         End Property
-
         Public Property Status As Integer
-
         Public Property IsUpdated As Boolean
 
         Private Sub BeginEdit() Implements IEditableObject.BeginEdit
             IsUpdated = False
         End Sub
-
         Private Sub CancelEdit() Implements IEditableObject.CancelEdit
             IsUpdated = False
         End Sub
-
         Private Sub EndEdit() Implements IEditableObject.EndEdit
             IsUpdated = True
         End Sub
+
+        Private Class CSharpImpl
+            <Obsolete("Please refactor calling code to use normal Visual Basic assignment")>
+            Shared Function __Assign(Of T)(ByRef target As T, value As T) As T
+                target = value
+                Return value
+            End Function
+        End Class
     End Class
+
 
     Public Class PriorityIconConverter
         Implements IValueConverter
-
         Private Shared PriorityImages As List(Of ImageSource)
-
         Shared Sub New()
             PriorityImages = New List(Of ImageSource)()
-            PriorityImages.Add(GetSvgImage("Flag_Yellow"))
-            PriorityImages.Add(GetSvgImage("Flag_Red"))
+            PriorityImages.Add(GetImage("flag_yellow"))
+            PriorityImages.Add(GetImage("flag_red"))
         End Sub
-
-        Public Function Convert(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.Convert
-            Dim status As Integer = CInt(value)
+        Public Function Convert(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.Convert
+            Dim status As Integer = value
             If status < 0 Then Return Nothing
             Return PriorityImages(status)
         End Function
 
-        Public Function ConvertBack(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
+        Public Function ConvertBack(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
             Throw New NotImplementedException()
         End Function
     End Class
 
     Public Class EmployeeTaskImageSelector
         Inherits DevExpress.Xpf.Grid.TreeListNodeImageSelector
-
         Private Shared TaskImages As List(Of ImageSource)
-
         Shared Sub New()
             TaskImages = New List(Of ImageSource)()
-            TaskImages.Add(GetSvgImage("Task"))
-            TaskImages.Add(GetSvgImage("Note"))
+            TaskImages.Add(GetImage("clipboard_task_list"))
+            TaskImages.Add(GetImage("notepad", IconPalette.Neutral))
         End Sub
-
-        Public Overrides Function [Select](ByVal rowData As TreeListRowData) As ImageSource
+        Public Overrides Function [Select](rowData As TreeListRowData) As ImageSource
             If rowData.Level = 0 Then Return TaskImages(0)
             Return TaskImages(1)
         End Function

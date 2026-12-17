@@ -1,14 +1,12 @@
-Namespace DockingDemo
 
+Namespace DockingDemo
     Public Partial Class LayoutGroups
         Inherits DockingDemoModule
-
         Public Sub New()
             InitializeComponent()
-            AddHandler SizeChanged, New System.Windows.SizeChangedEventHandler(AddressOf Me.LayoutGroups_SizeChanged)
+            AddHandler SizeChanged, New System.Windows.SizeChangedEventHandler(AddressOf LayoutGroups_SizeChanged)
         End Sub
-
-        Private Sub LayoutGroups_SizeChanged(ByVal sender As Object, ByVal e As System.Windows.SizeChangedEventArgs)
+        Private Sub LayoutGroups_SizeChanged(sender As Object, e As System.Windows.SizeChangedEventArgs)
             If e.NewSize.Height < 500 Then
                 layoutGroup2.Visibility = System.Windows.Visibility.Collapsed
                 layoutGroup3.Visibility = System.Windows.Visibility.Collapsed

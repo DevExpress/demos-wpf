@@ -1,7 +1,6 @@
+
 Namespace ControlsDemo.Helpers
-
     Public Module WizardDemoHelper
-
         Public VeryLongText As String = "With the new DevExpress WinForms and ASP.NET grids, the inherent performance limitations associated with large datasets are a thing of the past. By delegating server intensive operations to the database server, DevExpress LINQ-enabled grid products make what was previously far too time consuming or worse, impossible, possible again.
 
 

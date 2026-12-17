@@ -1,7 +1,6 @@
 Imports DevExpress.Mvvm.DataAnnotations
 
 Namespace GridDemo
-
     <POCOViewModel>
     Public Class PrintMasterDetailViewModel
         Inherits PrintViewModelBase

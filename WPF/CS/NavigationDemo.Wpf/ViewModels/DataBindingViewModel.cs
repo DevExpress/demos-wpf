@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Windows.Media;
 using DevExpress.Xpf.DemoBase.DataClasses;
 using NavigationDemo.Utils;
 
@@ -26,10 +27,10 @@ namespace NavigationDemo {
     }
     public class EmployeeDepartment {
         public string Name { get; private set; }
-        public Uri SvgImage { get; private set; }
+        public ImageSource SvgImage { get; private set; }
         public ReadOnlyCollection<Employee> Employees { get; private set; }
 
-        public EmployeeDepartment(string name, Uri svgImage, IList<Employee> employees) {
+        public EmployeeDepartment(string name, ImageSource svgImage, IList<Employee> employees) {
             this.Name = name;
             this.SvgImage = svgImage;
             this.Employees = new ReadOnlyCollection<Employee>(employees);

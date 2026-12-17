@@ -1,5 +1,4 @@
 Namespace GridDemo
-
     Public Enum IssueSortOrder
         [Default]
         CreatedDescending

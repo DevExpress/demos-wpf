@@ -4,10 +4,12 @@ using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows.Data;
+using DevExpress.IconLibrary;
+using DevExpress.Xpf.Core;
+using EditorsDemo.Utils;
 
 namespace EditorsDemo {
     public class GroupNameToImageConverter : IValueConverter {
-        static readonly List<string> images = new List<string> { "administration", "inventory", "manufacturing", "quality", "research", "sales" };
         static GroupNameToImageConverter() {
             Instance = new GroupNameToImageConverter();
         }
@@ -15,8 +17,19 @@ namespace EditorsDemo {
 
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture) {
             var group = value != null ? value.ToString().ToLower() : string.Empty;
-            var imageName = images.FirstOrDefault(x => group.Contains(x));
-            return !string.IsNullOrEmpty(imageName) ? new Uri(string.Format("pack://application:,,,/EditorsDemo;component/Images/Groups/{0}.svg", imageName)) : null;
+            if(group.Contains("administration"))
+                return DXImageExtension.CreateImageSource("user", palette: IconPalette.Neutral);
+            if(group.Contains("inventory"))
+                return DXImageExtension.CreateImageSource("user_info");
+            if(group.Contains("manufacturing"))
+                return DXImageExtension.CreateImageSource("user_case");
+            if(group.Contains("quality"))
+                return DXImageExtension.CreateImageSource("user_lock");
+            if(group.Contains("research"))
+                return DXImageExtension.CreateImageSource("graduation_cap", palette: IconPalette.Neutral);
+            if(group.Contains("sales"))
+                return DXImageExtension.CreateImageSource("user_green");
+            return null;
         }
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) {
             throw new NotImplementedException();
@@ -33,7 +46,7 @@ namespace EditorsDemo {
 
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture) {
             var category = value != null ? value.ToString() : string.Empty;
-            return !string.IsNullOrEmpty(category) ? new Uri(string.Format("pack://application:,,,/EditorsDemo;component/Images/Products/{0}.svg", Clear(category))) : null;
+            return !string.IsNullOrEmpty(category) ? ImageHelper.GetProductImage(Clear(category)) : null;
         }
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) {
             throw new NotImplementedException();

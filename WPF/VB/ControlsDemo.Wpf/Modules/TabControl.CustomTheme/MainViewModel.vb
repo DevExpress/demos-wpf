@@ -4,13 +4,10 @@ Imports DevExpress.DemoData.Models
 Imports DevExpress.Mvvm.POCO
 
 Namespace ControlsDemo.TabControl.CustomTheme
-
     Public Class MainViewModel
-
         Public Shared Function Create() As MainViewModel
             Return ViewModelSource.Create(Function() New MainViewModel())
         End Function
-
         Protected Sub New()
             If IsInDesignMode() Then Return
             Employees = NWindContext.Create().Employees.ToList()

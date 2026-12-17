@@ -1,8 +1,6 @@
-Imports System.Windows.Controls
 Imports DevExpress.Xpf.DemoBase
 
 Namespace PropertyGridDemo
-
     <CodeFile("ViewModels/TabbedViewModule/Model/Metadata/BorderOptions.(cs)")>
     <CodeFile("ViewModels/TabbedViewModule/Model/Metadata/Effects.(cs)")>
     <CodeFile("ViewModels/TabbedViewModule/Model/Metadata/FillOptions.(cs)")>
@@ -13,12 +11,10 @@ Namespace PropertyGridDemo
     <CodeFile("Resources/TabbedViewModuleResources/Templates/Misc.xaml")>
     <CodeFile("Resources/TabbedViewModuleResources/Templates/SeriesOptions.xaml")>
     Public Partial Class TabbedViewModule
-
         Public Sub New()
             InitializeComponent()
         End Sub
-
-        Private Sub OnCustomExpand(ByVal sender As Object, ByVal args As DevExpress.Xpf.PropertyGrid.CustomExpandEventArgs)
+        Private Sub OnCustomExpand(sender As Object, args As DevExpress.Xpf.PropertyGrid.CustomExpandEventArgs)
             args.IsExpanded = True
         End Sub
     End Class

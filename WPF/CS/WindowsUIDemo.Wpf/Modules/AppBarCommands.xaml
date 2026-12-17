@@ -86,11 +86,11 @@
                           Alignment="{Binding EditValue, ElementName=alignmentListBox}"
                           HideMode="{Binding EditValue, ElementName=hideModeListBox}"
                           IsOpen="{Binding IsChecked, ElementName=isOpenCheckEdit, Mode=TwoWay}">
-                <dxwui:AppBarButton Label="Zoom in" Command="{Binding ZoomInCommand}" Glyph="{dx:DXImage SvgImages/Zoom/ZoomIn.svg}" />
-                <dxwui:AppBarButton Label="Zoom out" Command="{Binding ZoomOutCommand}" Glyph="{dx:DXImage SvgImages/Zoom/ZoomOut.svg}" />
+                <dxwui:AppBarButton Label="Zoom in" Command="{Binding ZoomInCommand}" Glyph="{dx:DXImage zoom_in}" />
+                <dxwui:AppBarButton Label="Zoom out" Command="{Binding ZoomOutCommand}" Glyph="{dx:DXImage zoom_out}" />
                 <dxwui:AppBarSeparator />
-                <dxwui:AppBarButton Label="Actual Size" Command="{Binding ResetScaleCommand}" Glyph="{dx:DXImage SvgImages/PDF Viewer/Zoom.svg}" />
-                <dxwui:AppBarButton Label="Rotate" HorizontalAlignment="Right" Glyph="{dx:DXImage SvgImages/Dashboards/DrillDown.svg}">
+                <dxwui:AppBarButton Label="Actual Size" Command="{Binding ResetScaleCommand}" Glyph="{dx:DXImage search, Palette=Neutral}" />
+                <dxwui:AppBarButton Label="Rotate" HorizontalAlignment="Right" Glyph="{dx:DXImage arrow_drill_down}">
                     <dxwui:AppBarButton.Flyout>
                         <dxwui:MenuFlyout ShowIndicator="True">
                             <dxwui:MenuFlyoutItem Content="90° clockwise" Command="{Binding RotateClockwiseCommand}" />
@@ -101,9 +101,9 @@
                         </dxwui:MenuFlyout>
                     </dxwui:AppBarButton.Flyout>
                 </dxwui:AppBarButton>
-                <dxwui:AppBarButton Label="Flip" Command="{Binding FlipCommand}" Alignment="Far" Glyph="{dx:DXImage SvgImages/Dashboards/ConvertTo.svg}" />
+                <dxwui:AppBarButton Label="Flip" Command="{Binding FlipCommand}" Alignment="Far" Glyph="{dx:DXImage arrow_sync_conversion}" />
                 <dxwui:AppBarSeparator Alignment="Far" />
-                <dxwui:AppBarButton Label="Print" Command="{Binding PrintCommand}" Alignment="Far" Glyph="{dx:DXImage SvgImages/Print/Print.svg}" />
+                <dxwui:AppBarButton Label="Print" Command="{Binding PrintCommand}" Alignment="Far" Glyph="{dx:DXImage printer, Palette=Neutral}" />
             </dxwui:AppBar>
         </Grid>
     </DockPanel>

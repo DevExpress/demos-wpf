@@ -3,20 +3,16 @@ Imports DevExpress.Xpf.RichEdit
 Imports DevExpress.XtraRichEdit
 
 Namespace RichEditDemo
-
     Public Class RichEditDemoExceptionsHandler
-
         Private ReadOnly control As RichEditControl
-
-        Public Sub New(ByVal control As RichEditControl)
+        Public Sub New(control As RichEditControl)
             Me.control = control
         End Sub
-
         Public Sub Install()
             If control IsNot Nothing Then AddHandler control.UnhandledException, AddressOf OnRichEditControlUnhandledException
         End Sub
 
-        Private Sub OnRichEditControlUnhandledException(ByVal sender As Object, ByVal e As RichEditUnhandledExceptionEventArgs)
+        Private Sub OnRichEditControlUnhandledException(sender As Object, e As RichEditUnhandledExceptionEventArgs)
             Try
                 If e.Exception IsNot Nothing Then Throw e.Exception
             Catch ex As RichEditUnsupportedFormatException
@@ -35,7 +31,6 @@ Namespace RichEditDemo
                 Else
                     Throw ex
                 End If
-
             Catch ex As SystemException
                 DemoUtils.ShowErrorMessage(ex.Message)
                 e.Handled = True

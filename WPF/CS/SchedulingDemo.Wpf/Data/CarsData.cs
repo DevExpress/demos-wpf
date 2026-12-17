@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using DevExpress.IconLibrary;
 using DevExpress.Xpf.Core;
 using DevExpress.Xpf.Scheduling;
 using DevExpress.XtraScheduler;
@@ -79,18 +80,14 @@ namespace SchedulingDemo {
             public static readonly ImageSource Rent;
             public static readonly ImageSource Wash;
             static CarImages() {
-                CheckUp = GetImage("CheckUp");
-                Free = GetImage("Free");
-                Maintance = GetImage("Maintance");
-                Rent = GetImage("Rent");
-                Wash = GetImage("Wash");
+                CheckUp = GetImage("checkmark");
+                Free = GetImage("vehicle_car_front", IconPalette.Neutral);
+                Maintance = GetImage("settings_gear", IconPalette.Neutral);
+                Rent = GetImage("coins");
+                Wash = GetImage("clear_history", IconPalette.Neutral);
             }
-            static ImageSource GetImage(string imageName) {
-                Uri uri = new Uri(string.Format("pack://application:,,,/SchedulingDemo;component/Images/Cars/{0}.svg", imageName));
-                var extension = new SvgImageSourceExtension() { Uri = uri, Size = new System.Windows.Size(16, 16) };
-                var image = (ImageSource)extension.ProvideValue(null);
-                image.Freeze();
-                return image;
+            static ImageSource GetImage(string icon, IconPalette palette = IconPalette.Default) {
+                return DXImageExtension.CreateImageSource(icon, palette: palette, size: IconSize.Size16);
             }
         }
 

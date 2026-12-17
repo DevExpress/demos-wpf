@@ -1,8 +1,6 @@
 Namespace DiagramDemo
-
     Public Partial Class ContainersAndListsModule
         Inherits DiagramDemoModule
-
         Public Sub New()
             InitializeComponent()
             MainWindow.InitCommonRibbon(diagramControl)

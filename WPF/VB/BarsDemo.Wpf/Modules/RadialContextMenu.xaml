@@ -25,40 +25,40 @@
                                    x:Name="radialMenu"
                                    DataContext="{Binding PlacementTarget, RelativeSource={RelativeSource Self}}">
                 <dxb:BarSplitButtonItem Content="Cut"
-                                        Glyph="{dx:DXImage SvgImages/Outlook Inspired/Cut.svg}"
+                                        Glyph="{dx:DXImage cut, Palette=Neutral}"
                                         Command="{Binding CutCommand}"
                                         CommandTarget="{Binding}"
                                         FirstSectorIndex="-1">
                     <dxb:BarSplitButtonItem.PopupControl>
                         <dxb:PopupMenu>
-                            <dxb:BarButtonItem Content="Copy" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Copy.svg}" Command="{Binding CopyCommand}" CommandTarget="{Binding}" />
-                            <dxb:BarButtonItem Content="Cut" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Cut.svg}" Command="{Binding CutCommand}" CommandTarget="{Binding}" />
+                            <dxb:BarButtonItem Content="Copy" Glyph="{dx:DXImage copy, Palette=Neutral}" Command="{Binding CopyCommand}" CommandTarget="{Binding}" />
+                            <dxb:BarButtonItem Content="Cut" Glyph="{dx:DXImage cut, Palette=Neutral}" Command="{Binding CutCommand}" CommandTarget="{Binding}" />
                             <dxb:BarButtonItem Content="Paste"
-                                               Glyph="{dx:DXImage SvgImages/Outlook Inspired/Paste.svg}"
+                                               Glyph="{dx:DXImage clipboard_content, Palette=Neutral}"
                                                Command="{x:Static ApplicationCommands.Paste}"
                                                CommandTarget="{Binding}" />
                         </dxb:PopupMenu>
                     </dxb:BarSplitButtonItem.PopupControl>
                 </dxb:BarSplitButtonItem>
                 <dxb:BarSplitButtonItem Content="Select All"
-                                        Glyph="{dx:DXImage SvgImages/PDF Viewer/SelectAll.svg}"
+                                        Glyph="{dx:DXImage select_all_cursor}"
                                         Command="{Binding SelectAllCommand}">
                     <dxb:BarSplitButtonItem.PopupControl>
                         <dxb:PopupMenu>
                             <dxb:BarButtonItem x:Name="bClear"
                                                CategoryName="Edit"
                                                Content="Clear"
-                                               Glyph="{dx:DXImage SvgImages/Outlook Inspired/Delete.svg}"
+                                               Glyph="{dx:DXImage close}"
                                                Command="{Binding ClearSelectionCommand}" />
                             <dxb:BarButtonItem Content="Select All"
-                                               Glyph="{dx:DXImage SvgImages/PDF Viewer/SelectAll.svg}"
+                                               Glyph="{dx:DXImage select_all_cursor}"
                                                Command="{Binding SelectAllCommand}" />
                         </dxb:PopupMenu>
                     </dxb:BarSplitButtonItem.PopupControl>
                 </dxb:BarSplitButtonItem>
 
                 <dxb:BarSplitButtonItem Content="Font"
-                                        Glyph="{dx:DXImage SvgImages/RichEdit/ChangeFontStyle.svg}"
+                                        Glyph="{dx:DXImage text_style}"
                                         ActAsDropDown="True"
                                         Hint="Change the font family.">
                     <dxb:BarSplitButtonItem.PopupControl>
@@ -81,7 +81,7 @@
                     <dxb:BarSplitButtonItem.GlyphTemplate>
                         <DataTemplate>
                             <Canvas Width="16" Height="16">
-                                <dx:DXImage Source="{dx:DXImage SvgImages/Format/FontSize.svg}" Width="16" Height="16"/>
+                                <dx:DXImage Source="{dx:DXImage font_size}" Width="16" Height="16"/>
                                 <TextBlock Text="{Binding SelectionFontSize}" FontSize="8" Canvas.Top="2" Canvas.Left="17" />
                             </Canvas>
                         </DataTemplate>
@@ -101,7 +101,7 @@
                     <dxb:BarSplitButtonItem.GlyphTemplate>
                         <DataTemplate>
                             <Canvas Width="16" Height="16">
-                                <dx:DXImage Source="pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/RichEdit/FontColor.svg" Width="16" Height="16"/>
+                                <dx:DXImage Source="{dx:DXImage text_color}" Width="16" Height="16"/>
                                 <Border Width="14" Height="2" Canvas.Left="1" Canvas.Top="13">
                                     <Border.Background>
                                         <SolidColorBrush Color="{Binding SelectionTextColor}" />
@@ -120,7 +120,7 @@
                         </dxb:PopupControlContainer>
                     </dxb:BarSplitButtonItem.PopupControl>
                 </dxb:BarSplitButtonItem>
-                <dxb:BarSplitButtonItem Content="Highlight" Hint="Change the highlight text color." ActAsDropDown="True" Glyph="{dx:DXImage SvgImages/Spreadsheet/FillBackground.svg}">
+                <dxb:BarSplitButtonItem Content="Highlight" Hint="Change the highlight text color." ActAsDropDown="True" Glyph="{dx:DXImage color_background_blue}">
                     <dxb:BarSplitButtonItem.PopupControl>
                         <dxb:PopupControlContainer>
                             <dxe:ColorEdit DefaultColor="Transparent"
@@ -133,33 +133,33 @@
                 </dxb:BarSplitButtonItem>
 
                 <dxb:BarSplitCheckItem Content="Bold"
-                                       Glyph="{dx:DXImage SvgImages/Outlook Inspired/Bold.svg}"
+                                       Glyph="{dx:DXImage text_font_bold, Palette=Neutral}"
                                        IsChecked="{Binding IsBold}"
                                        FirstSectorIndex="5">
                     <dxb:BarSplitCheckItem.PopupControl>
                         <dxb:PopupMenu>
                             <dxb:BarCheckItem Content="Italic"
-                                              Glyph="{dx:DXImage SvgImages/Outlook Inspired/Italic.svg}"
+                                              Glyph="{dx:DXImage text_font_italic, Palette=Neutral}"
                                               IsChecked="{Binding IsItalic}" />
                             <dxb:BarCheckItem Content="Bold"
-                                              Glyph="{dx:DXImage SvgImages/Outlook Inspired/Bold.svg}"
+                                              Glyph="{dx:DXImage text_font_bold, Palette=Neutral}"
                                               IsChecked="{Binding IsBold}" />
                             <dxb:BarCheckItem Content="Underline"
-                                              Glyph="{dx:DXImage SvgImages/Outlook Inspired/Underline.svg}"
+                                              Glyph="{dx:DXImage text_font_underline, Palette=Neutral}"
                                               IsChecked="{Binding IsUnderline}" />
                         </dxb:PopupMenu>
                     </dxb:BarSplitCheckItem.PopupControl>
                 </dxb:BarSplitCheckItem>
                 <dxb:BarSplitCheckItem Content="Left"
-                                       Glyph="{dx:DXImage SvgImages/Outlook Inspired/AlignLeft.svg}"
+                                       Glyph="{dx:DXImage text_align_left, Palette=Neutral}"
                                        IsChecked="{Binding IsLeftAlignment}"
                                        FirstSectorIndex="-1"
                                        ActAsDropDown="True">
                     <dxb:BarSplitButtonItem.PopupControl>
                         <dxb:PopupMenu>
-                            <dxb:BarCheckItem Content="Left" Glyph="{dx:DXImage SvgImages/Outlook Inspired/AlignLeft.svg}" IsChecked="{Binding IsLeftAlignment}" />
-                            <dxb:BarCheckItem Content="Center" Glyph="{dx:DXImage SvgImages/Outlook Inspired/AlignCenter.svg}" IsChecked="{Binding IsCenterAlignment}" />
-                            <dxb:BarCheckItem Content="Right" Glyph="{dx:DXImage SvgImages/Outlook Inspired/AlignRight.svg}" IsChecked="{Binding IsRightAlignment}" />
+                            <dxb:BarCheckItem Content="Left" Glyph="{dx:DXImage text_align_left, Palette=Neutral}" IsChecked="{Binding IsLeftAlignment}" />
+                            <dxb:BarCheckItem Content="Center" Glyph="{dx:DXImage text_align_center, Palette=Neutral}" IsChecked="{Binding IsCenterAlignment}" />
+                            <dxb:BarCheckItem Content="Right" Glyph="{dx:DXImage text_align_right, Palette=Neutral}" IsChecked="{Binding IsRightAlignment}" />
                         </dxb:PopupMenu>
                     </dxb:BarSplitButtonItem.PopupControl>
                 </dxb:BarSplitCheckItem>

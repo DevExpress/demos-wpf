@@ -5,44 +5,34 @@ Imports DevExpress.Internal
 Imports DevExpress.Utils
 
 Namespace NavigationDemo
-
     <XmlRoot("Countries")>
     Public Class CountriesData
         Inherits List(Of Country)
-
         Private Shared dataSourceField As List(Of Country) = Nothing
-
         Public Shared ReadOnly Property DataSource As List(Of Country)
             Get
                 If dataSourceField IsNot Nothing Then Return dataSourceField
                 Dim path = DataDirectoryHelper.GetFile("Countries.xml", DataDirectoryHelper.DataFolderName)
-                Using fs As FileStream = File.OpenRead(path)
+                Using fs = File.OpenRead(path)
                     dataSourceField = SafeXml.Deserialize(Of CountriesData)(fs)
                 End Using
-
                 Return dataSourceField
             End Get
         End Property
     End Class
-
     Public Class Country
-
         Public ReadOnly Property ActualNWindName As String
             Get
                 Return If(NWindName, Name)
             End Get
         End Property
-
         Public ReadOnly Property ActualName As String
             Get
                 Return If(Name, NWindName)
             End Get
         End Property
-
         Public Property Name As String
-
         Public Property NWindName As String
-
         Public Property Flag As Byte()
     End Class
 End Namespace

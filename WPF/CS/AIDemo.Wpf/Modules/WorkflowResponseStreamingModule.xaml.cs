@@ -1,4 +1,6 @@
+using DevExpress.AIIntegration.Blazor.Chat;
 using DevExpress.AIIntegration.Blazor.Chat.WebView;
+using Microsoft.AspNetCore.Components;
 
 namespace AIDemo {
     public partial class WorkflowResponseStreamingModule : AgentModuleBase {
@@ -10,6 +12,12 @@ namespace AIDemo {
         }
 
         protected override string ChatClientServiceKey => ServiceKey;
+        
+        protected override RenderFragment<BlazorChatMessage> MessageContentTemplate => message => builder => {
+            builder.OpenComponent<WorkflowResponseStreamingTemplate>(0);
+            builder.AddAttribute(1, nameof(WorkflowResponseStreamingTemplate.Message), message);
+            builder.CloseComponent();
+        };
         protected override PromptSuggestion[] PromptSuggestions => new[] {
            new PromptSuggestion("Moon, whisper, ocean", "Tranquil & Mystical", "moon, whisper, ocean", false),
             new PromptSuggestion("Fire, dream, shadow", "Heroic & Hopeful", "fire, dream, shadow", false),
@@ -19,8 +27,8 @@ namespace AIDemo {
         protected override string Icon => "&#x1F3AD;";
         protected override string Title => "Workflow Response Streaming";
         protected override string Description =>
-            "This demo implements the same Shakespearean Poet pipeline\n" +
-            "and uses a custom workflow provider implementation (WorkflowResponseProvider).\n" +
-            "This provider streams events in real time. Enter <strong>2 or 3 keywords</strong> to get started.";
+            "This demo implements a two-step Shakespearean Poet pipeline\n" +
+            "and uses the DevExpress workflow response provider.\n" +
+            "The chat shows the output of each agent in real time. Enter <strong>2 or 3 keywords</strong> to get started.";
     }
 }

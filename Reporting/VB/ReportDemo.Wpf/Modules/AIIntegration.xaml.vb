@@ -2,10 +2,8 @@ Imports DevExpress.XtraReports
 Imports ReportWpfDemo.AIOperations
 
 Namespace ReportWpfDemo
-
     Public Partial Class AIIntegration
         Inherits ReportModuleBase
-
         Public Sub New()
             InitializeComponent()
             WarningText = Properties.Resources.EndpointWarning
@@ -14,7 +12,6 @@ Namespace ReportWpfDemo
 
     Public Class AIIntegrationModuleViewModel
         Inherits ReportModuleViewModelBase
-
         Shared Sub New()
             Call RegisterIfNeeded()
         End Sub

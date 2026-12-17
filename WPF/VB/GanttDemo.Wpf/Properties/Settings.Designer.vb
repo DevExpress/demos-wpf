@@ -7,7 +7,9 @@
 '     the code is regenerated.
 ' </auto-generated>
 '------------------------------------------------------------------------------
+
 Namespace GanttDemo.Properties
+
 
     <Global.System.Runtime.CompilerServices.CompilerGeneratedAttribute()>
     <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "11.0.0.0")>
@@ -16,7 +18,7 @@ Namespace GanttDemo.Properties
 
         Private Shared defaultInstance As GanttDemo.Properties.Settings = CType((Global.System.Configuration.ApplicationSettingsBase.Synchronized(New GanttDemo.Properties.Settings())), GanttDemo.Properties.Settings)
 
-        Public Shared ReadOnly Property [Default] As Settings
+        Public Shared ReadOnly Property [Default] As GanttDemo.Properties.Settings
             Get
                 Return GanttDemo.Properties.Settings.defaultInstance
             End Get

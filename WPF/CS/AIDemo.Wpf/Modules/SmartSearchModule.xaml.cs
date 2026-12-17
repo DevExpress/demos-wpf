@@ -18,7 +18,6 @@ namespace AIDemo {
 
         public SmartSearchModule() {
             InitializeComponent();
-            WarningText = Properties.Resource.EndpointWarning;
             Loaded += TurnOnSearch;
             Unloaded += TurnOffSearch;
         }

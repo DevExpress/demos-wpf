@@ -198,7 +198,7 @@
                             <dxga:CustomStatePresentation>
                                 <dxga:CustomStatePresentation.StateTemplate>
                                     <ControlTemplate>
-                                        <Image VerticalAlignment="Center" HorizontalAlignment="Center" Stretch="None" Source="../Images/LinearRanges/Cloudy.png" />
+                                        <Image VerticalAlignment="Center" HorizontalAlignment="Center" Stretch="None" Source="{dx:DXImage weather_cloudy_sun, Size=Size32}" />
                                     </ControlTemplate>
                                 </dxga:CustomStatePresentation.StateTemplate>
                             </dxga:CustomStatePresentation>
@@ -209,7 +209,7 @@
                             <dxga:CustomStatePresentation>
                                 <dxga:CustomStatePresentation.StateTemplate>
                                     <ControlTemplate>
-                                        <Image VerticalAlignment="Center" HorizontalAlignment="Center" Stretch="None" Source="../Images/LinearRanges/Snowy.png" />
+                                        <Image VerticalAlignment="Center" HorizontalAlignment="Center" Stretch="None" Source="{dx:DXImage weather_snow, Size=Size32}" />
                                     </ControlTemplate>
                                 </dxga:CustomStatePresentation.StateTemplate>
                             </dxga:CustomStatePresentation>
@@ -220,7 +220,7 @@
                             <dxga:CustomStatePresentation>
                                 <dxga:CustomStatePresentation.StateTemplate>
                                     <ControlTemplate>
-                                        <Image VerticalAlignment="Center" HorizontalAlignment="Center" Stretch="None" Source="../Images/LinearRanges/Rainy.png" />
+                                        <Image VerticalAlignment="Center" HorizontalAlignment="Center" Stretch="None" Source="{dx:DXImage weather_rain, Size=Size32}" />
                                     </ControlTemplate>
                                 </dxga:CustomStatePresentation.StateTemplate>
                             </dxga:CustomStatePresentation>
@@ -231,7 +231,7 @@
                             <dxga:CustomStatePresentation>
                                 <dxga:CustomStatePresentation.StateTemplate>
                                     <ControlTemplate>
-                                        <Image VerticalAlignment="Center" HorizontalAlignment="Center" Stretch="None" Source="../Images/LinearRanges/Sunny.png" />
+                                        <Image VerticalAlignment="Center" HorizontalAlignment="Center" Stretch="None" Source="{dx:DXImage sun, Size=Size32}" />
                                     </ControlTemplate>
                                 </dxga:CustomStatePresentation.StateTemplate>
                             </dxga:CustomStatePresentation>

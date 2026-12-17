@@ -1,10 +1,8 @@
 Imports DevExpress.Xpf.Diagram
 
 Namespace DiagramDemo
-
     Public Partial Class LayeredLayoutModule
         Inherits LayoutModuleBase
-
         Protected Overrides ReadOnly Property Diagram As DiagramControl
             Get
                 Return diagramControl
@@ -16,7 +14,6 @@ Namespace DiagramDemo
             MainWindow.InitCommonRibbon(diagramControl)
             diagramControl.LoadDemoData("LayeredLayoutDiagram.xml")
         End Sub
-
         Protected Overrides Sub RelayoutDiagramCore()
             diagramControl.ApplySugiyamaLayout()
         End Sub

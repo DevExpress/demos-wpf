@@ -20,8 +20,9 @@ Namespace ProductsDemo
             Get
                 If aboutInfoField Is Nothing Then
                     aboutInfoField = New AboutInfo()
-                    Dim data = DevExpress.Internal.Licenses.LicenseDetails.Default.GetLicenseInfo(DevExpress.Utils.About.ProductKind.DXperienceWPF)
-                    aboutInfoField.LicenseState = If(data.IsExpired, LicenseState.TrialExpired, If(data.IsTrial, LicenseState.Trial, LicenseState.Licensed))
+                    Dim details = DevExpress.Internal.Licenses.LicenseDetails.Default
+                    Dim kind = DevExpress.Utils.About.ProductKind.DXperienceWPF
+                    aboutInfoField.LicenseState = If(details.IsExpired(kind), LicenseState.TrialExpired, If(Not details.HasLicense(kind), LicenseState.Trial, LicenseState.Licensed))
                     aboutInfoField.ProductPlatform = "Build Your Own Office"
                     aboutInfoField.RegistrationCode = WpfSerialNumberProvider.GetSerial()
                 End If

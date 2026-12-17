@@ -16,13 +16,6 @@
     <UserControl.Resources>
         <Style x:Key="simpleButton" TargetType="{x:Type dx:SimpleButton}">
             <Setter Property="Height" Value="28"/>
-            <Setter Property="Background" Value="{dx:LWBrush 'Brush.Accent'}"/>
-            <Setter Property="Foreground" Value="{dx:LWBrush 'Brush.Foreground.Alt'}"/>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="{dx:LWBrush 'Brush.Backstage.ItemHoverBackground'}"/>
-                </Trigger>
-            </Style.Triggers>
         </Style>
     </UserControl.Resources>
 

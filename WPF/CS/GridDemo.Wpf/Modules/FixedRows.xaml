@@ -105,17 +105,17 @@
                         <dxb:BarButtonItem Content="Fix to top"
                                            Command="{Binding Path=View.Commands.FixRowToTop}"
                                            CommandParameter="{Binding Path=OriginalRow}"
-                                           Glyph="/GridDemo;component/Images/FixedRows/FixedRowTop.svg"
+                                           Glyph="{dx:DXImage pin, Palette=Neutral}"
                                            IsVisible="{DXBinding 'Row.FixedRowPosition != $dxg:FixedRowPosition.Top'}" />
                         <dxb:BarButtonItem Content="Unfix"
                                            Command="{Binding Path=View.Commands.UnFixRow}"
                                            CommandParameter="{Binding Path=OriginalRow}"
-                                           Glyph="/GridDemo;component/Images/FixedRows/FixedRowNone.svg"
+                                           Glyph="{dx:DXImage pin_off}"
                                            IsVisible="{DXBinding 'Row.FixedRowPosition != $dxg:FixedRowPosition.None'}" />
                         <dxb:BarButtonItem Content="Fix to bottom"
                                            Command="{Binding Path=View.Commands.FixRowToBottom}"
                                            CommandParameter="{Binding Path=OriginalRow}"
-                                           Glyph="/GridDemo;component/Images/FixedRows/FixedRowBottom.svg"
+                                           Glyph="{dx:DXImage pin, Palette=Neutral}"
                                            IsVisible="{DXBinding 'Row.FixedRowPosition != $dxg:FixedRowPosition.Bottom'}" />
                     </dxg:TableView.RowCellMenuCustomizations>
                     <!--#endregion-->

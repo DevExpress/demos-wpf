@@ -4,5 +4,6 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:dxdb="http://schemas.devexpress.com/winfx/2008/xaml/demobase"
     Title="DevExpress WPF Demos"
+    Height="980"
     Icon="pack://application:,,,/AIDemo;component/demoicon.ico">
 </dxdb:DemoShellWindow>

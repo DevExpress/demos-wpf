@@ -108,22 +108,22 @@
                                         <dx:Format Foreground="#FFFB334E" />
                                     </dxg:TopBottomRuleFormatCondition>
                                     <dxg:FormatCondition FieldName="UnitsSoldYTDvsTarget" Value1="1" ValueRule="Greater">
-                                        <dx:Format Foreground="Green" Icon="/DockingDemo;component/Images/Triangles3_1.svg"/>
+                                        <dx:Format Foreground="Green" Icon="{dx:DXImage triangle_up, Size=Size16}"/>
                                     </dxg:FormatCondition>
                                     <dxg:FormatCondition FieldName="UnitsSoldYTDvsTarget" Value1="-1" ValueRule="Less">
-                                        <dx:Format Foreground="Red" Icon="/DockingDemo;component/Images/Triangles3_3.svg"/>
+                                        <dx:Format Foreground="Red" Icon="{dx:DXImage triangle_down, Size=Size16}"/>
                                     </dxg:FormatCondition>
                                     <dxg:FormatCondition FieldName="RevenueYTDTargetvsTarget" ValueRule="Greater">
                                         <dxg:FormatCondition.Value1>
                                             <system:Double>0.01</system:Double>
                                         </dxg:FormatCondition.Value1>
-                                        <dx:Format Foreground="Green" Icon="/DockingDemo;component/Images/Triangles3_1.svg"/>
+                                        <dx:Format Foreground="Green" Icon="{dx:DXImage triangle_up, Size=Size16}"/>
                                     </dxg:FormatCondition>
                                     <dxg:FormatCondition FieldName="RevenueYTDTargetvsTarget" ValueRule="Less">
                                         <dxg:FormatCondition.Value1>
                                             <system:Double>-0.01</system:Double>
                                         </dxg:FormatCondition.Value1>
-                                        <dx:Format Foreground="Red" Icon="/DockingDemo;component/Images/Triangles3_1.svg"/>
+                                        <dx:Format Foreground="Red" Icon="{dx:DXImage triangle_down, Size=Size16}"/>
                                     </dxg:FormatCondition>
                                 </dxg:TableView.FormatConditions>
                             </dxg:TableView>

@@ -29,22 +29,19 @@ namespace GridDemo {
         void PasteRTFFormat() {
             richEditControl.Document.RtfText = string.Empty;
             richEditControl.Document.Text = string.Empty;
-            string rtfText = SafeClipboardWpf.Instance.GetData(DataFormats.Rtf) as string;
-
-            richEditControl.Document.AppendRtfText(rtfText);
+            if(SafeClipboardWpf.Instance.TryGetData(DataFormats.Rtf, out string rtfText))
+                richEditControl.Document.AppendRtfText(rtfText);
         }
         void PasteXLSFormat() {
             spreadsheetControl.ActiveWorksheet.Clear(spreadsheetControl.ActiveWorksheet.GetDataRange());
-            Stream stream = SafeClipboardWpf.Instance.GetData("Biff8") as Stream;
-
-            spreadsheetControl.LoadDocument(stream, DevExpress.Spreadsheet.DocumentFormat.Xls);
-            spreadsheetControl.ActiveWorksheet.DefaultColumnWidthInPixels = (int)spreadsheetControl.ActualWidth / grid.Columns.Count;
+            if(SafeClipboardWpf.Instance.TryGetData("Biff8", out Stream stream)) {
+                spreadsheetControl.LoadDocument(stream, DevExpress.Spreadsheet.DocumentFormat.Xls);
+                spreadsheetControl.ActiveWorksheet.DefaultColumnWidthInPixels = (int)spreadsheetControl.ActualWidth / grid.Columns.Count;
+            }
         }
         void PasteHTMLFormat() {
-            string html = SafeClipboardWpf.Instance.GetData(DataFormats.Html) as string;
-
             try {
-                if(string.IsNullOrEmpty(html))
+                if(!SafeClipboardWpf.Instance.TryGetData(DataFormats.Html, out string html) || string.IsNullOrEmpty(html))
                     webBrowser.NavigateToString(" ");
                 else {
                     html = html.Remove(0, html.Substring(0, html.IndexOf("<html", StringComparison.OrdinalIgnoreCase)).Length);

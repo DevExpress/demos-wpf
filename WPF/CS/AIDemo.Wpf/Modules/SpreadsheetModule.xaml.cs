@@ -5,7 +5,6 @@ namespace AIDemo {
         public SpreadsheetModule() {
             InitializeComponent();
 
-            WarningText = Properties.Resource.EndpointWarning;
 
             var assembly = typeof(SpreadsheetModule).Assembly;
             var documentStream = assembly.GetManifestResourceStream(

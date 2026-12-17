@@ -7,19 +7,14 @@ Imports DevExpress.Mvvm.POCO
 Imports GridDemo.ModuleResources
 
 Namespace GridDemo
-
     Public Class CardViewExplorerFileSource
-
-        Private _FullPath As String, _Type As TypeElement
-
-        Private Shared ReadOnly factory As Func(Of String, TypeElement, SizeIcon, Integer, CardViewExplorerFileSource) = ViewModelSource.Factory(Function(ByVal fullPath As String, ByVal type As TypeElement, ByVal sizeType As SizeIcon, ByVal size As Integer) New CardViewExplorerFileSource(fullPath, type, sizeType, size))
-
-        Public Shared Function Create(ByVal fullPath As String, ByVal type As TypeElement, ByVal sizeType As SizeIcon, ByVal size As Integer) As CardViewExplorerFileSource
+        Private _FullPath As String, _Type As GridDemo.CardViewExplorerFileSource.TypeElement
+        Private Shared ReadOnly factory As Func(Of String, TypeElement, SizeIcon, Integer, CardViewExplorerFileSource) = ViewModelSource.Factory(Function(fullPath As String, type As TypeElement, sizeType As SizeIcon, size As Integer) New CardViewExplorerFileSource(fullPath, type, sizeType, size))
+        Public Shared Function Create(fullPath As String, type As TypeElement, sizeType As SizeIcon, size As Integer) As CardViewExplorerFileSource
             Return factory(fullPath, type, sizeType, size)
         End Function
 
         Private Shared folder As Byte()
-
         Private Shared cache As Dictionary(Of String, Byte()) = New Dictionary(Of String, Byte())()
 
         <DependsOnProperties("FileName")>
@@ -28,19 +23,15 @@ Namespace GridDemo
                 Return Char.ToUpper(FileName(0))
             End Get
         End Property
-
         Public Overridable Property FileName As String
-
         Public Overridable Property Icon As Byte()
-
         Public Overridable Property Size As Integer
 
         Public Property FullPath As String
             Get
                 Return _FullPath
             End Get
-
-            Private Set(ByVal value As String)
+            Private Set(value As String)
                 _FullPath = value
             End Set
         End Property
@@ -49,8 +40,7 @@ Namespace GridDemo
             Get
                 Return _Type
             End Get
-
-            Private Set(ByVal value As TypeElement)
+            Private Set(value As TypeElement)
                 _Type = value
             End Set
         End Property
@@ -61,17 +51,17 @@ Namespace GridDemo
             Drive
         End Enum
 
-        Protected Sub New(ByVal fullPath As String, ByVal type As TypeElement, ByVal sizeType As SizeIcon, ByVal size As Integer)
+        Protected Sub New(fullPath As String, type As TypeElement, sizeType As SizeIcon, size As Integer)
             Me.Type = type
             Me.FullPath = fullPath
             SetIcon(sizeType, size)
         End Sub
 
-        Public Sub Resize(ByVal sizeType As SizeIcon, ByVal sizeInt As Integer)
+        Public Sub Resize(sizeType As SizeIcon, sizeInt As Integer)
             SetIcon(sizeType, sizeInt)
         End Sub
 
-        Private Sub SetIcon(ByVal sizeType As SizeIcon, ByVal sizeInt As Integer)
+        Private Sub SetIcon(sizeType As SizeIcon, sizeInt As Integer)
             Me.Size = sizeInt
             Dim size As Size = New Size(sizeInt, sizeInt)
             Select Case Type
@@ -81,20 +71,19 @@ Namespace GridDemo
                     Icon = folder
                 Case TypeElement.File
                     FileName = Path.GetFileName(FullPath)
-                    Dim ext As String = Path.GetExtension(FullPath)
+                    Dim ext = Path.GetExtension(FullPath)
                     If Equals(ext, ".exe") OrElse Equals(ext, ".lnk") Then
                         Icon = GetLargeIconByte(FullPath, True, sizeType)
                     Else
                         Dim icon As Byte() = Nothing
                         If Not Equals(ext, Nothing) AndAlso Not cache.TryGetValue(ext, icon) Then
-                            Dim bi As Byte() = GetLargeIconByte(FullPath, True, sizeType)
+                            Dim bi = GetLargeIconByte(FullPath, True, sizeType)
                             cache.Add(ext, bi)
                             Me.Icon = bi
                         Else
                             Me.Icon = icon
                         End If
                     End If
-
                 Case TypeElement.Drive
                     FileName = FullPath
                     Icon = GetLargeIconByte(FullPath, False)

@@ -5,14 +5,13 @@ Imports System.Windows
 Imports DevExpress.XtraRichEdit.API.Native
 
 Namespace RichEditDemo
-
     Public Partial Class DocumentProtection
         Inherits RichEditDemoModule
-
         Private ReadOnly userService As UserService = New UserService()
 
         Public Sub New()
             InitializeComponent()
+
             MainWindow.CommonRibbon.Init(richEdit)
             MainWindow.CommonRibbon.RibbonCategory_HeaderFooterTools = False
             MainWindow.CommonRibbon.RibbonCategory_TableTools = False
@@ -25,15 +24,15 @@ Namespace RichEditDemo
             MainWindow.CommonRibbon.RibbonPage_References = False
             MainWindow.CommonRibbon.RibbonPage_View = False
             MainWindow.CommonRibbon.RibbonGroup_Review_Proofing = False
+
             richEdit.ReplaceService(userService)
         End Sub
 
-        Private Sub RichEditControl_Loaded(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub RichEditControl_Loaded(sender As Object, e As RoutedEventArgs)
             AddHandler richEdit.DocumentLoaded, AddressOf RichEditControl_DocumentLoaded
             richEdit.DocumentSource = DemoUtils.GetRelativePath("DocumentProtection.docx")
         End Sub
-
-        Private Sub RichEditControl_DocumentLoaded(ByVal sender As Object, ByVal e As EventArgs)
+        Private Sub RichEditControl_DocumentLoaded(sender As Object, e As EventArgs)
             Dim rangePermissions As RangePermissionCollection = richEdit.Document.BeginUpdateRangePermissions()
             richEdit.Document.CancelUpdateRangePermissions(rangePermissions)
             Dim users As List(Of String) = rangePermissions.[Select](Function(rangePermission) rangePermission.UserName).Where(Function(name) Not String.IsNullOrEmpty(name)).Distinct().ToList()

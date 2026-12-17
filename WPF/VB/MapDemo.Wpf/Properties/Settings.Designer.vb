@@ -7,7 +7,9 @@
 '     the code is regenerated.
 ' </auto-generated>
 '------------------------------------------------------------------------------
+
 Namespace MapDemo.Properties
+
 
     <Global.System.Runtime.CompilerServices.CompilerGeneratedAttribute()>
     <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "15.5.0.0")>
@@ -16,7 +18,7 @@ Namespace MapDemo.Properties
 
         Private Shared defaultInstance As MapDemo.Properties.Settings = CType((Global.System.Configuration.ApplicationSettingsBase.Synchronized(New MapDemo.Properties.Settings())), MapDemo.Properties.Settings)
 
-        Public Shared ReadOnly Property [Default] As Settings
+        Public Shared ReadOnly Property [Default] As MapDemo.Properties.Settings
             Get
                 Return MapDemo.Properties.Settings.defaultInstance
             End Get

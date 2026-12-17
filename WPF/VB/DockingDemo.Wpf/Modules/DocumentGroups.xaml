@@ -4,7 +4,7 @@
                          xmlns:local="clr-namespace:DockingDemo"
                          xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
                          xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
-                         xmlns:dxdolc="clr-namespace:DevExpress.Xpf.Layout.Core;assembly=DevExpress.Xpf.Layout.v26.1.Core"
+                         xmlns:dxdolc="clr-namespace:DevExpress.Xpf.Layout.Core;assembly=DevExpress.Xpf.Layout.v26.2.Core"
                          xmlns:dxdo="http://schemas.devexpress.com/winfx/2008/xaml/docking"
                          xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm"
                          xmlns:dxlc="http://schemas.devexpress.com/winfx/2008/xaml/layoutcontrol"
@@ -117,13 +117,13 @@
                                     ShowTabHeaders="{Binding IsChecked, ElementName=showTabHeaders}"
                                     TabHeadersAutoFill="{Binding IsChecked, ElementName=headersAutoFill}"
                                     TabHeaderLayoutType="{Binding SelectedItem.Id, ElementName=headerLayoutComboBox}">
-                    <dxdo:DocumentPanel Caption="Document1" CaptionImage="{dx:SvgImageSource Uri='pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Actions_New.svg'}">
+                    <dxdo:DocumentPanel Caption="Document1" CaptionImage="{dx:DXImage document, Palette=Neutral}">
                         <TextBlock Margin="24" TextWrapping="Wrap">Vestibulum sem nunc, cursus sit amet placerat id, scelerisque at tortor. Nullam sit amet felis eros, ac imperdiet quam. Aliquam eu ipsum dui.</TextBlock>
                     </dxdo:DocumentPanel>
-                    <dxdo:DocumentPanel Caption="Document2" CaptionImage="{dx:SvgImageSource Uri='pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Actions_New.svg'}">
+                    <dxdo:DocumentPanel Caption="Document2" CaptionImage="{dx:DXImage document, Palette=Neutral}">
                         <TextBlock Margin="24" TextWrapping="Wrap">Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Curabitur sit amet sapien metus, eget pharetra velit.</TextBlock>
                     </dxdo:DocumentPanel>
-                    <dxdo:DocumentPanel Caption="Document3" CaptionImage="{dx:SvgImageSource Uri='pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Actions_New.svg'}">
+                    <dxdo:DocumentPanel Caption="Document3" CaptionImage="{dx:DXImage document, Palette=Neutral}">
                         <TextBlock Margin="24" TextWrapping="Wrap">Duis sagittis iaculis nisl, sit amet ultricies lectus porttitor nec. Suspendisse id venenatis sem. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.</TextBlock>
                     </dxdo:DocumentPanel>
                 </dxdo:DocumentGroup>

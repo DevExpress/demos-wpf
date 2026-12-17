@@ -2,14 +2,11 @@ Imports DevExpress.Xpf.DemoBase
 Imports System.Windows
 
 Namespace VisualStudioDocking
-
     Public Partial Class App
         Inherits Application
-
         Shared Sub New()
             DemoShellApp.Init(showSplashScreen:=False)
         End Sub
-
 #If DEBUG
         Public ReadOnly Property IsDebug As Boolean
             Get

@@ -1,10 +1,8 @@
 Imports DevExpress.XtraReports
 
 Namespace ReportWpfDemo
-
     Public Class CrossBandContent
         Inherits ReportModuleViewModelBase
-
         Public Overrides ReadOnly Property ShowPageMargins As Boolean
             Get
                 Return False

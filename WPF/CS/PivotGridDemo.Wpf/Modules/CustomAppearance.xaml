@@ -75,7 +75,7 @@
                                  Area="ColumnArea"
                                  AreaIndex="1"
                                  Caption="Sales Person"
-                                 HeaderImage="{dx:SvgImageSource Uri='pack://application:,,,/PivotGridDemo;component/Images/HeaderIcons/Person.svg', Size='16,16'}"  ShowBlankFilterValues="True">
+                                 HeaderImage="{dx:DXImage user, Palette=Neutral, Size=Size16}"  ShowBlankFilterValues="True">
                     <dxpg:PivotGridField.FieldFilterValues>
                         <x:Array Type="{x:Type system:String}">
                             <system:String>Robert King</system:String>
@@ -88,7 +88,7 @@
                                  Area="FilterArea"
                                  Caption="Order ID"
                                  Visible="False"
-                                 HeaderImage="{dx:SvgImageSource Uri='pack://application:,,,/PivotGridDemo;component/Images/HeaderIcons/Order.svg', Size='16,16'}" />
+                                 HeaderImage="{dx:DXImage clipboard_cart, Size=Size16}" />
                 <dxpg:PivotGridField x:Name="fieldOrderAmount" DataBinding="{dxpg:DataSourceColumnBinding ExtendedPrice}" Area="DataArea" AreaIndex="0" CellFormat="c" Caption="Order Amount" />
                 <dxpg:PivotGridField x:Name="fieldQuantity" DataBinding="{dxpg:DataSourceColumnBinding Quantity}" Area="DataArea" Caption="Quantity" Visible="False" />
             </dxpg:PivotGridControl.Fields>

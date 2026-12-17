@@ -8,8 +8,7 @@ Imports System.Windows.Resources
 Namespace ChartsDemo
 
     Friend Module SeaIceAreaDataReader
-
-        Public Function ReadDataFromFile() As List(Of ChartsDemo.SeaIceAreaDataPoint)
+        Public Function ReadDataFromFile() As System.Collections.Generic.List(Of ChartsDemo.SeaIceAreaDataPoint)
             Dim dataSource As System.Collections.Generic.List(Of ChartsDemo.SeaIceAreaDataPoint) = New System.Collections.Generic.List(Of ChartsDemo.SeaIceAreaDataPoint)()
             Dim info As System.Windows.Resources.StreamResourceInfo = System.Windows.Application.GetResourceStream(New System.Uri("/ChartsDemo;component/Data/nsidc_global_nt_final_and_nrt.dat", System.UriKind.RelativeOrAbsolute))
             Using reader As System.IO.StreamReader = New System.IO.StreamReader(info.Stream)
@@ -24,25 +23,24 @@ Namespace ChartsDemo
                         Dim area As Double = Double.Parse(cells(3), System.Globalization.CultureInfo.InvariantCulture)
                         dataSource.Add(New ChartsDemo.SeaIceAreaDataPoint(System.Convert.ToDateTime(cells(0), System.Globalization.CultureInfo.InvariantCulture), year, dayOfYear, area))
                     End While
+
                 Catch
                     Throw New System.Exception("It's impossible to load " & "nsidc_global_nt_final_and_nrt.dat")
                 End Try
             End Using
-
             Return dataSource
         End Function
     End Module
 
+
     Public Class SeaIceAreaDataPoint
+        Private _FullDate As System.DateTime, _Year As String, _DayOfYear As Double, _IceArea As Double
 
-        Private _FullDate As DateTime, _Year As String, _DayOfYear As Double, _IceArea As Double
-
-        Public Property FullDate As DateTime
+        Public Property FullDate As System.DateTime
             Get
                 Return _FullDate
             End Get
-
-            Private Set(ByVal value As DateTime)
+            Private Set(value As System.DateTime)
                 _FullDate = value
             End Set
         End Property
@@ -51,8 +49,7 @@ Namespace ChartsDemo
             Get
                 Return _Year
             End Get
-
-            Private Set(ByVal value As String)
+            Private Set(value As String)
                 _Year = value
             End Set
         End Property
@@ -61,8 +58,7 @@ Namespace ChartsDemo
             Get
                 Return _DayOfYear
             End Get
-
-            Private Set(ByVal value As Double)
+            Private Set(value As Double)
                 _DayOfYear = value
             End Set
         End Property
@@ -71,17 +67,17 @@ Namespace ChartsDemo
             Get
                 Return _IceArea
             End Get
-
-            Private Set(ByVal value As Double)
+            Private Set(value As Double)
                 _IceArea = value
             End Set
         End Property
 
-        Friend Sub New(ByVal fullDate As System.DateTime, ByVal year As String, ByVal dayOfYear As Double, ByVal iceArea As Double)
+        Friend Sub New(fullDate As System.DateTime, year As String, dayOfYear As Double, iceArea As Double)
             Me.FullDate = fullDate
             Me.Year = year
             Me.DayOfYear = dayOfYear
             Me.IceArea = iceArea
         End Sub
     End Class
+
 End Namespace

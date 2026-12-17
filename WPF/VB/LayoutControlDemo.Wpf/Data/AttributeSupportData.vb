@@ -2,9 +2,7 @@ Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
 
 Namespace LayoutControlDemo
-
     Public Class AttributeSupportData
-
         <Display(AutoGenerateField:=False)>
         Public Property ID As Integer
 
@@ -35,5 +33,6 @@ Namespace LayoutControlDemo
 
         <DisplayFormat(NullDisplayText:="Department not set")>
         Public Property Department As String
+
     End Class
 End Namespace

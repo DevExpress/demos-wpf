@@ -6,18 +6,17 @@ Imports DevExpress.Xpf.DemoBase
 Imports DialogsDemo.Helpers
 
 Namespace DialogsDemo
-
     <CodeFile("Helpers/PredefinedFormat.cs")>
     Public Partial Class ThemedMessageBoxModule
         Inherits DemoModule
-
         Public Sub New()
             InitializeComponent()
             UpdateDefaultButtonSource()
         End Sub
-
-        Private Sub ShowThemedMessageBox(ByVal sender As Object, ByVal e As RoutedEventArgs)
-            Dim commonParameters = New ThemedMessageBoxParameters(CType(icons.EditValue, MessageBoxImage)) With {.AllowTextSelection = allowTextSelectionEdit.IsChecked.Value}
+        Private Sub ShowThemedMessageBox(sender As Object, e As RoutedEventArgs)
+            Dim commonParameters = New ThemedMessageBoxParameters(CType(icons.EditValue, MessageBoxImage)) With {
+                .AllowTextSelection = allowTextSelectionEdit.IsChecked.Value
+            }
             Dim seconds As Integer
             If Integer.TryParse(CStr(timerTimeout.SelectedItem), seconds) Then
                 commonParameters.TimerTimeout = TimeSpan.FromSeconds(seconds)
@@ -27,17 +26,17 @@ Namespace DialogsDemo
             dialogResult.Content = ThemedMessageBox.Show(captionEdit.DisplayText, contentEdit.DisplayText, CType(buttons.EditValue, MessageBoxButton), CType(defaultButton.EditValue, MessageBoxResult), commonParameters)
         End Sub
 
-        Private Sub OnButtonsChanged(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub OnButtonsChanged(sender As Object, e As RoutedEventArgs)
             UpdateDefaultButtonSource()
         End Sub
 
         Private Sub UpdateDefaultButtonSource()
-            defaultButton.ItemsSource = DialogsDemoHelper.GetMessageBoxResults(CType(buttons.EditValue, MessageBoxButton))
+            defaultButton.ItemsSource = GetMessageBoxResults(CType(buttons.EditValue, MessageBoxButton))
             defaultButton.SelectedIndex = 0
             UpdatePredefinedFormats()
         End Sub
 
-        Private Sub GenerateFormats(ByVal defaultButton As MessageBoxResult, ByVal timeout As Integer)
+        Private Sub GenerateFormats(defaultButton As MessageBoxResult, timeout As Integer)
             Dim formats = New List(Of PredefinedFormat)()
             formats.Add(New PredefinedFormat($"{defaultButton} ({timeout} sec.)", "{0} ({1:%s} sec.)"))
             formats.Add(New PredefinedFormat($"{defaultButton} {timeout} sec.", "{0} {1:%s} sec."))
@@ -54,11 +53,11 @@ Namespace DialogsDemo
             End If
         End Sub
 
-        Private Sub OnDefaultButtonChanged(ByVal sender As Object, ByVal e As DevExpress.Xpf.Editors.EditValueChangedEventArgs)
+        Private Sub OnDefaultButtonChanged(sender As Object, e As DevExpress.Xpf.Editors.EditValueChangedEventArgs)
             UpdatePredefinedFormats()
         End Sub
 
-        Private Sub OnTimerTimeoutChanged(ByVal sender As Object, ByVal e As DevExpress.Xpf.Editors.EditValueChangedEventArgs)
+        Private Sub OnTimerTimeoutChanged(sender As Object, e As DevExpress.Xpf.Editors.EditValueChangedEventArgs)
             UpdatePredefinedFormats()
         End Sub
     End Class

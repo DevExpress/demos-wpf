@@ -29,7 +29,7 @@
         <dxr:RibbonControl DockPanel.Dock="Top">
             <dxr:RibbonPage Caption="Demo">
                 <dxr:RibbonPageGroup Caption="Actions">
-                    <dxb:BarButtonItem Content="Save Reports To Folder" Command="{Binding SaveReportsCommand}" Glyph="{dx:DXImage SvgImages/Save/SaveDialog.svg}" RibbonStyle="Large" />
+                    <dxb:BarButtonItem Content="Save Reports To Folder" Command="{Binding SaveReportsCommand}" Glyph="{dx:DXImage save_question}" RibbonStyle="Large" />
                 </dxr:RibbonPageGroup>
             </dxr:RibbonPage>
         </dxr:RibbonControl>

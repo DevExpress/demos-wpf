@@ -12,10 +12,8 @@ Imports DevExpress.Xpf.DemoBase
 Imports DevExpress.Xpf.DocumentViewer
 
 Namespace ReportWpfDemo
-
     Public Class ReportModuleBase
         Inherits DemoModule
-
         Shared Sub New()
             Call PatchDemoReportsConnectionStrings()
             DevExpress.XtraReports.Configuration.Settings.Default.UserDesignerOptions.ConvertBindingsToExpressions = DevExpress.XtraReports.UI.PromptBoolean.False
@@ -25,16 +23,15 @@ Namespace ReportWpfDemo
                 AddHandler dispatcher.UnhandledException, AddressOf Dispatcher_UnhandledException
             End If
         End Sub
-
         Private Shared Sub PatchDemoReportsConnectionStrings()
-            Dim path As String = DataFilesHelper.FindFile("nwind.db", DataFilesHelper.DataPath)
-            Dim directory As String = IO.Path.GetDirectoryName(path)
+            Dim path = DataFilesHelper.FindFile("nwind.db", DataFilesHelper.DataPath)
+            Dim directory = IO.Path.GetDirectoryName(path)
             XtraReportsDemos.ConnectionHelper.SetDataDirectory(directory)
         End Sub
-
-        Private Shared Sub Dispatcher_UnhandledException(ByVal sender As Object, ByVal e As DispatcherUnhandledExceptionEventArgs)
+        Private Shared Sub Dispatcher_UnhandledException(sender As Object, e As DispatcherUnhandledExceptionEventArgs)
             e.Handled = True
-            If Not System.ComponentModel.DesignerProperties.GetIsInDesignMode(New DependencyObject()) Then
+
+            If Not ComponentModel.DesignerProperties.GetIsInDesignMode(New DependencyObject()) Then
                 Dim exception = e.Exception.GetBaseException()
                 Call MessageBox.Show(exception.ToString(), "Demo Application Error", MessageBoxButton.OK, MessageBoxImage.Warning)
                 UAlgo.Default.DoEventException(exception)
@@ -52,11 +49,13 @@ Namespace ReportWpfDemo
             Call Interaction.GetBehaviors(Me).Add(CreateDispatchFocusBehavior())
             AddHandler Loaded, AddressOf OnLoaded
         End Sub
-
-        Private Sub OnLoaded(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub OnLoaded(sender As Object, e As RoutedEventArgs)
             RemoveHandler Loaded, AddressOf OnLoaded
-            If System.ComponentModel.DesignerProperties.GetIsInDesignMode(Me) Then Return
-        'ReportModuleViewModel.InitializeReport();
+
+            If ComponentModel.DesignerProperties.GetIsInDesignMode(Me) Then Return
+
+
+            'ReportModuleViewModel.InitializeReport();
         End Sub
 
         Protected Overrides Sub Hide()
@@ -72,14 +71,20 @@ Namespace ReportWpfDemo
             style.Setters.Add(New Setter(Window.WindowStateProperty, WindowState.Maximized))
             style.Setters.Add(New Setter(ThemedWindow.ShowIconProperty, False))
             style.Setters.Add(New Setter(Window.TitleProperty, "Report Designer"))
-            style.Setters.Add(New Setter(ThemedWindow.UseLayoutRoundingProperty, True))
+            style.Setters.Add(New Setter(UseLayoutRoundingProperty, True))
             style.Setters.Add(New Setter(Window.ShowInTaskbarProperty, False))
-            Return New WindowService With {.WindowShowMode = WindowShowMode.Dialog, .WindowType = GetType(ThemedWindow), .WindowStyle = style}
+            Return New WindowService With {
+                .WindowShowMode = WindowShowMode.Dialog,
+                .WindowType = GetType(ThemedWindow),
+                .WindowStyle = style
+            }
         End Function
 
         Private Shared Function CreateDispatchFocusBehavior() As DispatchFocusBehavior
             Dim behavior = New DispatchFocusBehavior()
-            Call BindingOperations.SetBinding(behavior, DispatchFocusBehavior.ElementProperty, New Binding() With {.ElementName = "viewer"})
+            Call BindingOperations.SetBinding(behavior, DispatchFocusBehavior.ElementProperty, New Binding() With {
+                .ElementName = "viewer"
+            })
             Return behavior
         End Function
     End Class

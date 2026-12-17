@@ -1,6 +1,7 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:local="clr-namespace:ReportWpfDemo"
+                    xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
                     xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
                     xmlns:dxpp="http://schemas.devexpress.com/winfx/2008/xaml/printing/parameters"
                     xmlns:dxpbars="http://schemas.devexpress.com/winfx/2008/xaml/printing/bars"
@@ -116,7 +117,7 @@
                             <dxr:RibbonPageGroup Caption="Actions">
                                 <dxb:BarButtonItem Content="Designer"
                                            Command="{Binding Path=(dxp:DocumentPreviewControl.ActualViewer).DataContext.ShowDesignerCommand, RelativeSource={RelativeSource Mode=Self}}"
-                                           LargeGlyph="pack://application:,,,/DevExpress.Xpf.ReportDesigner.v26.1;component/Images/Svg/Designer.svg" />
+                                           LargeGlyph="{dx:SvgImageSource Uri='pack://application:,,,/DevExpress.Xpf.ReportDesigner.v26.2;component/Images/Svg/Designer.svg'}" />
                             </dxr:RibbonPageGroup>
                         </dxb:InsertAction>
                     </dxp:DocumentCommandProvider.RibbonActions>

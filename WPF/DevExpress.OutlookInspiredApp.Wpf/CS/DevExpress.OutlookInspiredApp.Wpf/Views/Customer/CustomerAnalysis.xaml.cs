@@ -1,6 +1,4 @@
-using System;
 using System.Linq;
-using System.Windows;
 using System.Windows.Controls;
 using DevExpress.DevAV.ViewModels;
 using DevExpress.Spreadsheet;
@@ -11,36 +9,23 @@ namespace DevExpress.DevAV.Views.Customer {
         AnalysisPeriod.DatePeriod reportPeriod;
         public CustomerAnalysis() {
             InitializeComponent();
-            SubscribeEvents();
             InitializeCurrentDateTimePeriod();
-        }
-
-        void SubscribeEvents() {
-            Loaded += OnLoaded;
-            spreadsheetControl.DocumentLoaded += OnDocumentLoaded;
-        }
-
-        void OnLoaded(object sender, RoutedEventArgs e) {
-            ((Mvvm.ISplashScreenService)splashScreenService).ShowSplashScreen(string.Empty);
             LoadTemplate();
+            LoadAnalysisData();
+        }
+        public CustomerAnalysisViewModel ViewModel {
+            get { return (CustomerAnalysisViewModel)DataContext; }
         }
         void LoadTemplate() {
             using(var stream = AnalysisTemplatesHelper.GetAnalysisTemplate(AnalysisTemplate.CustomerSales))
                 spreadsheetControl.LoadDocument(stream);
         }
-
-        void OnDocumentLoaded(object sender, EventArgs e) {
-            LoadData();
-            ((Mvvm.ISplashScreenService)splashScreenService).HideSplashScreen();
-        }
         void InitializeCurrentDateTimePeriod() {
-            CustomerAnalysisViewModel viewModel = (CustomerAnalysisViewModel)this.DataContext;
-            var maxDate = viewModel.GetMaxOrdersDate();
+            var maxDate = ViewModel.GetMaxOrdersDate();
             dataPeriod = AnalysisPeriod.CalculateAnalysisPeriod(maxDate);
             reportPeriod = AnalysisPeriod.CalculateReportPeriod(maxDate);
         }
-        void LoadData() {
-            CustomerAnalysisViewModel ViewModel = (CustomerAnalysisViewModel)this.DataContext;
+        void LoadAnalysisData() {
             spreadsheetControl.Document.BeginUpdate();
             var defName = spreadsheetControl.Document.DefinedNames.GetDefinedName("ReportYear");
             if(defName != null)

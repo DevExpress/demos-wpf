@@ -5,7 +5,7 @@
                          xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
                          xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
                          xmlns:common="clr-namespace:CommonDemo"
-                         xmlns:dxdata="clr-namespace:DevExpress.Data.Filtering;assembly=DevExpress.Data.v26.1">
+                         xmlns:dxdata="clr-namespace:DevExpress.Data.Filtering;assembly=DevExpress.Data.v26.2">
     <common:CommonDemoModule.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>

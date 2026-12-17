@@ -1,10 +1,9 @@
 Imports System.Collections.Generic
 
-Namespace TreeListDemo
 
+Namespace TreeListDemo
     Public Partial Class BandedLayout
         Inherits TreeListDemoModule
-
         Public Sub New()
             InitializeComponent()
             MainWindow.InitRibbon(treeList)
@@ -12,7 +11,6 @@ Namespace TreeListDemo
     End Class
 
     Public Class BandedViewViewModel
-
         Public ReadOnly Property SpaceObjects As IList(Of SpaceObjects)
             Get
                 Return SpaceObjectData.DataSource

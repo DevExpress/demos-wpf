@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="16.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project ToolsVersion="18.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
@@ -13,7 +13,7 @@
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <WarningLevel>4</WarningLevel>
-    <ConvertToNet8Windows />
+    <ConvertToNet10Windows />
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
@@ -49,21 +49,7 @@
   </ItemGroup>
   ONLY NETCORE3-->
   <ItemGroup>
-    <Resource Include="Images\Ribbon\ExportToXLS.svg" />
-    <Resource Include="Images\Ribbon\ExportToText.svg" />
-    <Resource Include="Images\Ribbon\ExportToImage.svg" />
-    <Resource Include="Images\Ribbon\Delete.svg" />
-    <Resource Include="Images\Ribbon\ExportToCSV.svg" />
     <Resource Include="Images\Ribbon\NewReportWizard.svg" />
-    <Resource Include="Images\Ribbon\ExportToDOCX.svg" />
-    <Resource Include="Images\Ribbon\ExportToHTML.svg" />
-    <Resource Include="Images\Ribbon\ExportToMHT.svg" />
-    <Resource Include="Images\Ribbon\ExportToPDF.svg" />
-    <Resource Include="Images\Ribbon\ExportToRTF.svg" />
-    <Resource Include="Images\Ribbon\ExportToXLSX.svg" />
-    <Resource Include="Images\Ribbon\Designer.svg" />
-    <Resource Include="Images\Ribbon\Preview.svg" />
-    <Resource Include="Images\HeaderImages\Duration.svg" />
     <Resource Include="Data\Orders.xls" />
     <EmbeddedResource Include="Data\LayoutSamples\BandedLayout.xml" />
     <EmbeddedResource Include="Data\FirstNames.xml" />
@@ -73,46 +59,46 @@
     <EmbeddedResource Include="Data\StockSource.xml" />
     <Resource Include="Data\DashboardSales.xml" />
     <EmbeddedResource Include="Data\MailDevAv.xml" />
-    <Reference Include="DevExpress.Data.Desktop.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Data.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Drawing.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.DataAccess.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.DemoData.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.DevAV.v26.1.Data"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Pdf.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Printing.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Accordion.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Controls.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Core.v26.1.Extensions"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.DataAccess.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.DocumentViewer.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.PdfViewer.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.PropertyGrid.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.ReportDesigner.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Ribbon.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Scheduling.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.XtraScheduler.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.XtraScheduler.v26.1.Core.Desktop"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpo.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.DemoBase.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Core.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Grid.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Grid.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Grid.v26.1.Extensions"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Charts.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Charts.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Printing.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Layout.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Docking.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.LayoutControl.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Mvvm.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.XtraReports.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.RichEdit.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.RichEdit.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Spreadsheet.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Spreadsheet.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.TypedStyles.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Office.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Data.Desktop.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Data.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Drawing.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.DataAccess.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.DemoData.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.DevAV.v26.2.Data"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Pdf.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Printing.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Accordion.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Controls.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Core.v26.2.Extensions"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.DataAccess.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.DocumentViewer.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.PdfViewer.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.PropertyGrid.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.ReportDesigner.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Ribbon.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Scheduling.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraScheduler.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraScheduler.v26.2.Core.Desktop"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpo.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.DemoBase.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Core.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v26.2.Extensions"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Charts.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Charts.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Printing.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Layout.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Docking.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.LayoutControl.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Mvvm.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraReports.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.RichEdit.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.RichEdit.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Spreadsheet.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Spreadsheet.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.TypedStyles.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Office.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
     <Reference Include="Microsoft.CSharp"><Private>False</Private></Reference>
     <Reference Include="PresentationFramework.Luna"><Private>False</Private></Reference>
     <Reference Include="System"><Private>False</Private></Reference>
@@ -1066,14 +1052,6 @@
     <Compile Include="DemoTesting\Fixtures.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Images\Products\Beverages.svg" />
-    <Resource Include="Images\Products\condiments.svg" />
-    <Resource Include="Images\Products\confections.svg" />
-    <Resource Include="Images\Products\DairyProduct.svg" />
-    <Resource Include="Images\Products\grains_cereals.svg" />
-    <Resource Include="Images\Products\MeatPoultry.svg" />
-    <Resource Include="Images\Products\produce.svg" />
-    <Resource Include="Images\Products\Seafood.svg" />
     <None Include="App.config">
       <SubType>Designer</SubType>
       <netcore3ignore />
@@ -1339,37 +1317,8 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Images\FixedRows\FixedRowBottom.svg" />
-    <Resource Include="Images\FixedRows\FixedRowNone.svg" />
     <Resource Include="Images\FixedRows\FixedRowTop.svg" />
-    <Resource Include="Images\WarningIcon.svg" />
-    <Resource Include="Images\Mail\Attachment.svg" />
-    <Resource Include="Images\Mail\Delete.svg" />
-    <Resource Include="Images\Mail\Edit.svg" />
     <Resource Include="Images\Mail\High.svg" />
-    <Resource Include="Images\Mail\Unread.svg" />
-    <Resource Include="Images\IssueIcons\Active.svg" />
-    <Resource Include="Images\IssueIcons\Answered.svg" />
-    <Resource Include="Images\IssueIcons\CustomerClosed.svg" />
-    <Resource Include="Images\IssueIcons\Duplicate.svg" />
-    <Resource Include="Images\IssueIcons\InsufficientInformation.svg" />
-    <Resource Include="Images\HeaderImages\BirthDate.svg" />
-    <Resource Include="Images\HeaderImages\Contacts.svg" />
-    <Resource Include="Images\HeaderImages\Country.svg" />
-    <Resource Include="Images\HeaderImages\Description.svg" />
-    <Resource Include="Images\HeaderImages\FullName.svg" />
-    <Resource Include="Images\HeaderImages\JobTitle.svg" />
-    <Resource Include="Images\HeaderImages\Orders.svg" />
-    <Resource Include="Images\HeaderImages\PerformanceAttributes.svg" />
-    <Resource Include="Images\HeaderImages\Phone.svg" />
-    <Resource Include="Images\GroupName\Administration.svg" />
-    <Resource Include="Images\GroupName\Inventory.svg" />
-    <Resource Include="Images\GroupName\Manufacturing.svg" />
-    <Resource Include="Images\GroupName\Quality.svg" />
-    <Resource Include="Images\GroupName\Research.svg" />
-    <Resource Include="Images\GroupName\Sales.svg" />
-    <Resource Include="Images\CellMerging\High.svg" />
-    <Resource Include="Images\CellMerging\Low.svg" />
-    <Resource Include="Images\CellMerging\Medium.svg" />
     <EmbeddedResource Include="Data\Countries.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />

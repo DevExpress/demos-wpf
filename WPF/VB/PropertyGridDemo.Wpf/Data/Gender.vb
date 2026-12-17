@@ -1,5 +1,4 @@
 Namespace PropertyGridDemo
-
     Public Enum Gender
         Male
         Female

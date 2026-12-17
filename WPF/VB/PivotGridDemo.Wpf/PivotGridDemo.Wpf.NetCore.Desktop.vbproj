@@ -3,7 +3,7 @@
     <OptionInfer>On</OptionInfer>
     <ProjectGuid>{7D42FFE3-4108-0D1A-1CCB-FE5DB15C78A4}</ProjectGuid>
     <EnableDefaultItems>False</EnableDefaultItems>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>True</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <EnableWindowsTargeting>True</EnableWindowsTargeting>
@@ -30,7 +30,7 @@
     <ErrorReport>prompt</ErrorReport>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <OutputPath>bin\DebugNetCoreDesktop\</OutputPath>
-    <DefineConstants>TRACE,DEBUG,WPF,DEBUGTEST,</DefineConstants>
+    <DefineConstants>TRACE,DEBUG,WPF,DEBUGTEST</DefineConstants>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <WarningLevel>4</WarningLevel>
@@ -39,33 +39,13 @@
     <ErrorReport>prompt</ErrorReport>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <OutputPath>bin\ReleaseNetCoreDesktop\</OutputPath>
-    <DefineConstants>TRACE,WPF,</DefineConstants>
+    <DefineConstants>TRACE,WPF</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <Resource Include="Images\HeaderIcons\Order.svg" />
-    <Resource Include="Images\HeaderIcons\Person.svg" />
-    <Resource Include="Images\HeaderIcons\Price.svg" />
-    <Resource Include="Images\CustomizationFilter.svg" />
-    <Resource Include="Images\CustomizationHiddenFields.svg" />
-    <Resource Include="Images\WarningIcon.svg" />
-    <Resource Include="Images\Ribbon\Delete.svg" />
-    <Resource Include="Images\Ribbon\Designer.svg" />
-    <Resource Include="Images\Ribbon\ExportToCSV.svg" />
-    <Resource Include="Images\Ribbon\ExportToDOCX.svg" />
-    <Resource Include="Images\Ribbon\ExportToHTML.svg" />
-    <Resource Include="Images\Ribbon\ExportToImage.svg" />
-    <Resource Include="Images\Ribbon\ExportToMHT.svg" />
-    <Resource Include="Images\Ribbon\ExportToPDF.svg" />
-    <Resource Include="Images\Ribbon\ExportToRTF.svg" />
-    <Resource Include="Images\Ribbon\ExportToText.svg" />
-    <Resource Include="Images\Ribbon\ExportToXLS.svg" />
-    <Resource Include="Images\Ribbon\ExportToXLSX.svg" />
-    <Resource Include="Images\Ribbon\NewReportWizard.svg" />
-    <Resource Include="Images\Ribbon\Preview.svg" />
-    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.2.3" />
     
     
     

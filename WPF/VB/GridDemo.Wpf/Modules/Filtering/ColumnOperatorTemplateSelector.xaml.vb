@@ -3,16 +3,14 @@ Imports System.Windows.Controls
 Imports DevExpress.Xpf.Core.FilteringUI
 
 Namespace GridDemo.Filtering
-
     Public Partial Class ColumnOperatorTemplateSelector
         Inherits UserControl
-
         Public Sub New()
             InitializeComponent()
         End Sub
 
 #Region "!"
-        Private Sub OnExcelStyleFilterQueryOperators(ByVal sender As Object, ByVal e As ExcelStyleFilterElementQueryOperatorsEventArgs)
+        Private Sub OnExcelStyleFilterQueryOperators(sender As Object, e As ExcelStyleFilterElementQueryOperatorsEventArgs)
             If Equals(e.FieldName, "Quantity") Then
                 Dim template = CType(FindResource("ternaryTemplate"), DataTemplate)
                 e.Operators(ExcelStyleFilterElementOperatorType.Between).OperandTemplate = template

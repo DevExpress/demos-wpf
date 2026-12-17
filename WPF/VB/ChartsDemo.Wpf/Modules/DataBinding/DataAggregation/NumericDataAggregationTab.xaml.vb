@@ -3,18 +3,15 @@ Imports DevExpress.Data.Filtering
 Imports DevExpress.Xpf.Charts
 
 Namespace ChartsDemo
-
     Public Partial Class NumericDataAggregationTab
         Inherits TabItemModule
-
         Public Shared ReadOnly TitleProperty As DependencyProperty = DependencyProperty.Register("Title", GetType(String), GetType(NumericDataAggregationTab), Nothing)
 
         Public Property Title As String
             Get
                 Return CStr(GetValue(TitleProperty))
             End Get
-
-            Set(ByVal value As String)
+            Set(value As String)
                 SetValue(TitleProperty, value)
             End Set
         End Property
@@ -23,14 +20,13 @@ Namespace ChartsDemo
             InitializeComponent()
             lbeAggregationFunctions.FilterCriteria = CriteriaOperator.Parse("Not ([Id] in ('None', 'Financial', 'Histogram'))")
         End Sub
-
-        Private Sub chart_AxisScaleChanged(ByVal sender As Object, ByVal e As AxisScaleChangedEventArgs)
+        Private Sub chart_AxisScaleChanged(sender As Object, e As AxisScaleChangedEventArgs)
             Dim axisX As AxisBase = CType(chart.Diagram, XYDiagram2D).AxisX
             If e.Axis IsNot axisX Then Return
             Dim numericArgs As NumericScaleChangedEventArgs = TryCast(e, NumericScaleChangedEventArgs)
             If numericArgs Is Nothing Then Return
             If numericArgs.MeasureUnitChange.IsChanged Then
-                Title = "Measure Unit: " & numericArgs.MeasureUnitChange.NewValue
+                Title = "Measure Unit: " & numericArgs.MeasureUnitChange.NewValue.ToString()
             End If
         End Sub
     End Class

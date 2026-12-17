@@ -66,31 +66,31 @@
                 </dxlc:Tile.ContentTemplate>
             </dxlc:Tile>
             <dxlc:Tile Size="ExtraSmall" Background="#FF00ABDC" Header="User Management">
-                <dx:DXImage Source="../Images/UserManagment.svg" Width="48" Height="48"/>
+                <dx:DXImage Source="{dx:DXImage user}" Width="48" Height="48"/>
             </dxlc:Tile>
             <dxlc:Tile Size="ExtraSmall" Background="#FF54AF0E" Header="System Information">
-                <dx:DXImage Source="../Images/System.svg" Width="48" Height="48"/>
+                <dx:DXImage Source="{dx:DXImage settings_gear, Palette=Neutral}" Width="48" Height="48"/>
             </dxlc:Tile>
             <dxlc:Tile Size="ExtraSmall" Background="#FFD4AF00" Header="Research">
-                <dx:DXImage Source="../Images/Research.svg" Width="48" Height="48"/>
+                <dx:DXImage Source="{dx:DXImage search, Palette=Neutral}" Width="48" Height="48"/>
             </dxlc:Tile>
 
             <dxlc:Tile Background="#FF6652A2" Header="Statistics" dxlc:FlowLayoutControl.IsFlowBreak="True">
-                <dx:DXImage Source="../Images/Statistics.svg"/>
+                <dx:DXImage Source="{dx:DXImage arrow_trending_up}"/>
             </dxlc:Tile>
             <dxlc:Tile Background="#FF7CA7D1" Header="Zillow" ContentChangeInterval="00:00:03.00">
                 <dxlc:Tile.ContentSource>
                     <dx:FrameworkElements>
-                        <dx:DXImage Margin="12" Source="../Images/Home.svg"/>
+                        <dx:DXImage Margin="12" Source="{dx:DXImage home, Palette=Neutral}"/>
                         <TextBlock FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center">Your <Bold>Edge</Bold> in <Bold>Real Estate</Bold></TextBlock>
                     </dx:FrameworkElements>
                 </dxlc:Tile.ContentSource>
             </dxlc:Tile>
             <dxlc:Tile Size="Small" Background="#FFE65E20" Header="Mortgage Rates">
-                <dx:DXImage Source="../Images/Rates.svg"/>
+                <dx:DXImage Source="{dx:DXImage format_number_percent, Palette=Neutral}"/>
             </dxlc:Tile>
             <dxlc:Tile Size="Small" Background="#FFC3213F" Header="Loan Calculator">
-                <dx:DXImage Source="../Images/Calc.svg"/>
+                <dx:DXImage Source="{dx:DXImage calculator}"/>
             </dxlc:Tile>
         </dxlc:TileLayoutControl>
     </DockPanel>

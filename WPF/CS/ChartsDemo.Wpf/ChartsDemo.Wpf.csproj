@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="16.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project ToolsVersion="18.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
@@ -13,7 +13,7 @@
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <WarningLevel>4</WarningLevel>
-    <ConvertToNet8Windows />
+    <ConvertToNet10Windows />
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
@@ -62,116 +62,40 @@
     <Resource Include="Data\LondonTemperature.xml" />
     <Resource Include="Data\WindRoseData.xml" />
     <Resource Include="Data\DashboardSales.xml" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Area.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Area3D.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Area3DStacked.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Area3DStacked100%25.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_AreaStacked.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_AreaStacked100%25.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_AreaStepStacked.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_AreaStepStacked100%25.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Bar.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Bar3D.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Bar3DStacked.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Bar3DStacked100%25.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_BarStacked.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_BarStacked100%25.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Bubble.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_CandleStick.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Doughnut.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Doughnut3D.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Funnel.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Funnel3D.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Gantt.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Line.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Line3D.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Line3DStacked.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Line3DStacked100%25.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_LineStacked.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_LineStacked100%25.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_ManhattanBar.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_NestedDoughnut.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Pie.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Pie3D.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Point.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_PolarArea.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_PolarLine.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_PolarPoint.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_PolarRangeArea.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_RadarArea.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_RadarLine.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_RadarPoint.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_RadarRangeArea.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_RadatPoint.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_RangeArea.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_RangeArea3D.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_RangeBar.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_ScatterLine.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_ScatterPolarLine.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_ScatterRadarLine.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SideBySideBar3DStacked.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SideBySideBar3DStacked100%25.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SideBySideBarStacked.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SideBySideBarStacked100%25.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SideBySideGantt.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SideBySideRangeBar.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Spline.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Spline3D.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SplineArea.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SplineArea3D.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SplineArea3DStacked.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SplineArea3DStacked100%25.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SplineAreaStacked.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SplineAreaStacked100%25.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_StepArea.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_StepArea3D.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_StepLine.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_StepLine3D.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Stock.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SwiftPlot.svg" />
     <Resource Include="Images\NestedDonut2-3.png" />
     <Resource Include="Images\NestedDonut1-2.png" />
     <Resource Include="Images\NestedDonut2-2.png" />
     <Resource Include="Images\NestedDonut3-3.png" />
     <Resource Include="Images\NestedDonut1-3.png" />
-    <Resource Include="Images\FibonacciArcs.png" />
-    <Resource Include="Images\FibonacciRetracement.png" />
-    <Resource Include="Images\FibonacciFans.png" />
-    <Resource Include="Images\TrendLine.png" />
     <Resource Include="Images\Employees\Andrew Fuller.png" />
     <Resource Include="Images\Employees\Anne Dodsworth.png" />
     <Resource Include="Images\Employees\Margaret Peacock.png" />
     <Resource Include="Images\Employees\Michael Suyama.png" />
     <Resource Include="Images\Employees\Nancy Davolio.png" />
     <Resource Include="Images\Employees\Robert King.png" />
-    <Resource Include="Images\1.png" />
     <Resource Include="Images\Charts.svg" />
     <Resource Include="Images\Logo.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Bubble3D.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Point3D.svg" />
     <Resource Include="Data\CityWeather.xml" />
-    <Reference Include="DevExpress.Charts.Designer.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Printing.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Data.Desktop.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Drawing.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Data.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.DemoData.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Charts.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.TreeMap.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Core.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Charts.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Grid.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Grid.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.TreeMap.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.DemoBase.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.LayoutControl.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Mvvm.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Gauges.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Ribbon.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.TypedStyles.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Accordion.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-  </ItemGroup>
-  <ItemGroup>
+    <Reference Include="DevExpress.Charts.Designer.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Printing.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Data.Desktop.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Drawing.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Data.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.DemoData.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Charts.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.TreeMap.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Core.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Charts.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.TreeMap.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.DemoBase.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.LayoutControl.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Mvvm.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Gauges.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Ribbon.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.TypedStyles.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Accordion.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
     <Reference Include="PresentationUI"><Private>False</Private></Reference>
     <Reference Include="System"><Private>False</Private></Reference>
     <Reference Include="System.ComponentModel.DataAnnotations"><Private>False</Private></Reference>
@@ -1190,18 +1114,6 @@
   <ItemGroup>
     <Resource Include="Data\GoogleStockData.xml" />
   </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\ArrowUp.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\ArrowDown.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\ZeroDynamic.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\Volume.png" />
-  </ItemGroup>
   
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="SourceCode" BeforeTargets="PreBuildEvent"><ItemGroup><Resource Include="@(Page)" /></ItemGroup><ItemGroup><Resource Include="@(Compile)" /></ItemGroup></Target>
@@ -1226,7 +1138,4 @@
   <Target Name="AfterBuild">
   </Target>
   -->
-  <PropertyGroup>
-    
-  </PropertyGroup>
 </Project>

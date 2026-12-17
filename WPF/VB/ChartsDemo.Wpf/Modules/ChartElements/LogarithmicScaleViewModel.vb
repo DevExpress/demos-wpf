@@ -3,21 +3,15 @@ Imports DevExpress.Mvvm.POCO
 Imports DevExpress.Xpf.Charts
 
 Namespace ChartsDemo
-
     Public Class LogarithmicScaleViewModel
-
         Public Shared Function Create() As LogarithmicScaleViewModel
             Return ViewModelSource.Create(Function() New LogarithmicScaleViewModel())
         End Function
 
         Public Overridable Property Palette As Palette
-
         Public Overridable Property Headphones190dBSPLBrush As SolidColorBrush
-
         Public Overridable Property Headphones1100dBSPLBrush As SolidColorBrush
-
         Public Overridable Property Headphones290dBSPLBrush As SolidColorBrush
-
         Public Overridable Property Headphones2100dBSPLBrush As SolidColorBrush
 
         Protected Sub New()

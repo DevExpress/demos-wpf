@@ -8,44 +8,42 @@ Imports DevExpress.Mvvm.Xpf
 Imports DevExpress.Xpf.Data
 
 Namespace GridDemo.VirtualSources
-
     Public Class InfiniteScrolling3ViewModel
         Inherits ViewModelBase
-
         <Command>
-        Public Sub FetchIssues(ByVal args As FetchRowsAsyncArgs)
+        Public Sub FetchIssues(args As FetchRowsAsyncArgs)
             args.Result = FetchRowsAsync(args)
         End Sub
-
-        Private Shared Async Function FetchRowsAsync(ByVal args As FetchRowsAsyncArgs) As Task(Of FetchRowsResult)
+        Private Shared Async Function FetchRowsAsync(args As FetchRowsAsyncArgs) As Task(Of FetchRowsResult)
 #Region "Sorting"
-            Dim sortOrder As IssueSortOrder = IssueSortOrder.Default
+            Dim sortOrder = IssueSortOrder.Default
             If args.SortOrder.Length > 0 Then
                 Dim sort = args.SortOrder.[Single]()
                 If Equals(sort.PropertyName, "Created") Then
                     If sort.Direction <> ListSortDirection.Descending Then Throw New InvalidOperationException()
                     sortOrder = IssueSortOrder.CreatedDescending
                 End If
-
                 If Equals(sort.PropertyName, "Votes") Then
                     sortOrder = If(sort.Direction = ListSortDirection.Ascending, IssueSortOrder.VotesAscending, IssueSortOrder.VotesDescending)
                 End If
             End If
+#End Region
 
-#End Region
 #Region "!"
-            Dim filter As IssueFilter = CType(args.Filter, IssueFilter)
+            Dim filter = CType(args.Filter, IssueFilter)
 #End Region
+
 #Region "Service request"
-            Dim take As Integer = If(args.Take, 50)
+            Dim take = If(args.Take, 50)
             Dim issues = Await GetIssuesAsync(skip:=args.Skip, take:=take, sortOrder:=sortOrder, filter:=filter)
+
             Return New FetchRowsResult(rows:=issues, hasMoreRows:=issues.Length = take)
 #End Region
         End Function
 
 #Region "!"
         <Command>
-        Public Sub GetUniqueValues(ByVal args As GetUniqueValuesAsyncArgs)
+        Public Sub GetUniqueValues(args As GetUniqueValuesAsyncArgs)
             If Equals(args.PropertyName, "Priority") Then
                 Dim values = [Enum].GetValues(GetType(Priority)).Cast(Of Object)().ToArray()
                 args.Result = Threading.Tasks.Task.Factory.StartNew(Function() values)

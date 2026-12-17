@@ -12,6 +12,7 @@ Imports DevExpress.Mvvm
 Imports DevExpress.Mvvm.DataAnnotations
 Imports DevExpress.Mvvm.POCO
 Imports DevExpress.Mvvm.ViewModel
+Imports DevExpress.Xpf.Accordion
 Imports DevExpress.Xpf.Core
 
 Namespace DevExpress.DevAV.ViewModels
@@ -40,7 +41,7 @@ Namespace DevExpress.DevAV.ViewModels
         Protected Sub New()
             MyBase.New(GetUnitOfWorkFactory())
             SetIsDebug()
-            NavigationPaneVisibility = NavigationPaneVisibility.Normal
+            IsPaneOpen = True
             CreateNotificationsInfo()
             MetadataLocator.Default = MetadataLocator.Create().AddMetadata(Of EmployeeTaskStatusWithExternalMetadata)().AddMetadata(Of EmployeeTaskPriorityWithExternalMetadata)().AddMetadata(Of PersonPrefixWithExternalMetadata)()
         End Sub
@@ -72,12 +73,51 @@ Namespace DevExpress.DevAV.ViewModels
             timer.Start()
         End Sub
 
+        Public Overridable Property PaneDisplayMode As AccordionPaneDisplayMode
+
+        Public Overridable Property IsPaneHidden As Boolean
+
+        Public Overridable Property IsPaneOpen As Boolean
+
+        Public Overridable Property ActivePaneState As AccordionPaneState
+
+        Public ReadOnly Property ActualPaneDisplayMode As AccordionPaneDisplayMode
+            Get
+                Return If(IsPaneHidden, AccordionPaneDisplayMode.Minimal, PaneDisplayMode)
+            End Get
+        End Property
+
+        Protected Sub OnPaneDisplayModeChanged()
+            IsPaneHidden = False
+            RaisePropertyChanged(Function(x) x.ActualPaneDisplayMode)
+        End Sub
+
+        Protected Sub OnIsPaneHiddenChanged()
+            RaisePropertyChanged(Function(x) x.ActualPaneDisplayMode)
+        End Sub
+
+        Public Sub TogglePane(ByVal paneState As AccordionPaneState)
+            If paneState = AccordionPaneState.Inline Then
+                IsPaneHidden = True
+            ElseIf paneState = AccordionPaneState.Overlay Then
+                IsPaneOpen = False
+            Else
+                IsPaneHidden = False
+                IsPaneOpen = True
+            End If
+        End Sub
+
         Public Overrides Sub SaveLogicalLayout()
         End Sub
 
         Public Overrides Function RestoreLogicalLayout() As Boolean
             Return False
         End Function
+
+        Protected Overrides Sub OnSelectedModuleChanged(ByVal oldModule As DevAVDbModuleDescription)
+            If ActivePaneState = AccordionPaneState.Overlay Then IsPaneOpen = False
+            MyBase.OnSelectedModuleChanged(oldModule)
+        End Sub
 
         Protected Overrides Sub OnActiveModuleChanged(ByVal oldModule As DevAVDbModuleDescription)
             MyBase.OnActiveModuleChanged(oldModule)
@@ -206,11 +246,6 @@ Namespace DevExpress.DevAV.ViewModels
                 Return CType(New SvgImageSourceExtension() With {.Uri = New Uri(ResourcePathHeader & "NewOpportunities.svg")}.ProvideValue(Nothing), ImageSource)
             End Get
         End Property
-
-        <Command>
-        Public Sub ToggleAccordion()
-            NavigationPaneVisibility = If(NavigationPaneVisibility = NavigationPaneVisibility.Normal, NavigationPaneVisibility.Off, NavigationPaneVisibility.Normal)
-        End Sub
     End Class
 
     Public Partial Class DevAVDbModuleDescription

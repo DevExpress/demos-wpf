@@ -48,15 +48,12 @@ namespace DevExpress.DemoData {
     }
     public enum IssueType { Request, Bug }
 
-    static class IssuePriorityHelper {
-        public const string CellMergingImagesPath = "pack://application:,,,/GridDemo;component/Images/CellMerging/";
-    }
     public enum IssuePriority {
-        [Image(IssuePriorityHelper.CellMergingImagesPath + "Low.svg")]
+        [Image("bar_rating_1", Size = "16")]
         Low,
-        [Image(IssuePriorityHelper.CellMergingImagesPath + "Medium.svg")]
+        [Image("bar_rating_3", Size = "16")]
         Medium,
-        [Image(IssuePriorityHelper.CellMergingImagesPath + "High.svg")]
+        [Image("bar_rating_4", Size = "16")]
         High
     }
     public enum Status { New, Postponed, Fixed, Rejected }

@@ -57,7 +57,7 @@
 
     <DockPanel>
         <dxlc:LayoutControl
-            Name="PART_Options" MinWidth="{LWThemeValue 241, Win11=269}"
+            Name="PART_Options" MinWidth="{LWThemeValue 241, Win11=269, Fluent=269}"
             Orientation="Vertical" Padding="0" DockPanel.Dock="Right">
             <dxe:DateNavigator
                 ShowTodayButton="False" ShowWeekNumbers="False" IsMultiSelect="True"

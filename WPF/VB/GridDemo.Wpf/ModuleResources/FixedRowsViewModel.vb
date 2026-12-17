@@ -4,18 +4,12 @@ Imports System.Collections.Generic
 Imports System.Linq
 
 Namespace GridDemo
-
     Public Class FixedRowsViewModel
         Inherits StockViewModelBase
-
         Private fixedTopRowsField As String() = {"MSFT", "AAPL", "ORCL"}
-
         Public Property FixedTopRows As List(Of StockItem)
-
         Private fixedBottomRowsField As String() = {"IBM", "CSCO", "MSI", "DELL", "XRX"}
-
         Public Property FixedBottomRows As List(Of StockItem)
-
         Public Property CurrentItem As StockItem
 
         Public Sub New()
@@ -24,7 +18,7 @@ Namespace GridDemo
             CurrentItem = Data.FirstOrDefault(Function(x) Equals(x.CompanyName, "EBAY"))
         End Sub
 
-        Protected Overrides Function GetDeltaPrice(ByVal currentPrice As Double, ByVal dataGeneration As Boolean) As Double
+        Protected Overrides Function GetDeltaPrice(currentPrice As Double, dataGeneration As Boolean) As Double
             Return Random.NextDouble() * 0.5 - 0.25
         End Function
     End Class

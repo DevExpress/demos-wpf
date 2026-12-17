@@ -87,7 +87,7 @@ namespace DevExpress.DevAV.Properties {
             }
         }
         
-        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute(@"
           <ArrayOfFilterInfo xmlns:xsi=""http://www.w3.org/2001/XMLSchema-instance"" xmlns:xsd=""http://www.w3.org/2001/XMLSchema"">
@@ -116,9 +116,6 @@ namespace DevExpress.DevAV.Properties {
             get {
                 return ((global::DevExpress.DevAV.ViewModels.FilterInfoList)(this["CustomersStaticFilters"]));
             }
-            set {
-                this["CustomersStaticFilters"] = value;
-            }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
@@ -146,7 +143,7 @@ namespace DevExpress.DevAV.Properties {
             }
         }
         
-        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("\r\n          <ArrayOfFilterInfo xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instan" +
             "ce\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n            <FilterInfo>\r\n   " +
@@ -173,9 +170,6 @@ namespace DevExpress.DevAV.Properties {
         public global::DevExpress.DevAV.ViewModels.FilterInfoList ProductsStaticFilters {
             get {
                 return ((global::DevExpress.DevAV.ViewModels.FilterInfoList)(this["ProductsStaticFilters"]));
-            }
-            set {
-                this["ProductsStaticFilters"] = value;
             }
         }
         
@@ -204,7 +198,7 @@ namespace DevExpress.DevAV.Properties {
             }
         }
         
-        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("\r\n          <ArrayOfFilterInfo xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instan" +
             "ce\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n            <FilterInfo>\r\n   " +
@@ -222,10 +216,10 @@ namespace DevExpress.DevAV.Properties {
             "erInfo>\r\n              <Name>This Year</Name>\r\n              <ImageUri>Resources" +
             "/Accordion/ThisYear.svg</ImageUri>\r\n              <FilterCriteria>IsOutlookInter" +
             "valEarlierThisYear([OrderDate])</FilterCriteria>\r\n            </FilterInfo>\r\n   " +
-            "         <FilterInfo>\r\n              <Name>Unpaid Orders</Name>\r\n              <" +
+            "         <FilterInfo>\r\n              <Name>Unpaid Orders</Name>\r\n              <BadgeKind>Warning</BadgeKind>\r\n              <" +
             "ImageUri>Resources/Accordion/Unpaid.svg</ImageUri>\r\n              <FilterCriteri" +
             "a>[PaymentTotal] = 0.0m</FilterCriteria>\r\n            </FilterInfo>\r\n           " +
-            " <FilterInfo>\r\n              <Name>Refunds</Name>\r\n              <ImageUri>Resou" +
+            " <FilterInfo>\r\n              <Name>Refunds</Name>\r\n              <BadgeKind>Error</BadgeKind>\r\n              <ImageUri>Resou" +
             "rces/Accordion/Refund.svg</ImageUri>\r\n              <FilterCriteria>[PaymentTota" +
             "l] &gt; 0.0m AND [RefundTotal]  = [PaymentTotal]</FilterCriteria>\r\n            <" +
             "/FilterInfo>\r\n          </ArrayOfFilterInfo>\r\n        ")]
@@ -233,12 +227,9 @@ namespace DevExpress.DevAV.Properties {
             get {
                 return ((global::DevExpress.DevAV.ViewModels.FilterInfoList)(this["OrdersStaticFilters"]));
             }
-            set {
-                this["OrdersStaticFilters"] = value;
-            }
         }
         
-        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute(@"
           <ArrayOfFilterInfo xmlns:xsi=""http://www.w3.org/2001/XMLSchema-instance"" xmlns:xsd=""http://www.w3.org/2001/XMLSchema"">
@@ -262,12 +253,9 @@ namespace DevExpress.DevAV.Properties {
             get {
                 return ((global::DevExpress.DevAV.ViewModels.FilterInfoList)(this["QuotesStaticFilters"]));
             }
-            set {
-                this["QuotesStaticFilters"] = value;
-            }
         }
         
-        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("\r\n          <ArrayOfFilterInfo xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns" +
             ":xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\r\n            <FilterInfo>\r\n   " +
@@ -283,10 +271,10 @@ namespace DevExpress.DevAV.Properties {
             ">\r\n              <FilterCriteria>[Status] = ##Enum#DevExpress.DevAV.EmployeeStat" +
             "us,Contract#</FilterCriteria>\r\n              <ImageUri>Resources/Accordion/Contr" +
             "act.svg</ImageUri>\r\n            </FilterInfo>\r\n            <FilterInfo>\r\n       " +
-            "       <Name>Terminated</Name>\r\n              <FilterCriteria>[Status] = ##Enum#" +
+            "       <Name>Terminated</Name>\r\n              <BadgeKind>Neutral</BadgeKind>\r\n              <FilterCriteria>[Status] = ##Enum#" +
             "DevExpress.DevAV.EmployeeStatus,Terminated#</FilterCriteria>\r\n              <Ima" +
             "geUri>Resources/Accordion/Terminated.svg</ImageUri>\r\n            </FilterInfo>\r\n" +
-            "            <FilterInfo>\r\n              <Name>On Leave</Name>\r\n              <Fi" +
+            "            <FilterInfo>\r\n              <Name>On Leave</Name>\r\n              <BadgeKind>Warning</BadgeKind>\r\n              <Fi" +
             "lterCriteria>[Status] = ##Enum#DevExpress.DevAV.EmployeeStatus,OnLeave#</FilterC" +
             "riteria>\r\n              <ImageUri>Resources/Accordion/OnLeave.svg</ImageUri>\r\n  " +
             "          </FilterInfo>\r\n          </ArrayOfFilterInfo>\r\n        ")]
@@ -294,12 +282,9 @@ namespace DevExpress.DevAV.Properties {
             get {
                 return ((global::DevExpress.DevAV.ViewModels.FilterInfoList)(this["EmployeesStaticFilters"]));
             }
-            set {
-                this["EmployeesStaticFilters"] = value;
-            }
         }
         
-        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute(@"
           <ArrayOfFilterInfo xmlns:xsi=""http://www.w3.org/2001/XMLSchema-instance"" xmlns:xsd=""http://www.w3.org/2001/XMLSchema"">
@@ -310,6 +295,7 @@ namespace DevExpress.DevAV.Properties {
             </FilterInfo>
             <FilterInfo>
               <Name>Overdue Tasks</Name>
+              <BadgeKind>Error</BadgeKind>
               <ImageUri>Resources/Accordion/OverdueTask.svg</ImageUri>
               <FilterCriteria>(Not IsNull([DueDate]))AND([DueDate] &lt; LocalDateTimeNow())AND(Not([Status] = ##Enum#DevExpress.DevAV.EmployeeTaskStatus,Completed#))</FilterCriteria>
               <ImageUri />
@@ -321,6 +307,7 @@ namespace DevExpress.DevAV.Properties {
             </FilterInfo>
             <FilterInfo>
               <Name>High Priority Tasks</Name>
+              <BadgeKind>Warning</BadgeKind>
               <ImageUri>Resources/Accordion/HighPriorityTask.svg</ImageUri>
               <FilterCriteria>[Priority] = ##Enum#DevExpress.DevAV.EmployeeTaskPriority,High#</FilterCriteria>
               <ImageUri />
@@ -330,9 +317,6 @@ namespace DevExpress.DevAV.Properties {
         public global::DevExpress.DevAV.ViewModels.FilterInfoList TasksStaticFilters {
             get {
                 return ((global::DevExpress.DevAV.ViewModels.FilterInfoList)(this["TasksStaticFilters"]));
-            }
-            set {
-                this["TasksStaticFilters"] = value;
             }
         }
     }

@@ -21,6 +21,9 @@
             </ResourceDictionary.MergedDictionaries>
             <dxga:CreepingLineAnimation x:Key="playingAnimation" Direction="{Binding CreepingLineAnimationDirection}" RefreshTime="0:0:0.200" Enable="True" Repeat="True"/>
             <dxga:BlinkingAnimation x:Key="readingAnimation"  RefreshTime="0:0:0.300" Enable="True"/>
+            <dx:WpfSvgPalette x:Key="playerIconPalette">
+                <SolidColorBrush x:Key="BlackColor" Color="#FF8A93A8"/>
+            </dx:WpfSvgPalette>
         </ResourceDictionary>
     </local:GaugesDemoModule.Resources>
     <DockPanel>
@@ -130,7 +133,7 @@
                             </Rectangle.Fill>
                         </Rectangle>
                     </Grid>
-                    <Grid Height="86" Margin="186,0,0,34" VerticalAlignment="Bottom" Width="198" HorizontalAlignment="Left">
+                    <Grid Height="86" Margin="186,0,0,34" VerticalAlignment="Bottom" Width="198" HorizontalAlignment="Left" dx:WpfSvgPalette.Palette="{StaticResource playerIconPalette}">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="0.609*" />
                             <RowDefinition Height="46" />
@@ -148,7 +151,7 @@
                                 Foreground="#FF79D8FF"
                                 Grid.Column="1"
                                 Click="{DXEvent Handler='SwitchPreviousTrack()'}">
-                            <Image Source="../Images/SymbolAnimation/Previous.png" Height="86" Width="100" Stretch="None" />
+                            <dx:DXImage Source="{dx:DXImage chevron_left, Palette=Neutral, Size=Size24}" Height="86" Width="100" Stretch="None" />
                         </Button>
                         <Button Margin="6,6,0,0"
                                 Style="{StaticResource CarAudioReceiverButtonStyle}"
@@ -156,16 +159,16 @@
                                 Grid.Column="1"
                                 Grid.Row="1"
                                 Click="{DXEvent Handler='SwitchFirstTrack()'}">
-                            <Image Source="../Images/SymbolAnimation/First.png" Stretch="None" Height="86" Width="100" />
+                            <dx:DXImage Source="{dx:DXImage chevron_double_left, Palette=Neutral, Size=Size24}" Stretch="None" Height="86" Width="100" />
                         </Button>
                         <Button Margin="6,0,0,0" Style="{StaticResource CarAudioReceiverButtonStyle}" Foreground="#FF79D8FF" Grid.Column="2">
-                            <Image Source="../Images/SymbolAnimation/Play.png" Height="86" Width="100" Stretch="None" />
+                            <dx:DXImage Source="{dx:DXImage play, Palette=Neutral, Size=Size24}" Height="86" Width="100" Stretch="None" />
                         </Button>
                         <Button Margin="6,6,0,0" Style="{StaticResource CarAudioReceiverButtonStyle}" Foreground="#FF79D8FF" Grid.Column="2" Grid.Row="1">
-                            <Image Source="../Images/SymbolAnimation/Pause.png" Height="86" Width="100" Stretch="None" />
+                            <dx:DXImage Source="{dx:DXImage pause, Palette=Neutral, Size=Size24}" Height="86" Width="100" Stretch="None" />
                         </Button>
                         <Button Margin="6,0,0,0" Style="{StaticResource CarAudioReceiverButtonStyle}" Foreground="#FF79D8FF" Grid.Column="3" Click="{DXEvent Handler='SwitchNextTrack()'}">
-                            <Image Source="../Images/SymbolAnimation/Next.png" Height="86" Width="100" Stretch="None" />
+                            <dx:DXImage Source="{dx:DXImage chevron_right, Palette=Neutral, Size=Size24}" Height="86" Width="100" Stretch="None" />
                         </Button>
                         <Button Margin="6,6,0,0"
                                 Style="{StaticResource CarAudioReceiverButtonStyle}"
@@ -173,7 +176,7 @@
                                 Grid.Column="3"
                                 Grid.Row="1"
                                 Click="{DXEvent Handler='SwitchLastTrack()'}">
-                            <Image Source="../Images/SymbolAnimation/Last.png" Height="86" Width="100" Stretch="None" />
+                            <dx:DXImage Source="{dx:DXImage chevron_double_right, Palette=Neutral, Size=Size24}" Height="86" Width="100" Stretch="None" />
                         </Button>
                     </Grid>
                     <Grid HorizontalAlignment="Left" Height="90" Margin="0,0,0,34" VerticalAlignment="Bottom" Width="160">

@@ -98,7 +98,7 @@
                                           SelectionUnit="SubItem"
                                           CollapsedItemClickAction="Select"
                                           SummaryItemHeader="All Filters"
-                                          SummaryItemGlyph="{dx:DXImage SvgImages/Setup/Properties.svg}"
+                                          SummaryItemGlyph="{dx:DXImage settings_gear}"
                                           SummaryItemGlyphSize="16,16"
                                           AutoExpandAllItems="True"
                                           IsCollapseButtonVisible="True"
@@ -124,16 +124,16 @@
                                             UnboundType="String"
                                             UnboundExpression="[FirstName] + ' ' + [LastName]"
                                             ReadOnly="True"
-                                            Image="{dx:DXImage SvgImages/Spreadsheet/EqualTo.svg}" />
-                            <dxg:GridColumn FieldName="BirthDate" Width="2*" Image="{dx:DXImage SvgImages/Icon Builder/Shopping_Favorites.svg}">
+                                            Image="{dx:DXImage formatting_rule_equal, Size=Size16}" />
+                            <dxg:GridColumn FieldName="BirthDate" Width="2*" Image="{dx:DXImage shape_heart, Size=Size16}">
                                 <dxg:GridColumn.EditSettings>
                                     <dxe:DateEditSettings DisplayFormat="d" />
                                 </dxg:GridColumn.EditSettings>
                             </dxg:GridColumn>
-                            <dxg:GridColumn FieldName="JobTitle" Width="3*" Header="Job Title" Image="{dx:DXImage SvgImages/Business Objects/BO_Employee.svg}"/>
-                            <dxg:GridColumn FieldName="HireDate" Width="2*" Header="Hire Date" Image="{dx:DXImage SvgImages/Scheduling/GroupByDate.svg}"/>
-                            <dxg:GridColumn FieldName="CountryRegionName" Width="3*" Header="Country" Image="{dx:DXImage SvgImages/Dashboards/ShapeLabels.svg}"/>
-                            <dxg:GridColumn Name="colInfo" FieldName="Phone" Header="Phone" AllowSorting="False" Image="{dx:DXImage SvgImages/Business Objects/BO_Contact.svg}"/>
+                            <dxg:GridColumn FieldName="JobTitle" Width="3*" Header="Job Title" Image="{dx:DXImage user, Palette=Neutral, Size=Size16}"/>
+                            <dxg:GridColumn FieldName="HireDate" Width="2*" Header="Hire Date" Image="{dx:DXImage calendar_meeting_green, Size=Size16}"/>
+                            <dxg:GridColumn FieldName="CountryRegionName" Width="3*" Header="Country" Image="{dx:DXImage shape_labels, Size=Size16}"/>
+                            <dxg:GridColumn Name="colInfo" FieldName="Phone" Header="Phone" AllowSorting="False" Image="{dx:DXImage contact_card, Size=Size16}"/>
                         </dxg:GridControl.Columns>
                         <dxg:GridControl.TotalSummary>
                             <dxg:GridSummaryItem SummaryType="Count" Alignment="Right" />

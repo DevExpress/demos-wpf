@@ -4,18 +4,29 @@ using System.IO;
 using System.Linq;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using DevExpress.IconLibrary;
 using DevExpress.Internal;
+using DevExpress.Xpf.Core;
+using DevExpress.Xpf.Core.Native;
 using System.Collections.ObjectModel;
 
 namespace NavigationDemo.Utils {
     public static class ImageHelper {
-        static readonly List<string> EmployeeDepartmentImages = new List<string> { "administration", "inventory", "manufacturing", "quality", "research", "sales" };
-        public static Uri GetEmployeeDepartmentImage(string departmentName) {
-            var imageName = EmployeeDepartmentImages
-                .FirstOrDefault(x => departmentName.ToLower().Contains(x));
-            if(string.IsNullOrEmpty(imageName))
-                return null;
-            return new Uri("/NavigationDemo;component/Images/Departments/" + imageName + ".svg", UriKind.RelativeOrAbsolute);
+        public static ImageSource GetEmployeeDepartmentImage(string departmentName) {
+            var name = departmentName.ToLower();
+            if(name.Contains("administration"))
+                return DXImageExtension.CreateImageSource("user", palette: IconPalette.Neutral);
+            if(name.Contains("inventory"))
+                return DXImageExtension.CreateImageSource("user_info");
+            if(name.Contains("manufacturing"))
+                return DXImageExtension.CreateImageSource("user_case");
+            if(name.Contains("quality"))
+                return DXImageExtension.CreateImageSource("user_lock");
+            if(name.Contains("research"))
+                return DXImageExtension.CreateImageSource("graduation_cap", palette: IconPalette.Neutral);
+            if(name.Contains("sales"))
+                return DXImageExtension.CreateImageSource("user_green");
+            return null;
         }
     }
     public class PhotoInfo {

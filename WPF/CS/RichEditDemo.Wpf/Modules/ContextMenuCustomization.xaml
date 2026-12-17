@@ -7,7 +7,7 @@
                           xmlns:dxb="http://schemas.devexpress.com/winfx/2008/xaml/bars"
                           xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
                           xmlns:dxre="http://schemas.devexpress.com/winfx/2008/xaml/richedit"
-                          xmlns:dxrecore="clr-namespace:DevExpress.XtraRichEdit.Commands;assembly=DevExpress.RichEdit.v26.1.Core"
+                          xmlns:dxrecore="clr-namespace:DevExpress.XtraRichEdit.Commands;assembly=DevExpress.RichEdit.v26.2.Core"
                           xmlns:local="clr-namespace:RichEditDemo">
     <local:RichEditDemoModule.Resources>
         <dxre:RichEditUICommand x:Key="commands" />
@@ -39,6 +39,7 @@
                                    Command="{Binding InsertFooter, Mode=OneTime, Source={StaticResource commands}}" />
                 <dxb:BarButtonItem x:Name="customSetAllBordersMenuItem"
                                    Content="Custom Set All Borders"
+                                   Glyph="{dx:DXImage border_all, Palette=Neutral}"
                                    Command="{Binding TableToggleAllBorders, Mode=OneTime, Source={StaticResource commands}}" />
             </dxb:BarManager.Items>
             <Grid>

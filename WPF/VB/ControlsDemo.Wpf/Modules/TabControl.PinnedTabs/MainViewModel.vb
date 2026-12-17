@@ -6,39 +6,31 @@ Imports DevExpress.Mvvm.POCO
 Imports DevExpress.Xpf.Core
 
 Namespace ControlsDemo.TabControl.PinnedTabs
-
     Public Class MainViewModel
-
         Public Shared Function Create() As MainViewModel
             Return ViewModelSource.Create(Function() New MainViewModel())
         End Function
-
         Protected Sub New()
             Photos = New ObservableCollection(Of NaturePhoto)()
-            For i As Integer = 0 To 6 - 1
-                Dim photo = ImagesHelper.NaturePhotos.ElementAt(i)
+            For i = 0 To 5
+                Dim photo = NaturePhotos.ElementAt(i)
                 Photos.Add(NaturePhoto.Create("Nature Photo #" & i.ToString(), photo))
             Next
-
             Photos(5).PinMode = TabPinMode.Right
         End Sub
 
         Public Overridable Property Photos As ObservableCollection(Of NaturePhoto)
-
-        Public Sub AddNewTab(ByVal e As TabControlTabAddingEventArgs)
-            e.Item = NaturePhoto.Create("New London Photo", ImagesHelper.GetRandomLondonPhoto())
+        Public Sub AddNewTab(e As TabControlTabAddingEventArgs)
+            e.Item = NaturePhoto.Create("New London Photo", GetRandomLondonPhoto())
         End Sub
     End Class
-
     Public Class NaturePhoto
 
-        Private _Title As String, _Photo As ImageSource
-
-        Public Shared Function Create(ByVal title As String, ByVal photo As ImageSource) As NaturePhoto
+        Private _Title As String, _Photo As System.Windows.Media.ImageSource
+        Public Shared Function Create(title As String, photo As ImageSource) As NaturePhoto
             Return ViewModelSource.Create(Function() New NaturePhoto(title, photo))
         End Function
-
-        Protected Sub New(ByVal title As String, ByVal photo As ImageSource)
+        Protected Sub New(title As String, photo As ImageSource)
             Me.Title = title
             Me.Photo = photo
         End Sub
@@ -47,8 +39,7 @@ Namespace ControlsDemo.TabControl.PinnedTabs
             Get
                 Return _Title
             End Get
-
-            Private Set(ByVal value As String)
+            Private Set(value As String)
                 _Title = value
             End Set
         End Property
@@ -57,19 +48,16 @@ Namespace ControlsDemo.TabControl.PinnedTabs
             Get
                 Return _Photo
             End Get
-
-            Private Set(ByVal value As ImageSource)
+            Private Set(value As ImageSource)
                 _Photo = value
             End Set
         End Property
-
         Public Overridable Property PinMode As TabPinMode
 
-        Public Sub Pin(ByVal mode As TabPinMode)
+        Public Sub Pin(mode As TabPinMode)
             PinMode = mode
         End Sub
-
-        Public Function CanPin(ByVal mode As TabPinMode) As Boolean
+        Public Function CanPin(mode As TabPinMode) As Boolean
             Return Not PinMode.Equals(mode)
         End Function
     End Class

@@ -39,7 +39,7 @@
                                 CellDisplayTemplate="{StaticResource ProductIconTemplate}"
                                 FieldName="Category"
                                 Header=""
-                                Image="{dx:SvgImageSource Uri='/DevExpress.Images.v26.1;component/SvgImages/Actions/New.svg', Size='16,16'}"
+                                Image="{dx:DXImage document, Palette=Neutral, Size=Size16}"
                                 ImageAlignment="Center"
                                 AllowAutoFilter="False"
                                 HeaderToolTip="Category" />
@@ -83,7 +83,7 @@
                                 Width="36"
                                 AllowResizing="False"
                                 AllowAutoFilter="False"
-                                Image="{dx:SvgImageSource Uri='/DevExpress.Images.v26.1;component/SvgImages/Actions/New.svg', Size='16,16'}"
+                                Image="{dx:DXImage document, Palette=Neutral, Size=Size16}"
                                 ImageAlignment="Center"
                                 CellDisplayTemplate="{StaticResource GroupIconTemplate}"/>
                 <dxg:GridColumn FieldName="JobTitle" Width="190"/>
@@ -105,7 +105,7 @@
                 <dxg:GridColumn FieldName="OrderID"
                                 Header="Order"
                                 Width="70"
-                                Image="{dx:SvgImageSource Uri='/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Business_Report.svg', Size='16,16'}">
+                                Image="{dx:DXImage clipboard_content, Palette=Neutral, Size=Size16}">
                     <dxg:GridColumn.EditSettings>
                         <dxe:TextEditSettings HorizontalContentAlignment="Center"/>
                     </dxg:GridColumn.EditSettings>
@@ -113,23 +113,23 @@
                 <dxg:GridColumn FieldName="ProductName"
                                 Header="Product"
                                 Width="180"
-                                Image="{dx:SvgImageSource Uri='/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Travel_Restaurant.svg', Size='16,16'}"/>
+                                Image="{dx:DXImage restaurant, Palette=Neutral, Size=Size16}"/>
                 <dxg:GridColumn FieldName="Quantity"
                                 Width="100"
                                 HorizontalHeaderContentAlignment="Right"
-                                Image="{dx:SvgImageSource Uri='/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Shopping_ShoppingBasket.svg', Size='16,16'}"/>
+                                Image="{dx:DXImage shopping_bag, Size=Size16}"/>
                 <dxg:GridColumn FieldName="UnitPrice"
                                 Width="100"
                                 Header="Unit Price"
                                 HorizontalHeaderContentAlignment="Right"
-                                Image="{dx:SvgImageSource Uri='/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Travel_CurrencyExchange.svg', Size='16,16'}">
+                                Image="{dx:DXImage currency, Size=Size16}">
                     <dxg:GridColumn.EditSettings>
                         <dxe:TextEditSettings DisplayFormat="c" />
                     </dxg:GridColumn.EditSettings>
                 </dxg:GridColumn>
                 <dxg:GridColumn FieldName="Discount"
                                 HorizontalHeaderContentAlignment="Right"
-                                Image="{dx:SvgImageSource Uri='/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Shopping_Percent.svg', Size='16,16'}">
+                                Image="{dx:DXImage format_number_percent, Palette=Neutral, Size=Size16}">
                     <dxg:GridColumn.EditSettings>
                         <dxe:TextEditSettings MaskType="Numeric" Mask="p" MaskUseAsDisplayFormat="True" MaskCulture="en-US" />
                     </dxg:GridColumn.EditSettings>

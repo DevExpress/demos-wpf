@@ -1,5 +1,4 @@
 Namespace MVVMDemo.Converters
-
     Public Enum StartState
         Ready
         Steady

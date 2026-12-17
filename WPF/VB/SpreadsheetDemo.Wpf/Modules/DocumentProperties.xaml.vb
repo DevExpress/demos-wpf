@@ -7,7 +7,6 @@ Imports DevExpress.Spreadsheet.Functions
 Imports DevExpress.XtraSpreadsheet
 
 Namespace SpreadsheetDemo
-
     Public Partial Class DocumentProperties
         Inherits SpreadsheetDemoModule
 
@@ -18,31 +17,32 @@ Namespace SpreadsheetDemo
         End Sub
 
         Private Sub RegisterCustomFunctions()
-            Dim workbook As IWorkbook = spreadsheetControl1.Document
+            Dim workbook = spreadsheetControl1.Document
             Dim customFunction As DocumentPropertyFunction = New DocumentPropertyFunction()
             If Not workbook.GlobalCustomFunctions.Contains(CType(customFunction, ICustomFunction).Name) Then workbook.GlobalCustomFunctions.Add(customFunction)
         End Sub
 
-        Private Sub spreadsheetControl1_DocumentPropertiesChanged(ByVal sender As Object, ByVal e As DocumentPropertiesChangedEventArgs)
+        Private Sub spreadsheetControl1_DocumentPropertiesChanged(sender As Object, e As DocumentPropertiesChangedEventArgs)
             If e.BuiltInPropertiesChanged Then spreadsheetControl1.Document.CalculateFull()
             If e.CustomPropertiesChanged Then GenerateCustomPropertiesWorksheet()
         End Sub
 
-        Private Sub spreadsheetControl1_DocumentLoaded(ByVal sender As Object, ByVal e As EventArgs)
+        Private Sub spreadsheetControl1_DocumentLoaded(sender As Object, e As EventArgs)
             GenerateCustomPropertiesWorksheet()
         End Sub
 
         Private Sub GenerateCustomPropertiesWorksheet()
             If Not ShouldGenerateCustomPropertiesWorksheet() Then Return
-            Dim workbook As IWorkbook = spreadsheetControl1.Document
-            Dim worksheet As Worksheet = workbook.Worksheets(1)
-            Dim properties As DevExpress.Spreadsheet.DocumentProperties = workbook.DocumentProperties
+
+            Dim workbook = spreadsheetControl1.Document
+            Dim worksheet = workbook.Worksheets(1)
+            Dim properties = workbook.DocumentProperties
             workbook.BeginUpdate()
             Try
-                Dim rowIndex As Integer = 3
+                Dim rowIndex = 3
                 Cleanup(worksheet, rowIndex)
-                For Each propertyName As String In properties.Custom.Names
-                    Dim propertyValue As CellValue = properties.Custom(propertyName)
+                For Each propertyName In properties.Custom.Names
+                    Dim propertyValue = properties.Custom(propertyName)
                     worksheet(rowIndex, 1).Value = propertyName
                     worksheet(rowIndex, 2).Formula = String.Format("=DOCPROP(""{0}"")", propertyName)
                     If rowIndex Mod 2 <> 0 Then
@@ -52,12 +52,10 @@ Namespace SpreadsheetDemo
                         worksheet(rowIndex, 1).Style = workbook.Styles("PropName2")
                         worksheet(rowIndex, 2).Style = workbook.Styles("PropValue2")
                     End If
-
                     worksheet(rowIndex, 2).NumberFormat = If(propertyValue.IsDateTime, "m/d/yyyy", String.Empty)
                     worksheet.Rows(rowIndex).Height = 21
                     rowIndex += 1
                 Next
-
                 SetLastRowBorder(worksheet, rowIndex)
             Finally
                 workbook.EndUpdate()
@@ -68,7 +66,7 @@ Namespace SpreadsheetDemo
             Return spreadsheetControl1.Document.Worksheets.Contains("Custom")
         End Function
 
-        Private Sub Cleanup(ByVal worksheet As Worksheet, ByVal rowIndex As Integer)
+        Private Sub Cleanup(worksheet As Worksheet, rowIndex As Integer)
             Dim usedRange = worksheet.GetUsedRange()
             If usedRange.BottomRowIndex >= rowIndex Then
                 Dim range = worksheet.Range.FromLTRB(1, rowIndex, 2, usedRange.BottomRowIndex)
@@ -78,20 +76,17 @@ Namespace SpreadsheetDemo
             End If
         End Sub
 
-        Private Sub SetLastRowBorder(ByVal worksheet As Worksheet, ByVal rowIndex As Integer)
+        Private Sub SetLastRowBorder(worksheet As Worksheet, rowIndex As Integer)
             Dim range = worksheet.Range.FromLTRB(1, rowIndex - 1, 2, rowIndex - 1)
             range.Borders.BottomBorder.LineStyle = BorderLineStyle.Medium
             range.Borders.BottomBorder.Color = Color.Gray
         End Sub
     End Class
-
 #Region "DocumentPropertyFunction"
     Public Class DocumentPropertyFunction
         Inherits Object
         Implements ICustomFunction
-
         Const functionName As String = "DOCPROP"
-
         Private ReadOnly functionParameters As ParameterInfo()
 
         Public Sub New()
@@ -103,31 +98,28 @@ Namespace SpreadsheetDemo
                 Return functionName
             End Get
         End Property
-
         Private ReadOnly Property Parameters As ParameterInfo() Implements IFunction.Parameters
             Get
                 Return functionParameters
             End Get
         End Property
-
         Private ReadOnly Property ReturnType As ParameterType Implements IFunction.ReturnType
             Get
                 Return ParameterType.Value
             End Get
         End Property
-
         Private ReadOnly Property Volatile As Boolean Implements IFunction.Volatile
             Get
                 Return True
             End Get
         End Property
 
-        Private Function Evaluate(ByVal parameters As IList(Of ParameterValue), ByVal context As EvaluationContext) As ParameterValue Implements IFunction.Evaluate
-            Dim propertyNameParam As ParameterValue = parameters(0)
+        Private Function Evaluate(parameters As IList(Of ParameterValue), context As EvaluationContext) As ParameterValue Implements IFunction.Evaluate
+            Dim propertyNameParam = parameters(0)
             If propertyNameParam.IsError Then Return propertyNameParam
             If propertyNameParam.IsText Then
-                Dim propertyName As String = propertyNameParam.TextValue
-                Dim properties As DevExpress.Spreadsheet.DocumentProperties = context.Sheet.Workbook.DocumentProperties
+                Dim propertyName = propertyNameParam.TextValue
+                Dim properties = context.Sheet.Workbook.DocumentProperties
                 ' Application properties
                 If propertyName.Equals("Application", StringComparison.InvariantCultureIgnoreCase) Then Return properties.Application
                 If propertyName.Equals("Manager", StringComparison.InvariantCultureIgnoreCase) Then Return properties.Manager
@@ -146,24 +138,19 @@ Namespace SpreadsheetDemo
                     If properties.Created <> Date.MinValue Then Return properties.Created
                     Return String.Empty
                 End If
-
                 If propertyName.Equals("Modified", StringComparison.InvariantCultureIgnoreCase) Then
                     If properties.Modified <> Date.MinValue Then Return properties.Modified
                     Return String.Empty
                 End If
-
                 If propertyName.Equals("Printed", StringComparison.InvariantCultureIgnoreCase) Then
                     If properties.Printed <> Date.MinValue Then Return properties.Printed
                     Return String.Empty
                 End If
-
                 Return properties.Custom(propertyName)
             End If
-
             Return ParameterValue.ErrorInvalidValueInFunction
         End Function
-
-        Private Function GetName(ByVal culture As CultureInfo) As String Implements IFunction.GetName
+        Private Function GetName(culture As CultureInfo) As String Implements IFunction.GetName
             Return functionName
         End Function
     End Class

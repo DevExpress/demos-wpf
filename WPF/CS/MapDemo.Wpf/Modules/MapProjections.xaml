@@ -22,14 +22,14 @@
             <Setter Property="dxb:ImageColorizer.Color" Value="#FFFFFFFF"/>
         </Style>
         <DataTemplate x:Key="SunMarker">
-            <dx:DXImage Source="../Images/Sun.svg" Style="{StaticResource markersStyle}">
+            <dx:DXImage Source="{dx:DXImage sun}" Style="{StaticResource markersStyle}">
                 <Image.RenderTransform>
                     <TranslateTransform X="-25" Y="-25" />
                 </Image.RenderTransform>
             </dx:DXImage>
         </DataTemplate>
         <DataTemplate x:Key="MoonMarker">
-            <dx:DXImage Source="../Images/Moon.svg" Style="{StaticResource markersStyle}">
+            <dx:DXImage Source="{dx:DXImage time_night}" Style="{StaticResource markersStyle}">
                 <dx:DXImage.RenderTransform>
                     <TranslateTransform X="-25" Y="-25" />
                 </dx:DXImage.RenderTransform>

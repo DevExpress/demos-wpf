@@ -7,11 +7,8 @@ Imports System.Windows.Data
 Namespace EditorsDemo
 
     Public Class CollectionViewViewModel
-
-        Private _CollectionView As ICollectionView
-
+        Private _CollectionView As System.ComponentModel.ICollectionView
         Private employeesField As IList = New ObservableCollection(Of Object)(EmployeesWithPhotoData.DataSource)
-
         Public ReadOnly Property Employees As IList
             Get
                 Return employeesField
@@ -22,14 +19,14 @@ Namespace EditorsDemo
             Get
                 Return _CollectionView
             End Get
-
-            Private Set(ByVal value As ICollectionView)
+            Private Set(value As ICollectionView)
                 _CollectionView = value
             End Set
         End Property
-
         Public Sub New()
-            CollectionView = New CollectionViewSource() With {.Source = Employees}.View
+            CollectionView = New CollectionViewSource() With {
+                .Source = Employees
+            }.View
             CollectionView.GroupDescriptions.Add(New PropertyGroupDescription("JobTitle"))
             CollectionView.SortDescriptions.Add(New SortDescription("JobTitle", ListSortDirection.Ascending))
         End Sub

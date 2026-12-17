@@ -7,7 +7,9 @@
 '     the code is regenerated.
 ' </auto-generated>
 '------------------------------------------------------------------------------
+
 Namespace ControlsDemo.Properties
+
 
     <Global.System.Runtime.CompilerServices.CompilerGeneratedAttribute()>
     <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "10.0.0.0")>
@@ -16,7 +18,7 @@ Namespace ControlsDemo.Properties
 
         Private Shared defaultInstance As ControlsDemo.Properties.Settings = CType((Global.System.Configuration.ApplicationSettingsBase.Synchronized(New ControlsDemo.Properties.Settings())), ControlsDemo.Properties.Settings)
 
-        Public Shared ReadOnly Property [Default] As Settings
+        Public Shared ReadOnly Property [Default] As ControlsDemo.Properties.Settings
             Get
                 Return ControlsDemo.Properties.Settings.defaultInstance
             End Get

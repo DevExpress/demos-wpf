@@ -6,6 +6,7 @@
     xmlns:dxr="http://schemas.devexpress.com/winfx/2008/xaml/ribbon"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     Title="DevExpress WPF Demos"
+    Height="980"
     Icon="pack://application:,,,/ReportWpfDemo;component/demoicon.ico">
     <dxdb:DemoShellWindow.Resources>
         <Style TargetType="dxr:RibbonStatusBarControl">

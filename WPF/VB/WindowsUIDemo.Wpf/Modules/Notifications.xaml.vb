@@ -7,11 +7,9 @@ Imports DevExpress.Xpf.DemoBase
 Imports DevExpress.Xpf.DemoBase.Helpers
 
 Namespace WindowsUIDemo
-
     <CodeFile("ViewModels/NotificationsViewModel.(cs)")>
     Public Partial Class Notifications
         Inherits WindowsUIDemoModule
-
         Public Sub New()
             InitializeComponent()
         End Sub
@@ -21,7 +19,6 @@ Namespace WindowsUIDemo
                 Return String.Format("Components_{0}_Demo_Center_{0}", AssemblyInfo.VersionShort.Replace(".", "_"))
             End Get
         End Property
-
         Public Shared ReadOnly Property ApplicationName As String
             Get
                 Return "Notifications"
@@ -33,19 +30,15 @@ Namespace WindowsUIDemo
                 Return CType(DataContext, NotificationsViewModel)
             End Get
         End Property
-
         Private Property IsShortcutCreated As Boolean
-
-        Private Sub OnModuleLoaded(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub OnModuleLoaded(sender As Object, e As RoutedEventArgs)
             ActivatorLogger = ViewModel.LogService
             TryCreateApplicationShortcut()
         End Sub
-
-        Private Sub OnModuleUnloaded(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub OnModuleUnloaded(sender As Object, e As RoutedEventArgs)
             ActivatorLogger = Nothing
             TryRemoveApplicationShortcut()
         End Sub
-
         Private Sub TryCreateApplicationShortcut()
             Try
                 IsShortcutCreated = True
@@ -57,25 +50,21 @@ Namespace WindowsUIDemo
                 useWin8Notifications.IsEnabled = False
             End Try
         End Sub
-
         Private Sub TryRemoveApplicationShortcut()
             If IsShortcutCreated Then ShellHelper.TryRemoveShortcut(ApplicationName)
         End Sub
 
         Private Shared ActivatorLogger As ILogService
-
-        Public Shared Sub SendActivatorMessage(ByVal arguments As String)
+        Public Shared Sub SendActivatorMessage(arguments As String)
             If ActivatorLogger IsNot Nothing Then
                 ActivatorLogger.LogLine("Activator invoked! Notification id = " & arguments)
             End If
         End Sub
     End Class
-
     <Guid("45FD942D-1AD5-48E7-B139-4E1FB9F1F060"), ComVisible(True)>
     Public Class UIDemoNotificationActivator
         Inherits ToastNotificationActivator
-
-        Public Overrides Sub OnActivate(ByVal arguments As String, ByVal data As Dictionary(Of String, String))
+        Public Overrides Sub OnActivate(arguments As String, data As Dictionary(Of String, String))
             Application.Current.Dispatcher.Invoke(Sub() Notifications.SendActivatorMessage(arguments))
         End Sub
     End Class

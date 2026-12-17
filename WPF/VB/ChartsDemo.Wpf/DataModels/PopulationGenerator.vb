@@ -2,9 +2,7 @@ Imports System.Data
 Imports DevExpress.Data.Utils
 
 Namespace ChartsDemo
-
     Public Class PopulationGenerator
-
         Const PointsCount As Integer = 150
 
         Public ReadOnly Property Data As DataTable
@@ -23,9 +21,8 @@ Namespace ChartsDemo
             Generate(table, "Population 4", random, 800, 1700, 300, 1200, PointsCount)
             Return table
         End Function
-
-        Private Sub Generate(ByVal table As DataTable, ByVal name As String, ByVal random As NonCryptographicRandom, ByVal xPlus As Integer, ByVal xMinus As Integer, ByVal yPlus As Integer, ByVal yMinus As Integer, ByVal count As Integer)
-            For Each point As NumericPoint In PointGenerator.GenerateCluster(random, xPlus, xMinus, yPlus, yMinus, count)
+        Private Sub Generate(table As DataTable, name As String, random As NonCryptographicRandom, xPlus As Integer, xMinus As Integer, yPlus As Integer, yMinus As Integer, count As Integer)
+            For Each point In PointGenerator.GenerateCluster(random, xPlus, xMinus, yPlus, yMinus, count)
                 table.Rows.Add(name, point.Argument, point.Value)
             Next
         End Sub

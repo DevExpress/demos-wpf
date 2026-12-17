@@ -6,17 +6,14 @@ Imports DevExpress.Xpf.Editors
 Imports DevExpress.Xpf.Grid
 
 Namespace TreeListDemo
-
     Public Partial Class NodeTemplate
         Inherits TreeListDemoModule
-
         Public Sub New()
             InitializeComponent()
             MainWindow.InitRibbon(treeList)
             view.ExpandAllNodes()
         End Sub
-
-        Private Sub NodeTemplateListBox_SelectionChanged(ByVal sender As Object, ByVal e As EditValueChangedEventArgs)
+        Private Sub NodeTemplateListBox_SelectionChanged(sender As Object, e As EditValueChangedEventArgs)
             If treeList Is Nothing Then Return
             Select Case CType(sender, ListBoxEdit).SelectedIndex
                 Case 0
@@ -32,7 +29,6 @@ Namespace TreeListDemo
     End Class
 
     Public Class SpaceObjectsViewModel
-
         Public ReadOnly Property SpaceObjects As IList(Of SpaceObjects)
             Get
                 Return SpaceObjectData.DataSource
@@ -43,17 +39,15 @@ Namespace TreeListDemo
 #Region "Converters"
     Public Class ImageDataToVisibilityConverter
         Implements IValueConverter
-
 #Region "IValueConverter Members"
-        Private Function Convert(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As Globalization.CultureInfo) As Object Implements IValueConverter.Convert
+        Private Function Convert(value As Object, targetType As Type, parameter As Object, culture As Globalization.CultureInfo) As Object Implements IValueConverter.Convert
             If value Is Nothing OrElse CType(value, Byte()).Length = 0 Then
                 Return Visibility.Collapsed
             Else
                 Return Visibility.Visible
             End If
         End Function
-
-        Private Function ConvertBack(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As Globalization.CultureInfo) As Object Implements IValueConverter.ConvertBack
+        Private Function ConvertBack(value As Object, targetType As Type, parameter As Object, culture As Globalization.CultureInfo) As Object Implements IValueConverter.ConvertBack
             Throw New NotImplementedException()
         End Function
 #End Region

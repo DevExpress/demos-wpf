@@ -33,7 +33,7 @@
                                  Width="130"
                                  Caption="Sales Person"
                                  SortOrder="Descending"
-                                 HeaderImage="{dx:SvgImageSource Uri='pack://application:,,,/PivotGridDemo;component/Images/HeaderIcons/Person.svg', Size='16,16'}" />
+                                 HeaderImage="{dx:DXImage user, Palette=Neutral, Size=Size16}" />
                 <dxpg:PivotGridField x:Name="fieldExtendedPrice" DataBinding="{dxpg:DataSourceColumnBinding ExtendedPrice}" Area="DataArea" AreaIndex="0" Caption="Order Amount" CellFormat="c" />
                 <dxpg:PivotGridField x:Name="fieldCategoryName" Area="ColumnArea" Caption="Category Name" DataBinding="{dxpg:DataSourceColumnBinding CategoryName}" />
                 <dxpg:PivotGridField x:Name="fieldQuantity" DataBinding="{dxpg:DataSourceColumnBinding Quantity}" Area="DataArea" AreaIndex="1" Caption="Quantity" />

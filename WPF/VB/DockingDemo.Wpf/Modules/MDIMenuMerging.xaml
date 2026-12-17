@@ -25,16 +25,16 @@
                             CloseSubMenuOnClick="True"
                             KeyGesture="Ctrl+N"
                             BarItemDisplayMode="ContentAndGlyph"
-                            Glyph="{dx:DXImage SvgImages/Outlook Inspired/New.svg}"
-                            LargeGlyph="{dx:DXImage SvgImages/Outlook Inspired/New.svg}">
+                            Glyph="{dx:DXImage document, Palette=Neutral}"
+                            LargeGlyph="{dx:DXImage document, Palette=Neutral}">
                 <dxb:BarButtonItem Content="Text"
                                    Command="{Binding CreateNewTextPanelCommand}" 
-                                   Glyph="{dx:DXImage SvgImages/Business Objects/BO_List.svg}"
-                                   LargeGlyph="{dx:DXImage SvgImages/Business Objects/BO_List.svg}" />
+                                   Glyph="{dx:DXImage document_page_text, Palette=Neutral}"
+                                   LargeGlyph="{dx:DXImage document_page_text, Palette=Neutral}" />
                 <dxb:BarButtonItem Content="Image"
                                    Command="{Binding CreateNewPaintPanelCommand}"
-                                   Glyph="{dx:DXImage SvgImages/Spreadsheet/Picture.svg}"
-                                   LargeGlyph="{dx:DXImage SvgImages/Spreadsheet/Picture.svg}" />
+                                   Glyph="{dx:DXImage image}"
+                                   LargeGlyph="{dx:DXImage image}" />
             </dxb:BarSubItem>
         </dxb:BarManager.Items>
         <Grid>
@@ -49,12 +49,12 @@
                         <dxr:BackstageButtonItem x:Name="backstageNewTxt"
                                                  Content="Text"
                                                  Command="{Binding CreateNewTextPanelCommand}"
-                                                 Glyph="{dx:DXImage SvgImages/Business Objects/BO_List.svg}" 
+                                                 Glyph="{dx:DXImage document_page_text, Palette=Neutral}" 
                                                  GlyphStyle="{StaticResource backstageGlyphStyle}"/>
                         <dxr:BackstageButtonItem x:Name="backstageNewImg"
                                                  Content="Image"
                                                  Command="{Binding CreateNewPaintPanelCommand}"
-                                                 Glyph="{dx:DXImage SvgImages/Spreadsheet/Picture.svg}" 
+                                                 Glyph="{dx:DXImage image}" 
                                                  GlyphStyle="{StaticResource backstageGlyphStyle}"/>
                     </dxr:BackstageViewControl>
                 </dxr:RibbonControl.ApplicationMenu>

@@ -80,7 +80,7 @@ Namespace DevExpress.DevAV.Properties
             End Set
         End Property
 
-        <Global.System.Configuration.UserScopedSettingAttribute()>
+        <Global.System.Configuration.ApplicationScopedSettingAttribute()>
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>
         <Global.System.Configuration.DefaultSettingValueAttribute("
           <ArrayOfFilterInfo xmlns:xsi=""http://www.w3.org/2001/XMLSchema-instance"" xmlns:xsd=""http://www.w3.org/2001/XMLSchema"">
@@ -105,14 +105,10 @@ Namespace DevExpress.DevAV.Properties
             </FilterInfo>
           </ArrayOfFilterInfo>
         ")>
-        Public Property CustomersStaticFilters As Global.DevExpress.DevAV.ViewModels.FilterInfoList
+        Public ReadOnly Property CustomersStaticFilters As Global.DevExpress.DevAV.ViewModels.FilterInfoList
             Get
                 Return CType((Me("CustomersStaticFilters")), Global.DevExpress.DevAV.ViewModels.FilterInfoList)
             End Get
-
-            Set(ByVal value As Global.DevExpress.DevAV.ViewModels.FilterInfoList)
-                Me("CustomersStaticFilters") = value
-            End Set
         End Property
 
         <Global.System.Configuration.UserScopedSettingAttribute()>
@@ -141,17 +137,13 @@ Namespace DevExpress.DevAV.Properties
             End Set
         End Property
 
-        <Global.System.Configuration.UserScopedSettingAttribute()>
+        <Global.System.Configuration.ApplicationScopedSettingAttribute()>
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>
         <Global.System.Configuration.DefaultSettingValueAttribute(Global.Microsoft.VisualBasic.Constants.vbCrLf & "          <ArrayOfFilterInfo xmlns:xsi=""http://www.w3.org/2001/XMLSchema-instan" & "ce"" xmlns:xsd=""http://www.w3.org/2001/XMLSchema"">" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "   " & "           <Name>All</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resources/Accordion/All.svg" & "</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              " & "<Name>Video Players</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resources/Accordion/VideoPla" & "yer.svg</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <FilterCriteria>[Category] = ##Enum#DevExpress" & ".DevAV.ProductCategory,VideoPlayers#</FilterCriteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <Name>Automation</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "             " & " <ImageUri>Resources/Accordion/Automation.svg</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <FilterC" & "riteria>[Category] = ##Enum#DevExpress.DevAV.ProductCategory,Automation#</Filter" & "Criteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <N" & "ame>Monitors</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resources/Accordion/Monitor.svg</Im" & "ageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <FilterCriteria>[Category] = ##Enum#DevExpress.DevAV.Prod" & "uctCategory,Monitors#</FilterCriteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <" & "FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <Name>Projectors</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Reso" & "urces/Accordion/Projector.svg</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <FilterCriteria>[Categor" & "y] = ##Enum#DevExpress.DevAV.ProductCategory,Projectors#</FilterCriteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "     " & "       </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <Name>Televisions<" & "/Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resources/Accordion/Television.svg</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & " " & "             <FilterCriteria>[Category] = ##Enum#DevExpress.DevAV.ProductCategor" & "y,Televisions#</FilterCriteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "          </ArrayOfF" & "ilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "        ")>
-        Public Property ProductsStaticFilters As Global.DevExpress.DevAV.ViewModels.FilterInfoList
+        Public ReadOnly Property ProductsStaticFilters As Global.DevExpress.DevAV.ViewModels.FilterInfoList
             Get
                 Return CType((Me("ProductsStaticFilters")), Global.DevExpress.DevAV.ViewModels.FilterInfoList)
             End Get
-
-            Set(ByVal value As Global.DevExpress.DevAV.ViewModels.FilterInfoList)
-                Me("ProductsStaticFilters") = value
-            End Set
         End Property
 
         <Global.System.Configuration.UserScopedSettingAttribute()>
@@ -180,20 +172,16 @@ Namespace DevExpress.DevAV.Properties
             End Set
         End Property
 
-        <Global.System.Configuration.UserScopedSettingAttribute()>
+        <Global.System.Configuration.ApplicationScopedSettingAttribute()>
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>
-        <Global.System.Configuration.DefaultSettingValueAttribute(Global.Microsoft.VisualBasic.Constants.vbCrLf & "          <ArrayOfFilterInfo xmlns:xsi=""http://www.w3.org/2001/XMLSchema-instan" & "ce"" xmlns:xsd=""http://www.w3.org/2001/XMLSchema"">" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "   " & "           <Name>All</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resources/Accordion/All.svg" & "</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              " & "<Name>Today</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resources/Accordion/Today.svg</Image" & "Uri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <FilterCriteria>IsOutlookIntervalToday([OrderDate])</FilterC" & "riteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <Na" & "me>Yesterday</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resources/Accordion/Yesterday.svg</" & "ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <FilterCriteria>IsOutlookIntervalYesterday([OrderDate])" & "</FilterCriteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "        " & "      <Name>This Month</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resources/Accordion/ThisM" & "onth.svg</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <FilterCriteria>IsOutlookIntervalEarlierThisM" & "onth([OrderDate])</FilterCriteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <Filt" & "erInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <Name>This Year</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resources" & "/Accordion/ThisYear.svg</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <FilterCriteria>IsOutlookInter" & "valEarlierThisYear([OrderDate])</FilterCriteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "   " & "         <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <Name>Unpaid Orders</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <" & "ImageUri>Resources/Accordion/Unpaid.svg</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <FilterCriteri" & "a>[PaymentTotal] = 0.0m</FilterCriteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "           " & " <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <Name>Refunds</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resou" & "rces/Accordion/Refund.svg</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <FilterCriteria>[PaymentTota" & "l] &gt; 0.0m AND [RefundTotal]  = [PaymentTotal]</FilterCriteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <" & "/FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "          </ArrayOfFilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "        ")>
-        Public Property OrdersStaticFilters As Global.DevExpress.DevAV.ViewModels.FilterInfoList
+        <Global.System.Configuration.DefaultSettingValueAttribute(Global.Microsoft.VisualBasic.Constants.vbCrLf & "          <ArrayOfFilterInfo xmlns:xsi=""http://www.w3.org/2001/XMLSchema-instan" & "ce"" xmlns:xsd=""http://www.w3.org/2001/XMLSchema"">" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "   " & "           <Name>All</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resources/Accordion/All.svg" & "</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              " & "<Name>Today</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resources/Accordion/Today.svg</Image" & "Uri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <FilterCriteria>IsOutlookIntervalToday([OrderDate])</FilterC" & "riteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <Na" & "me>Yesterday</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resources/Accordion/Yesterday.svg</" & "ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <FilterCriteria>IsOutlookIntervalYesterday([OrderDate])" & "</FilterCriteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "        " & "      <Name>This Month</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resources/Accordion/ThisM" & "onth.svg</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <FilterCriteria>IsOutlookIntervalEarlierThisM" & "onth([OrderDate])</FilterCriteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <Filt" & "erInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <Name>This Year</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resources" & "/Accordion/ThisYear.svg</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <FilterCriteria>IsOutlookInter" & "valEarlierThisYear([OrderDate])</FilterCriteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "   " & "         <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <Name>Unpaid Orders</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <BadgeKind>Warning</BadgeKind>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <" & "ImageUri>Resources/Accordion/Unpaid.svg</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <FilterCriteri" & "a>[PaymentTotal] = 0.0m</FilterCriteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "           " & " <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <Name>Refunds</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <BadgeKind>Error</BadgeKind>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resou" & "rces/Accordion/Refund.svg</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <FilterCriteria>[PaymentTota" & "l] &gt; 0.0m AND [RefundTotal]  = [PaymentTotal]</FilterCriteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <" & "/FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "          </ArrayOfFilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "        ")>
+        Public ReadOnly Property OrdersStaticFilters As Global.DevExpress.DevAV.ViewModels.FilterInfoList
             Get
                 Return CType((Me("OrdersStaticFilters")), Global.DevExpress.DevAV.ViewModels.FilterInfoList)
             End Get
-
-            Set(ByVal value As Global.DevExpress.DevAV.ViewModels.FilterInfoList)
-                Me("OrdersStaticFilters") = value
-            End Set
         End Property
 
-        <Global.System.Configuration.UserScopedSettingAttribute()>
+        <Global.System.Configuration.ApplicationScopedSettingAttribute()>
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>
         <Global.System.Configuration.DefaultSettingValueAttribute("
           <ArrayOfFilterInfo xmlns:xsi=""http://www.w3.org/2001/XMLSchema-instance"" xmlns:xsd=""http://www.w3.org/2001/XMLSchema"">
@@ -213,30 +201,22 @@ Namespace DevExpress.DevAV.Properties
             </FilterInfo>
           </ArrayOfFilterInfo>
         ")>
-        Public Property QuotesStaticFilters As Global.DevExpress.DevAV.ViewModels.FilterInfoList
+        Public ReadOnly Property QuotesStaticFilters As Global.DevExpress.DevAV.ViewModels.FilterInfoList
             Get
                 Return CType((Me("QuotesStaticFilters")), Global.DevExpress.DevAV.ViewModels.FilterInfoList)
             End Get
-
-            Set(ByVal value As Global.DevExpress.DevAV.ViewModels.FilterInfoList)
-                Me("QuotesStaticFilters") = value
-            End Set
         End Property
 
-        <Global.System.Configuration.UserScopedSettingAttribute()>
+        <Global.System.Configuration.ApplicationScopedSettingAttribute()>
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>
-        <Global.System.Configuration.DefaultSettingValueAttribute(Global.Microsoft.VisualBasic.Constants.vbCrLf & "          <ArrayOfFilterInfo xmlns:xsd=""http://www.w3.org/2001/XMLSchema"" xmlns" & ":xsi=""http://www.w3.org/2001/XMLSchema-instance"">" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "   " & "           <Name>All</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resources/Accordion/All.svg" & "</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              " & "<Name>Salaried</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <FilterCriteria>[Status] = ##Enum#DevExpres" & "s.DevAV.EmployeeStatus,Salaried#</FilterCriteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resou" & "rces/Accordion/Salaried.svg</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <" & "FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <Name>Commission</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <FilterCriteri" & "a>[Status] = ##Enum#DevExpress.DevAV.EmployeeStatus,Commission#</FilterCriteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resources/Accordion/Commission.svg</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "       " & "     </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <Name>Contract</Name" & ">" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <FilterCriteria>[Status] = ##Enum#DevExpress.DevAV.EmployeeStat" & "us,Contract#</FilterCriteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resources/Accordion/Contr" & "act.svg</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "       " & "       <Name>Terminated</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <FilterCriteria>[Status] = ##Enum#" & "DevExpress.DevAV.EmployeeStatus,Terminated#</FilterCriteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <Ima" & "geUri>Resources/Accordion/Terminated.svg</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <Name>On Leave</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <Fi" & "lterCriteria>[Status] = ##Enum#DevExpress.DevAV.EmployeeStatus,OnLeave#</FilterC" & "riteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resources/Accordion/OnLeave.svg</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "  " & "          </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "          </ArrayOfFilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "        ")>
-        Public Property EmployeesStaticFilters As Global.DevExpress.DevAV.ViewModels.FilterInfoList
+        <Global.System.Configuration.DefaultSettingValueAttribute(Global.Microsoft.VisualBasic.Constants.vbCrLf & "          <ArrayOfFilterInfo xmlns:xsd=""http://www.w3.org/2001/XMLSchema"" xmlns" & ":xsi=""http://www.w3.org/2001/XMLSchema-instance"">" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "   " & "           <Name>All</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resources/Accordion/All.svg" & "</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              " & "<Name>Salaried</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <FilterCriteria>[Status] = ##Enum#DevExpres" & "s.DevAV.EmployeeStatus,Salaried#</FilterCriteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resou" & "rces/Accordion/Salaried.svg</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <" & "FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <Name>Commission</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <FilterCriteri" & "a>[Status] = ##Enum#DevExpress.DevAV.EmployeeStatus,Commission#</FilterCriteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resources/Accordion/Commission.svg</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "       " & "     </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <Name>Contract</Name" & ">" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <FilterCriteria>[Status] = ##Enum#DevExpress.DevAV.EmployeeStat" & "us,Contract#</FilterCriteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resources/Accordion/Contr" & "act.svg</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "       " & "       <Name>Terminated</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <BadgeKind>Neutral</BadgeKind>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <FilterCriteria>[Status] = ##Enum#" & "DevExpress.DevAV.EmployeeStatus,Terminated#</FilterCriteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <Ima" & "geUri>Resources/Accordion/Terminated.svg</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "            <FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <Name>On Leave</Name>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <BadgeKind>Warning</BadgeKind>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <Fi" & "lterCriteria>[Status] = ##Enum#DevExpress.DevAV.EmployeeStatus,OnLeave#</FilterC" & "riteria>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "              <ImageUri>Resources/Accordion/OnLeave.svg</ImageUri>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "  " & "          </FilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "          </ArrayOfFilterInfo>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "        ")>
+        Public ReadOnly Property EmployeesStaticFilters As Global.DevExpress.DevAV.ViewModels.FilterInfoList
             Get
                 Return CType((Me("EmployeesStaticFilters")), Global.DevExpress.DevAV.ViewModels.FilterInfoList)
             End Get
-
-            Set(ByVal value As Global.DevExpress.DevAV.ViewModels.FilterInfoList)
-                Me("EmployeesStaticFilters") = value
-            End Set
         End Property
 
-        <Global.System.Configuration.UserScopedSettingAttribute()>
+        <Global.System.Configuration.ApplicationScopedSettingAttribute()>
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute()>
         <Global.System.Configuration.DefaultSettingValueAttribute("
           <ArrayOfFilterInfo xmlns:xsi=""http://www.w3.org/2001/XMLSchema-instance"" xmlns:xsd=""http://www.w3.org/2001/XMLSchema"">
@@ -247,6 +227,7 @@ Namespace DevExpress.DevAV.Properties
             </FilterInfo>
             <FilterInfo>
               <Name>Overdue Tasks</Name>
+              <BadgeKind>Error</BadgeKind>
               <ImageUri>Resources/Accordion/OverdueTask.svg</ImageUri>
               <FilterCriteria>(Not IsNull([DueDate]))AND([DueDate] &lt; LocalDateTimeNow())AND(Not([Status] = ##Enum#DevExpress.DevAV.EmployeeTaskStatus,Completed#))</FilterCriteria>
               <ImageUri />
@@ -258,20 +239,17 @@ Namespace DevExpress.DevAV.Properties
             </FilterInfo>
             <FilterInfo>
               <Name>High Priority Tasks</Name>
+              <BadgeKind>Warning</BadgeKind>
               <ImageUri>Resources/Accordion/HighPriorityTask.svg</ImageUri>
               <FilterCriteria>[Priority] = ##Enum#DevExpress.DevAV.EmployeeTaskPriority,High#</FilterCriteria>
               <ImageUri />
             </FilterInfo>
           </ArrayOfFilterInfo>
         ")>
-        Public Property TasksStaticFilters As Global.DevExpress.DevAV.ViewModels.FilterInfoList
+        Public ReadOnly Property TasksStaticFilters As Global.DevExpress.DevAV.ViewModels.FilterInfoList
             Get
                 Return CType((Me("TasksStaticFilters")), Global.DevExpress.DevAV.ViewModels.FilterInfoList)
             End Get
-
-            Set(ByVal value As Global.DevExpress.DevAV.ViewModels.FilterInfoList)
-                Me("TasksStaticFilters") = value
-            End Set
         End Property
     End Class
 End Namespace

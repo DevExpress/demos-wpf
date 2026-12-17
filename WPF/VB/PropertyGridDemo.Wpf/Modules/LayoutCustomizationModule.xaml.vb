@@ -1,7 +1,6 @@
 Imports DevExpress.Xpf.DemoBase
 
 Namespace PropertyGridDemo
-
     ''' <summary>
     ''' Interaction logic for PropertyGrid.xaml
     ''' </summary>
@@ -9,7 +8,6 @@ Namespace PropertyGridDemo
     <CodeFile("ViewModels/LayoutCustomizationViewModel.(cs)")>
     Public Partial Class LayoutCustomizationModule
         Inherits PropertyGridDemoModule
-
         Public Sub New()
             InitializeComponent()
         End Sub

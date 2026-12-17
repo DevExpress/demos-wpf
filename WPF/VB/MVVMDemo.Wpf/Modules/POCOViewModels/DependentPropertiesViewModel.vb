@@ -1,9 +1,7 @@
 Imports DevExpress.Mvvm.DataAnnotations
 
 Namespace MVVMDemo.POCOViewModels
-
     Public Class DependentPropertiesViewModel
-
         Public Overridable Property FirstName As String
 
         Public Overridable Property LastName As String

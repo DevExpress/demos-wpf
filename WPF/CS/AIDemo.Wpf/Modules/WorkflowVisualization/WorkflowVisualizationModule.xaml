@@ -1,0 +1,111 @@
+﻿<dxdb:DemoModule x:Class="AIDemo.WorkflowVisualizationModule"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                 xmlns:dxaichat="http://schemas.devexpress.com/winfx/2008/xaml/aichat"
+                 xmlns:dxdb="http://schemas.devexpress.com/winfx/2008/xaml/demobase"
+                 xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
+                 xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
+                 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                 mc:Ignorable="d"
+                 d:DesignHeight="700" d:DesignWidth="1180">
+    <dxdb:DemoModule.Resources>
+        <Style x:Key="RequestRowStyle" TargetType="dxg:RowControl">
+            <Setter Property="Background" Value="{Binding Row.RowBrush}" />
+        </Style>
+        <Style x:Key="LinkStyle" TargetType="Button">
+            <Setter Property="Margin" Value="10,0,0,0" />
+            <Setter Property="Padding" Value="1,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Foreground" Value="{Binding RowData.Row.LinkBrush}" />
+            <Setter Property="IsEnabled" Value="{Binding RowData.Row.CanOpen}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                            <TextBlock Text="{TemplateBinding Content}"
+                                       Foreground="{TemplateBinding Foreground}"
+                                       TextDecorations="Underline" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Cursor" Value="Arrow" />
+                </Trigger>
+                <DataTrigger Binding="{Binding RowData.Row.LinkText}" Value="{x:Null}">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </dxdb:DemoModule.Resources>
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" MinWidth="300" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="420" MinWidth="360" MaxWidth="720" />
+        </Grid.ColumnDefinitions>
+        <dxg:GridControl x:Name="gridControl" BorderThickness="0" PreviewKeyDown="OnGridPreviewKeyDown">
+            <dxg:GridControl.View>
+                <dxg:TableView x:Name="tableView"
+                               AllowEditing="False"
+                               AllowGrouping="False"
+                               AutoWidth="True"
+                               NavigationStyle="Row"
+                               RowStyle="{StaticResource RequestRowStyle}"
+                               ShowGroupPanel="False"
+                               ShowIndicator="False" />
+            </dxg:GridControl.View>
+            <dxg:GridColumn FieldName="Id" Header="Request ID" Width="80" MinWidth="20" />
+            <dxg:GridColumn FieldName="Item" Header="Item" Width="160" MinWidth="20" />
+            <dxg:GridColumn FieldName="Quantity" Header="Qty" Width="44" MinWidth="20" />
+            <dxg:GridColumn FieldName="Total" Header="Total ($)" Width="80" MinWidth="20">
+                <dxg:GridColumn.EditSettings>
+                    <dxe:TextEditSettings DisplayFormat="$#,##0" />
+                </dxg:GridColumn.EditSettings>
+            </dxg:GridColumn>
+            <dxg:GridColumn FieldName="RequestedBy" Header="Requested By" Width="100" MinWidth="20" Visible="False" />
+            <dxg:GridColumn FieldName="Date" Header="Date" Width="80" MinWidth="20" Visible="False">
+                <dxg:GridColumn.EditSettings>
+                    <dxe:DateEditSettings DisplayFormat="MM/dd/yyyy" />
+                </dxg:GridColumn.EditSettings>
+            </dxg:GridColumn>
+            <dxg:GridColumn FieldName="Status" Header="Order Status" Width="90" MinWidth="20" FixedWidth="True"
+                            HorizontalHeaderContentAlignment="Center">
+                <dxg:GridColumn.CellTemplate>
+                    <DataTemplate>
+                        <TextBlock HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                   FontSize="16"
+                                   Foreground="{Binding RowData.Row.StatusBrush}"
+                                   Text="{Binding RowData.Row.StatusIcon}"
+                                   ToolTip="{Binding RowData.Row.Status}" />
+                    </DataTemplate>
+                </dxg:GridColumn.CellTemplate>
+            </dxg:GridColumn>
+            <dxg:GridColumn FieldName="Workflow" Header="Workflow Status" Width="220" MinWidth="20" AllowSorting="False">
+                <dxg:GridColumn.CellTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="6,0,0,0" Orientation="Horizontal">
+                            <TextBlock VerticalAlignment="Center" Text="{Binding RowData.Row.Workflow}" />
+                            <Button Style="{StaticResource LinkStyle}"
+                                    Content="{Binding RowData.Row.LinkText}"
+                                    Click="OnOpenLinkClick" />
+                        </StackPanel>
+                    </DataTemplate>
+                </dxg:GridColumn.CellTemplate>
+            </dxg:GridColumn>
+        </dxg:GridControl>
+        <GridSplitter Grid.Column="1" Width="8" HorizontalAlignment="Center" VerticalAlignment="Stretch" Background="Transparent" />
+        <dxaichat:AIChatControl x:Name="aiChatControl"
+                                Grid.Column="2"
+                                BorderBrush="Transparent"
+                                BorderThickness="1"
+                                UseStreaming="True" />
+    </Grid>
+</dxdb:DemoModule>

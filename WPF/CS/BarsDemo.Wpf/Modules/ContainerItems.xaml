@@ -21,33 +21,33 @@
                 <dxb:BarLinkContainerItem Name="lcStandard" Content="Item Container">
                     <dxb:BarButtonItem Name="bNew"
                                        Content="New"
-                                       Glyph="{dx:DXImage SvgImages/Outlook Inspired/New.svg}"
+                                       Glyph="{dx:DXImage document, Palette=Neutral}"
                                        KeyGesture="Ctrl+N" />
                     <dxb:BarButtonItem Name="bOpen"
                                        Content="Open"
-                                       Glyph="{dx:DXImage SvgImages/Outlook Inspired/Open.svg}"
+                                       Glyph="{dx:DXImage folder_open}"
                                        KeyGesture="Ctrl+O" />
                     <dxb:BarButtonItem Name="bSave"
                                        Content="Save"
-                                       Glyph="{dx:DXImage SvgImages/Outlook Inspired/Save.svg}"
+                                       Glyph="{dx:DXImage save, Palette=Neutral}"
                                        KeyGesture="Ctrl+S" />
                     <dxb:BarItemLinkSeparator />
                     <dxb:BarButtonItem Name="bPrint"
                                        Content="Print"
-                                       Glyph="{dx:DXImage SvgImages/Outlook Inspired/Print.svg}"
+                                       Glyph="{dx:DXImage printer, Palette=Neutral}"
                                        KeyGesture="Ctrl+P" />
                 </dxb:BarLinkContainerItem>
             </dxb:ToolBarControl>
             <dxb:ToolBarControl Caption="Format" IsMultiLine="True" AllowQuickCustomization="False">
-                <dxb:BarCheckItem Name="bBold" Content="Bold" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Bold.svg}" />
-                <dxb:BarCheckItem Name="bItalic" Content="Italic" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Italic.svg}" />
-                <dxb:BarCheckItem Name="bUnderline" Content="Underline" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Underline.svg}" />
+                <dxb:BarCheckItem Name="bBold" Content="Bold" Glyph="{dx:DXImage text_font_bold, Palette=Neutral}" />
+                <dxb:BarCheckItem Name="bItalic" Content="Italic" Glyph="{dx:DXImage text_font_italic, Palette=Neutral}" />
+                <dxb:BarCheckItem Name="bUnderline" Content="Underline" Glyph="{dx:DXImage text_font_underline, Palette=Neutral}" />
                 <dxb:BarItemLinkSeparator />
-                <dxb:BarCheckItem Name="bLeft" Content="Left" GroupIndex="1" Glyph="{dx:DXImage SvgImages/Outlook Inspired/AlignLeft.svg}" />
-                <dxb:BarCheckItem Name="bCenter" Content="Center" GroupIndex="1" Glyph="{dx:DXImage SvgImages/Outlook Inspired/AlignCenter.svg}" />
-                <dxb:BarCheckItem Name="bRight" Content="Right" GroupIndex="1" Glyph="{dx:DXImage SvgImages/Outlook Inspired/AlignRight.svg}" />
+                <dxb:BarCheckItem Name="bLeft" Content="Left" GroupIndex="1" Glyph="{dx:DXImage text_align_left, Palette=Neutral}" />
+                <dxb:BarCheckItem Name="bCenter" Content="Center" GroupIndex="1" Glyph="{dx:DXImage text_align_center, Palette=Neutral}" />
+                <dxb:BarCheckItem Name="bRight" Content="Right" GroupIndex="1" Glyph="{dx:DXImage text_align_right, Palette=Neutral}" />
                 <dxb:BarItemLinkSeparator />
-                <dxb:BarCheckItem Name="bBullets" Content="Bullets" Glyph="{dx:DXImage SvgImages/Outlook Inspired/ListBullets.svg}" />
+                <dxb:BarCheckItem Name="bBullets" Content="Bullets" Glyph="{dx:DXImage list_bullet}" />
             </dxb:ToolBarControl>
         </dxb:BarContainerControl>
         <ScrollViewer HorizontalScrollBarVisibility="Disabled"

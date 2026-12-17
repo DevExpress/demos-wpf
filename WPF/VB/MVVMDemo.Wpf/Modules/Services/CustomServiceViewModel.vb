@@ -1,19 +1,17 @@
 Imports DevExpress.Mvvm
 Imports DevExpress.Mvvm.POCO
-Imports System.Diagnostics
 Imports System.IO
 Imports System.Windows
 Imports DevExpress.Data.Utils
 Imports DevExpress.Security
 
 Namespace MVVMDemo.Services
-
     Public Class CustomServiceViewModel
-
-        Public Sub Export(ByVal format As ExportFormat)
+        Public Sub Export(format As ExportFormat)
             Dim path = SafePath.GetTempFileName(format.ToString().ToLower())
+
             Dim service As IExportService = GetRequiredService(Of IExportService)()
-            Using file As FileStream = System.IO.File.Create(path)
+            Using file = System.IO.File.Create(path)
                 service.Export(file, format)
             End Using
 
@@ -24,13 +22,9 @@ Namespace MVVMDemo.Services
             End If
         End Sub
     End Class
-
     Public Interface IExportService
-
-        Sub Export(ByVal stream As Stream, ByVal format As ExportFormat)
-
+        Sub Export(stream As Stream, format As ExportFormat)
     End Interface
-
     Public Enum ExportFormat
         Xlsx
         Pdf

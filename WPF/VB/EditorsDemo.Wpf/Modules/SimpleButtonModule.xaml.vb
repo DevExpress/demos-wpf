@@ -12,20 +12,16 @@ Namespace EditorsDemo
 
     Public Partial Class SimpleButtonModule
         Inherits EditorsDemoModule
-
         Public ReadOnly Property EventLog As ObservableCollection(Of String)
-
         Private asynCommand As AsyncCommand
-
         Public Sub New()
             InitializeComponent()
             EventLog = New ObservableCollection(Of String)()
             rbSimpleButton.IsChecked = True
-            asynCommand = New AsyncCommand(AddressOf OnAsyncButton)
-            simpleButtonAsync.Command = asynCommand
+            simpleButtonAsync.Command = CSharpImpl.__Assign(asynCommand, New AsyncCommand(AddressOf OnAsyncButton))
         End Sub
 
-        Private Sub OnRadioButtonChecked(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub OnRadioButtonChecked(sender As Object, e As RoutedEventArgs)
             Dim radioButton As RadioButton = TryCast(sender, RadioButton)
             Select Case radioButton.Name
                 Case "rbSimpleButton"
@@ -39,12 +35,12 @@ Namespace EditorsDemo
             End Select
         End Sub
 
-        Private Sub AddStringInLog(ByVal message As String)
+        Private Sub AddStringInLog(message As String)
             EventLog.Add(message)
             If EventLog.Count > 20 Then EventLog.RemoveAt(0)
         End Sub
 
-        Private Sub AddStringInLog(ByVal button As Object)
+        Private Sub AddStringInLog(button As Object)
             Dim buttonItem = TryCast(button, BarButtonItem)
             If buttonItem IsNot Nothing Then
                 AddStringInLog(String.Format("{0} - {1} '{2}' Click", Date.Now.ToShortTimeString(), buttonItem.GetType().Name, buttonItem.Content))
@@ -53,13 +49,13 @@ Namespace EditorsDemo
             End If
         End Sub
 
-        Private Sub OnButtonClick(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub OnButtonClick(sender As Object, e As RoutedEventArgs)
             Dim button = TryCast(sender, SimpleButton)
             If button IsNot Nothing AndAlso button.ButtonKind = ButtonKind.Toggle Then AddStringInLog(String.Format("{0} - {1} state is: {2}", Date.Now.ToShortTimeString(), button.GetType().Name, button.IsChecked))
             AddStringInLog(sender)
         End Sub
 
-        Private Sub OnBarButtonItemClick(ByVal sender As Object, ByVal e As ItemClickEventArgs)
+        Private Sub OnBarButtonItemClick(sender As Object, e As ItemClickEventArgs)
             AddStringInLog(sender)
         End Sub
 
@@ -71,11 +67,17 @@ Namespace EditorsDemo
                     AddStringInLog(String.Format("{0} - Async SimpleButton: Action Cancelled", Date.Now.ToShortTimeString()))
                     Return
                 End If
-
                 Await Task.Delay(10)
             End While
-
             AddStringInLog(String.Format("{0} - Async SimpleButton: Action Finished", Date.Now.ToShortTimeString()))
         End Function
+
+        Private Class CSharpImpl
+            <Obsolete("Please refactor calling code to use normal Visual Basic assignment")>
+            Shared Function __Assign(Of T)(ByRef target As T, value As T) As T
+                target = value
+                Return value
+            End Function
+        End Class
     End Class
 End Namespace

@@ -6,38 +6,32 @@ Imports DevExpress.Mvvm.POCO
 Imports DockingDemo.Helpers
 
 Namespace DockingDemo.ViewModels
-
     Public Class ColorizedTabsViewModel
-
         Public Shared Function Create() As ColorizedTabsViewModel
             Return ViewModelSource.Create(Function() New ColorizedTabsViewModel())
         End Function
-
         Protected Sub New()
             If IsInDesignMode() Then Return
             InitDataSource()
         End Sub
 
         Public Overridable Property Employees As List(Of EmployeeWrapper)
-
         Private Sub InitDataSource()
             Employees = NWindContext.Create().Employees.ToList().[Select](Function(x) EmployeeWrapper.Create(x)).ToList()
-            Dim i As Integer = 0
+            Dim i = 0
             For Each employee In Employees
                 employee.BackgroundColor = ColorPalette.GetColor(System.Math.Min(System.Threading.Interlocked.Increment(i), i - 1))
             Next
         End Sub
-    End Class
 
+    End Class
     Public Class EmployeeWrapper
 
         Private _Employee As DevExpress.DemoData.Models.Employee
-
-        Public Shared Function Create(ByVal employee As DevExpress.DemoData.Models.Employee) As EmployeeWrapper
+        Public Shared Function Create(employee As DevExpress.DemoData.Models.Employee) As EmployeeWrapper
             Return ViewModelSource.Create(Function() New EmployeeWrapper(employee))
         End Function
-
-        Protected Sub New(ByVal employee As DevExpress.DemoData.Models.Employee)
+        Protected Sub New(employee As DevExpress.DemoData.Models.Employee)
             Me.Employee = employee
         End Sub
 
@@ -45,8 +39,7 @@ Namespace DockingDemo.ViewModels
             Get
                 Return _Employee
             End Get
-
-            Private Set(ByVal value As DevExpress.DemoData.Models.Employee)
+            Private Set(value As DevExpress.DemoData.Models.Employee)
                 _Employee = value
             End Set
         End Property

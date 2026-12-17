@@ -1,7 +1,6 @@
 Imports System.ComponentModel.DataAnnotations
 
 Namespace GridDemo
-
     Public Class DataAnnotationsElement3
 
         <Display(Name:="First name", GroupName:="Personal")>

@@ -63,7 +63,7 @@ Namespace ProductsDemo.Modules
             Next
 
             source.Sort()
-            source.Insert(0, "ALL")
+            source.Insert(0, "All")
             IndexBarSource = source
         End Sub
 

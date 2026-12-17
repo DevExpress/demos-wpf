@@ -1,26 +1,22 @@
-Imports System
 Imports System.Collections.Generic
 Imports System.Collections.ObjectModel
 Imports System.Linq
+Imports System.Windows.Media
 Imports DevExpress.Xpf.DemoBase.DataClasses
 Imports NavigationDemo.Utils
 
 Namespace NavigationDemo
-
     Public Class DataBindingViewModel
-
-        Private _Departments As ReadOnlyCollection(Of NavigationDemo.EmployeeDepartment)
+        Private _Departments As System.Collections.ObjectModel.ReadOnlyCollection(Of NavigationDemo.EmployeeDepartment)
 
         Public Property Departments As ReadOnlyCollection(Of EmployeeDepartment)
             Get
                 Return _Departments
             End Get
-
-            Private Set(ByVal value As ReadOnlyCollection(Of EmployeeDepartment))
+            Private Set(value As ReadOnlyCollection(Of EmployeeDepartment))
                 _Departments = value
             End Set
         End Property
-
         Public Overridable Property SelectedItem As Object
 
         Public Sub New()
@@ -29,32 +25,28 @@ Namespace NavigationDemo
             SelectedItem = Me.Departments(1).Employees(0)
         End Sub
 
-        Private Shared Function CreateEmployeeDepartment(ByVal name As String, ByVal employees As IList(Of Employee)) As EmployeeDepartment
+        Private Shared Function CreateEmployeeDepartment(name As String, employees As IList(Of Employee)) As EmployeeDepartment
             Dim image = GetEmployeeDepartmentImage(name)
             Return New EmployeeDepartment(name, image, employees)
         End Function
     End Class
-
     Public Class EmployeeDepartment
-
-        Private _Name As String, _SvgImage As Uri, _Employees As ReadOnlyCollection(Of DevExpress.Xpf.DemoBase.DataClasses.Employee)
+        Private _Name As String, _SvgImage As System.Windows.Media.ImageSource, _Employees As System.Collections.ObjectModel.ReadOnlyCollection(Of DevExpress.Xpf.DemoBase.DataClasses.Employee)
 
         Public Property Name As String
             Get
                 Return _Name
             End Get
-
-            Private Set(ByVal value As String)
+            Private Set(value As String)
                 _Name = value
             End Set
         End Property
 
-        Public Property SvgImage As Uri
+        Public Property SvgImage As ImageSource
             Get
                 Return _SvgImage
             End Get
-
-            Private Set(ByVal value As Uri)
+            Private Set(value As ImageSource)
                 _SvgImage = value
             End Set
         End Property
@@ -63,13 +55,12 @@ Namespace NavigationDemo
             Get
                 Return _Employees
             End Get
-
-            Private Set(ByVal value As ReadOnlyCollection(Of Employee))
+            Private Set(value As ReadOnlyCollection(Of Employee))
                 _Employees = value
             End Set
         End Property
 
-        Public Sub New(ByVal name As String, ByVal svgImage As Uri, ByVal employees As IList(Of Employee))
+        Public Sub New(name As String, svgImage As ImageSource, employees As IList(Of Employee))
             Me.Name = name
             Me.SvgImage = svgImage
             Me.Employees = New ReadOnlyCollection(Of Employee)(employees)

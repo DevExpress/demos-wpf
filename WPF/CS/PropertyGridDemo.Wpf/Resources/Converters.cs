@@ -13,7 +13,7 @@ namespace PropertyGridDemo {
             if(string.IsNullOrEmpty(category))
                 return null;
             category = category.Replace(" ", "").Replace("/", "");
-            return ImageHelper.GetSvgImage(@"Products/" + category);
+            return ImageHelper.GetProductImage(category);
         }
         public virtual object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) {
             throw new NotImplementedException();

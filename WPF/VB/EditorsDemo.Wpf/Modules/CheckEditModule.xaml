@@ -700,9 +700,9 @@
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                     <dxe:CheckEdit
                         Margin="0,0,0,12"
-                        IndeterminateGlyph="/EditorsDemo;component/Images/CheckEdit/CheckEdit1Indeterminate.svg"
-                        CheckedGlyph="/EditorsDemo;component/Images/CheckEdit/CheckEdit1Checked.svg"
-                        UncheckedGlyph="/EditorsDemo;component/Images/CheckEdit/CheckEdit1Unchecked.svg"
+                        IndeterminateGlyph="{dx:DXImage flag_yellow}"
+                        CheckedGlyph="{dx:DXImage flag}"
+                        UncheckedGlyph="{dx:DXImage flag_red}"
                         Content="CheckEdit with custom glyphs (3 states)"
                         EditValue="false"
                         IsThreeState="true">
@@ -711,8 +711,8 @@
                         </dxe:CheckEdit.StyleSettings>
                     </dxe:CheckEdit>
                     <dxe:CheckEdit
-                        CheckedGlyph="/EditorsDemo;component/Images/CheckEdit/CheckEdit2Checked.svg"
-                        UncheckedGlyph="/EditorsDemo;component/Images/CheckEdit/CheckEdit2Unchecked.svg"
+                        CheckedGlyph="{dx:DXImage thumb_like_yellow, Size=Size16}"
+                        UncheckedGlyph="{dx:DXImage thumb_dislike, Size=Size16}"
                         Content="CheckEdit with custom glyphs (2 states)"
                         EditValue="true"
                         IsThreeState="False">

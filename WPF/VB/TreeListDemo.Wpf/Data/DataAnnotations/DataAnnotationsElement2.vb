@@ -2,7 +2,6 @@ Imports System.ComponentModel.DataAnnotations
 Imports System.ComponentModel
 
 Namespace TreeListDemo
-
     Public Class DataAnnotationsElement2
 
         <Display(AutoGenerateField:=False)>

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="16.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project ToolsVersion="18.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
@@ -13,7 +13,7 @@
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <WarningLevel>4</WarningLevel>
-    <ConvertToNet8Windows />
+    <ConvertToNet10Windows />
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
@@ -43,13 +43,6 @@
     <ApplicationIcon>demoicon.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
-    <Resource Include="Images\Icons\Home_16x16.svg" />
-    <Resource Include="Images\Icons\New_16x16.svg" />
-    <Resource Include="Images\Icons\Open_16x16.svg" />
-    <Resource Include="Images\Icons\AlignCenter_20x20.svg" />
-    <Resource Include="Images\Icons\AlignLeft_20x20.svg" />
-    <Resource Include="Images\Icons\AlignRight_20x20.svg" />
-    <Resource Include="Images\Icons\Bold_20x20.svg" />
     <Resource Include="Images\Icons\Bullets-Box-76x76.png" />
     <Resource Include="Images\Icons\Bullets-Circle-76x76.png" />
     <Resource Include="Images\Icons\Bullets-Decimal-76x76.png" />
@@ -60,45 +53,20 @@
     <Resource Include="Images\Icons\Bullets-Square-76x76.png" />
     <Resource Include="Images\Icons\Bullets-UpperLatin-76x76.png" />
     <Resource Include="Images\Icons\Bullets-UpperRoman-76x76.png" />
-    <Resource Include="Images\Icons\ChangeFontStyle_20x20.svg" />
-    <Resource Include="Images\Icons\ClearAll_20x20.svg" />
-    <Resource Include="Images\Icons\Cut_20x20.svg" />
-    <Resource Include="Images\Icons\Find_20x20.svg" />
-    <Resource Include="Images\Icons\FontColor_20x20.svg" />
-    <Resource Include="Images\Icons\FontSizeDecrease_20x20.svg" />
-    <Resource Include="Images\Icons\FontSizeIncrease_20x20.svg" />
-    <Resource Include="Images\Icons\Highlight_20x20.svg" />
-    <Resource Include="Images\Icons\Icon_Scale_20x20.svg" />
-    <Resource Include="Images\Icons\IndentDecrease_20x20.svg" />
-    <Resource Include="Images\Icons\IndentIncrease_20x20.svg" />
-    <Resource Include="Images\Icons\InsertImage_20x20.svg" />
-    <Resource Include="Images\Icons\Italic_20x20.svg" />
-    <Resource Include="Images\Icons\ListBullets_20x20.svg" />
-    <Resource Include="Images\Icons\New_20x20.svg" />
-    <Resource Include="Images\Icons\Open_20x20.svg" />
-    <Resource Include="Images\Icons\PageSetup_20x20.svg" />
-    <Resource Include="Images\Icons\Palette_20x20.svg" />
-    <Resource Include="Images\Icons\Paste_20x20.svg" />
-    <Resource Include="Images\Icons\SelectAll_20x20.svg" />
-    <Resource Include="Images\Icons\Underline_20x20.svg" />
-    <Resource Include="Images\Icons\Thickness.svg" />
-    <Resource Include="Images\Icons\Thickness_20x20.svg" />
-    <Resource Include="Images\Icons\Copy_20x20.svg" />
-    <Resource Include="Images\Icons\BorderStyle_20x20.svg" />
-    <Reference Include="DevExpress.Data.Desktop.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Data.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.DemoData.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Images.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Core.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Grid.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Grid.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Printing.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Ribbon.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.DemoBase.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Docking.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.Layout.v26.1.Core"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Xpf.LayoutControl.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
-    <Reference Include="DevExpress.Mvvm.v26.1"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Data.Desktop.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Data.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.DemoData.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Images.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Core.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Printing.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Ribbon.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.DemoBase.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Docking.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.Layout.v26.2.Core"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Xpf.LayoutControl.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Mvvm.v26.2"><HintPath></HintPath><Private>False</Private></Reference>
     <Reference Include="System"><Private>False</Private></Reference>
     <Reference Include="System.ComponentModel.DataAnnotations"><Private>False</Private></Reference>
     <Reference Include="System.Data"><Private>False</Private></Reference>
@@ -127,7 +95,6 @@
       <DependentUpon>PaintControl.xaml</DependentUpon>
     </Compile>
     <Compile Include="Helpers\EditWidthConverter.cs" />
-    <Compile Include="Helpers\GlyphHelper.cs" />
     <Compile Include="Helpers\StringHelper.cs" />
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
@@ -277,8 +244,6 @@
     <Resource Include="Images\Shapes\ShapeTriangle.png" />
     <Resource Include="Images\Shapes\ShapeUpArrow.png" />
   </ItemGroup>
-  <ItemGroup>
-  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="SourceCode" BeforeTargets="PreBuildEvent"><ItemGroup><Resource Include="@(Page)" /></ItemGroup><ItemGroup><Resource Include="@(Compile)" /></ItemGroup></Target>
   <!--ONLY NETCORE3
@@ -302,7 +267,4 @@
   <Target Name="AfterBuild">
   </Target>
   -->
-  <PropertyGroup>
-    
-  </PropertyGroup>
 </Project>

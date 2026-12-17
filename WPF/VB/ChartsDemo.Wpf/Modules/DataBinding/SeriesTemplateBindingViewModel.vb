@@ -8,7 +8,6 @@ Imports DevExpress.Xpf.Charts
 Namespace ChartsDemo
 
     Public Class SeriesTemplateBindingViewModel
-
         Public Shared Function Create() As SeriesTemplateBindingViewModel
             Return ViewModelSource.Create(Function() New SeriesTemplateBindingViewModel())
         End Function
@@ -18,27 +17,16 @@ Namespace ChartsDemo
                 Return GetService(Of IChartAnimationService)()
             End Get
         End Property
-
         Public Overridable Property SeriesDataMembers As ObservableCollection(Of String)
-
         Public Overridable Property ArgumentDataMembers As ObservableCollection(Of String)
-
         Public Overridable Property ValueDataMembers As ObservableCollection(Of String)
-
         Public Overridable Property SelectedSeriesDataMember As String
-
         Public Overridable Property SelectedArgumentDataMember As String
-
         Public Overridable Property SelectedValueDataMember As String
-
         Public Overridable Property SelectedSummaryFunction As SummaryFunction
-
         Public Overridable Property AxisYTitle As String
-
         Public Overridable Property ChartTitle As String
-
         Public Overridable Property ActualSummaryFunction As SummaryFunctionBase
-
         Public ReadOnly Property DevAVSalesData As List(Of DevAVSaleItem)
             Get
                 Return New DevAVSales().GetProductsByMonths()
@@ -46,59 +34,75 @@ Namespace ChartsDemo
         End Property
 
         Protected Sub New()
-            SeriesDataMembers = New ObservableCollection(Of String) From {"Company", "Product", "Month"}
+            SeriesDataMembers = New ObservableCollection(Of String) From {
+                "Company",
+                "Product",
+                "Month"
+            }
             SelectedSeriesDataMember = "Company"
-            ArgumentDataMembers = New ObservableCollection(Of String) From {"Product", "Month"}
+            ArgumentDataMembers = New ObservableCollection(Of String) From {
+                "Product",
+                "Month"
+            }
             SelectedArgumentDataMember = "Product"
-            ValueDataMembers = New ObservableCollection(Of String) From {"Income", "Revenue"}
+            ValueDataMembers = New ObservableCollection(Of String) From {
+                "Income",
+                "Revenue"
+            }
             SelectedValueDataMember = "Revenue"
             SelectedSummaryFunction = SummaryFunction.Sum
         End Sub
 
-        Protected Sub OnSelectedSeriesDataMemberChanged(ByVal oldValue As String)
+        Protected Sub OnSelectedSeriesDataMemberChanged(oldValue As String)
             If ArgumentDataMembers Is Nothing Then Return
             ArgumentDataMembers.Remove(SelectedSeriesDataMember)
             ArgumentDataMembers.Add(oldValue)
             If AnimationService IsNot Nothing Then AnimationService.Animate()
         End Sub
-
-        Protected Sub OnSelectedArgumentDataMemberChanged(ByVal oldValue As String)
+        Protected Sub OnSelectedArgumentDataMemberChanged(oldValue As String)
             If SeriesDataMembers Is Nothing Then Return
             SeriesDataMembers.Remove(SelectedArgumentDataMember)
             SeriesDataMembers.Add(oldValue)
             If AnimationService IsNot Nothing Then AnimationService.Animate()
         End Sub
-
         Protected Sub OnSelectedSummaryFunctionChanged()
             UpdateSummaryFunction()
         End Sub
-
         Private Sub UpdateSummaryFunction()
             Select Case SelectedSummaryFunction
                 Case SummaryFunction.Average
                     ChartTitle = "Average Order Amount"
                     AxisYTitle = "Amount (USD)"
-                    ActualSummaryFunction = New AverageSummaryFunction() With {.ValueDataMember = SelectedValueDataMember}
+                    ActualSummaryFunction = New AverageSummaryFunction() With {
+                        .ValueDataMember = SelectedValueDataMember
+                    }
                 Case SummaryFunction.Custom_StdDev
                     ChartTitle = "Standard Deviation from Average Order Amount"
                     AxisYTitle = "Deviation (USD)"
-                    ActualSummaryFunction = New StdDevSummaryFunction() With {.ValueDataMember = SelectedValueDataMember}
+                    ActualSummaryFunction = New StdDevSummaryFunction() With {
+                        .ValueDataMember = SelectedValueDataMember
+                    }
                 Case SummaryFunction.Maximum
                     ChartTitle = "Maximal Order Amount"
                     AxisYTitle = "Amount (USD)"
-                    ActualSummaryFunction = New MaxSummaryFunction() With {.ValueDataMember = SelectedValueDataMember}
+                    ActualSummaryFunction = New MaxSummaryFunction() With {
+                        .ValueDataMember = SelectedValueDataMember
+                    }
                 Case SummaryFunction.Minimum
                     ChartTitle = "Minimal Order Amount"
                     AxisYTitle = "Amount (USD)"
-                    ActualSummaryFunction = New MinSummaryFunction() With {.ValueDataMember = SelectedValueDataMember}
+                    ActualSummaryFunction = New MinSummaryFunction() With {
+                        .ValueDataMember = SelectedValueDataMember
+                    }
                 Case SummaryFunction.Sum
                     ChartTitle = "Sales Volume"
                     AxisYTitle = "Volume (USD)"
-                    ActualSummaryFunction = New SumSummaryFunction() With {.ValueDataMember = SelectedValueDataMember}
+                    ActualSummaryFunction = New SumSummaryFunction() With {
+                        .ValueDataMember = SelectedValueDataMember
+                    }
                 Case Else
                     Throw New NotSupportedException("Only the Average, Custom, Max, Min and Sum Summary Functions are supported.")
             End Select
-
             If AnimationService IsNot Nothing Then AnimationService.Animate()
         End Sub
 
@@ -117,44 +121,42 @@ Namespace ChartsDemo
 
     Public Class StdDevSummaryFunction
         Inherits DataMemberSummaryFunction
-
         Public Overrides ReadOnly Property Name As String
             Get
                 Return "STDDEV"
             End Get
         End Property
 
-        Protected Overrides Function CreateSeriesPoints(ByVal series As Series, ByVal argument As Object, ByVal functionArguments As String(), ByVal values As DataSourceValues(), ByVal colors As Object()) As SeriesPoint()
-            Dim amount As Double() = New Double(values.Length - 1) {}
-            Dim sum As Double = 0.0
-            For i As Integer = 0 To values.Length - 1
+        Protected Overrides Function CreateSeriesPoints(series As Series, argument As Object, functionArguments As String(), values As DataSourceValues(), colors As Object()) As SeriesPoint()
+            Dim amount = New Double(values.Length - 1) {}
+            Dim sum = 0.0
+            For i = 0 To values.Length - 1
                 amount(i) = Convert.ToDouble(values(i)(functionArguments(0)))
                 sum += amount(i)
             Next
-
-            Dim averageAmount As Double = sum / values.Length
-            Dim standardDeviationSquareSum As Double = 0.0
-            For i As Integer = 0 To values.Length - 1
-                Dim deviation As Double = amount(i) - averageAmount
+            Dim averageAmount = sum / values.Length
+            Dim standardDeviationSquareSum = 0.0
+            For i = 0 To values.Length - 1
+                Dim deviation = amount(i) - averageAmount
                 standardDeviationSquareSum += deviation * deviation
             Next
-
-            Dim seriesPoint As SeriesPoint = New SeriesPoint() With {.Argument = argument.ToString(), .Value = Math.Round(Math.Sqrt(standardDeviationSquareSum / values.Length), 2)}
+            Dim seriesPoint As SeriesPoint = New SeriesPoint() With {
+                .Argument = argument.ToString(),
+                .Value = Math.Round(Math.Sqrt(standardDeviationSquareSum / values.Length), 2)
+            }
             Return New SeriesPoint() {seriesPoint}
         End Function
     End Class
 
     Public Class BindingProxy
         Inherits Freezable
-
-        Public Shared ReadOnly DataProperty As DependencyProperty = DependencyProperty.Register("Data", GetType(Object), GetType(BindingProxy), New UIPropertyMetadata(CType(Nothing, PropertyChangedCallback)))
+        Public Shared ReadOnly DataProperty As DependencyProperty = DependencyProperty.Register("Data", GetType(Object), GetType(BindingProxy), New UIPropertyMetadata(Nothing))
 
         Public Property Data As Object
             Get
-                Return CObj(GetValue(DataProperty))
+                Return GetValue(DataProperty)
             End Get
-
-            Set(ByVal value As Object)
+            Set(value As Object)
                 SetValue(DataProperty, value)
             End Set
         End Property

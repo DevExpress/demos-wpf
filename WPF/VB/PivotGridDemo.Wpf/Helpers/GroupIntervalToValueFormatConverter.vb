@@ -10,18 +10,19 @@ Namespace PivotGridDemo
         Inherits MarkupExtension
         Implements IValueConverter
 
-        Public Overrides Function ProvideValue(ByVal serviceProvider As IServiceProvider) As Object
+        Public Overrides Function ProvideValue(serviceProvider As IServiceProvider) As Object
             Return Me
         End Function
 
-        Private Function Convert(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.Convert
-            Dim groupInterval As FieldGroupInterval? = CType(value, FieldGroupInterval?)
+        Private Function Convert(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.Convert
+            Dim groupInterval As FieldGroupInterval? = value
             If groupInterval = FieldGroupInterval.DateQuarter Then Return "Quarter {0}"
             Return Nothing
         End Function
 
-        Private Function ConvertBack(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
+        Private Function ConvertBack(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
             Throw New NotImplementedException()
         End Function
     End Class
+
 End Namespace

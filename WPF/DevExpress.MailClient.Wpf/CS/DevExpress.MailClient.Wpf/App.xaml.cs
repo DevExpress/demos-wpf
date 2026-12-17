@@ -28,7 +28,6 @@ namespace DevExpress.MailClient.Xpf {
 #if !NET
             ServiceContainer.Default.RegisterService(new ApplicationJumpListService());
 #endif
-            DevExpress.Xpf.DemoBase.AssemblyResolver.Subscribe();
             Theme.RegisterPredefinedPaletteThemes();
             ApplicationThemeHelper.ApplicationThemeName = DemoStartupOptions.ActualDefaultTheme.Name;
             DemoRunner.ShowApplicationSplashScreen();

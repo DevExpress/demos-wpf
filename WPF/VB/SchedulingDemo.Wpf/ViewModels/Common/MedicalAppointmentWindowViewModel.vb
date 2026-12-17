@@ -5,15 +5,12 @@ Imports DevExpress.Mvvm.POCO
 Imports DevExpress.Xpf.Scheduling
 
 Namespace SchedulingDemo
-
     Public Class MedicalAppointmentWindowViewModel
         Inherits AppointmentWindowViewModel
-
-        Public Shared Function Create(ByVal appointmentItem As AppointmentItem, ByVal scheduler As SchedulerControl) As MedicalAppointmentWindowViewModel
+        Public Shared Function Create(appointmentItem As AppointmentItem, scheduler As SchedulerControl) As MedicalAppointmentWindowViewModel
             Return ViewModelSource.Create(Function() New MedicalAppointmentWindowViewModel(appointmentItem, scheduler))
         End Function
-
-        Protected Sub New(ByVal appointmentItem As AppointmentItem, ByVal scheduler As SchedulerControl)
+        Protected Sub New(appointmentItem As AppointmentItem, scheduler As SchedulerControl)
             MyBase.New(appointmentItem, scheduler)
             patientField = Patients.FirstOrDefault(Function(x) x.Id.Equals(CustomFields("PatientId")))
         End Sub
@@ -23,7 +20,6 @@ Namespace SchedulingDemo
                 Return ReceptionDeskData.Patients
             End Get
         End Property
-
         Public ReadOnly Property Locations As ObservableCollection(Of AppointmentLocation)
             Get
                 Return AppointmentLocations
@@ -31,15 +27,13 @@ Namespace SchedulingDemo
         End Property
 
         Private patientField As Patient
-
         <BindableProperty>
         Public Overridable Property Patient As Patient
             Get
                 Return patientField
             End Get
-
-            Set(ByVal value As Patient)
-                Dim newPatient As Patient = value
+            Set(value As Patient)
+                Dim newPatient = value
                 If patientField Is newPatient Then Return
                 patientField = newPatient
                 CustomFields("PatientId") = newPatient.Id

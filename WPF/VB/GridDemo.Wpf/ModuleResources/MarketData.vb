@@ -3,19 +3,14 @@ Imports DevExpress.Data.Utils
 Imports DevExpress.Mvvm
 
 Namespace GridDemo
-
     Public Class MarketData
         Inherits BindableBase
-
         Private _Ticker As String, _Last As Double, _ChgPercent As Double, _Open As Double, _High As Double, _Low As Double, _DayVal As Double
-
         Private Shared ReadOnly rnd As NonCryptographicRandom = NonCryptographicRandom.Default
-
         Const Max As Double = 950
-
         Const Min As Double = 350
 
-        Public Sub New(ByVal name As String)
+        Public Sub New(name As String)
             Ticker = name
             Open = NextRnd() * (Max - Min) + Min
             DayVal = Open
@@ -26,8 +21,7 @@ Namespace GridDemo
             Get
                 Return _Ticker
             End Get
-
-            Private Set(ByVal value As String)
+            Private Set(value As String)
                 _Ticker = value
             End Set
         End Property
@@ -36,8 +30,7 @@ Namespace GridDemo
             Get
                 Return _Last
             End Get
-
-            Private Set(ByVal value As Double)
+            Private Set(value As Double)
                 _Last = value
             End Set
         End Property
@@ -46,8 +39,7 @@ Namespace GridDemo
             Get
                 Return _ChgPercent
             End Get
-
-            Private Set(ByVal value As Double)
+            Private Set(value As Double)
                 _ChgPercent = value
             End Set
         End Property
@@ -56,8 +48,7 @@ Namespace GridDemo
             Get
                 Return _Open
             End Get
-
-            Private Set(ByVal value As Double)
+            Private Set(value As Double)
                 _Open = value
             End Set
         End Property
@@ -66,8 +57,7 @@ Namespace GridDemo
             Get
                 Return _High
             End Get
-
-            Private Set(ByVal value As Double)
+            Private Set(value As Double)
                 _High = value
             End Set
         End Property
@@ -76,8 +66,7 @@ Namespace GridDemo
             Get
                 Return _Low
             End Get
-
-            Private Set(ByVal value As Double)
+            Private Set(value As Double)
                 _Low = value
             End Set
         End Property
@@ -86,8 +75,7 @@ Namespace GridDemo
             Get
                 Return _DayVal
             End Get
-
-            Private Set(ByVal value As Double)
+            Private Set(value As Double)
                 _DayVal = value
             End Set
         End Property
@@ -98,22 +86,19 @@ Namespace GridDemo
             If value >= Max Then value = Max
             UpdateInternal(value)
         End Sub
-
-        Private Sub UpdateInternal(ByVal value As Double)
+        Private Sub UpdateInternal(value As Double)
             Last = DayVal
             DayVal = value
-            ChgPercent =(DayVal - Last) * 100.0 / DayVal
+            ChgPercent = (DayVal - Last) * 100.0 / DayVal
             High = Math.Max(Open, Math.Max(DayVal, Last))
             Low = Math.Min(Open, Math.Min(DayVal, Last))
             RaisePropertyChanged("")
         End Sub
-
         Private Shared Function NextRnd() As Double
             Dim value As Double = 0
-            For i As Integer = 0 To 5 - 1
+            For i = 0 To 4
                 value += rnd.NextDouble()
             Next
-
             Return value / 5
         End Function
     End Class

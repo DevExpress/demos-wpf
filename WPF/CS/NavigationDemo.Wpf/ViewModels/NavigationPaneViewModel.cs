@@ -128,7 +128,7 @@ namespace NavigationDemo {
         }
         public NavigationId Id { get; protected set; }
         public string Title { get; protected set; }
-        public Uri Icon { get; protected set; }
+        public ImageSource Icon { get; protected set; }
         public virtual bool ShowExpandButton { get; set; }
 
         public NavigationViewModelBase NavigationViewModel { get; protected set; }

@@ -35,7 +35,7 @@
         </DataTemplate>
         <DataTemplate x:Key="DateTimeSavingMode.LabelTemplate">
             <StackPanel Orientation="Horizontal">
-                <dx:DXImage Source="{dx:DXImage 'SvgImages/Icon Builder/Actions_Info.svg'}" Width="16" Height="16"
+                <dx:DXImage Source="{dx:DXImage info}" Width="16" Height="16"
                                         RenderOptions.BitmapScalingMode="HighQuality"/>
                 <TextBlock Text="{Binding}" Margin="2,0,0,0"/>
                 <StackPanel.ToolTip>

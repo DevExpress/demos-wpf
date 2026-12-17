@@ -2,14 +2,11 @@ Imports System.Windows
 Imports DevExpress.Xpf.DemoBase
 
 Namespace WpfDemo
-
     Public Partial Class App
         Inherits Application
-
         Shared Sub New()
             Call DemoShellApp.Init()
         End Sub
-
 #If DEBUG
         Public ReadOnly Property IsDebug As Boolean
             Get

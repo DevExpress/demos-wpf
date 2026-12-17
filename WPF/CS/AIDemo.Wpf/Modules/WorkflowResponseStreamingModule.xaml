@@ -11,11 +11,8 @@
                       d:DesignWidth="800">
     <DockPanel>
         <dxaichat:AIChatControl x:Name="aiChatControl"
-                                ShowHeader="True"
                                 UseStreaming="True"
-                                IncludeFunctionCallInfo="True"
                                 BorderBrush="Transparent"
-                                BorderThickness="1"
-                                HeaderText="AI Assistant"/>
+                                BorderThickness="1"/>
     </DockPanel>
 </local:AgentModuleBase>

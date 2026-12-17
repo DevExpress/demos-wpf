@@ -4,18 +4,15 @@ Imports DevExpress.Utils
 Imports DevExpress.XtraReports.UI
 
 Namespace ReportWpfDemo
-
     Public Class ReportDesignerViewModel
         Inherits ImmutableObject
-
-        Private _Report As XtraReport, _ReportSavedCommand As ICommand, _Saved As Boolean
+        Private _Report As DevExpress.XtraReports.UI.XtraReport, _ReportSavedCommand As System.Windows.Input.ICommand, _Saved As Boolean
 
         Public Property Report As XtraReport
             Get
                 Return _Report
             End Get
-
-            Private Set(ByVal value As XtraReport)
+            Private Set(value As XtraReport)
                 _Report = value
             End Set
         End Property
@@ -24,8 +21,7 @@ Namespace ReportWpfDemo
             Get
                 Return _ReportSavedCommand
             End Get
-
-            Private Set(ByVal value As ICommand)
+            Private Set(value As ICommand)
                 _ReportSavedCommand = value
             End Set
         End Property
@@ -34,13 +30,12 @@ Namespace ReportWpfDemo
             Get
                 Return _Saved
             End Get
-
-            Private Set(ByVal value As Boolean)
+            Private Set(value As Boolean)
                 _Saved = value
             End Set
         End Property
 
-        Public Sub New(ByVal report As XtraReport)
+        Public Sub New(report As XtraReport)
             Guard.ArgumentNotNull(report, "report")
             ReportSavedCommand = New DelegateCommand(AddressOf OnReportSaved)
             Me.Report = report

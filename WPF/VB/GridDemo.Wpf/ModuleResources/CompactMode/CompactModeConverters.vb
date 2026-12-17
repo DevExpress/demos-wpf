@@ -7,14 +7,12 @@ Imports System.Windows.Media.Imaging
 Imports DevExpress.Data
 
 Namespace GridDemo
-
     Public Class OrderNameConverter
         Implements IMultiValueConverter
-
-        Public Function Convert(ByVal values As Object(), ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IMultiValueConverter.Convert
+        Public Function Convert(values As Object(), targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IMultiValueConverter.Convert
             If values.Length <> 2 Then Return Nothing
-            If Not(TypeOf values(1) Is ColumnSortOrder) Then Return Nothing
-            Dim order As ColumnSortOrder = CType(values(1), ColumnSortOrder)
+            If Not (TypeOf values(1) Is ColumnSortOrder) Then Return Nothing
+            Dim order As ColumnSortOrder = values(1)
             If Equals(values(0).ToString(), "Received") Then
                 Select Case order
                     Case ColumnSortOrder.Ascending
@@ -25,7 +23,6 @@ Namespace GridDemo
                         Return Nothing
                 End Select
             End If
-
             Select Case order
                 Case ColumnSortOrder.Ascending
                     Return "Ascending"
@@ -36,7 +33,7 @@ Namespace GridDemo
             End Select
         End Function
 
-        Public Function ConvertBack(ByVal value As Object, ByVal targetTypes As Type(), ByVal parameter As Object, ByVal culture As CultureInfo) As Object() Implements IMultiValueConverter.ConvertBack
+        Public Function ConvertBack(value As Object, targetTypes As Type(), parameter As Object, culture As CultureInfo) As Object() Implements IMultiValueConverter.ConvertBack
             Throw New NotImplementedException()
         End Function
     End Class
@@ -46,7 +43,7 @@ Namespace GridDemo
 
         Public Property DecodePixelHeight As Integer
 
-        Public Function Convert(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.Convert
+        Public Function Convert(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.Convert
             Dim imageData As Byte() = TryCast(value, Byte())
             If imageData Is Nothing Then Return Nothing
             Dim biImg As BitmapImage = New BitmapImage()
@@ -59,16 +56,14 @@ Namespace GridDemo
             Dim imgSrc As ImageSource = TryCast(biImg, ImageSource)
             Return imgSrc
         End Function
-
-        Public Function ConvertBack(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
+        Public Function ConvertBack(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
             Throw New NotImplementedException()
         End Function
     End Class
 
     Public Class NameToColorConverter
         Implements IValueConverter
-
-        Public Function Convert(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.Convert
+        Public Function Convert(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.Convert
             Dim name As String = TryCast(value, String)
             If String.IsNullOrEmpty(name) Then Return Colors.Black
             Dim color As Byte = CByte((Math.Abs(name.GetHashCode()) Mod 5))
@@ -88,17 +83,16 @@ Namespace GridDemo
             End Select
         End Function
 
-        Public Function ConvertBack(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
+        Public Function ConvertBack(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
             Throw New NotImplementedException()
         End Function
     End Class
 
     Public Class PriorityGroupValueConverter
         Implements IValueConverter
-
-        Public Function Convert(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.Convert
+        Public Function Convert(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.Convert
             If TypeOf value Is Integer Then
-                Dim priority As Integer = CInt(value)
+                Dim priority As Integer = value
                 Select Case priority
                     Case 0
                         Return "Low priority"
@@ -110,29 +104,27 @@ Namespace GridDemo
                         Return Nothing
                 End Select
             End If
-
             Return Nothing
         End Function
 
-        Public Function ConvertBack(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
+        Public Function ConvertBack(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
             Throw New NotImplementedException()
         End Function
     End Class
 
     Public Class AttachmentGroupValueConverter
         Implements IValueConverter
-
-        Public Function Convert(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.Convert
+        Public Function Convert(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.Convert
             If TypeOf value Is Boolean Then
-                Dim attachment As Boolean = CBool(value)
+                Dim attachment As Boolean = value
                 Return If(attachment, "Has Attachment", "Hasn't Attachment")
             End If
-
             Return Nothing
         End Function
 
-        Public Function ConvertBack(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
+        Public Function ConvertBack(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
             Throw New NotImplementedException()
         End Function
     End Class
+
 End Namespace

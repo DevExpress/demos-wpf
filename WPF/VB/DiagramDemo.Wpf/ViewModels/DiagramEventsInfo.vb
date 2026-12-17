@@ -6,28 +6,20 @@ Imports DevExpress.Diagram.Core
 Imports DevExpress.Xpf.Diagram
 
 Namespace DiagramDemo
-
     Public Class DiagramEventsInfo
-
         Private Shared ReadOnly EAction As EventArgInfo(Of ItemsActionKind) = New EventArgInfo(Of ItemsActionKind)("Action", EnumArgValues({ItemsActionKind.Move, ItemsActionKind.MoveCopy, ItemsActionKind.Resize, ItemsActionKind.Rotate, ItemsActionKind.Copy, ItemsActionKind.Delete}, Function(x) False))
-
         Private Shared ReadOnly EStage As EventArgInfo(Of DiagramActionStage) = New EventArgInfo(Of DiagramActionStage)("Stage", EnumArgValues({DiagramActionStage.Start, DiagramActionStage.Continue, DiagramActionStage.Finished, DiagramActionStage.Canceled}, Function(x) x <> DiagramActionStage.Continue))
-
         Private Shared ReadOnly EConnectorPointType As EventArgInfo(Of ConnectorPointType) = New EventArgInfo(Of ConnectorPointType)("ConnectorPointType", EnumArgValues({ConnectorPointType.Begin, ConnectorPointType.End}, Function(x) x = ConnectorPointType.End))
-
         Private Shared ReadOnly EConnector As EventArgInfo(Of DiagramConnector) = New EventArgInfo(Of DiagramConnector)("Connector", {New EventArgValueInfo(Of DiagramConnector)(Function(x) "e.Connector.GetDiagram() is null", Nothing, Function(x) x.GetDiagram() Is Nothing), New EventArgValueInfo(Of DiagramConnector)(Function(x) "e.Connector.GetDiagram() is not null", True, Function(x) x.GetDiagram() IsNot Nothing)})
-
         Private Shared ReadOnly EItemUsage As EventArgInfo(Of ItemUsage) = New EventArgInfo(Of ItemUsage)("ItemUsage", EnumArgValues({ItemUsage.Diagram, ItemUsage.ToolboxPreview}, Function(x) x = ItemUsage.Diagram))
 
         Private eventsOwner As DiagramControl
-
         Private addToLog As Action(Of String, String, Object())
 
-        Public Sub New(ByVal eventsOwner As DiagramControl, ByVal addToLog As Action(Of String, String, Object()))
+        Public Sub New(eventsOwner As DiagramControl, addToLog As Action(Of String, String, Object()))
             Me.eventsOwner = eventsOwner
             Me.addToLog = addToLog
         End Sub
-
         Public Function Initialize() As IEnumerable(Of DiagramEventNode)
             Dim groups = New ObservableCollection(Of DiagramEventNode)()
             Dim behaviorGroup = DiagramEventNode.Create("Behavior", Nothing, DiagramEventNodeKind.Group)
@@ -93,46 +85,35 @@ Namespace DiagramDemo
             Return groups
         End Function
 
-        Private Shared Function EnumArgValues(Of TArg)(ByVal values As IEnumerable(Of TArg), ByVal isChecked As Func(Of TArg, Boolean)) As IEnumerable(Of EventArgValueInfo(Of TArg))
+        Private Shared Function EnumArgValues(Of TArg)(values As IEnumerable(Of TArg), isChecked As Func(Of TArg, Boolean)) As IEnumerable(Of EventArgValueInfo(Of TArg))
             Return values.[Select](Function(value) New EventArgValueInfo(Of TArg)(Function(x) "e." & x & " = " & value.ToString(), isChecked(value), Function(x) Equals(x, value))).ToArray()
         End Function
-
-        Private NotInheritable Class EventArgValueInfo(Of TArg)
-
-            Public Sub New(ByVal title As Func(Of String, String), ByVal isChecked As Boolean?, ByVal isValue As Func(Of TArg, Boolean))
+        Friend NotInheritable Class EventArgValueInfo(Of TArg)
+            Public Sub New(title As Func(Of String, String), isChecked As Boolean?, isValue As Func(Of TArg, Boolean))
                 Me.Title = title
                 Me.IsValue = isValue
                 Me.IsChecked = isChecked
             End Sub
-
             Public ReadOnly Title As Func(Of String, String)
-
             Public IsValue As Func(Of TArg, Boolean)
-
             Public ReadOnly IsChecked As Boolean?
         End Class
-
-        Private NotInheritable Class EventArgInfo(Of TArg)
-
-            Public Sub New(ByVal title As String, ByVal values As IEnumerable(Of EventArgValueInfo(Of TArg)))
+        Friend NotInheritable Class EventArgInfo(Of TArg)
+            Public Sub New(title As String, values As IEnumerable(Of EventArgValueInfo(Of TArg)))
                 Me.Title = title
                 Me.Values = values
             End Sub
-
             Public ReadOnly Title As String
-
             Public Values As IEnumerable(Of EventArgValueInfo(Of TArg))
         End Class
-
-        Private Function Initialize(Of TEventArgs As EventArgs)(ByVal title As String, ByVal isChecked As Boolean, ByVal format As String, ParamArray formatArgs As Func(Of TEventArgs, Object)()) As DiagramEventNode
+        Private Function Initialize(Of TEventArgs As EventArgs)(title As String, isChecked As Boolean, format As String, ParamArray formatArgs As Func(Of TEventArgs, Object)()) As DiagramEventNode
             Dim node = DiagramEventNode.Create(title, isChecked, DiagramEventNodeKind.EventNode)
             eventsOwner.GetType().GetEvent(title).AddEventHandler(eventsOwner, New EventHandler(Of TEventArgs)(Sub(sender, e)
-                If node.ActualIsChecked Then addToLog(title, format, formatArgs.[Select](Function(x) x(e)).ToArray())
-            End Sub))
+                                                                                                                   If node.ActualIsChecked Then addToLog(title, format, formatArgs.[Select](Function(x) x(e)).ToArray())
+                                                                                                               End Sub))
             Return node
         End Function
-
-        Private Function Initialize(Of TEventArgs As EventArgs, TArg1)(ByVal title As String, ByVal isChecked As Boolean?, ByVal arg1 As EventArgInfo(Of TArg1), ByVal format As String, ParamArray formatArgs As Func(Of TEventArgs, Object)()) As DiagramEventNode
+        Private Function Initialize(Of TEventArgs As EventArgs, TArg1)(title As String, isChecked As Boolean?, arg1 As EventArgInfo(Of TArg1), format As String, ParamArray formatArgs As Func(Of TEventArgs, Object)()) As DiagramEventNode
             Dim node = DiagramEventNode.Create(title, isChecked, DiagramEventNodeKind.EventNode)
             Dim children = New List(Of Tuple(Of Func(Of TArg1, Boolean), DiagramEventNode))()
             For Each value1 In arg1.Values
@@ -140,15 +121,13 @@ Namespace DiagramDemo
                 children.Add(New Tuple(Of Func(Of TArg1, Boolean), DiagramEventNode)(Function(x) value1.IsValue(x), child))
                 node.AddChild(child)
             Next
-
             eventsOwner.GetType().GetEvent(CStr(title)).AddEventHandler(eventsOwner, New EventHandler(Of TEventArgs)(Sub(sender, e)
-                Dim v1 = CType(e.GetType().GetProperty(CStr(arg1.Title)).GetValue(e, Nothing), TArg1)
-                If Enumerable.First(Of Tuple(Of Global.System.Func(Of TArg1, Global.System.[Boolean]), Global.DiagramDemo.DiagramEventNode))(children, CType(Function(x) CBool(x.Item1(CType(v1, TArg1))), Func(Of Tuple(Of Func(Of TArg1, Boolean), DiagramEventNode), Boolean))).Item2.ActualIsChecked Then addToLog(title, format, formatArgs.[Select](Function(x) x(e)).ToArray())
-            End Sub))
+                                                                                                                         Dim v1 = CType(e.GetType().GetProperty(CStr(arg1.Title)).GetValue(e, Nothing), TArg1)
+                                                                                                                         If Enumerable.First(Of Tuple(Of Global.System.Func(Of TArg1, Global.System.[Boolean]), Global.DiagramDemo.DiagramEventNode))(children, CType(Function(x) CBool(x.Item1(CType(v1, TArg1))), Func(Of Tuple(Of Func(Of TArg1, Boolean), DiagramEventNode), Boolean))).Item2.ActualIsChecked Then addToLog(title, format, formatArgs.[Select](Function(x) x(e)).ToArray())
+                                                                                                                     End Sub))
             Return node
         End Function
-
-        Private Function Initialize(Of TEventArgs As EventArgs, TArg1, TArg2)(ByVal title As String, ByVal isChecked As Boolean?, ByVal arg1 As EventArgInfo(Of TArg1), ByVal arg2 As EventArgInfo(Of TArg2), ByVal format As String, ParamArray formatArgs As Func(Of TEventArgs, Object)()) As DiagramEventNode
+        Private Function Initialize(Of TEventArgs As EventArgs, TArg1, TArg2)(title As String, isChecked As Boolean?, arg1 As EventArgInfo(Of TArg1), arg2 As EventArgInfo(Of TArg2), format As String, ParamArray formatArgs As Func(Of TEventArgs, Object)()) As DiagramEventNode
             Dim node = DiagramEventNode.Create(title, isChecked, DiagramEventNodeKind.EventNode)
             Dim children = New List(Of Tuple(Of Func(Of TArg1, TArg2, Boolean), DiagramEventNode))()
             For Each value2 In arg2.Values
@@ -158,15 +137,13 @@ Namespace DiagramDemo
                     children.Add(New Tuple(Of Func(Of TArg1, TArg2, Boolean), DiagramEventNode)(Function(x1, x2) value1.IsValue(x1) AndAlso value2.IsValue(x2), child1))
                     child2.AddChild(child1)
                 Next
-
                 node.AddChild(child2)
             Next
-
             eventsOwner.GetType().GetEvent(CStr(title)).AddEventHandler(eventsOwner, New EventHandler(Of TEventArgs)(Sub(sender, e)
-                Dim v1 = CType(e.GetType().GetProperty(CStr(arg1.Title)).GetValue(e, Nothing), TArg1)
-                Dim v2 = CType(e.GetType().GetProperty(CStr(arg2.Title)).GetValue(e, Nothing), TArg2)
-                If Enumerable.First(Of Tuple(Of Global.System.Func(Of TArg1, TArg2, Global.System.[Boolean]), Global.DiagramDemo.DiagramEventNode))(children, CType(Function(x) CBool(x.Item1(CType(v1, TArg1), CType(v2, TArg2))), Func(Of Tuple(Of Func(Of TArg1, TArg2, Boolean), DiagramEventNode), Boolean))).Item2.ActualIsChecked Then addToLog(title, format, formatArgs.[Select](Function(x) x(e)).ToArray())
-            End Sub))
+                                                                                                                         Dim v1 = CType(e.GetType().GetProperty(CStr(arg1.Title)).GetValue(e, Nothing), TArg1)
+                                                                                                                         Dim v2 = CType(e.GetType().GetProperty(CStr(arg2.Title)).GetValue(e, Nothing), TArg2)
+                                                                                                                         If Enumerable.First(Of Tuple(Of Global.System.Func(Of TArg1, TArg2, Global.System.[Boolean]), Global.DiagramDemo.DiagramEventNode))(children, CType(Function(x) CBool(x.Item1(CType(v1, TArg1), CType(v2, TArg2))), Func(Of Tuple(Of Func(Of TArg1, TArg2, Boolean), DiagramEventNode), Boolean))).Item2.ActualIsChecked Then addToLog(title, format, formatArgs.[Select](Function(x) x(e)).ToArray())
+                                                                                                                     End Sub))
             Return node
         End Function
     End Class

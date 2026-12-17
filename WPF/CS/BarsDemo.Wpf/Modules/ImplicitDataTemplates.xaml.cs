@@ -1,3 +1,5 @@
+using DevExpress.IconLibrary;
+using DevExpress.Xpf.Core;
 using DevExpress.Xpf.DemoBase;
 using System;
 using System.Collections.Generic;
@@ -11,15 +13,15 @@ namespace BarsDemo {
             DataContext = new List<CommandModel> {
                 new GroupModel() {
                     Caption = "File",
-                    Glyph = "SvgImages/Icon Builder/Actions_Home.svg",
+                    Glyph = DXImageExtension.CreateImageSource("home"),
                     Commands = new List<CommandModel>() {
-                        new CommandModel() { Caption = "New", Glyph = "SvgImages/Outlook Inspired/New.svg" },
-                        new CommandModel() { Caption = "Open", Glyph = "SvgImages/Outlook Inspired/Open.svg" },
-                        new CommandModel() { Caption = "Save", Glyph = "SvgImages/Outlook Inspired/Save.svg" }
+                        new CommandModel() { Caption = "New", Glyph = DXImageExtension.CreateImageSource("document", palette: IconPalette.Neutral) },
+                        new CommandModel() { Caption = "Open", Glyph = DXImageExtension.CreateImageSource("folder_open") },
+                        new CommandModel() { Caption = "Save", Glyph = DXImageExtension.CreateImageSource("save", palette: IconPalette.Neutral) }
                     }
                 },
-                new CommandModel() { Caption = "Settings", Glyph = "SvgImages/Scheduling/ViewSettings.svg" },
-                new EditorModel() { Caption = "Search:", Glyph="SvgImages/Outlook Inspired/Find.svg" },
+                new CommandModel() { Caption = "Settings", Glyph = DXImageExtension.CreateImageSource("settings_gear_multiple") },
+                new EditorModel() { Caption = "Search:", Glyph = DXImageExtension.CreateImageSource("binoculars_find", palette: IconPalette.Neutral) },
                 new LabelModel() { Content = DateTime.Now }
             };
         }

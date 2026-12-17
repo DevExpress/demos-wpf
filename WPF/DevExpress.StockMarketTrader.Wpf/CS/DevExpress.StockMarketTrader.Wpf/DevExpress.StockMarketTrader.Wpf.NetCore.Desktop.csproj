@@ -3,7 +3,7 @@
   <PropertyGroup>
     <ProjectGuid>{6AC078E7-9C7C-0511-1B14-C728BB065DC2}</ProjectGuid>
     <EnableDefaultItems>False</EnableDefaultItems>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>True</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <EnableWindowsTargeting>True</EnableWindowsTargeting>
@@ -39,9 +39,9 @@
     <DefineConstants>TRACE;</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.2.3" />
     
     
     
@@ -188,13 +188,7 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\AppIcon.ico" />
-  </ItemGroup>
-  <ItemGroup>
-    </ItemGroup>
-  <ItemGroup>
     <EmbeddedResource Include="Resources\Symbols.xml" />
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="Resources\LogoStockMarket.svg" />
   </ItemGroup>
   <PropertyGroup>

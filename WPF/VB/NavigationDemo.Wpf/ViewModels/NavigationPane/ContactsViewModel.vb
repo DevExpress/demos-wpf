@@ -2,28 +2,27 @@ Imports DevExpress.Mvvm
 Imports System.Collections.Generic
 
 Namespace NavigationDemo
-
     Public Class ContactsViewModel
-        Inherits DevExpress.Mvvm.ViewModelBase
-
+        Inherits ViewModelBase
         Public Overridable Property FirstName As String
-
         Public Overridable Property LastName As String
-
         Public Overridable Property Email As String
 
         Public Overridable Sub AddContact()
-            Dim viewModel = CType(Me.Parameter, NavigationDemo.ContactsNavigationViewModel)
-            Dim contacts = New System.Collections.Generic.List(Of NavigationDemo.ContactItem)(viewModel.Contacts)
-            contacts.Add(New NavigationDemo.ContactItem() With {.FirstName = Me.FirstName, .LastName = Me.LastName, .Email = Me.Email})
+            Dim viewModel = CType(Parameter, ContactsNavigationViewModel)
+            Dim contacts = New List(Of ContactItem)(viewModel.Contacts)
+            contacts.Add(New ContactItem() With {
+                .FirstName = FirstName,
+                .LastName = LastName,
+                .Email = Email
+            })
             viewModel.Contacts = contacts
-            Me.FirstName = String.Empty
-            Me.LastName = String.Empty
-            Me.Email = String.Empty
+            FirstName = String.Empty
+            LastName = String.Empty
+            Email = String.Empty
         End Sub
-
         Public Overridable Function CanAddContact() As Boolean
-            Return Not(String.IsNullOrEmpty(Me.FirstName) OrElse String.IsNullOrEmpty(Me.FirstName))
+            Return Not (String.IsNullOrEmpty(FirstName) OrElse String.IsNullOrEmpty(FirstName))
         End Function
     End Class
 End Namespace

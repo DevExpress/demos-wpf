@@ -2,10 +2,8 @@ Imports DevExpress.DemoData.Models.Vehicles
 Imports System.Linq
 
 Namespace GridDemo
-
     Public Partial Class BandedView
         Inherits GridDemoModule
-
         Public Sub New()
             InitializeComponent()
             MainWindow.CommonRibbon.ExportGrid = grid

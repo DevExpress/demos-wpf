@@ -20,7 +20,6 @@ namespace ProductsDemo {
         public App() {
             ExceptionHelper.Initialize();
             DevExpress.Images.ImagesAssemblyLoader.Load();
-            DevExpress.Xpf.DemoBase.AssemblyResolver.Subscribe();
             ApplicationThemeHelper.ApplicationThemeName = DemoStartupOptions.ActualDefaultTheme.Name;
             DemoRunner.ShowApplicationSplashScreen();
             Theme.RegisterPredefinedPaletteThemes();

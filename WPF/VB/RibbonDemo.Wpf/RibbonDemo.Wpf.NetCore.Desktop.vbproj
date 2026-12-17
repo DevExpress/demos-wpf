@@ -3,7 +3,7 @@
     <OptionInfer>On</OptionInfer>
     <ProjectGuid>{53A5B134-E0E8-005B-1C14-134368195BB8}</ProjectGuid>
     <EnableDefaultItems>False</EnableDefaultItems>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>True</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <EnableWindowsTargeting>True</EnableWindowsTargeting>
@@ -28,7 +28,7 @@
     <ErrorReport>prompt</ErrorReport>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <OutputPath>bin\DebugNetCoreDesktop\</OutputPath>
-    <DefineConstants>TRACE,DEBUG,WPF,DEBUGTEST,</DefineConstants>
+    <DefineConstants>TRACE,DEBUG,WPF,DEBUGTEST</DefineConstants>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <WarningLevel>4</WarningLevel>
@@ -37,16 +37,9 @@
     <ErrorReport>prompt</ErrorReport>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <OutputPath>bin\ReleaseNetCoreDesktop\</OutputPath>
-    <DefineConstants>TRACE,WPF,</DefineConstants>
+    <DefineConstants>TRACE,WPF</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <Resource Include="Images\Icons\Home_16x16.svg" />
-    <Resource Include="Images\Icons\New_16x16.svg" />
-    <Resource Include="Images\Icons\Open_16x16.svg" />
-    <Resource Include="Images\Icons\AlignCenter_20x20.svg" />
-    <Resource Include="Images\Icons\AlignLeft_20x20.svg" />
-    <Resource Include="Images\Icons\AlignRight_20x20.svg" />
-    <Resource Include="Images\Icons\Bold_20x20.svg" />
     <Resource Include="Images\Icons\Bullets-Box-76x76.png" />
     <Resource Include="Images\Icons\Bullets-Circle-76x76.png" />
     <Resource Include="Images\Icons\Bullets-Decimal-76x76.png" />
@@ -57,35 +50,10 @@
     <Resource Include="Images\Icons\Bullets-Square-76x76.png" />
     <Resource Include="Images\Icons\Bullets-UpperLatin-76x76.png" />
     <Resource Include="Images\Icons\Bullets-UpperRoman-76x76.png" />
-    <Resource Include="Images\Icons\ChangeFontStyle_20x20.svg" />
-    <Resource Include="Images\Icons\ClearAll_20x20.svg" />
-    <Resource Include="Images\Icons\Cut_20x20.svg" />
-    <Resource Include="Images\Icons\Find_20x20.svg" />
-    <Resource Include="Images\Icons\FontColor_20x20.svg" />
-    <Resource Include="Images\Icons\FontSizeDecrease_20x20.svg" />
-    <Resource Include="Images\Icons\FontSizeIncrease_20x20.svg" />
-    <Resource Include="Images\Icons\Highlight_20x20.svg" />
-    <Resource Include="Images\Icons\Icon_Scale_20x20.svg" />
-    <Resource Include="Images\Icons\IndentDecrease_20x20.svg" />
-    <Resource Include="Images\Icons\IndentIncrease_20x20.svg" />
-    <Resource Include="Images\Icons\InsertImage_20x20.svg" />
-    <Resource Include="Images\Icons\Italic_20x20.svg" />
-    <Resource Include="Images\Icons\ListBullets_20x20.svg" />
-    <Resource Include="Images\Icons\New_20x20.svg" />
-    <Resource Include="Images\Icons\Open_20x20.svg" />
-    <Resource Include="Images\Icons\PageSetup_20x20.svg" />
-    <Resource Include="Images\Icons\Palette_20x20.svg" />
-    <Resource Include="Images\Icons\Paste_20x20.svg" />
-    <Resource Include="Images\Icons\SelectAll_20x20.svg" />
-    <Resource Include="Images\Icons\Underline_20x20.svg" />
-    <Resource Include="Images\Icons\Thickness.svg" />
-    <Resource Include="Images\Icons\Thickness_20x20.svg" />
-    <Resource Include="Images\Icons\Copy_20x20.svg" />
-    <Resource Include="Images\Icons\BorderStyle_20x20.svg" />
-    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.2.3" />
     
     
     
@@ -109,7 +77,6 @@
       <DependentUpon>PaintControl.xaml</DependentUpon>
     </Compile>
     <Compile Include="Helpers\EditWidthConverter.vb" />
-    <Compile Include="Helpers\GlyphHelper.vb" />
     <Compile Include="Helpers\StringHelper.vb" />
     <Compile Include="MainWindow.xaml.vb">
       <DependentUpon>MainWindow.xaml</DependentUpon>
@@ -223,7 +190,6 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    
   </ItemGroup>
   <ItemGroup>
     <Resource Include="demoicon.ico" />
@@ -256,16 +222,61 @@
     <Resource Include="Images\Shapes\ShapeTriangle.png" />
     <Resource Include="Images\Shapes\ShapeUpArrow.png" />
   </ItemGroup>
-  <ItemGroup>
-  </ItemGroup>
   <PropertyGroup>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <GenerateRuntimeConfigDevFile>true</GenerateRuntimeConfigDevFile>
     <RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
   </PropertyGroup>
-  <Target Name="SourceCode" BeforeTargets="PreBuildEvent"><ItemGroup><Resource Include="@(Page)" /></ItemGroup><ItemGroup><Resource Include="@(Compile)" /></ItemGroup></Target>
-  <ItemGroup></ItemGroup>
+  <Target Name="SourceCode" BeforeTargets="PreBuildEvent">
+    <ItemGroup>
+      <Resource Include="@(Page)" />
+    </ItemGroup>
+    <ItemGroup>
+      <Resource Include="@(Compile)" />
+    </ItemGroup>
+  </Target>
+  <ItemGroup>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </ItemGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">

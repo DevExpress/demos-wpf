@@ -5,6 +5,7 @@
                      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                      xmlns:dxm="http://schemas.devexpress.com/winfx/2008/xaml/map"
                      xmlns:local="clr-namespace:MapDemo"
+                     xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
                      mc:Ignorable="d"
                      d:DesignHeight="557"
                      d:DesignWidth="2643">
@@ -44,11 +45,11 @@
                                 <dxm:MapCustomElementSettings>
                                     <dxm:MapCustomElementSettings.ContentTemplate>
                                         <DataTemplate>
-                                            <Image Source="/MapDemo;component/Images/PhotoGallery/CitySmallIcon.png" Stretch="Uniform" Width="12" Height="12">
-                                                <Image.RenderTransform>
+                                            <dx:DXImage Source="{dx:DXImage circle_red}" Stretch="Uniform" Width="12" Height="12">
+                                                <dx:DXImage.RenderTransform>
                                                     <TranslateTransform X="-6" Y="-6" />
-                                                </Image.RenderTransform>
-                                            </Image>
+                                                </dx:DXImage.RenderTransform>
+                                            </dx:DXImage>
                                         </DataTemplate>
                                     </dxm:MapCustomElementSettings.ContentTemplate>
                                 </dxm:MapCustomElementSettings>
@@ -127,7 +128,16 @@
             <local:PhotoGalleryButton x:Name="backButton"
                                       Click="OnBackClick"
                                       Visible="{Binding Path=ViewType, Converter={StaticResource viewTypeToBoolConverter}, ConverterParameter={x:Static local:ViewType.Detail}}">
-                <Image Source="/MapDemo;component/Images/PhotoGallery/BackButton.png" Stretch="None" />
+                <Grid Width="60" Height="60">
+                    <Ellipse Fill="#FF333333" Margin="4" />
+                    <dx:DXImage Source="{dx:DXImage arrow_left_circle, Palette=Neutral}">
+                        <dx:WpfSvgPalette.Palette>
+                            <dx:WpfSvgPalette>
+                                <SolidColorBrush x:Key="BlackColor" Color="White" />
+                            </dx:WpfSvgPalette>
+                        </dx:WpfSvgPalette.Palette>
+                    </dx:DXImage>
+                </Grid>
             </local:PhotoGalleryButton>
         </StackPanel>
     </Grid>

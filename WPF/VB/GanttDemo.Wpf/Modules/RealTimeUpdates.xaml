@@ -9,6 +9,7 @@
       xmlns:dxr="http://schemas.devexpress.com/winfx/2008/xaml/ribbon"
       xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm"
       xmlns:local="clr-namespace:GanttDemo"
+      xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
       mc:Ignorable="d" 
       d:DesignHeight="600"
       d:DesignWidth="1200"
@@ -22,8 +23,8 @@
             <dxr:RibbonPage Caption="Demo">
                 <dxr:RibbonPageGroup Caption="Actions">
                     <dxb:BarButtonItem Content="Reload Page" RibbonStyle="Large"
-                                       LargeGlyph="pack://application:,,,/GanttDemo;component/Images/Ribbon/Refresh.svg"
-                                       MediumGlyph="pack://application:,,,/GanttDemo;component/Images/Ribbon/Refresh.svg">
+                                       LargeGlyph="{dx:DXImage arrow_sync_blue}"
+                                       MediumGlyph="{dx:DXImage arrow_sync_blue}">
                         <dxmvvm:Interaction.Behaviors>
                             <dxmvvm:EventToCommand EventName="ItemClick" Command="{Binding ReloadPageCommand}"/>
                         </dxmvvm:Interaction.Behaviors>

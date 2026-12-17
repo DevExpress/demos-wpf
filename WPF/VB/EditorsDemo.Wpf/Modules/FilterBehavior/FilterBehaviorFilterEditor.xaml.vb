@@ -4,7 +4,6 @@ Namespace EditorsDemo.FilterBehavior
 
     Public Partial Class FilterBehaviorFilterEditor
         Inherits UserControl
-
         Public Sub New()
             InitializeComponent()
             chart.DataSource = New DevAVBranchesSales().GetList()

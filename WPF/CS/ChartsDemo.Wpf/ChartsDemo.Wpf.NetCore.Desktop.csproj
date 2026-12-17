@@ -3,7 +3,7 @@
   <PropertyGroup>
     <ProjectGuid>{7F04B4F7-EFC6-0560-282A-509C29F820AF}</ProjectGuid>
     <EnableDefaultItems>False</EnableDefaultItems>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>True</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <EnableWindowsTargeting>True</EnableWindowsTargeting>
@@ -58,98 +58,24 @@
     <Resource Include="Data\LondonTemperature.xml" />
     <Resource Include="Data\WindRoseData.xml" />
     <Resource Include="Data\DashboardSales.xml" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Area.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Area3D.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Area3DStacked.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Area3DStacked100%25.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_AreaStacked.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_AreaStacked100%25.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_AreaStepStacked.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_AreaStepStacked100%25.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Bar.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Bar3D.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Bar3DStacked.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Bar3DStacked100%25.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_BarStacked.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_BarStacked100%25.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Bubble.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_CandleStick.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Doughnut.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Doughnut3D.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Funnel.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Funnel3D.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Gantt.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Line.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Line3D.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Line3DStacked.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Line3DStacked100%25.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_LineStacked.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_LineStacked100%25.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_ManhattanBar.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_NestedDoughnut.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Pie.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Pie3D.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Point.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_PolarArea.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_PolarLine.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_PolarPoint.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_PolarRangeArea.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_RadarArea.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_RadarLine.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_RadarPoint.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_RadarRangeArea.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_RadatPoint.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_RangeArea.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_RangeArea3D.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_RangeBar.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_ScatterLine.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_ScatterPolarLine.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_ScatterRadarLine.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SideBySideBar3DStacked.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SideBySideBar3DStacked100%25.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SideBySideBarStacked.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SideBySideBarStacked100%25.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SideBySideGantt.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SideBySideRangeBar.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Spline.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Spline3D.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SplineArea.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SplineArea3D.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SplineArea3DStacked.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SplineArea3DStacked100%25.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SplineAreaStacked.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SplineAreaStacked100%25.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_StepArea.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_StepArea3D.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_StepLine.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_StepLine3D.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Stock.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_SwiftPlot.svg" />
     <Resource Include="Images\NestedDonut2-3.png" />
     <Resource Include="Images\NestedDonut1-2.png" />
     <Resource Include="Images\NestedDonut2-2.png" />
     <Resource Include="Images\NestedDonut3-3.png" />
     <Resource Include="Images\NestedDonut1-3.png" />
-    <Resource Include="Images\FibonacciArcs.png" />
-    <Resource Include="Images\FibonacciRetracement.png" />
-    <Resource Include="Images\FibonacciFans.png" />
-    <Resource Include="Images\TrendLine.png" />
     <Resource Include="Images\Employees\Andrew Fuller.png" />
     <Resource Include="Images\Employees\Anne Dodsworth.png" />
     <Resource Include="Images\Employees\Margaret Peacock.png" />
     <Resource Include="Images\Employees\Michael Suyama.png" />
     <Resource Include="Images\Employees\Nancy Davolio.png" />
     <Resource Include="Images\Employees\Robert King.png" />
-    <Resource Include="Images\1.png" />
     <Resource Include="Images\Charts.svg" />
     <Resource Include="Images\Logo.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Bubble3D.svg" />
-    <Resource Include="Images\SeriesViews\ChartTypes_Point3D.svg" />
     <Resource Include="Data\CityWeather.xml" />
-    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.2.3" />
     
     
     
@@ -167,8 +93,6 @@
     
     
   </ItemGroup>
-  <ItemGroup>
-    </ItemGroup>
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -1151,18 +1075,6 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Data\GoogleStockData.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\ArrowUp.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\ArrowDown.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\ZeroDynamic.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\Volume.png" />
   </ItemGroup>
   <PropertyGroup>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>

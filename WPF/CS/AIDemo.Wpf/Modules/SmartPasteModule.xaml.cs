@@ -4,7 +4,6 @@ namespace AIDemo {
         public SmartPasteModule() {
             InitializeComponent();
 
-            WarningText = Properties.Resource.EndpointWarning;
         }
     }
 }

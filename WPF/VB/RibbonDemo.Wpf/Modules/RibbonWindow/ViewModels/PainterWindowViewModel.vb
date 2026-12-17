@@ -3,36 +3,27 @@ Imports System.Windows.Media
 Imports DevExpress.Xpf.Ribbon
 
 Namespace RibbonDemo
-
     Public Class PainterWindowViewModel
-
-        Private _FontSizes As IEnumerable(Of Double?)
-
+        Private _FontSizes As System.Collections.Generic.IEnumerable(Of Double?)
 #Region "properties        "
         Public Overridable Property PageCategoryColor As Color
-
         Public Overridable Property PageCategoryAlignment As RibbonPageCategoryCaptionAlignment
-
         Public Overridable Property ToolbarShowMode As RibbonQuickAccessToolbarShowMode
-
         Public Overridable Property RibbonStyle As RibbonStyle
 
         Public Property FontSizes As IEnumerable(Of Double?)
             Get
                 Return _FontSizes
             End Get
-
-            Protected Set(ByVal value As IEnumerable(Of Double?))
+            Protected Set(value As IEnumerable(Of Double?))
                 _FontSizes = value
             End Set
         End Property
-
 #End Region
 #Region "commands"
         Public Sub CloseWindow()
             CloseWindowService.Close()
         End Sub
-
 #End Region
 #Region "services"
         Public Overridable ReadOnly Property CloseWindowService As ICloseWindowService
@@ -40,7 +31,6 @@ Namespace RibbonDemo
                 Return Nothing
             End Get
         End Property
-
 #End Region
         Public Sub New()
             RibbonStyle = RibbonStyle.Office2010

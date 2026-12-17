@@ -13,61 +13,61 @@
                                Command="Cut"
                                CommandTarget="{Binding ElementName=textBox}"
                                Content="{Binding Command.Text, RelativeSource={RelativeSource Self}}"
-                               Glyph="{dx:DXImage SvgImages/Outlook Inspired/Cut.svg}" />
+                               Glyph="{dx:DXImage cut, Palette=Neutral}" />
             <dxb:BarButtonItem Name="bCopy"
                                Command="Copy"
                                CommandTarget="{Binding ElementName=textBox}"
                                Content="{Binding Command.Text, RelativeSource={RelativeSource Self}}"
-                               Glyph="{dx:DXImage SvgImages/Outlook Inspired/Copy.svg}" />
+                               Glyph="{dx:DXImage copy, Palette=Neutral}" />
             <dxb:BarButtonItem Name="bPaste"
                                Command="Paste"
                                CommandTarget="{Binding ElementName=textBox}"
                                Content="{Binding Command.Text, RelativeSource={RelativeSource Self}}"
-                               Glyph="{dx:DXImage SvgImages/Outlook Inspired/Paste.svg}" />
+                               Glyph="{dx:DXImage clipboard_content, Palette=Neutral}" />
             <dxb:BarItemLinkSeparator />
             <dxb:BarButtonItem Name="bUndo"
                                Command="Undo"
                                CommandTarget="{Binding ElementName=textBox}"
                                Content="{Binding Command.Text, RelativeSource={RelativeSource Self}}"
-                               Glyph="{dx:DXImage SvgImages/Outlook Inspired/Undo.svg}" />
+                               Glyph="{dx:DXImage arrow_undo}" />
             <dxb:BarButtonItem Name="bRedo"
                                Command="Redo"
                                CommandTarget="{Binding ElementName=textBox}"
                                Content="{Binding Command.Text, RelativeSource={RelativeSource Self}}"
-                               Glyph="{dx:DXImage SvgImages/Outlook Inspired/Redo.svg}" />
+                               Glyph="{dx:DXImage arrow_redo}" />
             <dxb:BarItemLinkSeparator />
             <dxb:BarButtonItem Name="bSelectAll"
                                Command="SelectAll"
                                CommandTarget="{Binding ElementName=textBox}"
                                Content="{Binding Command.Text, RelativeSource={RelativeSource Self}}"
-                               Glyph="{dx:DXImage SvgImages/PDF Viewer/SelectAll.svg}"
+                               Glyph="{dx:DXImage select_all_cursor}"
                                BarItemDisplayMode="ContentAndGlyph" />
         </dxb:ToolBarControl>
         <TextBox Name="textBox" Text="Use bar items to manipulate its text." Width="300" Margin="8" DockPanel.Dock="Top" HorizontalAlignment="Left" />
 
         <dxb:ToolBarControl x:Name="bar2" Caption="Slider Commands" DockPanel.Dock="Top">
-            <dxb:BarButtonItem Name="bMinimize" Command="{x:Static Slider.MinimizeValue}" CommandTarget="{Binding ElementName=slider}" Content="Minimize" Glyph="{dx:DXImage SvgImages/Arrows/DoubleFirst.svg}"/>
+            <dxb:BarButtonItem Name="bMinimize" Command="{x:Static Slider.MinimizeValue}" CommandTarget="{Binding ElementName=slider}" Content="Minimize" Glyph="{dx:DXImage double_first_item}"/>
             <dxb:BarButtonItem Name="bDecreaseLarge"
                                Command="{x:Static Slider.DecreaseLarge}"
                                CommandTarget="{Binding ElementName=slider}"
                                Content="Decrease Large"
-                               Glyph="{dx:DXImage SvgImages/Arrows/DoublePrev.svg}"/>
+                               Glyph="{dx:DXImage double_previous_item}"/>
             <dxb:BarButtonItem Name="bDecreaseSmall"
                                Command="{x:Static Slider.DecreaseSmall}"
                                CommandTarget="{Binding ElementName=slider}"
-                               Glyph="{dx:DXImage SvgImages/Arrows/Prev.svg}"
+                               Glyph="{dx:DXImage previous_item}"
                                Content="Decrease Small" />
             <dxb:BarButtonItem Name="bIncreaseSmall"
                                Command="{x:Static Slider.IncreaseSmall}"
                                CommandTarget="{Binding ElementName=slider}"
-                               Glyph="{dx:DXImage SvgImages/Arrows/Next.svg}"
+                               Glyph="{dx:DXImage next_item}"
                                Content="Increase Small" />
             <dxb:BarButtonItem Name="bIncreaseLarge"
                                Command="{x:Static Slider.IncreaseLarge}"
                                CommandTarget="{Binding ElementName=slider}"
-                               Glyph="{dx:DXImage SvgImages/Arrows/DoubleNext.svg}"
+                               Glyph="{dx:DXImage double_next_item}"
                                Content="Increase Large" />
-            <dxb:BarButtonItem Name="bMaximize" Command="{x:Static Slider.MaximizeValue}" CommandTarget="{Binding ElementName=slider}" Content="Maximize" Glyph="{dx:DXImage SvgImages/Arrows/DoubleLast.svg}"/>
+            <dxb:BarButtonItem Name="bMaximize" Command="{x:Static Slider.MaximizeValue}" CommandTarget="{Binding ElementName=slider}" Content="Maximize" Glyph="{dx:DXImage double_last_item}"/>
         </dxb:ToolBarControl>
         <Slider Name="slider"
                 HorizontalAlignment="Left"

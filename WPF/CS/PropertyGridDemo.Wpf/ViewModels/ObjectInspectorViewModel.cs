@@ -18,6 +18,8 @@ namespace PropertyGridDemo {
                 StringProperty = "text",
                 DateTimeProperty = DateTime.Today,
                 NullableDateTimeProperty = DateTime.Today.AddDays(1),
+                DateTimeOffsetProperty = new DateTimeOffset(2026, 10, 15, 15, 0, 0, TimeSpan.FromHours(5.5)),
+                NullableDateTimeOffsetProperty = new DateTimeOffset(2026, 10, 16, 9, 0, 0, TimeSpan.FromHours(-5)),
                 DecimalProperty = 12345.12345m,
                 NullableDecimalProperty = 789.789m,
                 PointProperty = new Point(123.45, 678.9),

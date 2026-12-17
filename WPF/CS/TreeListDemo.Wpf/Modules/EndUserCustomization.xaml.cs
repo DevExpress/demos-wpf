@@ -48,27 +48,13 @@ namespace TreeListDemo {
             ImageSource value;
             if(ImageCache.TryGetValue(groupName, out value))
                 return value;
-            var extension = new SvgImageSourceExtension() { Uri = new Uri(GetImagePathByGroupName(groupName)), Size = new Size(16, 16) };
-            var image = (ImageSource)extension.ProvideValue(null);
+            var image = ImageHelper.GetGroupImage(groupName);
             ImageCache.Add(groupName, image);
             return image;
         }
 
-        public static List<string> images = new List<string> { "administration", "inventory", "manufacturing", "quality", "research", "sales" };
-        public static string GetImagePathByGroupName(string groupName) {
-            groupName = groupName.ToLowerInvariant();
-            foreach(string item in images) {
-                if(groupName.Contains(item)) {
-#pragma warning disable DX0025 
-                    return "pack://application:,,,/TreeListDemo;component/Images/Categories/" + item + ".svg";
-#pragma warning restore DX0025
-                }
-            }
-            return groupName;
-        }
-
         object IValueConverter.Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture) {
-            return GetImagePathByGroupName((string)value);
+            return GetImageByGroupName((string)value);
         }
 
         object IValueConverter.ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture) {
@@ -90,9 +76,7 @@ namespace TreeListDemo {
         object IValueConverter.Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture) {
             if(value == null)
                 return null;
-#pragma warning disable DX0025 
-            return "/TreeListDemo;component/Images/HeaderIcons/" + ((string)value).Replace(" ", String.Empty) + ".svg";
-#pragma warning restore DX0025
+            return ImageHelper.GetHeaderImage(((string)value).Replace(" ", String.Empty));
         }
         object IValueConverter.ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture) {
             throw new NotImplementedException();

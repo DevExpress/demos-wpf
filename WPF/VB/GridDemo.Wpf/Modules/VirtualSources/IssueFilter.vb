@@ -1,12 +1,9 @@
 Imports System
 
 Namespace GridDemo
-
     Public Class IssueFilter
-
         Private _Priority As GridDemo.Priority?, _CreatedFrom As System.DateTime?, _CreatedTo As System.DateTime?, _MinVotes As Integer?
-
-        Public Sub New(ByVal Optional priority As GridDemo.Priority? = Nothing, ByVal Optional createdFrom As System.DateTime? = Nothing, ByVal Optional createdTo As System.DateTime? = Nothing, ByVal Optional minVotes As Integer? = Nothing)
+        Public Sub New(Optional priority As GridDemo.Priority? = Nothing, Optional createdFrom As System.DateTime? = Nothing, Optional createdTo As System.DateTime? = Nothing, Optional minVotes As Integer? = Nothing)
             Me.Priority = priority
             Me.CreatedFrom = createdFrom
             Me.CreatedTo = createdTo
@@ -17,8 +14,7 @@ Namespace GridDemo
             Get
                 Return _Priority
             End Get
-
-            Private Set(ByVal value As GridDemo.Priority?)
+            Private Set(value As GridDemo.Priority?)
                 _Priority = value
             End Set
         End Property
@@ -27,8 +23,7 @@ Namespace GridDemo
             Get
                 Return _CreatedFrom
             End Get
-
-            Private Set(ByVal value As System.DateTime?)
+            Private Set(value As System.DateTime?)
                 _CreatedFrom = value
             End Set
         End Property
@@ -37,8 +32,7 @@ Namespace GridDemo
             Get
                 Return _CreatedTo
             End Get
-
-            Private Set(ByVal value As System.DateTime?)
+            Private Set(value As System.DateTime?)
                 _CreatedTo = value
             End Set
         End Property
@@ -47,8 +41,7 @@ Namespace GridDemo
             Get
                 Return _MinVotes
             End Get
-
-            Private Set(ByVal value As Integer?)
+            Private Set(value As Integer?)
                 _MinVotes = value
             End Set
         End Property

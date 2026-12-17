@@ -1,17 +1,14 @@
 Imports System.Windows
 
 Namespace MVVMDemo.Behaviors
-
     Public Class EventToCommandViewModel
-
         Private _Persons As MVVMDemo.PersonInfo()
 
         Public Property Persons As PersonInfo()
             Get
                 Return _Persons
             End Get
-
-            Private Set(ByVal value As PersonInfo())
+            Private Set(value As PersonInfo())
                 _Persons = value
             End Set
         End Property
@@ -20,7 +17,7 @@ Namespace MVVMDemo.Behaviors
             Persons = PersonInfo.Persons
         End Sub
 
-        Public Sub ShowPersonDetail(ByVal person As PersonInfo)
+        Public Sub ShowPersonDetail(person As PersonInfo)
             If person IsNot Nothing Then MessageBox.Show(person.FullName, "Detail info")
         End Sub
     End Class

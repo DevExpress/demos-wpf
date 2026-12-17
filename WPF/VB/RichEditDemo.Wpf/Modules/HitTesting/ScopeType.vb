@@ -1,7 +1,6 @@
 Imports System.ComponentModel
 
 Namespace RichEditDemo
-
     Public Enum ScopeType
         <Description("Page")>
         Page

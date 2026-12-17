@@ -11,14 +11,15 @@ Namespace DevExpress.DevAV.ViewModels
 
         Private _FilterTreeViewModel As IFilterTreeViewModel
 
-        Public Shared Function Create(ByVal entitiesCount As Integer, ByVal name As String, ByVal filterCriteria As CriteriaOperator, ByVal imageUri As String, ByVal filterTreeViewModel As IFilterTreeViewModel) As FilterItem
-            Return ViewModelSource.Create(Function() New FilterItem(entitiesCount, name, filterCriteria, imageUri, filterTreeViewModel))
+        Public Shared Function Create(ByVal entitiesCount As Integer, ByVal name As String, ByVal filterCriteria As CriteriaOperator, ByVal imageUri As String, ByVal filterTreeViewModel As IFilterTreeViewModel, ByVal Optional badgeKind As BadgeKind = BadgeKind.Information) As FilterItem
+            Return ViewModelSource.Create(Function() New FilterItem(entitiesCount, name, filterCriteria, imageUri, filterTreeViewModel, badgeKind))
         End Function
 
-        Protected Sub New(ByVal entitiesCount As Integer, ByVal name As String, ByVal filterCriteria As CriteriaOperator, ByVal imageUri As String, ByVal filterTreeViewModel As IFilterTreeViewModel)
+        Protected Sub New(ByVal entitiesCount As Integer, ByVal name As String, ByVal filterCriteria As CriteriaOperator, ByVal imageUri As String, ByVal filterTreeViewModel As IFilterTreeViewModel, ByVal badgeKind As BadgeKind)
             Me.Name = name
             Me.FilterCriteria = filterCriteria
             Me.ImageUri = imageUri
+            Me.BadgeKind = badgeKind
             Me.FilterTreeViewModel = filterTreeViewModel
             Update(entitiesCount)
         End Sub
@@ -34,6 +35,8 @@ Namespace DevExpress.DevAV.ViewModels
         Public Overridable Property ImageUri As String
 
         Public Overridable Property ImageSource As ImageSource
+
+        Public Overridable Property BadgeKind As BadgeKind
 
         Public Property FilterTreeViewModel As IFilterTreeViewModel
             Get
@@ -60,11 +63,11 @@ Namespace DevExpress.DevAV.ViewModels
         End Sub
 
         Public Function Clone() As FilterItem
-            Return Create(EntitiesCount, Name, FilterCriteria, ImageUri, FilterTreeViewModel)
+            Return Create(EntitiesCount, Name, FilterCriteria, ImageUri, FilterTreeViewModel, BadgeKind)
         End Function
 
         Public Function Clone(ByVal name As String, ByVal imageUri As String) As FilterItem
-            Return Create(EntitiesCount, name, FilterCriteria, imageUri, FilterTreeViewModel)
+            Return Create(EntitiesCount, name, FilterCriteria, imageUri, FilterTreeViewModel, BadgeKind)
         End Function
 
         Protected Overridable Sub OnNameChanged()

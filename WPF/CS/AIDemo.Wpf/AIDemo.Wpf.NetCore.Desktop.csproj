@@ -3,7 +3,7 @@
   <PropertyGroup>
     <ProjectGuid>{8C93E449-0DD6-0774-0885-829048860E77}</ProjectGuid>
     <EnableDefaultItems>False</EnableDefaultItems>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
     <UseWPF>True</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <EnableWindowsTargeting>True</EnableWindowsTargeting>
@@ -40,14 +40,16 @@
     <DefineConstants>TRACE;WPF;</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="DevExpress.AIIntegration.Wpf.Reporting" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Reporting.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.AIIntegration.Wpf.Chat" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.DataAccess.UI" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.AIIntegration.Agents" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.AIIntegration.Wpf" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.AIIntegration.Wpf.Reporting" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Reporting.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.DataAccess.UI" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.AIIntegration.Agents" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.AIIntegration.Agents.Workflows" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.2.3" />
+    
     
     
     
@@ -146,6 +148,8 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resource.resx</DependentUpon>
     </Compile>
+    <Compile Include="Utils\AzureOpenAIConnection.cs" />
+    <Compile Include="Utils\RateLimitHandling.cs" />
     <Compile Include="Utils\Helper.cs" />
     <Compile Include="ViewModels\PromptToExpressionModuleViewModel.cs" />
     <Compile Include="ViewModels\SmartPasteModuleViewModel.cs" />
@@ -197,12 +201,12 @@
     <EmbeddedResource Include="Data\MovieVectors.json" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Azure.AI.OpenAI" />
+    <PackageReference Include="OpenAI" />
     <PackageReference Include="Microsoft.Agents.AI.Workflows" />
     <PackageReference Include="Microsoft.Extensions.AI.OpenAI" />
     <PackageReference Include="Microsoft.Extensions.AI" />
     <PackageReference Include="Microsoft.Extensions.VectorData.Abstractions" />
-    <PackageReference Include="Microsoft.SemanticKernel.Connectors.InMemory" />
+    <PackageReference Include="CommunityToolkit.VectorData.InMemory" />
     <PackageReference Include="System.Numerics.Tensors" />
   </ItemGroup>
   <ItemGroup>
@@ -210,12 +214,21 @@
     <Resource Include="Resources\Reports\AIModificationChatThumb.png" />
     <Resource Include="Resources\Reports\AIReportWizardThumb.png" />
     <Resource Include="Resources\Reports\AILocalizationGuide.png" />
+    <Resource Include="Resources\Reports\AILocalizationGuideDark.png" />
     <Resource Include="Resources\Reports\AIReportWizardGuide.png" />
+    <Resource Include="Resources\Reports\AIReportWizardGuideDark.png" />
     <Resource Include="Resources\Reports\AIModificationChatGuide.png" />
+    <Resource Include="Resources\Reports\AIModificationChatGuideDark.png" />
     <Resource Include="Resources\Reports\AITestDataGuide.png" />
+    <Resource Include="Resources\Reports\AITestDataGuideDark.png" />
     <Resource Include="Resources\Reports\AITestDataThumb.png" />
     <Resource Include="Resources\Reports\AIExpressionGuide.png" />
+    <Resource Include="Resources\Reports\AIExpressionGuideDark.png" />
     <Resource Include="Resources\Reports\AIExpressionThumb.png" />
+    <Resource Include="Resources\Reports\AITroubleshooterGuide.png" />
+    <Resource Include="Resources\Reports\AITroubleshooterGuideDark.png" />
+    <Resource Include="Resources\Reports\AIOptimizerGuide.png" />
+    <Resource Include="Resources\Reports\AIOptimizerGuideDark.png" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
@@ -240,15 +253,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Agents\AgentFactory.cs" />
+    <Compile Include="Agents\AgentSessionResponseProvider.cs" />
     <Compile Include="Agents\SimpleTools.cs" />
     <Compile Include="Agents\ToolApprovals\ToolApprovalAIFunctions.cs" />
-    <Compile Include="Agents\ToolApprovals\ToolApprovalRequestBatch.cs" />
     <Compile Include="Agents\Shakespearean\ShakespeareanTools.cs" />
-    <Compile Include="Agents\TextProcessing\TextProcessingExecutors.cs" />
-    <Compile Include="Agents\Weather\WeatherAgentTools.cs" />
-    <Compile Include="Agents\WorkflowInfra\WorkflowEventContent.cs" />
-    <Compile Include="Agents\WorkflowInfra\WorkflowResponseProvider.cs" />
-    <Compile Include="Models\WeatherWidgetData.cs" />
     <Compile Include="ViewModels\AiToolingModuleViewModel.cs" />
     <Compile Include="Modules\AIToolsModule.xaml.cs">
       <DependentUpon>AIToolsModule.xaml</DependentUpon>
@@ -266,17 +274,11 @@
       <DependentUpon>AIChatResourcesModule.xaml</DependentUpon>
     </Compile>
     <Compile Include="Modules\AgentModuleBase.cs" />
-    <Compile Include="Modules\WorkflowAsAgentModule.xaml.cs">
-      <DependentUpon>WorkflowAsAgentModule.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Modules\AGUIIntegrationModule.xaml.cs">
-      <DependentUpon>AGUIIntegrationModule.xaml</DependentUpon>
+    <Compile Include="Modules\ChatRibbonControl.xaml.cs">
+      <DependentUpon>ChatRibbonControl.xaml</DependentUpon>
     </Compile>
     <Compile Include="Modules\ReasoningModule.xaml.cs">
       <DependentUpon>ReasoningModule.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Modules\WorkflowWithExecutorsModule.xaml.cs">
-      <DependentUpon>WorkflowWithExecutorsModule.xaml</DependentUpon>
     </Compile>
     <Compile Include="Modules\WorkflowResponseStreamingModule.xaml.cs">
       <DependentUpon>WorkflowResponseStreamingModule.xaml</DependentUpon>
@@ -287,42 +289,104 @@
     <Compile Include="Modules\AIAgentWithToolApprovalModule.xaml.cs">
       <DependentUpon>AIAgentWithToolApprovalModule.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Modules\AIChatContentVisualizationsModule.xaml.cs">
+      <DependentUpon>AIChatContentVisualizationsModule.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\AIChat\AIChatContentVisualizationsTemplate.razor.cs" />
     <Compile Include="Modules\AIChat\AIChatCustomizeAppearanceMessageContentTemplate.razor.cs" />
     <Compile Include="Modules\AIChat\AIChatCustomizeAppearanceMessageTemplate.razor.cs" />
     <Compile Include="Modules\AIChat\AIChatFileAttachmentsMessageTemplate.razor.cs" />
     <Compile Include="Modules\AIChat\AIChatResourcesDataProvider.cs" />
     <Compile Include="Modules\AgentsAPI\EmptyMessageAreaTemplate.razor.cs" />
-    <Compile Include="Modules\AgentsAPI\WeatherMessageContentTemplate.razor.cs" />
     <Compile Include="Services\AGUIHost.cs" />
-    <Compile Include="Services\WeatherService.cs" />
+    <Compile Include="Modules\AGUI\AGUISharedModuleBase.cs" />
+    <Compile Include="Modules\AGUI\AGUISharedIcons.cs" />
+    <Compile Include="Modules\AGUI\AGUISharedTemplateHelper.cs" />
+    <Compile Include="Agents\AGUIToolRendering\AGUIToolRenderingFunctions.cs" />
+    <Compile Include="Models\AGUIToolRenderingModels.cs" />
+    <Compile Include="Services\AGUIToolRendering\AGUIToolRenderingWeatherService.cs" />
+    <Compile Include="Modules\AGUI\AGUIToolRendering\AGUIToolRenderingMessageContentTemplate.razor.cs" />
+    <Compile Include="Modules\AGUI\AGUIToolRendering\AGUIToolRenderingModule.xaml.cs">
+      <DependentUpon>AGUIToolRenderingModule.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Agents\AGUIServerTools\AGUIServerToolsFunctions.cs" />
+    <Compile Include="Models\AGUIServerToolsModels.cs" />
+    <Compile Include="Services\AGUIServerTools\AGUIServerToolsOrderDataProvider.cs" />
+    <Compile Include="Services\AGUIServerTools\IAGUIServerToolsOrderDataProvider.cs" />
+    <Compile Include="Services\AGUIServerTools\IAGUIServerToolsOrderRepository.cs" />
+    <Compile Include="Services\AGUIServerTools\AGUIServerToolsOrderRepository.cs" />
+    <Compile Include="Modules\AGUI\AGUIServerTools\AGUIServerToolsMessageContentTemplate.razor.cs" />
+    <Compile Include="Modules\AGUI\AGUIServerTools\AGUIServerToolsModule.xaml.cs">
+      <DependentUpon>AGUIServerToolsModule.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Agents\AGUIHITL\AGUIHITLChatResponseUpdateStream.cs" />
+    <Compile Include="Agents\AGUIHITL\AGUIHITLClientSideChatClient.cs" />
+    <Compile Include="Agents\AGUIHITL\AGUIHITLServerSideChatClient.cs" />
+    <Compile Include="Agents\WorkflowVisualization\PurchaseApprovalModels.cs" />
+    <Compile Include="Agents\WorkflowVisualization\PurchaseApprovalWorkflow.cs" />
+    <Compile Include="Agents\WorkflowVisualization\PurchaseRequestRecord.cs" />
+    <Compile Include="Agents\WorkflowVisualization\PurchaseRequestStore.cs" />
+    <Compile Include="Agents\WorkflowVisualization\PurchaseRunTracking.cs" />
+    <Compile Include="Modules\WorkflowVisualization\PurchaseApprovalPresentation.cs" />
+    <Compile Include="Modules\WorkflowVisualization\PurchaseAssistant.cs" />
+    <Compile Include="Modules\WorkflowVisualization\PurchaseChatHistory.cs" />
+    <Compile Include="Modules\WorkflowVisualization\PurchaseRequestRow.cs" />
+    <Compile Include="Modules\WorkflowVisualization\WorkflowPresentation.cs" />
+    <Compile Include="Modules\WorkflowVisualization\WorkflowVisualizationContext.cs" />
+    <Compile Include="Modules\WorkflowVisualization\WorkflowVisualizationModule.xaml.cs">
+      <DependentUpon>WorkflowVisualizationModule.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Agents\AGUIHITL\AGUIHITLWorkflowMessages.cs" />
+    <Compile Include="Agents\AGUIHITL\AGUIHITLWorkflowRunner.cs" />
+    <Compile Include="Models\AGUIHITLModels.cs" />
+    <Compile Include="Services\AGUIHITL\AGUIHITLRepository.cs" />
+    <Compile Include="Modules\AGUI\AGUIHITL\AGUIHITLMessageContentTemplate.razor.cs" />
+    <Compile Include="Modules\AGUI\AGUIHITL\AGUIHITLOrderCard.razor.cs" />
+    <Compile Include="Modules\AGUI\AGUIHITL\AGUIHITLModule.xaml.cs">
+      <DependentUpon>AGUIHITLModule.xaml</DependentUpon>
+    </Compile>
     <Page Include="Modules\AIChatPromptSuggestionsModule.xaml" />
+    <Page Include="Modules\ChatRibbonControl.xaml" />
     <Page Include="Modules\AIChatCustomizeAppearanceModule.xaml" />
     <Page Include="Modules\AIChatFileAttachmentsModule.xaml" />
     <Page Include="Modules\AIChatResourcesModule.xaml" />
     <Page Include="Modules\AIToolsModule.xaml" />
     <Page Include="Modules\ToolCallingAgentModule.xaml" />
     <Page Include="Modules\AIAgentWithToolApprovalModule.xaml" />
-    <Page Include="Modules\WorkflowAsAgentModule.xaml" />
-    <Page Include="Modules\AGUIIntegrationModule.xaml" />
+    <Page Include="Modules\AIChatContentVisualizationsModule.xaml" />
+    <Page Include="Modules\AGUI\AGUIToolRendering\AGUIToolRenderingModule.xaml" />
+    <Page Include="Modules\AGUI\AGUIServerTools\AGUIServerToolsModule.xaml" />
+    <Page Include="Modules\WorkflowVisualization\WorkflowVisualizationModule.xaml" />
+    <Page Include="Modules\AGUI\AGUIHITL\AGUIHITLModule.xaml" />
     <Page Include="Modules\ReasoningModule.xaml" />
-    <Page Include="Modules\WorkflowWithExecutorsModule.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="Modules\WorkflowResponseStreamingModule.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Compile Include="Tools\AiGridTools.cs" />
     <Compile Include="Tools\AiLayoutControlTools.cs" />
     <Compile Include="Tools\AiTools.cs" />
+    <Compile Include="Utils\MarkdownRenderHelper.cs" />
+    <Content Include="Modules\AIChat\AIChatContentVisualizationsTemplate.razor" />
     <Content Include="Modules\AIChat\AIChatCustomizeAppearanceMessageContentTemplate.razor" />
     <Content Include="Modules\AIChat\AIChatCustomizeAppearanceMessageTemplate.razor" />
     <Content Include="Modules\AIChat\AIChatFileAttachmentsMessageTemplate.razor" />
     <Content Include="Modules\AIChat\AIGeneratedLabel.razor" />
-    <Content Include="Modules\AgentsAPI\AIAgentWithToolApprovalMessageContentTemplate.razor" />
-    <Content Include="Modules\AgentsAPI\ReasoningMessage.razor" />
-    <Content Include="Modules\AgentsAPI\WeatherWidgetComponent.razor" />
-    <Content Include="Modules\AgentsAPI\WeatherMessageContentTemplate.razor" />
     <Content Include="Modules\AgentsAPI\EmptyMessageAreaTemplate.razor" />
+    <Content Include="Modules\AgentsAPI\WorkflowResponseStreamingTemplate.razor" />
+    <Content Include="Modules\WorkflowVisualization\ManagerApprovalCard.razor" />
+    <Content Include="Modules\WorkflowVisualization\PurchaseMessageTemplate.razor" />
+    <Content Include="Modules\WorkflowVisualization\PurchaseOrderCard.razor" />
+    <Content Include="Modules\WorkflowVisualization\PurchaseStartView.razor" />
+    <Content Include="Modules\WorkflowVisualization\PurchaseWorkflowStyles.razor" />
+    <Content Include="Modules\WorkflowVisualization\PurchaseWorkflowView.razor" />
+    <Content Include="Modules\WorkflowVisualization\RequestFormCard.razor" />
+    <Content Include="Modules\WorkflowVisualization\SupplierChoiceCard.razor" />
+    <Content Include="Modules\AGUI\AGUIToolRendering\AGUIToolRenderingWeatherWidget.razor" />
+    <Content Include="Modules\AGUI\AGUIToolRendering\AGUIToolRenderingMessageContentTemplate.razor" />
+    <Content Include="Modules\AGUI\AGUIServerTools\AGUIServerToolsMessageContentTemplate.razor" />
+    <Content Include="Modules\AGUI\AGUIServerTools\AGUIServerToolsOrderSummaryEntry.razor" />
+    <Content Include="Modules\AGUI\AGUIHITL\AGUIHITLMessageContentTemplate.razor" />
+    <Content Include="Modules\AGUI\AGUIHITL\AGUIHITLOrderCard.razor" />
   </ItemGroup>
   <ItemGroup>
     
@@ -334,12 +398,16 @@
     
     
     
+    
+    
     <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Wpf" />
     <PackageReference Include="Markdig" />
-    <PackageReference Include="AGUI.Client" />
     <PackageReference Include="Microsoft.Agents.AI" />
-    <PackageReference Include="Microsoft.Agents.AI.Hosting" />
+    <PackageReference Include="AGUI.Abstractions" />
+    <PackageReference Include="AGUI.Client" />
+    <PackageReference Include="AGUI.Server" />
     <PackageReference Include="Microsoft.Agents.AI.Hosting.AGUI.AspNetCore" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   
   <PropertyGroup>
@@ -347,7 +415,19 @@
     <GenerateRuntimeConfigDevFile>true</GenerateRuntimeConfigDevFile>
     <RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <LangVersion>12</LangVersion>
   </PropertyGroup>
+  <!-- The demo hosts the AI chat in a BlazorWebView, so it needs the Windows SDK WinRT projections - that is what the
+       ConvertToNet10WindowsSdkRazor marker above is for: wpf2netcore.py then emits a platform-versioned
+       TargetFramework. CopyLocalLockFileAssemblies=false above suppresses the runtime pack assets the SDK would
+       otherwise copy (see the ReferenceCopyLocalPaths item in Microsoft.NET.Sdk.FrameworkReferenceResolution.targets),
+       so the target below copies the always-copy-local ones: Microsoft.Windows.SDK.NET.dll and WinRT.Runtime.dll.
+       Without them the app dies on the first layout pass in WebView2CompositionControl.TryInitializeD3DImage. -->
+  <Target Name="CopyWindowsSdkProjectionsLocal" AfterTargets="ResolveRuntimePackAssets">
+    <ItemGroup>
+      <ReferenceCopyLocalPaths Include="@(RuntimePackAsset)" Condition="'%(RuntimePackAsset.RuntimePackAlwaysCopyLocal)' == 'true' And '%(RuntimePackAsset.AssetType)' != 'pgodata'" />
+    </ItemGroup>
+  </Target>
   <Target Name="SourceCode" BeforeTargets="PreBuildEvent"><ItemGroup><Resource Include="@(Page)" /></ItemGroup><ItemGroup><Resource Include="@(Compile)" /></ItemGroup></Target>
   <ItemGroup></ItemGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

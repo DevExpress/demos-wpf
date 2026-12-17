@@ -4,20 +4,18 @@ Imports System.Linq
 Imports System.Windows
 
 Namespace GridDemo
-
     <DevExpress.Xpf.DemoBase.CodeFile("ModuleResources/InplaceEditFormResources.xaml")>
     Public Partial Class InplaceEditForm
         Inherits GridDemoModule
-
         Public Sub New()
             InitializeComponent()
             MainWindow.CommonRibbon.ExportGrid = grid
             grid.ItemsSource = New VehiclesContext().Models.ToList()
         End Sub
 
-        Private Sub OnTemplateValueChanged(ByVal sender As Object, ByVal e As DevExpress.Xpf.Editors.EditValueChangedEventArgs)
+        Private Sub OnTemplateValueChanged(sender As Object, e As DevExpress.Xpf.Editors.EditValueChangedEventArgs)
             If tableView Is Nothing Then Return
-            Dim index As Integer = templatesListBox.SelectedIndex
+            Dim index = templatesListBox.SelectedIndex
             If index = 0 Then
                 tableView.ClearValue(TableView.EditFormTemplateProperty)
             ElseIf index = 1 Then

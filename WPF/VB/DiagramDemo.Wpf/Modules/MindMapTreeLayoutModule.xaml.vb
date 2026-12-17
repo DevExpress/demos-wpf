@@ -4,34 +4,42 @@ Imports DevExpress.Diagram.Demos
 Imports DevExpress.Xpf.Diagram
 
 Namespace DiagramDemo
-
     Public Partial Class MindMapTreeLayoutModule
-        Inherits DiagramDemo.LayoutModuleBase
-
+        Inherits LayoutModuleBase
         Protected Overrides ReadOnly Property Diagram As DiagramControl
             Get
-                Return Me.diagramControl
+                Return diagramControl
             End Get
         End Property
 
         Public Sub New()
-            Me.InitializeComponent()
-            DiagramDemo.MainWindow.InitCommonRibbon(Me.diagramControl)
-            Me.diagramControl.LoadDemoData("MindMapTreeLayoutDiagram.xml")
+            InitializeComponent()
+            MainWindow.InitCommonRibbon(diagramControl)
+            diagramControl.LoadDemoData("MindMapTreeLayoutDiagram.xml")
         End Sub
-
         Protected Overrides Sub RelayoutDiagramCore()
-            Me.diagramControl.ApplyMindMapTreeLayout()
+            diagramControl.ApplyMindMapTreeLayout()
         End Sub
-
-        Private Sub CreateChild(ByVal sender As Object, ByVal e As System.Windows.RoutedEventArgs)
-            Dim parent = TryCast(Me.diagramControl.PrimarySelection, DevExpress.Xpf.Diagram.DiagramItem)
-            Dim size = DevExpress.Diagram.Demos.MindMapHelpers.GetSize(DevExpress.Diagram.Demos.OrgChartHelpers.GetItemLevel(parent) + 1)
-            Dim child = New DevExpress.Xpf.Diagram.DiagramShape() With {.Shape = DevExpress.Diagram.Core.BasicShapes.Ellipse, .Width = size.Width, .Height = size.Height, .FontSize = DevExpress.Diagram.Demos.MindMapHelpers.GetFontSize(DevExpress.Diagram.Demos.OrgChartHelpers.GetItemLevel(parent) + 1), .Content = "New Item"}
-            child.ThemeStyleId = DevExpress.Diagram.Demos.MindMapHelpers.GetMindMapStyle(child, parent)
-            Me.diagramControl.Items.Add(child)
-            Me.diagramControl.Items.Add(New DevExpress.Xpf.Diagram.DiagramConnector() With {.Type = DevExpress.Diagram.Core.ConnectorType.Curved, .ThemeStyleId = child.ThemeStyleId, .StrokeThickness = 3, .BeginItem = parent, .EndItem = child})
-            Me.RelayoutDiagramCore()
+        Private Sub CreateChild(sender As Object, e As RoutedEventArgs)
+            Dim parent = TryCast(diagramControl.PrimarySelection, DiagramItem)
+            Dim size = GetSize(GetItemLevel(parent) + 1)
+            Dim child = New DiagramShape() With {
+                .Shape = BasicShapes.Ellipse,
+                .Width = size.Width,
+                .Height = size.Height,
+                .FontSize = GetFontSize(GetItemLevel(parent) + 1),
+                .Content = "New Item"
+            }
+            child.ThemeStyleId = GetMindMapStyle(child, parent)
+            diagramControl.Items.Add(child)
+            diagramControl.Items.Add(New DiagramConnector() With {
+                .Type = ConnectorType.Curved,
+                .ThemeStyleId = child.ThemeStyleId,
+                .StrokeThickness = 3,
+                .BeginItem = parent,
+                .EndItem = child
+            })
+            RelayoutDiagramCore()
         End Sub
     End Class
 End Namespace

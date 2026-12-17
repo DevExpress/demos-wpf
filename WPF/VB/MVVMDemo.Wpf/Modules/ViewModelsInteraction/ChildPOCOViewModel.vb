@@ -2,9 +2,7 @@ Imports DevExpress.Mvvm
 Imports DevExpress.Mvvm.POCO
 
 Namespace MVVMDemo.ViewModelsInteraction
-
     Public Class ChildPOCOViewModel
-
         Private ReadOnly Property MessageBoxService As IMessageBoxService
             Get
                 Return GetRequiredService(Of IMessageBoxService)()

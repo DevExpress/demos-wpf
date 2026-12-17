@@ -67,8 +67,8 @@
                     <dxb:BarItemLink BarItemName="bCopy" />
                     <dxb:BarItemLink BarItemName="bPaste" />
                     <dxb:BarItemSeparator />
-                    <dxb:BarButtonItem Content="Select All" Glyph="{dx:DXImage SvgImages/PDF Viewer/SelectAll.svg}" />
-                    <dxb:BarButtonItem Content="Clear" Glyph="{dx:DXImage SvgImages/Icon Builder/Actions_Clear.svg}" />
+                    <dxb:BarButtonItem Content="Select All" Glyph="{dx:DXImage select_all_cursor}" />
+                    <dxb:BarButtonItem Content="Clear" Glyph="{dx:DXImage eraser}" />
                 </dxb:BarSubItem>
                 <dxb:BarSubItem Content="About" Alignment="Far">
                     <dxb:BarButtonItem Name="bHome" Content="DevExpress on the Web" Command="{Binding ElementName=root, Path=GoDevExpressCommand}" />
@@ -77,27 +77,27 @@
                 </dxb:BarSubItem>
             </dxb:MainMenuControl>
             <dxb:ToolBarControl x:Name="fileToolBar" Caption="File">
-                <dxb:BarButtonItem Name="bNew" Content="New" Glyph="{dx:DXImage SvgImages/Outlook Inspired/New.svg}" />
-                <dxb:BarButtonItem Name="bOpen" Content="Open" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Open.svg}" />
-                <dxb:BarButtonItem Name="bSave" Content="Save" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Save.svg}" />
+                <dxb:BarButtonItem Name="bNew" Content="New" Glyph="{dx:DXImage document, Palette=Neutral}" />
+                <dxb:BarButtonItem Name="bOpen" Content="Open" Glyph="{dx:DXImage folder_open}" />
+                <dxb:BarButtonItem Name="bSave" Content="Save" Glyph="{dx:DXImage save, Palette=Neutral}" />
                 <dxb:BarItemLinkSeparator />
                 <dxb:BarButtonItem Name="bPrint"
                                    Content="Print"
-                                   Glyph="{dx:DXImage SvgImages/Outlook Inspired/Print.svg}"
+                                   Glyph="{dx:DXImage printer, Palette=Neutral}"
                                    Alignment="Far" />
             </dxb:ToolBarControl>
             <dxb:ToolBarControl x:Name="editToolBar" Caption="Edit">
-                <dxb:BarButtonItem Name="bCut" Content="Cut" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Cut.svg}" />
-                <dxb:BarButtonItem Name="bCopy" Content="Copy" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Copy.svg}" />
-                <dxb:BarButtonItem Name="bPaste" Content="Paste" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Paste.svg}" />
+                <dxb:BarButtonItem Name="bCut" Content="Cut" Glyph="{dx:DXImage cut, Palette=Neutral}" />
+                <dxb:BarButtonItem Name="bCopy" Content="Copy" Glyph="{dx:DXImage copy, Palette=Neutral}" />
+                <dxb:BarButtonItem Name="bPaste" Content="Paste" Glyph="{dx:DXImage clipboard_content, Palette=Neutral}" />
                 <dxb:BarItemLinkSeparator />
                 <dxb:BarButtonItem Name="bUndo"
                                    Content="Undo"
-                                   Glyph="{dx:DXImage SvgImages/Outlook Inspired/Undo.svg}"
+                                   Glyph="{dx:DXImage arrow_undo}"
                                    Alignment="Far" />
                 <dxb:BarButtonItem Name="bRedo"
                                    Content="Redo"
-                                   Glyph="{dx:DXImage SvgImages/Outlook Inspired/Redo.svg}"
+                                   Glyph="{dx:DXImage arrow_redo}"
                                    Alignment="Far" />
             </dxb:ToolBarControl>
         </dxb:BarContainerControl>
@@ -107,7 +107,7 @@
             <dxb:BarStaticItem Content="Column:" ShowBorder="False" />
             <dxb:BarStaticItem Content="1" />
             <dxb:BarStaticItem Content="Info"
-                               Glyph="{dx:DXImage SvgImages/Icon Builder/Actions_Info.svg}"
+                               Glyph="{dx:DXImage info}"
                                Alignment="Far"
                                BarItemDisplayMode="ContentAndGlyph"
                                ShowBorder="False" />

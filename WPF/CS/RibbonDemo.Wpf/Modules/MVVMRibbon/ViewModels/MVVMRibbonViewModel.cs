@@ -2,8 +2,10 @@ using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
+using DevExpress.IconLibrary;
 using DevExpress.Mvvm.DataAnnotations;
 using DevExpress.Mvvm.POCO;
+using DevExpress.Xpf.Core;
 using DevExpress.Xpf.Core.Native;
 
 namespace RibbonDemo {
@@ -29,12 +31,13 @@ namespace RibbonDemo {
         }
 
         void InitializeAdditionGroup(PageModel homePage) {
-            PageGroupModel addingGroup = ViewModelSource.Create(() => new PageGroupModel() { Name = "Addition", Glyph = GlyphHelper.GetGlyph("SvgImages/Outlook Inspired/AddFile.svg") });
+            var documentPageAddGlyph = DXImageExtension.CreateImageSource("document_page_add");
+            PageGroupModel addingGroup = ViewModelSource.Create(() => new PageGroupModel() { Name = "Addition", Glyph = documentPageAddGlyph });
             homePage.Groups.Add(addingGroup);
-            MyGroupCommand addGroupCommand = ViewModelSource.Create(() => new MyGroupCommand() { Caption = "Add", LargeGlyph = GlyphHelper.GetGlyph("SvgImages/Outlook Inspired/AddFile.svg"), SmallGlyph = GlyphHelper.GetGlyph("SvgImages/Outlook Inspired/AddFile.svg") });
-            MyParentCommand parentCommand = ViewModelSource.Create(() => new MyParentCommand(this, MyParentCommandType.CommandCreation) { Caption = "Add New Command", LargeGlyph = GlyphHelper.GetGlyph("SvgImages/Outlook Inspired/AddFile.svg"), SmallGlyph = GlyphHelper.GetGlyph("SvgImages/Outlook Inspired/AddFile.svg") });
-            MyParentCommand parentGroup = ViewModelSource.Create(() => new MyParentCommand(this, MyParentCommandType.GroupCreation) { Caption = "Add New Group", LargeGlyph = GlyphHelper.GetGlyph("SvgImages/Outlook Inspired/AddFile.svg"), SmallGlyph = GlyphHelper.GetGlyph("SvgImages/Outlook Inspired/AddFile.svg") });
-            MyParentCommand parentPage = ViewModelSource.Create(() => new MyParentCommand(this, MyParentCommandType.PageCreation) { Caption = "Add New Page", LargeGlyph = GlyphHelper.GetGlyph("SvgImages/Outlook Inspired/AddFile.svg"), SmallGlyph = GlyphHelper.GetGlyph("SvgImages/Outlook Inspired/AddFile.svg") });
+            MyGroupCommand addGroupCommand = ViewModelSource.Create(() => new MyGroupCommand() { Caption = "Add", LargeGlyph = documentPageAddGlyph, SmallGlyph = documentPageAddGlyph });
+            MyParentCommand parentCommand = ViewModelSource.Create(() => new MyParentCommand(this, MyParentCommandType.CommandCreation) { Caption = "Add New Command", LargeGlyph = documentPageAddGlyph, SmallGlyph = documentPageAddGlyph });
+            MyParentCommand parentGroup = ViewModelSource.Create(() => new MyParentCommand(this, MyParentCommandType.GroupCreation) { Caption = "Add New Group", LargeGlyph = documentPageAddGlyph, SmallGlyph = documentPageAddGlyph });
+            MyParentCommand parentPage = ViewModelSource.Create(() => new MyParentCommand(this, MyParentCommandType.PageCreation) { Caption = "Add New Page", LargeGlyph = documentPageAddGlyph, SmallGlyph = documentPageAddGlyph });
             addGroupCommand.Commands.Add(parentCommand);
             addGroupCommand.Commands.Add(parentGroup);
             addGroupCommand.Commands.Add(parentPage);
@@ -47,13 +50,18 @@ namespace RibbonDemo {
             MenuItems.Add(parentPage);
         }
         void InitializeClipboardGroup(PageModel homePage) {
-            PageGroupModel clipboardGroup = ViewModelSource.Create(() => new PageGroupModel() { Name = "Clipboard", Glyph = GlyphHelper.GetGlyph("SvgImages/Outlook Inspired/Paste.svg") });
+            var clipboardContentGlyph = DXImageExtension.CreateImageSource("clipboard_content", palette: IconPalette.Neutral);
+            var cutGlyph = DXImageExtension.CreateImageSource("cut", palette: IconPalette.Neutral);
+            var copyGlyph = DXImageExtension.CreateImageSource("copy", palette: IconPalette.Neutral);
+            var selectAllCursorGlyph = DXImageExtension.CreateImageSource("select_all_cursor");
+            var eraserGlyph = DXImageExtension.CreateImageSource("eraser");
+            PageGroupModel clipboardGroup = ViewModelSource.Create(() => new PageGroupModel() { Name = "Clipboard", Glyph = clipboardContentGlyph });
             homePage.Groups.Add(clipboardGroup);
-            CommandModel cutCommand = ViewModelSource.Create(() => new CommandModel(cutCommandExecuteFunc) { Caption = "Cut", LargeGlyph = GlyphHelper.GetGlyph("SvgImages/Outlook Inspired/Cut.svg"), SmallGlyph = GlyphHelper.GetGlyph("SvgImages/Outlook Inspired/Cut.svg") });
-            CommandModel copyCommand = ViewModelSource.Create(() => new CommandModel(copyCommandExecuteFunc) { Caption = "Copy", LargeGlyph = GlyphHelper.GetGlyph("SvgImages/Outlook Inspired/Copy.svg"), SmallGlyph = GlyphHelper.GetGlyph("SvgImages/Outlook Inspired/Copy.svg") });
-            CommandModel pasteCommand = ViewModelSource.Create(() => new CommandModel(pasteCommandExecuteFunc) { Caption = "Paste", LargeGlyph = GlyphHelper.GetGlyph("SvgImages/Outlook Inspired/Paste.svg"), SmallGlyph = GlyphHelper.GetGlyph("SvgImages/Outlook Inspired/Paste.svg") });
-            CommandModel selectCommand = ViewModelSource.Create(() => new CommandModel(selectAllCommandExecuteFunc) { Caption = "Select All", LargeGlyph = GlyphHelper.GetGlyph("SvgImages/PDF Viewer/SelectAll.svg"), SmallGlyph = GlyphHelper.GetGlyph("SvgImages/PDF Viewer/SelectAll.svg") });
-            CommandModel blankCommand = ViewModelSource.Create(() => new CommandModel(blankCommandExecuteFunc) { Caption = "Clear Page", LargeGlyph = GlyphHelper.GetGlyph("SvgImages/Spreadsheet/ClearAll.svg"), SmallGlyph = GlyphHelper.GetGlyph("SvgImages/Spreadsheet/ClearAll.svg") });
+            CommandModel cutCommand = ViewModelSource.Create(() => new CommandModel(cutCommandExecuteFunc) { Caption = "Cut", LargeGlyph = cutGlyph, SmallGlyph = cutGlyph });
+            CommandModel copyCommand = ViewModelSource.Create(() => new CommandModel(copyCommandExecuteFunc) { Caption = "Copy", LargeGlyph = copyGlyph, SmallGlyph = copyGlyph });
+            CommandModel pasteCommand = ViewModelSource.Create(() => new CommandModel(pasteCommandExecuteFunc) { Caption = "Paste", LargeGlyph = clipboardContentGlyph, SmallGlyph = clipboardContentGlyph });
+            CommandModel selectCommand = ViewModelSource.Create(() => new CommandModel(selectAllCommandExecuteFunc) { Caption = "Select All", LargeGlyph = selectAllCursorGlyph, SmallGlyph = selectAllCursorGlyph });
+            CommandModel blankCommand = ViewModelSource.Create(() => new CommandModel(blankCommandExecuteFunc) { Caption = "Clear Page", LargeGlyph = eraserGlyph, SmallGlyph = eraserGlyph });
             clipboardGroup.Commands.Add(cutCommand);
             clipboardGroup.Commands.Add(copyCommand);
             clipboardGroup.Commands.Add(pasteCommand);

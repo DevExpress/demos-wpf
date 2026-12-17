@@ -2,10 +2,8 @@ Imports System.Windows
 Imports DevExpress.Xpf.Grid
 
 Namespace TreeListDemo
-
     Public Partial Class AdvancedPrintingOptions
         Inherits PrintTreeListDemoModule
-
         Public Sub New()
             InitializeComponent()
             MainWindow.InitRibbon(treeList)
@@ -13,10 +11,10 @@ Namespace TreeListDemo
             AddHandler Loaded, AddressOf AdvancedPrintingOptions_Loaded
         End Sub
 
-        Private Sub AdvancedPrintingOptions_Loaded(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub AdvancedPrintingOptions_Loaded(sender As Object, e As RoutedEventArgs)
             RemoveHandler Loaded, AddressOf AdvancedPrintingOptions_Loaded
             ExpandNodes()
-            OnShowPrintPreviewInNewTab("TreeList Preview")
+            MyBase.OnShowPrintPreviewInNewTab("TreeList Preview")
         End Sub
 
         Private Sub ExpandNodes()
@@ -24,8 +22,7 @@ Namespace TreeListDemo
             View.Nodes(0).Nodes(0).IsExpanded = True
             View.Nodes(0).Nodes(1).IsExpanded = True
         End Sub
-
-        Private Sub printStyleChooser_SelectedIndexChanged(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub printStyleChooser_SelectedIndexChanged(sender As Object, e As RoutedEventArgs)
             If printStyleChooser.SelectedIndex > 0 Then
                 treeView.PrintColumnHeaderStyle = CType(Resources("customPrintColumnHeaderStyle"), Style)
                 treeView.PrintCellStyle = CType(Resources("customPrintCellStyle"), Style)

@@ -45,7 +45,7 @@
             </Grid.ColumnDefinitions>
             <dxe:DateEdit x:Name="PART_Editor"/>
             <Grid Grid.Column="1" Visibility="{Binding Path=IsEditorActive, ElementName=PART_Editor, Converter={dx:BooleanToVisibilityConverter Invert=True}}">
-                <dx:DXImage Margin="4,0,4,0" Source="/GridDemo;component/Images/HeaderImages/BirthDate.svg" Visibility="{Binding Path=EditValue, ElementName=PART_Editor, Converter={local:BirthdayImageVisibilityConverter}}" Height="16" Width="16" HorizontalAlignment="Left" VerticalAlignment="Center">
+                <dx:DXImage Margin="4,0,4,0" Source="{dx:DXImage alert, Palette=Neutral}" Visibility="{Binding Path=EditValue, ElementName=PART_Editor, Converter={local:BirthdayImageVisibilityConverter}}" Height="16" Width="16" HorizontalAlignment="Left" VerticalAlignment="Center">
                     <ToolTipService.ToolTip>
                         <TextBlock Text="Birthday Coming"/>
                     </ToolTipService.ToolTip>

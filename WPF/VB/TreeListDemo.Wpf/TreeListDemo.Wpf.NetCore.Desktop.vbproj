@@ -3,7 +3,7 @@
     <OptionInfer>On</OptionInfer>
     <ProjectGuid>{9E5EB140-80EB-0B0D-12F6-53480793EE65}</ProjectGuid>
     <EnableDefaultItems>False</EnableDefaultItems>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>True</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <EnableWindowsTargeting>True</EnableWindowsTargeting>
@@ -28,7 +28,7 @@
     <ErrorReport>prompt</ErrorReport>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <OutputPath>bin\DebugNetCoreDesktop\</OutputPath>
-    <DefineConstants>TRACE,DEBUG,WPF,DEBUGTEST,</DefineConstants>
+    <DefineConstants>TRACE,DEBUG,WPF,DEBUGTEST</DefineConstants>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <WarningLevel>4</WarningLevel>
@@ -37,35 +37,16 @@
     <ErrorReport>prompt</ErrorReport>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <OutputPath>bin\ReleaseNetCoreDesktop\</OutputPath>
-    <DefineConstants>TRACE,WPF,</DefineConstants>
+    <DefineConstants>TRACE,WPF</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <Resource Include="Images\Flag_Green.svg" />
-    <Resource Include="Images\Flag_Red.svg" />
-    <Resource Include="Images\Flag_Yellow.svg" />
-    <Resource Include="Images\IndentDecrease.svg" />
-    <Resource Include="Images\IndentIncrease.svg" />
-    <Resource Include="Images\Completed.svg" />
-    <Resource Include="Images\Note.svg" />
-    <Resource Include="Images\Task.svg" />
-    <Resource Include="Images\Ribbon\ExportToXLS.svg" />
-    <Resource Include="Images\Ribbon\ExportToText.svg" />
-    <Resource Include="Images\Ribbon\ExportToImage.svg" />
-    <Resource Include="Images\Ribbon\ExportToCSV.svg" />
-    <Resource Include="Images\Ribbon\ExportToDOCX.svg" />
-    <Resource Include="Images\Ribbon\ExportToHTML.svg" />
-    <Resource Include="Images\Ribbon\ExportToMHT.svg" />
-    <Resource Include="Images\Ribbon\ExportToPDF.svg" />
-    <Resource Include="Images\Ribbon\ExportToRTF.svg" />
-    <Resource Include="Images\Ribbon\ExportToXLSX.svg" />
-    <Resource Include="Images\Ribbon\Preview.svg" />
     <EmbeddedResource Include="Data\EmployeeTasks.xml">
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.2.3" />
     
     
     
@@ -351,41 +332,6 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Data\Countries.xml" />
-  </ItemGroup>
-  <ItemGroup>
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\Products\Beverages.svg" />
-    <Resource Include="Images\Products\Condiments.svg" />
-    <Resource Include="Images\Products\Confections.svg" />
-    <Resource Include="Images\Products\DairyProducts.svg" />
-    <Resource Include="Images\Products\GrainsCereals.svg" />
-    <Resource Include="Images\Products\MeatPoultry.svg" />
-    <Resource Include="Images\Products\Produce.svg" />
-    <Resource Include="Images\Products\Seafood.svg" />
-    <Resource Include="Images\State_Completed.svg" />
-    <Resource Include="Images\State_InProgress.svg" />
-    <Resource Include="Images\State_NotStarted.svg" />
-    <Resource Include="Images\Summary.svg" />
-    <Resource Include="Images\Object_Project.svg" />
-    <Resource Include="Images\Object_Stage.svg" />
-    <Resource Include="Images\Object_Task.svg" />
-    <Resource Include="Images\File.svg" />
-    <Resource Include="Images\Folder_Closed.svg" />
-    <Resource Include="Images\Folder_Opened.svg" />
-    <Resource Include="Images\Local_Disk.svg" />
-    <Resource Include="Images\Exclamation_Mark.svg" />
-    <Resource Include="Images\HeaderIcons\BirthDate.svg" />
-    <Resource Include="Images\HeaderIcons\Country.svg" />
-    <Resource Include="Images\HeaderIcons\FullName.svg" />
-    <Resource Include="Images\HeaderIcons\JobTitle.svg" />
-    <Resource Include="Images\HeaderIcons\Phone.svg" />
-    <Resource Include="Images\Categories\Administration.svg" />
-    <Resource Include="Images\Categories\Inventory.svg" />
-    <Resource Include="Images\Categories\Manufacturing.svg" />
-    <Resource Include="Images\Categories\Quality.svg" />
-    <Resource Include="Images\Categories\Research.svg" />
-    <Resource Include="Images\Categories\Sales.svg" />
   </ItemGroup>
   <PropertyGroup>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>

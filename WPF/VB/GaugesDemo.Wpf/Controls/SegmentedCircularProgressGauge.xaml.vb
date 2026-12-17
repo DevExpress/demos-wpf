@@ -3,14 +3,11 @@ Imports System.Windows.Controls
 Imports System.Windows.Media
 
 Namespace GaugesDemo.Controls
-
     Public Partial Class SegmentedCircularProgressGauge
         Inherits UserControl
-
         Public Sub New()
             InitializeComponent()
         End Sub
-
         Public Shared ReadOnly ThicknessProperty As DependencyProperty = DependencyProperty.Register(NameOf(SegmentedCircularProgressGauge.Thickness), GetType(Integer), GetType(SegmentedCircularProgressGauge), New PropertyMetadata(15))
 
         Public Shared ReadOnly ProgressThicknessProperty As DependencyProperty = DependencyProperty.Register(NameOf(SegmentedCircularProgressGauge.ProgressThickness), GetType(Integer), GetType(SegmentedCircularProgressGauge), New PropertyMetadata(15))
@@ -25,60 +22,49 @@ Namespace GaugesDemo.Controls
 
         Public Property Thickness As Integer
             Get
-                Return CInt(GetValue(ThicknessProperty))
+                Return GetValue(ThicknessProperty)
             End Get
-
-            Set(ByVal value As Integer)
+            Set(value As Integer)
                 SetValue(ThicknessProperty, value)
             End Set
         End Property
-
         Public Property ProgressThickness As Integer
             Get
-                Return CInt(GetValue(ProgressThicknessProperty))
+                Return GetValue(ProgressThicknessProperty)
             End Get
-
-            Set(ByVal value As Integer)
+            Set(value As Integer)
                 SetValue(ProgressThicknessProperty, value)
             End Set
         End Property
-
         Public Property Segment1Brush As Brush
             Get
                 Return CType(GetValue(Segment1BrushProperty), Brush)
             End Get
-
-            Set(ByVal value As Brush)
+            Set(value As Brush)
                 SetValue(Segment1BrushProperty, value)
             End Set
         End Property
-
         Public Property Segment2Brush As Brush
             Get
                 Return CType(GetValue(Segment2BrushProperty), Brush)
             End Get
-
-            Set(ByVal value As Brush)
+            Set(value As Brush)
                 SetValue(Segment2BrushProperty, value)
             End Set
         End Property
-
         Public Property Segment3Brush As Brush
             Get
                 Return CType(GetValue(Segment3BrushProperty), Brush)
             End Get
-
-            Set(ByVal value As Brush)
+            Set(value As Brush)
                 SetValue(Segment3BrushProperty, value)
             End Set
         End Property
-
         Public Property Segment4Brush As Brush
             Get
                 Return CType(GetValue(Segment4BrushProperty), Brush)
             End Get
-
-            Set(ByVal value As Brush)
+            Set(value As Brush)
                 SetValue(Segment4BrushProperty, value)
             End Set
         End Property

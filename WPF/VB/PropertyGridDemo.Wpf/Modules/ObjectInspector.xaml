@@ -7,6 +7,7 @@
                               xmlns:dxprg="http://schemas.devexpress.com/winfx/2008/xaml/propertygrid"
                               xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                               xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm"
+                              xmlns:sys="clr-namespace:System;assembly=mscorlib"
                               mc:Ignorable="d"
                               x:Class="PropertyGridDemo.ObjectInspector"
                               d:DesignHeight="400"
@@ -24,7 +25,8 @@
                                    Margin="12"
                                    SelectedObject="{Binding Data}"
                                    ExpandCategoriesWhenSelectedObjectChanged="True"
-                                   ShowCategories="False">
+                                   ShowCategories="False"
+                                   TimeZone="{x:Static sys:TimeZoneInfo.Local}">
             <dxprg:PropertyDefinition Path="PasswordProperty">
                 <dxprg:PropertyDefinition.EditSettings>
                     <dxe:PasswordBoxEditSettings />
@@ -33,6 +35,16 @@
             <dxprg:PropertyDefinition Path="PhoneProperty">
                 <dxprg:PropertyDefinition.EditSettings>
                     <dxe:TextEditSettings Mask="(000) 000-0000" MaskType="Simple" />
+                </dxprg:PropertyDefinition.EditSettings>
+            </dxprg:PropertyDefinition>
+            <dxprg:PropertyDefinition Path="DateTimeOffsetProperty">
+                <dxprg:PropertyDefinition.EditSettings>
+                    <dxe:DateEditSettings Mask="MM/dd/yyyy HH:mm zzz" MaskType="DateTimeOffset" MaskUseAsDisplayFormat="True" />
+                </dxprg:PropertyDefinition.EditSettings>
+            </dxprg:PropertyDefinition>
+            <dxprg:PropertyDefinition Path="NullableDateTimeOffsetProperty">
+                <dxprg:PropertyDefinition.EditSettings>
+                    <dxe:DateEditSettings Mask="MM/dd/yyyy HH:mm zzz" MaskType="DateTimeOffset" MaskUseAsDisplayFormat="True" />
                 </dxprg:PropertyDefinition.EditSettings>
             </dxprg:PropertyDefinition>
             <dxprg:PropertyDefinition Path="CurrencyProperty">

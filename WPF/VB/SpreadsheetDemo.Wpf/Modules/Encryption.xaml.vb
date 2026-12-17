@@ -4,7 +4,6 @@ Imports DevExpress.Spreadsheet
 Imports DevExpress.Xpf.Editors
 
 Namespace SpreadsheetDemo
-
     Public Partial Class Encryption
         Inherits SpreadsheetDemoModule
 
@@ -16,24 +15,25 @@ Namespace SpreadsheetDemo
 
         Private Sub InitializeEncryptionOptions()
             passwordEdit.Text = "test"
-            Dim array As String() = [Enum].GetNames(GetType(EncryptionType))
+
+            Dim array = [Enum].GetNames(GetType(EncryptionType))
             typeEdit.ItemsSource = array
             typeEdit.SelectedItem = EncryptionType.Strong.ToString()
         End Sub
 
-        Private Sub spreadsheetControl1_DocumentLoaded(ByVal sender As Object, ByVal e As EventArgs)
+        Private Sub spreadsheetControl1_DocumentLoaded(sender As Object, e As EventArgs)
             ApplyCurrentEncryptionSettings()
         End Sub
 
-        Private Sub spreadsheetControl1_NewDocumentCreated(ByVal sender As Object, ByVal e As EventArgs)
+        Private Sub spreadsheetControl1_NewDocumentCreated(sender As Object, e As EventArgs)
             ApplyCurrentEncryptionSettings()
         End Sub
 
-        Private Sub PasswordChanged(ByVal sender As Object, ByVal e As EditValueChangedEventArgs)
+        Private Sub PasswordChanged(sender As Object, e As EditValueChangedEventArgs)
             UpdateDocumentEncryptionPassword()
         End Sub
 
-        Private Sub TypeChanged(ByVal sender As Object, ByVal e As EditValueChangedEventArgs)
+        Private Sub TypeChanged(sender As Object, e As EditValueChangedEventArgs)
             UpdateDocumentEncryptionType()
         End Sub
 
@@ -41,18 +41,16 @@ Namespace SpreadsheetDemo
             UpdateDocumentEncryptionPassword()
             UpdateDocumentEncryptionType()
         End Sub
-
         Private Sub UpdateDocumentEncryptionPassword()
             spreadsheetControl1.Document.DocumentSettings.Encryption.Password = passwordEdit.Text
         End Sub
-
         Private Sub UpdateDocumentEncryptionType()
             spreadsheetControl1.Document.DocumentSettings.Encryption.Type = CType([Enum].Parse(GetType(EncryptionType), typeEdit.Text), EncryptionType)
         End Sub
 
-        Private Sub EncryptAndSave(ByVal sender As Object, ByVal e As RoutedEventArgs)
-            Dim filter As String = "Excel Workbook files(*.xlsx)|*.xlsx|Excel Binary Workbook(*.xlsb)|*.xlsb|Excel 97-2003 Workbook files(*.xls)|*.xls"
-            Dim fileName As String = FileSaveHelper.GetSaveFileName(filter, "Document.xlsx")
+        Private Sub EncryptAndSave(sender As Object, e As RoutedEventArgs)
+            Dim filter = "Excel Workbook files(*.xlsx)|*.xlsx|Excel Binary Workbook(*.xlsb)|*.xlsb|Excel 97-2003 Workbook files(*.xls)|*.xls"
+            Dim fileName = FileSaveHelper.GetSaveFileName(filter, "Document.xlsx")
             If String.IsNullOrEmpty(fileName) Then Return
             spreadsheetControl1.SaveDocument(fileName)
             If openFileCheckEditBox.IsChecked.HasValue AndAlso openFileCheckEditBox.IsChecked.Value Then FileOpenHelper.ShowFile(fileName)

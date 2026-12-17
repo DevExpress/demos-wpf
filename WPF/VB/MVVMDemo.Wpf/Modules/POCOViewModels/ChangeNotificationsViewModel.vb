@@ -3,9 +3,7 @@ Imports DevExpress.Mvvm.DataAnnotations
 Imports DevExpress.Mvvm.POCO
 
 Namespace MVVMDemo.POCOViewModels
-
     Public Class ChangeNotificationsViewModel
-
         <BindableProperty(OnPropertyChangedMethodName:="OnNameChanged")>
         Public Overridable Property FirstName As String
 
@@ -27,7 +25,6 @@ Namespace MVVMDemo.POCOViewModels
         Public Sub Register()
             MessageBox.Show("Registered")
         End Sub
-
         Public Function CanRegister() As Boolean
             Return Not String.IsNullOrEmpty(FirstName) AndAlso Not String.IsNullOrEmpty(LastName)
         End Function

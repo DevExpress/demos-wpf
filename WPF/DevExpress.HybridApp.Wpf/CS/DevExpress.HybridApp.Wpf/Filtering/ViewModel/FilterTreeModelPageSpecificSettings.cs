@@ -31,7 +31,6 @@ namespace DevExpress.DevAV.ViewModels {
         }
         FilterInfoList IFilterTreeModelPageSpecificSettings.StaticFilters {
             get { return GetFilters(staticFiltersProperty); }
-            set { SetFilters(staticFiltersProperty, value); }
         }
         string IFilterTreeModelPageSpecificSettings.StaticFiltersTitle { get { return staticFiltersTitle; } }
         string IFilterTreeModelPageSpecificSettings.CustomFiltersTitle { get { return customFiltersTitle; } }

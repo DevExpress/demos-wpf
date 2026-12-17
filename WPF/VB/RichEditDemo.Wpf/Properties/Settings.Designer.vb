@@ -7,7 +7,9 @@
 '     the code is regenerated.
 ' </auto-generated>
 '------------------------------------------------------------------------------
+
 Namespace RichEditDemo.Properties
+
 
     <Global.System.Runtime.CompilerServices.CompilerGeneratedAttribute()>
     <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "10.0.0.0")>
@@ -16,7 +18,7 @@ Namespace RichEditDemo.Properties
 
         Private Shared defaultInstance As RichEditDemo.Properties.Settings = CType((Global.System.Configuration.ApplicationSettingsBase.Synchronized(New RichEditDemo.Properties.Settings())), RichEditDemo.Properties.Settings)
 
-        Public Shared ReadOnly Property [Default] As Settings
+        Public Shared ReadOnly Property [Default] As RichEditDemo.Properties.Settings
             Get
                 Return RichEditDemo.Properties.Settings.defaultInstance
             End Get

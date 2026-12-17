@@ -27,7 +27,7 @@
             </dxwui:PageAdornerControl.HeaderTemplate>
             <Border Background="#FFDA8515">
                 <StackPanel VerticalAlignment="Center">
-                    <dx:DXImage Source="/WindowsUIDemo;component/Images/Home.svg" Style="{StaticResource imageView}"  />
+                    <dx:DXImage Source="{dx:DXImage home, Palette=Neutral}" Style="{StaticResource imageView}"  />
                     <TextBlock Style="{StaticResource viewText}"/>
                 </StackPanel>
             </Border>

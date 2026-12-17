@@ -43,53 +43,53 @@
             </dx:DXTabControl.View>
             <dx:DXTabItem
                 Header="Polar Point"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_PolarPoint.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_polar_point, Size=Size16}">
                 <local:PolarPointTab
                     IsModuleLoaded="{Binding ElementName=demoModule, Path=IsModuleLoaded}" />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Polar Line"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_PolarLine.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_polar_line_point, Size=Size16}">
                 <local:PolarLineTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Scatter Polar Line"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_ScatterPolarLine.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_scatter_polar_line, Size=Size16}">
                 <local:ScatterPolarLineTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Polar Area"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_PolarArea.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_polar_area_point, Size=Size16}">
                 <local:PolarAreaTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Polar Range Area"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_PolarRangeArea.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_polar_range_area_point, Size=Size16}">
                 <local:PolarRangeAreaTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Radar Point"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_RadarPoint.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_radar_point, Size=Size16}">
                 <local:RadarPointTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Radar Line"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_RadarLine.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_radar_line_point, Size=Size16}">
                 <local:RadarLineTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Scatter Radar Line"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_ScatterRadarLine.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_scatter_radar_line, Size=Size16}">
                 <local:ScatterRadarLineTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Radar Area"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_RadarArea.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_radar_area_point, Size=Size16}">
                 <local:RadarAreaTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Radar Range Area"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_RadarRangeArea.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_radar_range_area_point, Size=Size16}">
                 <local:RadarRangeAreaTab />
             </dx:DXTabItem>
         </dx:DXTabControl>

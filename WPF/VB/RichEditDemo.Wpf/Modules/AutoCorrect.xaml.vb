@@ -5,12 +5,11 @@ Imports DevExpress.XtraRichEdit
 Imports DevExpress.XtraRichEdit.Services
 
 Namespace RichEditDemo
-
     Public Partial Class AutoCorrect
         Inherits RichEditDemoModule
-
         Public Sub New()
             InitializeComponent()
+
             MainWindow.CommonRibbon.Init(richEdit)
             MainWindow.CommonRibbon.RibbonCategory_HeaderFooterTools = False
             MainWindow.CommonRibbon.RibbonCategory_TableTools = False
@@ -23,7 +22,7 @@ Namespace RichEditDemo
             MainWindow.CommonRibbon.RibbonPage_Review = False
         End Sub
 
-        Private Sub RichEditControl_Loaded(ByVal sender As Object, ByVal e As System.Windows.RoutedEventArgs)
+        Private Sub RichEditControl_Loaded(sender As Object, e As System.Windows.RoutedEventArgs)
             Dim service As IAutoCorrectService = richEdit.GetService(Of IAutoCorrectService)()
             If service IsNot Nothing Then
                 Dim replaceTable As AutoCorrectReplaceInfoCollection = New AutoCorrectReplaceInfoCollection()

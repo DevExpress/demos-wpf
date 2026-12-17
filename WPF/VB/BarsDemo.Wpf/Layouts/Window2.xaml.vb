@@ -3,32 +3,24 @@ Imports System.Windows.Controls
 Imports DevExpress.Mvvm.DataAnnotations
 
 Namespace BarsDemo
-
     ''' <summary>
     ''' Interaction logic for Window2.xaml
     ''' </summary>
     Public Partial Class AlignmentView
         Inherits UserControl
-
         Public Sub New()
             InitializeComponent()
         End Sub
     End Class
-
     Public Class AlignmentModel
-
         <BindableProperty(OnPropertyChangedMethodName:="OnChanged")>
         Public Overridable Property IsLeft As Boolean
-
         <BindableProperty(OnPropertyChangedMethodName:="OnChanged")>
         Public Overridable Property IsRight As Boolean
-
         <BindableProperty(OnPropertyChangedMethodName:="OnChanged")>
         Public Overridable Property IsCenter As Boolean
-
         <BindableProperty(OnPropertyChangedMethodName:="OnChanged")>
         Public Overridable Property IsJustify As Boolean
-
         Public Overridable Property Alignment As TextAlignment
 
         Public Sub New()

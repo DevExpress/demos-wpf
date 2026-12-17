@@ -31,7 +31,7 @@
                            VerticalAlignment="Center"
                            Height="Auto" />
                 <dx:DXImage Width="16" Height="16"
-                       Source="/TreeListDemo;component/Images/HeaderIcons/BirthDate.svg"
+                       Source="{dx:DXImage alert, Palette=Neutral}"
                        Visibility="{Binding Path=Data, Converter={StaticResource BirthdayMarkVisibilityRowPropertyValueConverter}, ConverterParameter=BirthdaysMarkVisibility}"
                        Margin="0,0,5,0">
                     <RenderOptions.BitmapScalingMode>NearestNeighbor</RenderOptions.BitmapScalingMode>

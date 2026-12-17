@@ -11,8 +11,8 @@ namespace AIDemo {
 
         public AIChatCustomizeAppearanceModule() {
             InitializeComponent();
+            MainWindow.CommonRibbon.ChatControl = aiChatControl;
 
-            WarningText = Properties.Resource.EndpointWarning;
             UpdateContentFormat();
             UpdateMessageTemplate();
         }

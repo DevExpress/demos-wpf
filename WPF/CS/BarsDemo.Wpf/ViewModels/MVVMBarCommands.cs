@@ -6,6 +6,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 using DevExpress.Mvvm;
+using DevExpress.Xpf.Core;
 
 namespace BarsDemo {
     [POCOViewModel]
@@ -46,9 +47,10 @@ namespace BarsDemo {
         static BarButtonInfo CreateNewBarButtonInfo(MVVMBarViewModel viewModel) {
             string caption = "New Command";
             Action action = () => viewModel.MessageBoxService.ShowMessage(String.Format("Command \"{0}\" executed", caption));
+            var glyph = DXImageExtension.CreateImageSource("image");
             return ViewModelSource.Create(() => new BarButtonInfo(action) {
                 Caption = caption,
-                SmallGlyph = DXImageHelper.GetDXImage("SvgImages/RichEdit/InsertImage.svg"),
+                SmallGlyph = glyph,
             });
         }
     }

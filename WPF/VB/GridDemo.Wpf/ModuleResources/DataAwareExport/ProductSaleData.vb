@@ -1,9 +1,7 @@
 Imports System.ComponentModel.DataAnnotations
 
 Namespace GridDemo
-
     Public Class ProductSaleData
-
         Public Property Country As String
 
         Public Property ProductName As String

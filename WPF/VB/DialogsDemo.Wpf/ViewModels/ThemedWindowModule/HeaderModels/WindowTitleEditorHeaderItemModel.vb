@@ -1,8 +1,7 @@
-Namespace DialogsDemo
 
+Namespace DialogsDemo
     Public Class WindowTitleEditorHeaderItemModel
         Inherits BaseHeaderItemModel
-
         Public Overridable Property Title As String
 
         Public Sub New()

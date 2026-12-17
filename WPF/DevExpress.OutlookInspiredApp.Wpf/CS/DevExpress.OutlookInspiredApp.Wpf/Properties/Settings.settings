@@ -39,7 +39,7 @@
           &lt;/ArrayOfFilterInfo&gt;
         </Value>
     </Setting>
-    <Setting Name="CustomersStaticFilters" Type="DevExpress.DevAV.ViewModels.FilterInfoList" Scope="User">
+    <Setting Name="CustomersStaticFilters" Type="DevExpress.DevAV.ViewModels.FilterInfoList" Scope="Application">
       <Value Profile="(Default)">
           &lt;ArrayOfFilterInfo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
             &lt;FilterInfo&gt;
@@ -80,7 +80,7 @@
           &lt;/ArrayOfFilterInfo&gt;
         </Value>
     </Setting>
-    <Setting Name="ProductsStaticFilters" Type="DevExpress.DevAV.ViewModels.FilterInfoList" Scope="User">
+    <Setting Name="ProductsStaticFilters" Type="DevExpress.DevAV.ViewModels.FilterInfoList" Scope="Application">
       <Value Profile="(Default)">
           &lt;ArrayOfFilterInfo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
             &lt;FilterInfo&gt;
@@ -131,7 +131,7 @@
           &lt;/ArrayOfFilterInfo&gt;
         </Value>
     </Setting>
-    <Setting Name="OrdersStaticFilters" Type="DevExpress.DevAV.ViewModels.FilterInfoList" Scope="User">
+    <Setting Name="OrdersStaticFilters" Type="DevExpress.DevAV.ViewModels.FilterInfoList" Scope="Application">
       <Value Profile="(Default)">
           &lt;ArrayOfFilterInfo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
             &lt;FilterInfo&gt;
@@ -160,18 +160,20 @@
             &lt;/FilterInfo&gt;
             &lt;FilterInfo&gt;
               &lt;Name&gt;Unpaid Orders&lt;/Name&gt;
+              &lt;BadgeKind&gt;Warning&lt;/BadgeKind&gt;
               &lt;ImageUri&gt;Resources/Accordion/Unpaid.svg&lt;/ImageUri&gt;
               &lt;FilterCriteria&gt;[PaymentTotal] = 0.0m&lt;/FilterCriteria&gt;
             &lt;/FilterInfo&gt;
             &lt;FilterInfo&gt;
               &lt;Name&gt;Refunds&lt;/Name&gt;
+              &lt;BadgeKind&gt;Error&lt;/BadgeKind&gt;
               &lt;ImageUri&gt;Resources/Accordion/Refund.svg&lt;/ImageUri&gt;
               &lt;FilterCriteria&gt;[PaymentTotal] &amp;gt; 0.0m AND [RefundTotal]  = [PaymentTotal]&lt;/FilterCriteria&gt;
             &lt;/FilterInfo&gt;
           &lt;/ArrayOfFilterInfo&gt;
         </Value>
     </Setting>
-    <Setting Name="QuotesStaticFilters" Type="DevExpress.DevAV.ViewModels.FilterInfoList" Scope="User">
+    <Setting Name="QuotesStaticFilters" Type="DevExpress.DevAV.ViewModels.FilterInfoList" Scope="Application">
       <Value Profile="(Default)">
           &lt;ArrayOfFilterInfo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
             &lt;FilterInfo&gt;
@@ -191,7 +193,7 @@
           &lt;/ArrayOfFilterInfo&gt;
         </Value>
     </Setting>
-    <Setting Name="EmployeesStaticFilters" Type="DevExpress.DevAV.ViewModels.FilterInfoList" Scope="User">
+    <Setting Name="EmployeesStaticFilters" Type="DevExpress.DevAV.ViewModels.FilterInfoList" Scope="Application">
       <Value Profile="(Default)">
           &lt;ArrayOfFilterInfo xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
             &lt;FilterInfo&gt;
@@ -215,18 +217,20 @@
             &lt;/FilterInfo&gt;
             &lt;FilterInfo&gt;
               &lt;Name&gt;Terminated&lt;/Name&gt;
+              &lt;BadgeKind&gt;Neutral&lt;/BadgeKind&gt;
               &lt;FilterCriteria&gt;[Status] = ##Enum#DevExpress.DevAV.EmployeeStatus,Terminated#&lt;/FilterCriteria&gt;
               &lt;ImageUri&gt;Resources/Accordion/Terminated.svg&lt;/ImageUri&gt;
             &lt;/FilterInfo&gt;
             &lt;FilterInfo&gt;
               &lt;Name&gt;On Leave&lt;/Name&gt;
+              &lt;BadgeKind&gt;Warning&lt;/BadgeKind&gt;
               &lt;FilterCriteria&gt;[Status] = ##Enum#DevExpress.DevAV.EmployeeStatus,OnLeave#&lt;/FilterCriteria&gt;
               &lt;ImageUri&gt;Resources/Accordion/OnLeave.svg&lt;/ImageUri&gt;
             &lt;/FilterInfo&gt;
           &lt;/ArrayOfFilterInfo&gt;
         </Value>
     </Setting>
-    <Setting Name="TasksStaticFilters" Type="DevExpress.DevAV.ViewModels.FilterInfoList" Scope="User">
+    <Setting Name="TasksStaticFilters" Type="DevExpress.DevAV.ViewModels.FilterInfoList" Scope="Application">
       <Value Profile="(Default)">
           &lt;ArrayOfFilterInfo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
             &lt;FilterInfo&gt;
@@ -236,6 +240,7 @@
             &lt;/FilterInfo&gt;
             &lt;FilterInfo&gt;
               &lt;Name&gt;Overdue Tasks&lt;/Name&gt;
+              &lt;BadgeKind&gt;Error&lt;/BadgeKind&gt;
               &lt;ImageUri&gt;Resources/Accordion/OverdueTask.svg&lt;/ImageUri&gt;
               &lt;FilterCriteria&gt;(Not IsNull([DueDate]))AND([DueDate] &amp;lt; LocalDateTimeNow())AND(Not([Status] = ##Enum#DevExpress.DevAV.EmployeeTaskStatus,Completed#))&lt;/FilterCriteria&gt;
               &lt;ImageUri /&gt;
@@ -247,6 +252,7 @@
             &lt;/FilterInfo&gt;
             &lt;FilterInfo&gt;
               &lt;Name&gt;High Priority Tasks&lt;/Name&gt;
+              &lt;BadgeKind&gt;Warning&lt;/BadgeKind&gt;
               &lt;ImageUri&gt;Resources/Accordion/HighPriorityTask.svg&lt;/ImageUri&gt;
               &lt;FilterCriteria&gt;[Priority] = ##Enum#DevExpress.DevAV.EmployeeTaskPriority,High#&lt;/FilterCriteria&gt;
               &lt;ImageUri /&gt;

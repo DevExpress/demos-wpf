@@ -14,67 +14,57 @@ Imports DevExpress.Data.Utils
 Imports DevExpress.Utils
 
 Namespace TreeMapDemo
-
     Public Module DataLoader
-
-        Private Function GetStream(ByVal fileName As String) As Stream
-            Dim uri As Uri = GetResourceUri(fileName)
+        Private Function GetStream(fileName As String) As Stream
+            Dim uri = GetResourceUri(fileName)
             Return Application.GetResourceStream(uri).Stream
         End Function
-
-        Public Function GetResourceUri(ByVal fileName As String) As Uri
+        Public Function GetResourceUri(fileName As String) As Uri
             fileName = "/TreeMapDemo;component" & fileName
             Return New Uri(fileName, UriKind.RelativeOrAbsolute)
         End Function
-
-        Public Function LoadXDocumentFromResources(ByVal fileName As String) As XDocument
+        Public Function LoadXDocumentFromResources(fileName As String) As XDocument
             Try
                 Return SafeXml.CreateXDocument(GetStream(fileName))
             Catch
                 Return Nothing
             End Try
         End Function
-
-        Public Function LoadXmlDocumentFromResources(ByVal fileName As String) As XmlDocument
+        Public Function LoadXmlDocumentFromResources(fileName As String) As XmlDocument
             Try
                 Return SafeXml.CreateDocument(GetStream(fileName))
             Catch
                 Return Nothing
             End Try
         End Function
-
-        Public Function CreateDataSet(ByVal fileName As String) As DataTable
+        Public Function CreateDataSet(fileName As String) As DataTable
             If Not String.IsNullOrWhiteSpace(fileName) Then
                 Dim dataSet As DataSet = New DataSet()
                 dataSet.ReadXml(GetStream(fileName))
                 If dataSet.Tables.Count > 0 Then Return dataSet.Tables(0)
             End If
-
             Return Nothing
         End Function
     End Module
 
     Public Class LeafVerticalStackPanel
         Inherits Panel
-
-        Protected Overrides Function MeasureOverride(ByVal availableSize As Size) As Size
+        Protected Overrides Function MeasureOverride(availableSize As Size) As Size
             For Each child As UIElement In Children
                 child.Measure(availableSize)
             Next
-
             Return availableSize
         End Function
-
-        Protected Overrides Function ArrangeOverride(ByVal finalSize As Size) As Size
+        Protected Overrides Function ArrangeOverride(finalSize As Size) As Size
             Dim freeRect As Rect = New Rect(New Point(0, 0), finalSize)
             For Each child As UIElement In Children
                 Dim element As FrameworkElement = TryCast(child, FrameworkElement)
                 If element IsNot Nothing Then
-                    Dim size As Size = element.DesiredSize
-                    Dim horzPosition As Double = If(element.HorizontalAlignment = HorizontalAlignment.Right, freeRect.Right - size.Width, freeRect.Left)
-                    Dim vertPosition As Double = If(element.VerticalAlignment = VerticalAlignment.Bottom, freeRect.Bottom - size.Height, freeRect.Top)
+                    Dim size = element.DesiredSize
+                    Dim horzPosition = If(element.HorizontalAlignment = HorizontalAlignment.Right, freeRect.Right - size.Width, freeRect.Left)
+                    Dim vertPosition = If(element.VerticalAlignment = VerticalAlignment.Bottom, freeRect.Bottom - size.Height, freeRect.Top)
                     Dim locationRect As Rect = New Rect(New Point(horzPosition, vertPosition), size)
-                    If freeRect.Contains(locationRect) AndAlso freeRect.Height > locationRect.Height AndAlso freeRect.Width >= (If(TypeOf element Is StackPanel, locationRect.Width, locationRect.Width + element.Margin.Left)) Then
+                    If freeRect.Contains(locationRect) AndAlso freeRect.Height > locationRect.Height AndAlso freeRect.Width >= If(TypeOf element Is StackPanel, locationRect.Width, locationRect.Width + element.Margin.Left) Then
                         element.Visibility = Visibility.Visible
                         element.Arrange(locationRect)
                         If element.VerticalAlignment = VerticalAlignment.Bottom Then
@@ -88,42 +78,36 @@ Namespace TreeMapDemo
                     End If
                 End If
             Next
-
             Return finalSize
         End Function
     End Class
 
     Public Class StringToImagePathConverter
         Implements IValueConverter
-
-        Public Function Convert(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.Convert
+        Public Function Convert(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.Convert
             Dim stringValue As String = TryCast(value, String)
             If Not Equals(stringValue, Nothing) Then Return GetResourceUri("/Images/" & stringValue & ".png")
             Return Nothing
         End Function
-
-        Public Function ConvertBack(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
+        Public Function ConvertBack(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
             Return Nothing
         End Function
     End Class
 
     Public Class CountToTextConverter
         Implements IValueConverter
-
-        Public Function Convert(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.Convert
+        Public Function Convert(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.Convert
             If System.Convert.ToInt32(value) = 1 Then Return value.ToString() & " medal"
             Return value.ToString() & " medals"
         End Function
-
-        Public Function ConvertBack(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
+        Public Function ConvertBack(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
             Return Nothing
         End Function
     End Class
 
     Public Class EnergyTypeToBrushConverter
         Implements IValueConverter
-
-        Private Function GetColor(ByVal typeName As String) As Color
+        Private Function GetColor(typeName As String) As Color
             Select Case typeName
                 Case "Nuclear"
                     Return Color.FromRgb(&H9D, &H90, &HA0)
@@ -139,13 +123,11 @@ Namespace TreeMapDemo
                     Return Colors.Transparent
             End Select
         End Function
-
-        Public Function Convert(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.Convert
+        Public Function Convert(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.Convert
             If TypeOf value Is String Then Return New SolidColorBrush(GetColor(CStr(value)))
             Return Nothing
         End Function
-
-        Public Function ConvertBack(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
+        Public Function ConvertBack(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
             Return Nothing
         End Function
     End Class
@@ -153,40 +135,31 @@ Namespace TreeMapDemo
     Public Class WidthToVisibilityConverter
         Inherits MarkupExtension
         Implements IValueConverter
-
         Const imageWidth As Integer = 24
 
-        Private Function Convert(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.Convert
+        Private Function Convert(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.Convert
             Return If(System.Convert.ToInt32(value) >= imageWidth, Visibility.Visible, Visibility.Collapsed)
         End Function
-
-        Private Function ConvertBack(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
+        Private Function ConvertBack(value As Object, targetType As Type, parameter As Object, culture As CultureInfo) As Object Implements IValueConverter.ConvertBack
             Throw New NotImplementedException()
         End Function
-
-        Public Overrides Function ProvideValue(ByVal serviceProvider As IServiceProvider) As Object
+        Public Overrides Function ProvideValue(serviceProvider As IServiceProvider) As Object
             Return Me
         End Function
     End Class
 
     Public Class HeatmapDataSourceGenerator
-
         Const offset As Integer = 15
-
         Const speedRange As Integer = 7
-
         Const velocity As Integer = 10
-
         Public Const SizeX As Integer = 600, SizeY As Integer = 300
 
         Private random As NonCryptographicRandom = New NonCryptographicRandom(100)
 
         Private speed As Integer(,)
-
         Private values As Integer(,)
 
         Private min As Integer = 0
-
         Private delta As Integer = 0
 
         Private ReadOnly Property LengthX As Integer
@@ -194,7 +167,6 @@ Namespace TreeMapDemo
                 Return SizeY + offset
             End Get
         End Property
-
         Private ReadOnly Property LengthY As Integer
             Get
                 Return SizeX + offset
@@ -210,72 +182,65 @@ Namespace TreeMapDemo
             values = New Integer(314, 614) {}
             values(0, 0) = 0
             speed(0, 0) = 0
-            Dim minLength As Integer = Math.Min(LengthX, LengthY)
-            For i As Integer = 1 To minLength - 1
+            Dim minLength = Math.Min(LengthX, LengthY)
+            For i = 1 To minLength - 1
                 values(i, 0) = values(i - 1, 0) + speed(i - 1, 0)
                 values(0, i) = values(0, i - 1) + speed(0, i - 1)
                 speed(i, 0) = speed(i - 1, 0) + random.Next(0 - speedRange, 1 + speedRange)
                 speed(0, i) = speed(0, i - 1) + random.Next(0 - speedRange, 1 + speedRange)
             Next
-
             For i As Integer = minLength To LengthX - 1
                 values(i, 0) = values(i - 1, 0) + speed(i - 1, 0)
                 speed(i, 0) = speed(i - 1, 0) + random.Next(0 - speedRange, 1 + speedRange)
             Next
-
             For i As Integer = minLength To LengthY - 1
                 values(0, i) = values(0, i - 1) + speed(0, i - 1)
                 speed(0, i) = speed(0, i - 1) + random.Next(0 - speedRange, 1 + speedRange)
             Next
-
             For i As Integer = 1 To LengthX - 1
-                For j As Integer = 1 To LengthY - 1
-                    values(i, j) =(values(i - 1, j - 1) + speed(i - 1, j - 1) + speed(i - 1, j) + speed(i, j - 1)) \ 2
-                    speed(i, j) =(speed(i - 1, j) + speed(i, j - 1)) \ 2 + random.Next(0 - speedRange, 1 + speedRange)
+                For j = 1 To LengthY - 1
+                    values(i, j) = (values(i - 1, j - 1) + speed(i - 1, j - 1) + speed(i - 1, j) + speed(i, j - 1)) \ 2
+                    speed(i, j) = (speed(i - 1, j) + speed(i, j - 1)) \ 2 + random.Next(0 - speedRange, 1 + speedRange)
                 Next
             Next
-
             For i As Integer = 0 To LengthX - 1
-                For j As Integer = 0 To LengthY - 1
+                For j = 0 To LengthY - 1
                     If values(i, j) > delta Then delta = values(i, j)
                     If values(i, j) < min Then min = values(i, j)
                 Next
             Next
-
             delta -= min
         End Sub
 
         Private Sub UpdateMatrix()
-            For i As Integer = 0 To LengthX - 1
-                For j As Integer = 0 To LengthY - velocity - 1
+            For i = 0 To LengthX - 1
+                For j = 0 To LengthY - velocity - 1
                     values(i, j) = values(i, j + velocity)
                     speed(i, j) = speed(i, j + velocity)
                 Next
             Next
-
             For i As Integer = LengthY - velocity To LengthY - 1
                 values(0, i) = values(0, i - 1) + speed(0, i - 1)
                 speed(0, i) = speed(0, i - 1) + random.Next(0 - speedRange, 1 + speedRange)
-                For j As Integer = 1 To LengthX - 1
-                    values(j, i) =(values(j - 1, i - 1) + speed(j - 1, i - 1) + speed(j, i - 1) + speed(j - 1, i)) \ 2
-                    speed(j, i) =(speed(j, i - 1) + speed(j - 1, i)) \ 2 + random.Next(0 - speedRange, 1 + speedRange)
+                For j = 1 To LengthX - 1
+                    values(j, i) = (values(j - 1, i - 1) + speed(j - 1, i - 1) + speed(j, i - 1) + speed(j - 1, i)) \ 2
+                    speed(j, i) = (speed(j, i - 1) + speed(j - 1, i)) \ 2 + random.Next(0 - speedRange, 1 + speedRange)
                 Next
             Next
         End Sub
 
-        Public Shared Function GetArray(ByVal size As Integer) As Integer()
+        Public Shared Function GetArray(size As Integer) As Integer()
             Return New Integer(size - 1) {}.[Select](Function(v, i) i).ToArray()
         End Function
 
         Public Function GetMatrix() As Double(,)
             UpdateMatrix()
-            Dim matrix As Double(,) = New Double(299, 599) {}
-            For i As Integer = 0 To SizeY - 1
-                For j As Integer = 0 To SizeX - 1
-                    matrix(i, j) =(values(i + offset, j + offset) - min) * 16777216.0 / delta - 8388608
+            Dim matrix = New Double(299, 599) {}
+            For i = 0 To SizeY - 1
+                For j = 0 To SizeX - 1
+                    matrix(i, j) = (values(i + offset, j + offset) - min) * 16777216.0 / delta - 8388608
                 Next
             Next
-
             Return matrix
         End Function
     End Class

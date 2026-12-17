@@ -3,7 +3,7 @@
     <OptionInfer>On</OptionInfer>
     <ProjectGuid>{D3A556E3-8CD2-0F7E-2B1E-561982F25D35}</ProjectGuid>
     <EnableDefaultItems>False</EnableDefaultItems>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>True</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <EnableWindowsTargeting>True</EnableWindowsTargeting>
@@ -28,7 +28,7 @@
     <ErrorReport>prompt</ErrorReport>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <OutputPath>bin\DebugNetCoreDesktop\</OutputPath>
-    <DefineConstants>TRACE,DEBUG,WPF,DEBUGTEST,</DefineConstants>
+    <DefineConstants>TRACE,DEBUG,WPF,DEBUGTEST</DefineConstants>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <WarningLevel>4</WarningLevel>
@@ -37,25 +37,11 @@
     <ErrorReport>prompt</ErrorReport>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <OutputPath>bin\ReleaseNetCoreDesktop\</OutputPath>
-    <DefineConstants>TRACE,WPF,</DefineConstants>
+    <DefineConstants>TRACE,WPF</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <Resource Include="Images\Triangles3_1.svg" />
-    <Resource Include="Images\Triangles3_3.svg" />
-    <Resource Include="Images\AddGroup.svg" />
     <Resource Include="Images\Toolbox\Canvas.svg" />
-    <Resource Include="Images\Toolbox\Chart.svg" />
-    <Resource Include="Images\Toolbox\CheckBox.svg" />
-    <Resource Include="Images\Toolbox\Control.svg" />
-    <Resource Include="Images\Toolbox\Label.svg" />
-    <Resource Include="Images\Toolbox\Line.svg" />
-    <Resource Include="Images\Toolbox\Panel.svg" />
-    <Resource Include="Images\Toolbox\PictureBox.svg" />
     <Resource Include="Images\Toolbox\RichText.svg" />
-    <Resource Include="Images\Toolbox\Shape.svg" />
-    <Resource Include="Images\Toolbox\Table.svg" />
-    <Resource Include="Images\Icons\Change.svg" />
-    <Resource Include="Images\Icons\Font.svg" />
     <Resource Include="Images\Photos\Nature\01.JPG" />
     <Resource Include="Images\Photos\Nature\02.JPG" />
     <Resource Include="Images\Photos\Nature\03.JPG" />
@@ -67,10 +53,10 @@
     <Resource Include="Images\Photos\Nature\09.JPG" />
     <Resource Include="Images\Photos\Nature\10.JPG" />
     <Resource Include="Images\AppIcon.ico" />
-    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.2.3" />
     
     
     

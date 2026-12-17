@@ -57,24 +57,26 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="local:ThicknessEdit">
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="Left:" VerticalAlignment="Center" Margin="0,0,3,0" />
-                        <local:ThicknessMemberEdit Thickness="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Side="Left"
-                                                   VerticalAlignment="Center" />
-                        <StackPanel Orientation="Vertical" Margin="7,0">
-                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                <TextBlock Text="Top:" VerticalAlignment="Center" Margin="0,0,3,0" />
-                                <local:ThicknessMemberEdit Thickness="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Side="Top" />
-                            </StackPanel>
-                            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                                <TextBlock Text="Bottom:" VerticalAlignment="Center" Margin="0,0,3,0" />
-                                <local:ThicknessMemberEdit Thickness="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Side="Bottom" />
-                            </StackPanel>
-                        </StackPanel>
-                        <TextBlock Text="Right:" VerticalAlignment="Center" Margin="0,0,3,0" />
-                        <local:ThicknessMemberEdit Thickness="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Side="Right"
-                                                   VerticalAlignment="Center" />
-                    </StackPanel>
+                    <Grid HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Left:" VerticalAlignment="Center" Margin="0,0,3,0" />
+                        <local:ThicknessMemberEdit Grid.Row="0" Grid.Column="1" Thickness="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Side="Left" />
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="Right:" VerticalAlignment="Center" Margin="12,0,3,0" />
+                        <local:ThicknessMemberEdit Grid.Row="0" Grid.Column="3" Thickness="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Side="Right" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Top:" VerticalAlignment="Center" Margin="0,4,3,0" />
+                        <local:ThicknessMemberEdit Grid.Row="1" Grid.Column="1" Thickness="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Side="Top" Margin="0,4,0,0" />
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="Bottom:" VerticalAlignment="Center" Margin="12,4,3,0" />
+                        <local:ThicknessMemberEdit Grid.Row="1" Grid.Column="3" Thickness="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Side="Bottom" Margin="0,4,0,0" />
+                    </Grid>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

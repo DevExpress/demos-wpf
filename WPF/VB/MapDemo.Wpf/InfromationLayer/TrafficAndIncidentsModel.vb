@@ -9,130 +9,131 @@ Imports DevExpress.Mvvm.DataAnnotations
 Imports DevExpress.Xpf.Map
 
 Namespace MapDemo
-
-    <DevExpress.Mvvm.DataAnnotations.POCOViewModelAttribute>
+    <POCOViewModel>
     Public Class TrafficAndIncidentsModel
-        Inherits DevExpress.Mvvm.ViewModelBase
-
-        Private ReadOnly mainModule As MapDemo.TrafficAndIncidents
-
-        Private ReadOnly itemsField As System.Collections.ObjectModel.ObservableCollection(Of DevExpress.Xpf.Map.MapItem)
-
-        Private ReadOnly waypointsField As System.Collections.ObjectModel.ObservableCollection(Of DevExpress.Xpf.Map.RouteWaypoint)
-
-        Private ReadOnly trafficIncidentTimer As System.Windows.Threading.DispatcherTimer = New System.Windows.Threading.DispatcherTimer()
-
-        Private ReadOnly routePropertiesTimer As System.Windows.Threading.DispatcherTimer = New System.Windows.Threading.DispatcherTimer()
-
-        Private viewport As DevExpress.Map.MapBounds
-
+        Inherits ViewModelBase
+        Private ReadOnly mainModule As TrafficAndIncidents
+        Private ReadOnly itemsField As ObservableCollection(Of MapItem)
+        Private ReadOnly waypointsField As ObservableCollection(Of RouteWaypoint)
+        Private ReadOnly trafficIncidentTimer As DispatcherTimer = New DispatcherTimer()
+        Private ReadOnly routePropertiesTimer As DispatcherTimer = New DispatcherTimer()
+        Private viewport As MapBounds
         Private requestErrorMessageField As String
 
-        Public ReadOnly Property Items As ObservableCollection(Of DevExpress.Xpf.Map.MapItem)
+        Public ReadOnly Property Items As ObservableCollection(Of MapItem)
             Get
-                Return Me.itemsField
+                Return itemsField
             End Get
         End Property
-
-        Public ReadOnly Property Waypoints As ObservableCollection(Of DevExpress.Xpf.Map.MapItem)
+        Public ReadOnly Property Waypoints As ObservableCollection(Of MapItem)
             Get
-                Return Me.itemsField
+                Return itemsField
             End Get
         End Property
-
         Public Property MapCenterPoint As CoordPoint
-
         Public ReadOnly Property RequestErrorMessage As String
             Get
-                Return Me.requestErrorMessageField
+                Return requestErrorMessageField
             End Get
         End Property
-
         Public ReadOnly Property RequestErrorMessageVisible As Boolean
             Get
-                Return Not Equals(Me.requestErrorMessageField, Nothing)
+                Return Not Equals(requestErrorMessageField, Nothing)
             End Get
         End Property
 
-        Public Sub New(ByVal [module] As MapDemo.TrafficAndIncidents)
-            Me.mainModule = [module]
-            Me.MapCenterPoint = New DevExpress.Xpf.Map.GeoPoint(38.90507, -77.01909)
-            Me.itemsField = New System.Collections.ObjectModel.ObservableCollection(Of DevExpress.Xpf.Map.MapItem)()
-            Me.waypointsField = New System.Collections.ObjectModel.ObservableCollection(Of DevExpress.Xpf.Map.RouteWaypoint)()
-            Me.AddWaypoint("A", New DevExpress.Xpf.Map.GeoPoint(39.025538, -77.203833))
-            Me.AddWaypoint("B", New DevExpress.Xpf.Map.GeoPoint(38.960899, -76.98296))
-            Me.AddWaypoint("C", New DevExpress.Xpf.Map.GeoPoint(38.905435, -77.127861))
-            Me.AddWaypoint("D", New DevExpress.Xpf.Map.GeoPoint(38.8501856, -76.9276787))
-            Me.trafficIncidentTimer.Interval = System.TimeSpan.FromSeconds(2.5)
-            AddHandler Me.trafficIncidentTimer.Tick, Sub(s, e) Me.SendTrafficIncidentsRequest()
-            Me.routePropertiesTimer.Interval = System.TimeSpan.FromSeconds(0.5)
-            AddHandler Me.routePropertiesTimer.Tick, Sub(s, e) Me.SendRouteRequest()
-        End Sub
+        Public Sub New([module] As TrafficAndIncidents)
+            mainModule = [module]
+            MapCenterPoint = New GeoPoint(38.90507, -77.01909)
+            itemsField = New ObservableCollection(Of MapItem)()
+            waypointsField = New ObservableCollection(Of RouteWaypoint)()
 
+            AddWaypoint("A", New GeoPoint(39.025538, -77.203833))
+            AddWaypoint("B", New GeoPoint(38.960899, -76.98296))
+            AddWaypoint("C", New GeoPoint(38.905435, -77.127861))
+            AddWaypoint("D", New GeoPoint(38.8501856, -76.9276787))
+
+            trafficIncidentTimer.Interval = TimeSpan.FromSeconds(2.5)
+            AddHandler trafficIncidentTimer.Tick, Sub(s, e) SendTrafficIncidentsRequest()
+            routePropertiesTimer.Interval = TimeSpan.FromSeconds(0.5)
+            AddHandler routePropertiesTimer.Tick, Sub(s, e) SendRouteRequest()
+        End Sub
         Private Sub SendTrafficIncidentsRequest()
-            Me.trafficIncidentTimer.[Stop]()
-            Me.mainModule.IncidentLayer.ClearResults()
-            Dim boundingBox As DevExpress.Xpf.Map.SearchBoundingBox = New DevExpress.Xpf.Map.SearchBoundingBox() With {.WestLongitude = Me.viewport.Left, .NorthLatitude = Me.viewport.Top, .EastLongitude = Me.viewport.Right, .SouthLatitude = Me.viewport.Bottom}
-            Dim options As DevExpress.Xpf.Map.AzureTrafficIncidentOptions = New DevExpress.Xpf.Map.AzureTrafficIncidentOptions()
-            Me.mainModule.IncidentDataProvider.RequestTrafficIncidents(boundingBox, CInt(Me.mainModule.mapControl.ZoomLevel), -1, options)
+            trafficIncidentTimer.Stop()
+            mainModule.IncidentLayer.ClearResults()
+            Dim boundingBox As SearchBoundingBox = New SearchBoundingBox() With {
+                .WestLongitude = viewport.Left,
+                .NorthLatitude = viewport.Top,
+                .EastLongitude = viewport.Right,
+                .SouthLatitude = viewport.Bottom
+            }
+            Dim options As AzureTrafficIncidentOptions = New AzureTrafficIncidentOptions()
+            mainModule.IncidentDataProvider.RequestTrafficIncidents(boundingBox, CInt(mainModule.mapControl.ZoomLevel), -1, options)
         End Sub
 
-        Public Sub AddWaypoint(ByVal description As String, ByVal location As DevExpress.Xpf.Map.GeoPoint)
-            If Me.waypointsField.Count = 4 Then Me.waypointsField.Clear()
-            Dim pinLetter As Char = System.Convert.ToChar(System.Convert.ToInt32("A"c) + Me.waypointsField.Count)
+        Public Sub AddWaypoint(description As String, location As GeoPoint)
+            If waypointsField.Count = 4 Then waypointsField.Clear()
+            Dim pinLetter = Convert.ToChar(Convert.ToInt32("A"c) + waypointsField.Count)
             Dim name As String = New String(pinLetter, 1)
-            Me.waypointsField.Add(New DevExpress.Xpf.Map.RouteWaypoint(description, location))
-            Me.Items.Add(New DevExpress.Xpf.Map.MapPushpin() With {.Location = location, .Information = description, .TraceDepth = 0, .Text = name})
-            Me.SendRouteRequest()
+            waypointsField.Add(New RouteWaypoint(description, location))
+            Items.Add(New MapPushpin() With {
+                .Location = location,
+                .Information = description,
+                .TraceDepth = 0,
+                .Text = name
+            })
+            SendRouteRequest()
         End Sub
-
-        Public Sub ProcessRouteItems(ByVal items As DevExpress.Xpf.Map.MapItem())
-            Dim pushpinIndex As Integer = 0
-            For Each item As DevExpress.Xpf.Map.MapItem In items
-                Dim pushpin As DevExpress.Xpf.Map.MapPushpin = TryCast(item, DevExpress.Xpf.Map.MapPushpin)
+        Public Sub ProcessRouteItems(items As MapItem())
+            Dim pushpinIndex = 0
+            For Each item In items
+                Dim pushpin As MapPushpin = TryCast(item, MapPushpin)
                 If pushpin IsNot Nothing Then
-                    Dim pinLetter As Char = System.Convert.ToChar(System.Convert.ToInt32("A"c) + System.Math.Min(System.Threading.Interlocked.Increment(pushpinIndex), pushpinIndex - 1))
+                    Dim pinLetter = Convert.ToChar(Convert.ToInt32("A"c) + Math.Min(Threading.Interlocked.Increment(pushpinIndex), pushpinIndex - 1))
                     pushpin.Text = New String(pinLetter, 1)
                 End If
-
-                Dim polyline As DevExpress.Xpf.Map.MapPolyline = TryCast(item, DevExpress.Xpf.Map.MapPolyline)
-                If polyline IsNot Nothing Then polyline.Effect = New System.Windows.Media.Effects.DropShadowEffect() With {.Direction = -90, .ShadowDepth = 1}
+                Dim polyline As MapPolyline = TryCast(item, MapPolyline)
+                If polyline IsNot Nothing Then polyline.Effect = New DropShadowEffect() With {
+.Direction = -90,
+.ShadowDepth = 1
+}
             Next
-
             Me.Items.Clear()
         End Sub
-
-        Public Sub UpdateViewport(ByVal newViewport As DevExpress.Map.MapBounds)
-            Me.viewport = newViewport
-            Me.trafficIncidentTimer.[Stop]()
-            Me.trafficIncidentTimer.Start()
+        Public Sub UpdateViewport(newViewport As MapBounds)
+            viewport = newViewport
+            trafficIncidentTimer.Stop()
+            trafficIncidentTimer.Start()
         End Sub
-
         Public Sub UpdateRoute()
-            Me.requestErrorMessageField = Nothing
-            Me.RaisePropertyChanged(NameOf(MapDemo.TrafficAndIncidentsModel.RequestErrorMessage))
-            Me.RaisePropertyChanged(NameOf(MapDemo.TrafficAndIncidentsModel.RequestErrorMessageVisible))
-            Me.routePropertiesTimer.[Stop]()
-            Me.routePropertiesTimer.Start()
+            requestErrorMessageField = Nothing
+            RaisePropertyChanged(NameOf(TrafficAndIncidentsModel.RequestErrorMessage))
+            RaisePropertyChanged(NameOf(TrafficAndIncidentsModel.RequestErrorMessageVisible))
+            routePropertiesTimer.Stop()
+            routePropertiesTimer.Start()
         End Sub
-
-        Public Sub UpdateErrorMessage(ByVal exception As System.Exception)
-            Dim message As String = exception.Message
-            Const startPattern As String = """message"":"""
-            Dim startIndex As Integer = message.IndexOf(startPattern)
+        Public Sub UpdateErrorMessage(exception As Exception)
+            Dim message = exception.Message
+            Const startPattern = """message"":"""
+            Dim startIndex = message.IndexOf(startPattern)
             If startIndex < 0 Then Return
             message = message.Substring(startIndex + startPattern.Length)
             message = message.Substring(0, message.IndexOf(""""))
-            Me.requestErrorMessageField = message
-            Me.RaisePropertyChanged(NameOf(MapDemo.TrafficAndIncidentsModel.RequestErrorMessage))
-            Me.RaisePropertyChanged(NameOf(MapDemo.TrafficAndIncidentsModel.RequestErrorMessageVisible))
+            requestErrorMessageField = message
+            RaisePropertyChanged(NameOf(TrafficAndIncidentsModel.RequestErrorMessage))
+            RaisePropertyChanged(NameOf(TrafficAndIncidentsModel.RequestErrorMessageVisible))
         End Sub
-
         Public Sub SendRouteRequest()
-            Me.routePropertiesTimer.[Stop]()
-            If Me.waypointsField.Count = 4 Then
-                Dim options As DevExpress.Xpf.Map.AzureRouteOptions = New DevExpress.Xpf.Map.AzureRouteOptions() With {.TravelMode = CType(Me.mainModule.travelModeRadioGroup.EditValue, DevExpress.Xpf.Map.AzureTravelMode), .AvoidTypes = CType(MapDemo.DemoUtils.ConvertListObjectToEnumFlags(Me.mainModule.avoidTypesComboBox.EditValue), DevExpress.Xpf.Map.AzureRouteAvoidType), .SectionTypes = CType(MapDemo.DemoUtils.ConvertListObjectToEnumFlags(Me.mainModule.sectionTypesComboBox.EditValue), DevExpress.Xpf.Map.AzureRouteSectionType), .MaxAlternatives = CInt(Me.mainModule.maxAlternativesSpinEdit.Value), .OptimizeWaypoints = CBool(Me.mainModule.optimizeWaypointsCheckBox.EditValue)}
-                Me.mainModule.RouteDataProvider.CalculateRoute(New System.Collections.Generic.List(Of DevExpress.Xpf.Map.RouteWaypoint)(Me.waypointsField), options)
+            routePropertiesTimer.Stop()
+            If waypointsField.Count = 4 Then
+                Dim options As AzureRouteOptions = New AzureRouteOptions() With {
+                    .TravelMode = mainModule.travelModeRadioGroup.EditValue,
+                    .AvoidTypes = ConvertListObjectToEnumFlags(mainModule.avoidTypesComboBox.EditValue),
+                    .SectionTypes = ConvertListObjectToEnumFlags(mainModule.sectionTypesComboBox.EditValue),
+                    .MaxAlternatives = mainModule.maxAlternativesSpinEdit.Value,
+                    .OptimizeWaypoints = mainModule.optimizeWaypointsCheckBox.EditValue
+                }
+                mainModule.RouteDataProvider.CalculateRoute(New List(Of RouteWaypoint)(waypointsField), options)
             End If
         End Sub
     End Class

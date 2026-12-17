@@ -3,7 +3,7 @@
     <OptionInfer>On</OptionInfer>
     <ProjectGuid>{B1DCADC3-D995-01BC-2E7F-684C4A7A9DC4}</ProjectGuid>
     <EnableDefaultItems>False</EnableDefaultItems>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>True</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <EnableWindowsTargeting>True</EnableWindowsTargeting>
@@ -28,7 +28,7 @@
     <ErrorReport>prompt</ErrorReport>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <OutputPath>bin\DebugNetCoreDesktop\</OutputPath>
-    <DefineConstants>TRACE,DEBUG,WPF,DEBUGTEST,</DefineConstants>
+    <DefineConstants>TRACE,DEBUG,WPF,DEBUGTEST</DefineConstants>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <WarningLevel>4</WarningLevel>
@@ -37,7 +37,7 @@
     <ErrorReport>prompt</ErrorReport>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <OutputPath>bin\ReleaseNetCoreDesktop\</OutputPath>
-    <DefineConstants>TRACE,WPF,</DefineConstants>
+    <DefineConstants>TRACE,WPF</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
     <Page Include="Modules\EmbeddedEditorLabelsModule.xaml" />
@@ -45,47 +45,21 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Resource Include="Images\Groups\Administration.svg" />
-    <Resource Include="Images\Groups\Inventory.svg" />
-    <Resource Include="Images\Groups\Manufacturing.svg" />
-    <Resource Include="Images\Groups\Quality.svg" />
-    <Resource Include="Images\Groups\Research.svg" />
-    <Resource Include="Images\Groups\Sales.svg" />
-    <Resource Include="Images\Products\Beverages.svg" />
-    <Resource Include="Images\Products\Condiments.svg" />
-    <Resource Include="Images\Products\Confections.svg" />
-    <Resource Include="Images\Products\DairyProducts.svg" />
-    <Resource Include="Images\Products\GrainsCereals.svg" />
-    <Resource Include="Images\Products\MeatPoultry.svg" />
-    <Resource Include="Images\Products\Produce.svg" />
-    <Resource Include="Images\Products\Seafood.svg" />
     <EmbeddedResource Include="Data\Events.xml" />
     <EmbeddedResource Include="Data\Cities.xml" />
     <EmbeddedResource Include="Data\FirstNames.xml" />
     <EmbeddedResource Include="Data\LastNames.xml" />
     <EmbeddedResource Include="Data\Streets.xml" />
     <EmbeddedResource Include="Data\Countries.xml" />
-    <Resource Include="Images\CheckEdit\CheckEdit2Checked.svg" />
-    <Resource Include="Images\CheckEdit\CheckEdit1Checked.svg" />
-    <Resource Include="Images\CheckEdit\CheckEdit2Unchecked.svg" />
-    <Resource Include="Images\CheckEdit\CheckEdit1Unchecked.svg" />
-    <Resource Include="Images\CheckEdit\CheckEdit1Indeterminate.svg" />
     <Resource Include="Images\about.ico" />
     <Resource Include="Images\demoicon.ico" />
     <Resource Include="Images\warning.ico" />
-    <Resource Include="Images\Svg\copy.svg" />
-    <Resource Include="Images\Svg\cut.svg" />
-    <Resource Include="Images\Svg\paste.svg" />
-    <Resource Include="Images\Svg\CenterAlignment.svg" />
-    <Resource Include="Images\Svg\StretchAlignment.svg" />
-    <Resource Include="Images\Svg\LeftAlignment.svg" />
-    <Resource Include="Images\Svg\RightAlignment.svg" />
     <Page Include="ModuleResources\AutoSuggestEditTemplates.xaml" />
     <Page Include="ModuleResources\CardViewExplorerTemplates.xaml" />
-    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.2.3" />
     
     
     
@@ -159,6 +133,7 @@
       <DependentUpon>EditImageEditModeWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="ViewModels\BrowsePathEditModuleViewModel.vb" />
+    <Compile Include="ViewModels\SpinEditModuleViewModel.vb" />
     <Compile Include="Modules\FilterBehavior\AppointmentsGenerator.vb" />
     <Compile Include="Modules\FilterBehavior\CollectionViewFilterBehavior.vb" />
     <Compile Include="Modules\ComboBoxEditWithPLINQSource.xaml.vb">
@@ -736,7 +711,6 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Images\Cursors\cursor_pen.png" />
-    <EmbeddedResource Include="Images\Cursors\cursor_text.png" />
   </ItemGroup>
   <ItemGroup>
     <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />

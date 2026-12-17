@@ -3,10 +3,8 @@ Imports System.Xml
 Imports DevExpress.Utils
 
 Namespace GridDemo
-
     Public Partial Class BindingToXML
         Inherits GridDemoModule
-
         Public Sub New()
             InitializeComponent()
             MainWindow.CommonRibbon.ExportGrid = grid

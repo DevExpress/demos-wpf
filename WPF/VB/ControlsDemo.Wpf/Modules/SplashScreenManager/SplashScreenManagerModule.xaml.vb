@@ -6,25 +6,21 @@ Imports DevExpress.Xpf.Core
 Imports DevExpress.Xpf.DemoBase
 
 Namespace ControlsDemo
-
     <CodeFile("Modules/SplashScreenManager/SplashScreenMainViewModel.(cs)")>
     <CodeFile("Modules/SplashScreenManager/SplashScreenManagerModule.xaml")>
     <CodeFile("Modules/SplashScreenManager/SplashScreenManagerModule.xaml.(cs)")>
     Public Partial Class SplashScreenManagerModule
         Inherits DemoModule
-
-        Private _ViewModel As SplashScreenMainViewModel
+        Private _ViewModel As ControlsDemo.SplashScreenMainViewModel
 
         Public Property ViewModel As SplashScreenMainViewModel
             Get
                 Return _ViewModel
             End Get
-
-            Private Set(ByVal value As SplashScreenMainViewModel)
+            Private Set(value As SplashScreenMainViewModel)
                 _ViewModel = value
             End Set
         End Property
-
         Private cancelOperation As Boolean = False
 
         Public Sub New()
@@ -33,22 +29,27 @@ Namespace ControlsDemo
             AddHandler ModuleUnloaded, AddressOf OnModuleUnloaded
         End Sub
 
-        Private Sub OnModuleUnloaded(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub OnModuleUnloaded(sender As Object, e As RoutedEventArgs)
             cancelOperation = True
             Call SplashScreenManager.CloseAll()
         End Sub
-
-        Private Sub OnShowHyperlinkClick(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub OnShowHyperlinkClick(sender As Object, e As RoutedEventArgs)
             ShowSplashScreen()
         End Sub
-
-        Private Sub OnCloseHyperlinkClick(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub OnCloseHyperlinkClick(sender As Object, e As RoutedEventArgs)
             Call SplashScreenManager.CloseAll()
         End Sub
 
         Private Async Sub ShowSplashScreen()
-            Dim isFluent As Boolean = Me.ViewModel.SplashScreenType.Equals(PredefinedSplashScreenType.Fluent)
-            Dim viewModel = New DXSplashScreenViewModel() With {.Logo = New Uri(String.Format("pack://application:,,,/DevExpress.Xpf.DemoBase.v{0};component/DemoLauncher/Images/Logo.svg", AssemblyInfo.VersionShort)), .Status = "Starting...", .Title = If(isFluent, "Fluent Splash Screen", "Themed Splash Screen"), .Subtitle = "Powered by DevExpress", .Copyright = GetCopyright(), .IsIndeterminate = isFluent}
+            Dim isFluent = Me.ViewModel.SplashScreenType.Equals(PredefinedSplashScreenType.Fluent)
+            Dim viewModel = New DXSplashScreenViewModel() With {
+                .Logo = New Uri(String.Format("pack://application:,,,/DevExpress.Xpf.DemoBase.v{0};component/DemoLauncher/Images/Logo.svg", AssemblyInfo.VersionShort)),
+                .Status = "Starting...",
+                .Title = If(isFluent, "Fluent Splash Screen", "Themed Splash Screen"),
+                .Subtitle = "Powered by DevExpress",
+                .Copyright = GetCopyright(),
+                .IsIndeterminate = isFluent
+            }
             Dim manager As SplashScreenManager
             If isFluent Then
                 manager = SplashScreenManager.CreateFluent(viewModel)
@@ -60,7 +61,7 @@ Namespace ControlsDemo
 
             cancelOperation = False
             manager.Show(Me.ViewModel.ShowDelay, Me.ViewModel.MinDuration, Me, Me.ViewModel.StartupLocation, Me.ViewModel.TrackOwnerPosition, Me.ViewModel.InputBlock)
-            For i As Integer = 0 To 100
+            For i = 0 To 100
                 If i = 50 Then
                     viewModel.Status = "Loading data..."
                 ElseIf i = 80 Then
@@ -69,12 +70,11 @@ Namespace ControlsDemo
 
                 viewModel.Progress = i
                 If cancelOperation Then Exit For
+
                 Await Task.Delay(60)
             Next
-
             manager.Close()
         End Sub
-
         Private Function GetCopyright() As String
             Return AssemblyInfo.AssemblyCopyright & If(AssemblyInfo.AssemblyCopyright.Contains("All rights reserved"), "", Microsoft.VisualBasic.vbLf & "All rights reserved")
         End Function

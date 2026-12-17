@@ -6,7 +6,6 @@ Imports DevExpress.Xpf.DemoBase.DataClasses
 Imports DevExpress.Xpf.Grid
 
 Namespace DialogsDemo
-
     Public Class ThemedWindowDialogsViewModel
 
         Public Sub New()
@@ -29,7 +28,7 @@ Namespace DialogsDemo
 
         Public Overridable Property FocusedRow As Employee
 
-        Public Sub ShowDialogWindow(ByVal parameter As MouseButtonEventArgs)
+        Public Sub ShowDialogWindow(parameter As MouseButtonEventArgs)
             Dim hitObject = TryCast(parameter.Source, CardView).CalcHitInfo(TryCast(parameter.OriginalSource, DependencyObject))
             If hitObject.HitTest = CardViewHitTest.Card Then DialogService.ShowDialog(MessageButton.OK, "Show record", Me)
         End Sub
@@ -50,7 +49,6 @@ Namespace DialogsDemo
     End Class
 
     Public Class ThemedWindowDialogContentModel
-
         Public ReadOnly Property RootViewModel As ThemedWindowDialogsViewModel
             Get
                 Return GetParentViewModel(Of ThemedWindowDialogsViewModel)()

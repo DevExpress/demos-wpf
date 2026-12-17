@@ -2,11 +2,8 @@ Imports DevExpress.Mvvm
 Imports DevExpress.Mvvm.POCO
 
 Namespace ControlsDemo.Wizard.WpfTour
-
     Public Class MainViewModel
-
         Private WizardViewModel As WizardViewModel
-
         Public Sub LaunchWizard()
             WizardViewModel = ViewModelSource.Create(Of WizardViewModel)()
             WizardViewModel.SetParentViewModel(Me)

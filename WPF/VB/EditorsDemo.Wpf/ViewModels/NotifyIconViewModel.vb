@@ -4,10 +4,8 @@ Imports DevExpress.Mvvm.DataAnnotations
 Imports DevExpress.Xpf.Core
 
 Namespace EditorsDemo
-
     <POCOViewModel>
     Public Class NotifyIconViewModel
-
         Public Property EventsLog As ObservableCollection(Of String)
 
         Protected Overridable ReadOnly Property MessageBoxService As IMessageBoxService
@@ -15,14 +13,13 @@ Namespace EditorsDemo
                 Return Nothing
             End Get
         End Property
-
         Protected Overridable ReadOnly Property NotifyIconService As INotifyIconService
             Get
                 Return Nothing
             End Get
         End Property
 
-        Private Sub AddStringInLog(ByVal logString As String)
+        Private Sub AddStringInLog(logString As String)
             EventsLog.Add(Date.Now.ToShortTimeString() & logString)
             If EventsLog.Count > 20 Then EventsLog.RemoveAt(0)
         End Sub
@@ -36,7 +33,7 @@ Namespace EditorsDemo
             MessageBoxService.ShowMessage("hello")
         End Sub
 
-        Public Sub SetStatusIcon(ByVal icon As Object)
+        Public Sub SetStatusIcon(icon As Object)
             AddStringInLog(" - NotifyIcon state changed to " & icon.ToString())
             NotifyIconService.SetStatusIcon(icon)
         End Sub
@@ -51,7 +48,7 @@ Namespace EditorsDemo
             MessageBoxService.ShowMessage("NotifyIcon left mouse button click!")
         End Sub
 
-        Public Sub PopupButtonClick(ByVal buttonName As Object)
+        Public Sub PopupButtonClick(buttonName As Object)
             AddStringInLog(" - NotifyIcon context menu button '" & buttonName.ToString() & "' click")
         End Sub
     End Class

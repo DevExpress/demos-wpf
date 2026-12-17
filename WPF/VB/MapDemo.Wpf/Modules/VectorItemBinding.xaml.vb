@@ -1,14 +1,11 @@
 Imports System
 Imports System.Collections.ObjectModel
 Imports System.Globalization
-Imports System.Xml.Linq
 Imports DevExpress.Xpf.Map
 
 Namespace MapDemo
-
     Public Partial Class VectorItemBinding
         Inherits MapDemoModule
-
         Public Sub New()
             InitializeComponent()
             DataContext = LoadDataFromXML()
@@ -16,23 +13,20 @@ Namespace MapDemo
 
         Private Function LoadDataFromXML() As ObservableCollection(Of ShipInfo)
             Dim ships As ObservableCollection(Of ShipInfo) = New ObservableCollection(Of ShipInfo)()
-            Dim document As XDocument = LoadXmlFromResources("/Data/Ships.xml")
+            Dim document = LoadXmlFromResources("/Data/Ships.xml")
             If document IsNot Nothing Then
-                For Each element As XElement In document.Element("Ships").Elements()
+                For Each element In document.Element("Ships").Elements()
                     Dim shipInfo As ShipInfo = New ShipInfo(Convert.ToDouble(element.Element("Latitude").Value, CultureInfo.InvariantCulture), Convert.ToDouble(element.Element("Longitude").Value, CultureInfo.InvariantCulture), element.Element("Name").Value, element.Element("Description").Value, Convert.ToInt16(element.Element("Year").Value))
                     ships.Add(shipInfo)
                 Next
             End If
-
             Return ships
         End Function
     End Class
 
     Public Class ShipInfo
-
-        Private _Location As GeoPoint, _Name As String, _Year As Integer, _Description As String
-
-        Public Sub New(ByVal latitude As Double, ByVal longitude As Double, ByVal name As String, ByVal description As String, ByVal year As Integer)
+        Private _Location As DevExpress.Xpf.Map.GeoPoint, _Name As String, _Year As Integer, _Description As String
+        Public Sub New(latitude As Double, longitude As Double, name As String, description As String, year As Integer)
             Location = New GeoPoint(latitude, longitude)
             Me.Name = name
             Me.Year = year
@@ -43,8 +37,7 @@ Namespace MapDemo
             Get
                 Return _Location
             End Get
-
-            Private Set(ByVal value As GeoPoint)
+            Private Set(value As GeoPoint)
                 _Location = value
             End Set
         End Property
@@ -53,8 +46,7 @@ Namespace MapDemo
             Get
                 Return _Name
             End Get
-
-            Private Set(ByVal value As String)
+            Private Set(value As String)
                 _Name = value
             End Set
         End Property
@@ -63,8 +55,7 @@ Namespace MapDemo
             Get
                 Return _Year
             End Get
-
-            Private Set(ByVal value As Integer)
+            Private Set(value As Integer)
                 _Year = value
             End Set
         End Property
@@ -73,15 +64,13 @@ Namespace MapDemo
             Get
                 Return _Description
             End Get
-
-            Private Set(ByVal value As String)
+            Private Set(value As String)
                 _Description = value
             End Set
         End Property
-
         Public ReadOnly Property Header As String
             Get
-                Return Name & " (" & Year & ")"
+                Return Name & " (" & Year.ToString() & ")"
             End Get
         End Property
     End Class

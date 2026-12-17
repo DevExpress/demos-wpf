@@ -111,7 +111,7 @@ namespace DevExpress.DevAV.AiTools {
         }
 
         static List<string> GetAvailableThemes() => new List<string> {
-            "Win11Dark", "Win11Light",
+            "Win11Dark", "Win11Light", "FluentLight",
             "Win10Dark", "Win10Light",
             "Office2019Black", "Office2019Colorful", "Office2019HighContrast", "VS2019Blue", "VS2019Dark",
             "VS2019Light",

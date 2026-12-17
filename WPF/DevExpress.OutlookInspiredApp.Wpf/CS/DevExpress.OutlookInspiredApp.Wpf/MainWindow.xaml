@@ -11,6 +11,7 @@
     Width="1384" Height="810"
     ResizeMode="CanResizeWithGrip"
     Icon="{dx:SvgImageSource Size='128,128', Uri='/DevExpress.OutlookInspiredApp.Wpf;component/Resources/AppIcon.svg'}"
-    SearchItemDisplayMode="Title">
+    SearchItemDisplayMode="Title"
+    BackdropType="{LWThemeValue Win11=Mica, Fluent=Mica}">
     <view:DevAVDbView/>
 </dx:ThemedWindow>

@@ -2,22 +2,14 @@ Imports DevExpress.Xpf.DemoBase
 Imports GridDemo.VirtualSources
 
 Namespace GridDemo
-
     Public Class InfiniteSourceModule
         Inherits GridShowcaseBrowserModule
-
         Const Uri As String = "/controls-and-libraries/data-grid/bind-to-data/bind-to-any-data-source-with-virtual-sources/how-to-use-virtual-sources/"
-
         Friend Const Step1Uri As String = "120195" & Uri & "step-1-fetch-data-and-enable-scrolling"
-
         Friend Const Step2Uri As String = "120196" & Uri & "step-2-enable-sorting"
-
         Friend Const Step3Uri As String = "120197" & Uri & "step-3-enable-filtering"
-
         Friend Const Step4Uri As String = "120198" & Uri & "step-4-display-summaries"
-
         Friend Const Step5Uri As String = "401683" & Uri & "step-5-enable-data-editing"
-
         Friend Const Path As String = "Modules/VirtualSources"
 
         Protected Overrides Function CreateShowcases() As IShowcaseInfo()

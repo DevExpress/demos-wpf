@@ -5,7 +5,6 @@
                          xmlns:dxlc="http://schemas.devexpress.com/winfx/2008/xaml/layoutcontrol"
                          xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
                          xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
-                         xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm"
                          xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core">
     <local:EditorsDemoModule.Resources>
         <DataTemplate x:Key="priorityCellTemplate">
@@ -48,11 +47,8 @@
                                 </dxlc:LayoutItem>
                                 <dxlc:LayoutItem Label="Prefix" HorizontalAlignment="Right" AddColonToLabel="True">
                                     <dxe:ComboBoxEdit x:Name="prefixEditor" EditValue="{Binding Path=Prefix, Mode=TwoWay}" MinWidth="75"
-                                                      IsTextEditable="False" ApplyItemTemplateToSelectedItem="True">
-                                    <dxmvvm:Interaction.Behaviors>
-                                        <dxmvvm:EnumItemsSourceBehavior EnumType="{x:Type local:PersonPrefix}" ImageSize="16,16"/>
-                                    </dxmvvm:Interaction.Behaviors>
-                                    </dxe:ComboBoxEdit>
+                                                      ItemsSource="{dxe:EnumItemsSource EnumType={x:Type local:PersonPrefix}, ImageSize='16,16'}"
+                                                      IsTextEditable="False" ApplyItemTemplateToSelectedItem="True"/>
                                 </dxlc:LayoutItem>
                             </dxlc:LayoutGroup>
                         </dxlc:LayoutGroup>
@@ -89,7 +85,7 @@
                                             MaskUseAsDisplayFormat="True"
                                             EditValue="{Binding Path=HomePhone, Mode=TwoWay}">
                                 <dxe:ImageButtonInfo
-                                    Glyph="/DevExpress.Images.v26.1;component/SvgImages/Outlook Inspired/Glyph_Phone.svg"/>
+                                    Glyph="{dx:DXImage phone_call, Palette=Neutral}"/>
                             </dxe:ButtonEdit>
                         </dxlc:LayoutItem>
                         <dxlc:LayoutItem Label="Mobile Phone" AddColonToLabel="True">
@@ -100,7 +96,7 @@
                                             MaskUseAsDisplayFormat="True"
                                             EditValue="{Binding Path=MobilePhone, Mode=TwoWay, ValidatesOnDataErrors=True}">
                                 <dxe:ImageButtonInfo
-                                    Glyph="/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Electronics_PhoneIphone.svg"/>
+                                    Glyph="{dx:DXImage smartphone, Palette=Neutral}"/>
                             </dxe:ButtonEdit>
                         </dxlc:LayoutItem>
                         <dxlc:LayoutItem Label="Email" AddColonToLabel="True">
@@ -111,7 +107,7 @@
                                             EditValue="{Binding Path=Email, Mode=TwoWay, ValidatesOnDataErrors=True}"
                                             ValidateOnTextInput="True">
                                 <dxe:ImageButtonInfo
-                                    Glyph="/DevExpress.Images.v26.1;component/SvgImages/Outlook Inspired/Glyph_Mail.svg"/>
+                                    Glyph="{dx:DXImage mail, Palette=Neutral}"/>
                             </dxe:ButtonEdit>
                         </dxlc:LayoutItem>
                     </dxlc:LayoutGroup>

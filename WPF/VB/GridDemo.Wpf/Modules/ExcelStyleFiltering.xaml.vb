@@ -1,8 +1,7 @@
-Namespace GridDemo
 
+Namespace GridDemo
     Public Partial Class ExcelStyleFiltering
         Inherits GridDemoModule
-
         Public Sub New()
             InitializeComponent()
             MainWindow.CommonRibbon.ExportGrid = grid

@@ -8,7 +8,7 @@
         xmlns:dxwui="http://schemas.devexpress.com/winfx/2008/xaml/windowsui"
         xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm"
         xmlns:viewmodel="clr-namespace:DevExpress.DevAV.ViewModels"
-        xmlns:devav="clr-namespace:DevExpress.DevAV;assembly=DevExpress.DevAV.v26.1.Data"
+        xmlns:devav="clr-namespace:DevExpress.DevAV;assembly=DevExpress.DevAV.v26.2.Data"
         mc:Ignorable="d"
         DataContext="{dxmvvm:ViewModelSource viewmodel:EmployeeTaskViewModel}">
     <dxmvvm:Interaction.Behaviors>

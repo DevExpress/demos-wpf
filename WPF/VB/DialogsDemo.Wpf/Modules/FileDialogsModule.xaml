@@ -61,18 +61,18 @@
                         <dxb:BarButtonItem Content="Upload"
                                            ToolTip="Add photos to gallery"
                                            GlyphSize="Large"
-                                           LargeGlyph="/DialogsDemo;component/Images/Upload.svg"
-                                           MediumGlyph="/DialogsDemo;component/Images/Upload.svg"
+                                           LargeGlyph="{dx:DXImage arrow_import_up, Palette=Neutral}"
+                                           MediumGlyph="{dx:DXImage arrow_import_up, Palette=Neutral}"
                                            Command="{Binding Path=UploadPhotosCommand}" />
                         <dxb:BarButtonItem Content="Download"
                                            ToolTip="Download selected photos from gallery"
-                                           LargeGlyph="/DialogsDemo;component/Images/Download.svg"
-                                           MediumGlyph="/DialogsDemo;component/Images/Download.svg"
+                                           LargeGlyph="{dx:DXImage arrow_download, Palette=Neutral}"
+                                           MediumGlyph="{dx:DXImage arrow_download, Palette=Neutral}"
                                            Command="{Binding Path=DownloadPhotoCommand}" />
                         <dxb:BarButtonItem Content="Choose directory"
                                            ToolTip="Choose gallery directory"
-                                           LargeGlyph="/DevExpress.Images.v26.1;component/SvgImages/Actions/Open.svg"
-                                           MediumGlyph="/DevExpress.Images.v26.1;component/SvgImages/Actions/Open.svg"
+                                           LargeGlyph="{dx:DXImage folder_open}"
+                                           MediumGlyph="{dx:DXImage folder_open}"
                                            Command="{Binding Path=ChangeGalleryDirectoryCommand}" />
                     </dxr:RibbonPageGroup>
                 </dxr:RibbonPage>

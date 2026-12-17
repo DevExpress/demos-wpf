@@ -119,7 +119,7 @@
                                                 <GradientStop Color="#FF4A4B62" Offset="1" />
                                             </LinearGradientBrush>
                                         </Border.Background>
-                                        <dx:DXImage Source="/ControlsDemo;component/Images/GalleryPhotoViewer/Play.svg" Width="24" Height="24" Margin="4,1,0,0"
+                                        <dx:DXImage Source="{dx:DXImage play}" Width="24" Height="24" Margin="4,1,0,0"
                                                     RenderOptions.BitmapScalingMode="NearestNeighbor"
                                                     dxb:ImageColorizer.IsEnabled="True" dxb:ImageColorizer.Color="#FFC0C0C0">
                                         </dx:DXImage>

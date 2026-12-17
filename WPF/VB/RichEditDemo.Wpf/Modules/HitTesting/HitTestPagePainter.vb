@@ -6,23 +6,19 @@ Imports DevExpress.XtraRichEdit
 Imports DevExpress.XtraRichEdit.API.Layout
 
 Namespace RichEditDemo
-
     Public Class HitTestPagePainter
         Inherits PagePainter
-
         Private _hitTestResult As RichEditHitTestResult
-
         Private _highlightOptions As Dictionary(Of LayoutType, RichEditPen)
-
         Private _defaultHighlightingPen As RichEditPen
 
-        Public Sub New(ByVal hitTestResult As RichEditHitTestResult, ByVal highlightOptions As Dictionary(Of LayoutType, RichEditPen), ByVal defaultHighlightingPen As RichEditPen)
+        Public Sub New(hitTestResult As RichEditHitTestResult, highlightOptions As Dictionary(Of LayoutType, RichEditPen), defaultHighlightingPen As RichEditPen)
             _hitTestResult = hitTestResult
             _highlightOptions = highlightOptions
             _defaultHighlightingPen = defaultHighlightingPen
         End Sub
 
-        Public Overrides Sub DrawPage(ByVal page As LayoutPage)
+        Public Overrides Sub DrawPage(page As LayoutPage)
             MyBase.DrawPage(page)
             Dim currentHighLightPen As RichEditPen = Nothing
             Dim layoutElement As LayoutElement
@@ -38,7 +34,7 @@ Namespace RichEditDemo
                         Dim parentTextBox As LayoutTextBox = layoutElement.GetParentByType(Of LayoutTextBox)()
                         If parentTextBox IsNot Nothing Then
                             Dim matrix As DXMatrix = parentTextBox.GetRotationMatrix()
-                            Dim bounds As Rectangle = layoutElement.Bounds
+                            Dim bounds = layoutElement.Bounds
                             Dim points As PointF() = New PointF() {New Point(bounds.X, bounds.Y), New Point(bounds.X + bounds.Width, bounds.Y), New Point(bounds.X + bounds.Width, bounds.Y + bounds.Height), New Point(bounds.X, bounds.Y + bounds.Height), New Point(bounds.X, bounds.Y)}
                             matrix.TransformPoints(points)
                             Canvas.DrawLines(currentHighLightPen, PointsFToPoints(points))
@@ -47,17 +43,14 @@ Namespace RichEditDemo
                         End If
                     End If
                 End If
-
                 _hitTestResult = _hitTestResult.Next
             End While
         End Sub
-
-        Private Function PointsFToPoints(ByVal points As PointF()) As Point()
-            Dim result As Point() = New Point(points.Length - 1) {}
-            For i As Integer = 0 To points.Length - 1
+        Private Function PointsFToPoints(points As PointF()) As Point()
+            Dim result = New Point(points.Length - 1) {}
+            For i = 0 To points.Length - 1
                 result(i) = New Point(CInt(points(i).X), CInt(points(i).Y))
             Next
-
             Return result
         End Function
     End Class

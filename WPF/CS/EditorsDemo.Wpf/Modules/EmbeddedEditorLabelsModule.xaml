@@ -6,7 +6,6 @@
                          xmlns:local="clr-namespace:EditorsDemo"
                          xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
                          xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
-                         xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm"
                          mc:Ignorable="d">
     <UserControl.DataContext>
         <local:EmployeeViewModel/>
@@ -79,18 +78,15 @@
                                   EditValue="{Binding FullName, Mode=OneWay}" IsReadOnly="True"/>
                     <dxe:ComboBoxEdit Label="Prefix" Margin="0 6 6 0" x:Name="PrefixEdit"
                                       EditValue="{Binding Prefix, Mode=TwoWay}"
-                                      IsTextEditable="False" ApplyItemTemplateToSelectedItem="True">
-                        <dxmvvm:Interaction.Behaviors>
-                            <dxmvvm:EnumItemsSourceBehavior EnumType="{x:Type local:PersonPrefix}" ImageSize="16 16"/>
-                        </dxmvvm:Interaction.Behaviors>
-                    </dxe:ComboBoxEdit>
+                                      ItemsSource="{dxe:EnumItemsSource EnumType={x:Type local:PersonPrefix}, ImageSize='16,16'}"
+                                      IsTextEditable="False" ApplyItemTemplateToSelectedItem="True"/>
                     <dxe:DateEdit Label="Birth Date" Margin="0 6 6 0" x:Name="BirthDateEdit"
                                   EditValue="{Binding BirthDate, Mode=TwoWay}"/>
                     <dxe:ButtonEdit Label="Mobile Phone" Margin="0 6 6 0" IsTextEditable="True" x:Name="MobilePhoneEdit"
                                     EditValue="{Binding MobilePhone, Mode=TwoWay, ValidatesOnDataErrors=True}"
                                     MaskType="Simple" Mask="(999) 000-0000" MaskUseAsDisplayFormat="True"
                                     AllowDefaultButton="False">
-                        <dxe:ImageButtonInfo Glyph="/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Electronics_PhoneIphone.svg"/>
+                        <dxe:ImageButtonInfo Glyph="{dx:DXImage smartphone, Palette=Neutral}"/>
                     </dxe:ButtonEdit>
                 </StackPanel>
                 <dxe:ImageEdit Grid.Column="1" Margin="0 6 0 0"

@@ -15,12 +15,12 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <dxb:MainMenuControl Visibility="Collapsed" Caption="MainMenu" AllowCustomizationMenu="False">
-            <dxb:BarSubItem dxb:MergingProperties.Name="settings" Content="Settings" Glyph="{dx:DXImage SvgImages/Outlook Inspired/AlignJustify.svg}" MergeType="MergeItems">
+            <dxb:BarSubItem dxb:MergingProperties.Name="settings" Content="Settings" Glyph="{dx:DXImage text_align_justify, Palette=Neutral}" MergeType="MergeItems">
                 <dxb:BarItemMenuHeader Content="Alignment">
-                    <dxb:BarCheckItem x:Name="aLeft" Glyph="{dx:DXImage SvgImages/Outlook Inspired/AlignLeft.svg}" GroupIndex="1" IsChecked="{Binding IsLeft, Mode=TwoWay}" Content="Left"/>
-                    <dxb:BarCheckItem x:Name="aCenter" Glyph="{dx:DXImage SvgImages/Outlook Inspired/AlignCenter.svg}" GroupIndex="1" IsChecked="{Binding IsCenter, Mode=TwoWay}" Content="Center"/>
-                    <dxb:BarCheckItem x:Name="aRight" Glyph="{dx:DXImage SvgImages/Outlook Inspired/AlignRight.svg}" GroupIndex="1" IsChecked="{Binding IsRight, Mode=TwoWay}" Content="Right"/>
-                    <dxb:BarCheckItem x:Name="aJustify" Glyph="{dx:DXImage SvgImages/Outlook Inspired/AlignJustify.svg}" GroupIndex="1" IsChecked="{Binding IsJustify, Mode=TwoWay}" Content="Justify"/>
+                    <dxb:BarCheckItem x:Name="aLeft" Glyph="{dx:DXImage text_align_left, Palette=Neutral}" GroupIndex="1" IsChecked="{Binding IsLeft, Mode=TwoWay}" Content="Left"/>
+                    <dxb:BarCheckItem x:Name="aCenter" Glyph="{dx:DXImage text_align_center, Palette=Neutral}" GroupIndex="1" IsChecked="{Binding IsCenter, Mode=TwoWay}" Content="Center"/>
+                    <dxb:BarCheckItem x:Name="aRight" Glyph="{dx:DXImage text_align_right, Palette=Neutral}" GroupIndex="1" IsChecked="{Binding IsRight, Mode=TwoWay}" Content="Right"/>
+                    <dxb:BarCheckItem x:Name="aJustify" Glyph="{dx:DXImage text_align_justify, Palette=Neutral}" GroupIndex="1" IsChecked="{Binding IsJustify, Mode=TwoWay}" Content="Justify"/>
                 </dxb:BarItemMenuHeader>
             </dxb:BarSubItem>
         </dxb:MainMenuControl>

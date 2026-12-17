@@ -8,6 +8,7 @@
       xmlns:dxgn="http://schemas.devexpress.com/winfx/2008/xaml/gantt"
       xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm"
       xmlns:local="clr-namespace:GanttDemo"
+      xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
       mc:Ignorable="d" 
       d:DesignHeight="600"
       d:DesignWidth="1200"
@@ -17,8 +18,8 @@
             <dxr:RibbonPage Caption="Demo">
                 <dxr:RibbonPageGroup Caption="Import">
                     <dxb:BarButtonItem Content="Open MS Project XML" RibbonStyle="Large"
-                                       LargeGlyph="pack://application:,,,/GanttDemo;component/Images/Ribbon/Open.svg"
-                                       MediumGlyph="pack://application:,,,/GanttDemo;component/Images/Ribbon/Open.svg">
+                                       LargeGlyph="{dx:DXImage folder_open}"
+                                       MediumGlyph="{dx:DXImage folder_open}">
                         <dxmvvm:Interaction.Behaviors>
                             <dxmvvm:EventToCommand EventName="ItemClick" Command="{Binding LoadFileCommand}"/>
                         </dxmvvm:Interaction.Behaviors>

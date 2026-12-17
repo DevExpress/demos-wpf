@@ -2,14 +2,11 @@ Imports System.Collections.Generic
 Imports DevExpress.Mvvm
 
 Namespace NavigationDemo
-
     Public Class MailViewModel
         Inherits ViewModelBase
-
         Public Overridable Property ItemsSource As IList(Of MailItem)
 
         Public Overridable Property SentGroupIndex As Integer
-
         Public Overridable Property ReceiveGroupIndex As Integer
 
         Public Overridable Property FolderId As NavigationId
@@ -18,12 +15,10 @@ Namespace NavigationDemo
             SentGroupIndex = -1
             ReceiveGroupIndex = -1
         End Sub
-
-        Protected Overrides Sub OnParameterChanged(ByVal parameter As Object)
+        Protected Overrides Sub OnParameterChanged(parameter As Object)
             If parameter IsNot Nothing Then UpdateIds(CType(parameter, NavigationId))
         End Sub
-
-        Private Sub UpdateIds(ByVal id As NavigationId)
+        Private Sub UpdateIds(id As NavigationId)
             FolderId = id
             Select Case id
                 Case NavigationId.Inbox
@@ -42,7 +37,6 @@ Namespace NavigationDemo
                     SentGroupIndex = 0
                     ReceiveGroupIndex = -1
             End Select
-
             ItemsSource = MailData(id)
         End Sub
     End Class

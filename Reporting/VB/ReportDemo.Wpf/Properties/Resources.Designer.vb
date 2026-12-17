@@ -7,9 +7,11 @@
 '     the code is regenerated.
 ' </auto-generated>
 '------------------------------------------------------------------------------
+
 Imports System
 
 Namespace ReportWpfDemo.Properties
+
 
     ''' <summary>
     '''   A strongly-typed resource class, for looking up localized strings, etc.
@@ -41,7 +43,6 @@ Namespace ReportWpfDemo.Properties
                     Dim temp As Global.System.Resources.ResourceManager = New Global.System.Resources.ResourceManager("Resources", GetType(ReportWpfDemo.Properties.Resources).Assembly)
                     ReportWpfDemo.Properties.Resources.resourceMan = temp
                 End If
-
                 Return ReportWpfDemo.Properties.Resources.resourceMan
             End Get
         End Property
@@ -55,8 +56,7 @@ Namespace ReportWpfDemo.Properties
             Get
                 Return ReportWpfDemo.Properties.Resources.resourceCulture
             End Get
-
-            Set(ByVal value As Global.System.Globalization.CultureInfo)
+            Set(value As Global.System.Globalization.CultureInfo)
                 ReportWpfDemo.Properties.Resources.resourceCulture = value
             End Set
         End Property

@@ -17,6 +17,8 @@ namespace PropertyGridDemo {
         public string StringProperty { get; set; }
         public DateTime DateTimeProperty { get; set; }
         public DateTime? NullableDateTimeProperty { get; set; }
+        public DateTimeOffset DateTimeOffsetProperty { get; set; }
+        public DateTimeOffset? NullableDateTimeOffsetProperty { get; set; }
         public decimal DecimalProperty { get; set; }
         public decimal? NullableDecimalProperty { get; set; }
         public Point PointProperty { get; set; }

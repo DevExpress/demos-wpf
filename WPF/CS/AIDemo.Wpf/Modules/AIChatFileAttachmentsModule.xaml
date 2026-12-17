@@ -39,8 +39,6 @@
         <dxaichat:AIChatControl x:Name="aiChatControl"
                                 FileUploadEnabled="True"
                                 UseStreaming="True"
-                                ShowHeader="True"
-                                HeaderText="AI Assistant"
                                 BorderBrush="Transparent"
                                 BorderThickness="1"
                                 Initialized="OnAIChatControlInitialized" />

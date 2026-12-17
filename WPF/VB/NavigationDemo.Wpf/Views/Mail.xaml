@@ -15,11 +15,11 @@
     <!--#region Resources-->
     <UserControl.Resources>
         <dxmvvm:ObjectToObjectConverter x:Key="hasAttachmentToImageConverter">
-            <dxmvvm:MapItem Source="True" Target="{dx:DXImage SvgImages/Business Objects/BO_FileAttachment.svg}"/>
+            <dxmvvm:MapItem Source="True" Target="{dx:DXImage paper_clip, Palette=Neutral}"/>
         </dxmvvm:ObjectToObjectConverter>
         <dxmvvm:ObjectToObjectConverter x:Key="importanceToImageConverter" DefaultTarget="{x:Null}">
-            <dxmvvm:MapItem Source="0" Target="{dx:DXImage SvgImages/Arrows/MoveDown.svg}"/>
-            <dxmvvm:MapItem Source="2" Target="{dx:DXImage SvgImages/Snap/FinishMerge.svg}"/>
+            <dxmvvm:MapItem Source="0" Target="{dx:DXImage arrow_down}"/>
+            <dxmvvm:MapItem Source="2" Target="{dx:DXImage mail_merge_checked}"/>
         </dxmvvm:ObjectToObjectConverter>
         <dxmvvm:ObjectToObjectConverter x:Key="idToFromColumnVisibleConverter" DefaultTarget="false">
             <dxmvvm:MapItem Source="Inbox" Target="True"/>
@@ -63,21 +63,21 @@
             <dxg:GridSummaryItem SummaryType="Count"/>
         </dxg:GridControl.GroupSummary>
         <dxg:GridControl.Columns>
-            <dxg:GridColumn FieldName="Image" Header="" Width="40" AllowResizing="False" ColumnChooserHeaderCaption="Image" ImageAlignment="Center" Image="{dx:DXImage SvgImages/Business Objects/BO_Validation.svg}">
+            <dxg:GridColumn FieldName="Image" Header="" Width="40" AllowResizing="False" ColumnChooserHeaderCaption="Image" ImageAlignment="Center" Image="{dx:DXImage checkmark, Size=Size16}">
                 <dxg:GridColumn.CellTemplate>
                     <DataTemplate>
                         <dx:DXImage Source="{Binding Value}" Height="16" Width="16"/>
                     </DataTemplate>
                 </dxg:GridColumn.CellTemplate>
             </dxg:GridColumn>
-            <dxg:GridColumn FieldName="Importance" Header="" Width="40" AllowResizing="False" Visible="False" ColumnChooserHeaderCaption="Image" ImageAlignment="Center" Image="{dx:DXImage SvgImages/Icon Builder/Actions_Info.svg}">
+            <dxg:GridColumn FieldName="Importance" Header="" Width="40" AllowResizing="False" Visible="False" ColumnChooserHeaderCaption="Image" ImageAlignment="Center" Image="{dx:DXImage info, Size=Size16}">
                 <dxg:GridColumn.CellTemplate>
                     <DataTemplate>
                         <dx:DXImage Source="{Binding Value, Converter={StaticResource importanceToImageConverter}}" Height="16" Width="16" />
                     </DataTemplate>
                 </dxg:GridColumn.CellTemplate>
             </dxg:GridColumn>
-            <dxg:GridColumn FieldName="HasAttachment" Header="" Width="40" AllowResizing="False" ColumnChooserHeaderCaption="Image" ImageAlignment="Center" Image="{dx:DXImage SvgImages/Business Objects/BO_FileAttachment.svg}">
+            <dxg:GridColumn FieldName="HasAttachment" Header="" Width="40" AllowResizing="False" ColumnChooserHeaderCaption="Image" ImageAlignment="Center" Image="{dx:DXImage paper_clip, Palette=Neutral, Size=Size16}">
                 <dxg:GridColumn.CellTemplate>
                     <DataTemplate>
                         <dx:DXImage Source="{Binding Value, Converter={StaticResource hasAttachmentToImageConverter}}" Height="16" Width="16" />

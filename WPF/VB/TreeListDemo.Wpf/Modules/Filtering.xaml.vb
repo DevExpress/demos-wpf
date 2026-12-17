@@ -3,10 +3,8 @@ Imports DevExpress.Mvvm
 Imports DevExpress.Xpf.Grid
 
 Namespace TreeListDemo
-
     Public Partial Class Filtering
         Inherits TreeListDemoModule
-
         Public Sub New()
             InitializeComponent()
             MainWindow.InitRibbon(treeList)
@@ -15,7 +13,6 @@ Namespace TreeListDemo
 
     Public Class FiltrationModuleViewModel
         Inherits BindableBase
-
         Public Sub New()
             InitData()
             ShowAutoFilterRow = True
@@ -43,65 +40,50 @@ Namespace TreeListDemo
         End Sub
 
         Public Property Filters As List(Of Filter)
-
         Public Property SearchPanelModes As List(Of ShowSearchPanelMode)
-
         Public Property FilterModes As List(Of TreeListFilteringMode)
 
         Private showAutoFilterRowCore As Boolean
-
         Public Property ShowAutoFilterRow As Boolean
             Get
                 Return showAutoFilterRowCore
             End Get
-
-            Set(ByVal value As Boolean)
+            Set(value As Boolean)
                 SetProperty(showAutoFilterRowCore, value, Function() ShowAutoFilterRow)
             End Set
         End Property
-
         Private autoFilterRowPositionCore As AutoFilterRowPosition
-
         Public Property AutoFilterRowPosition As AutoFilterRowPosition
             Get
                 Return autoFilterRowPositionCore
             End Get
-
-            Set(ByVal value As AutoFilterRowPosition)
+            Set(value As AutoFilterRowPosition)
                 SetProperty(autoFilterRowPositionCore, value, Function() AutoFilterRowPosition)
             End Set
         End Property
-
         Private showCriteriaInAutoFilterRowCore As Boolean
-
         Public Property ShowCriteriaInAutoFilterRow As Boolean
             Get
                 Return showCriteriaInAutoFilterRowCore
             End Get
-
-            Set(ByVal value As Boolean)
+            Set(value As Boolean)
                 SetProperty(showCriteriaInAutoFilterRowCore, value, Function() ShowCriteriaInAutoFilterRow)
             End Set
         End Property
-
         Private expandNodesOnFilteringCore As Boolean
-
         Public Property ExpandNodesOnFiltering As Boolean
             Get
                 Return expandNodesOnFilteringCore
             End Get
-
-            Set(ByVal value As Boolean)
+            Set(value As Boolean)
                 SetProperty(expandNodesOnFilteringCore, value, Function() ExpandNodesOnFiltering)
             End Set
         End Property
     End Class
 
     Public Class Filter
-
         Private _Name As String, _FilterString As String
-
-        Public Sub New(ByVal name As String, ByVal filterString As String)
+        Public Sub New(name As String, filterString As String)
             Me.Name = name
             Me.FilterString = filterString
         End Sub
@@ -110,8 +92,7 @@ Namespace TreeListDemo
             Get
                 Return _Name
             End Get
-
-            Private Set(ByVal value As String)
+            Private Set(value As String)
                 _Name = value
             End Set
         End Property
@@ -120,8 +101,7 @@ Namespace TreeListDemo
             Get
                 Return _FilterString
             End Get
-
-            Private Set(ByVal value As String)
+            Private Set(value As String)
                 _FilterString = value
             End Set
         End Property

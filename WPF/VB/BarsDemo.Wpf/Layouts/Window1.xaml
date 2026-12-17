@@ -15,11 +15,11 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <dxb:MainMenuControl Visibility="Collapsed" Caption="MainMenu" AllowCustomizationMenu="False">
-            <dxb:BarSubItem dxb:MergingProperties.Name="settings" Content="Settings" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Bold.svg}" MergeType="MergeItems">
+            <dxb:BarSubItem dxb:MergingProperties.Name="settings" Content="Settings" Glyph="{dx:DXImage text_font_bold, Palette=Neutral}" MergeType="MergeItems">
                 <dxb:BarItemMenuHeader Content="Font Properties">
-                    <dxb:BarCheckItem x:Name="fBold" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Bold.svg}" IsChecked="{Binding IsBold, Mode=TwoWay}" Content="Bold"/>
-                    <dxb:BarCheckItem x:Name="fItalic" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Italic.svg}" IsChecked="{Binding IsItalic, Mode=TwoWay}"  Content="Italic"/>
-                    <dxb:BarCheckItem x:Name="fUnderline" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Underline.svg}"  IsChecked="{Binding IsUnderline, Mode=TwoWay}" Content="Underline"/>
+                    <dxb:BarCheckItem x:Name="fBold" Glyph="{dx:DXImage text_font_bold, Palette=Neutral}" IsChecked="{Binding IsBold, Mode=TwoWay}" Content="Bold"/>
+                    <dxb:BarCheckItem x:Name="fItalic" Glyph="{dx:DXImage text_font_italic, Palette=Neutral}" IsChecked="{Binding IsItalic, Mode=TwoWay}"  Content="Italic"/>
+                    <dxb:BarCheckItem x:Name="fUnderline" Glyph="{dx:DXImage text_font_underline, Palette=Neutral}"  IsChecked="{Binding IsUnderline, Mode=TwoWay}" Content="Underline"/>
                 </dxb:BarItemMenuHeader>
             </dxb:BarSubItem>
         </dxb:MainMenuControl>

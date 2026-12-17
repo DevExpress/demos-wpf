@@ -7,7 +7,9 @@
 '     the code is regenerated.
 ' </auto-generated>
 '------------------------------------------------------------------------------
+
 Namespace ChartsDemo.Properties
+
 
     ''' <summary>
     '''   A strongly-typed resource class, for looking up localized strings, etc.
@@ -39,7 +41,6 @@ Namespace ChartsDemo.Properties
                     Dim temp As Global.System.Resources.ResourceManager = New Global.System.Resources.ResourceManager("Resources", GetType(ChartsDemo.Properties.Resources).Assembly)
                     ChartsDemo.Properties.Resources.resourceMan = temp
                 End If
-
                 Return ChartsDemo.Properties.Resources.resourceMan
             End Get
         End Property
@@ -53,8 +54,7 @@ Namespace ChartsDemo.Properties
             Get
                 Return ChartsDemo.Properties.Resources.resourceCulture
             End Get
-
-            Set(ByVal value As Global.System.Globalization.CultureInfo)
+            Set(value As Global.System.Globalization.CultureInfo)
                 ChartsDemo.Properties.Resources.resourceCulture = value
             End Set
         End Property

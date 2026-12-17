@@ -24,11 +24,11 @@
         <dxb:BarManager>
             <dxb:BarManager.Items>
                 <dxb:BarButtonItem x:Name="undoBtn"
-                                   Glyph="{dx:DXImage SvgImages/Outlook Inspired/Undo.svg}"
+                                   Glyph="{dx:DXImage arrow_undo}"
                                    Content="Undo"
                                    Command="{Binding ElementName=painter, Path=UndoCommand}"/>
                 <dxb:BarButtonItem x:Name="redoBtn"
-                                   Glyph="{dx:DXImage SvgImages/Outlook Inspired/Redo.svg}"
+                                   Glyph="{dx:DXImage arrow_redo}"
                                    Content="Redo"
                                    Command="{Binding ElementName=painter, Path=RedoCommand}"/>
             </dxb:BarManager.Items>
@@ -42,18 +42,18 @@
                     <dxr:RibbonControl.ApplicationMenu>
                         <dxr:BackstageViewControl>
                             <dxr:BackstageButtonItem x:Name="backstageUndoBtn"
-                                   Glyph="{dx:DXImage SvgImages/Outlook Inspired/Undo.svg}"
+                                   Glyph="{dx:DXImage arrow_undo}"
                                    GlyphStyle="{StaticResource backstageGlyphStyle}"
                                    Content="Undo"
                                    Command="{Binding ElementName=painter, Path=UndoCommand}"/>
                             <dxr:BackstageButtonItem x:Name="backstageRedoBtn"
-                                   Glyph="{dx:DXImage SvgImages/Outlook Inspired/Redo.svg}"
+                                   Glyph="{dx:DXImage arrow_redo}"
                                    GlyphStyle="{StaticResource backstageGlyphStyle}"
                                    Content="Redo"
                                    Command="{Binding ElementName=painter, Path=RedoCommand}"/>
-                            <dxr:BackstageButtonItem Content="Open" Glyph="{dx:DXImage SvgImages/Actions/Open.svg}" GlyphStyle="{StaticResource backstageGlyphStyle}" Command="{Binding ElementName=painter, Path=OpenCommand}"/>
-                            <dxr:BackstageButtonItem Content="Save" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Save.svg}" GlyphStyle="{StaticResource backstageGlyphStyle}" Command="{Binding ElementName=painter, Path=SaveCommand}"/>
-                            <dxr:BackstageButtonItem Content="Close" Glyph="{dx:DXImage SvgImages/RichEdit/CloseHeaderAndFooter.svg}" GlyphStyle="{StaticResource backstageGlyphStyle}" Command="{Binding CloseCommand}"/>
+                            <dxr:BackstageButtonItem Content="Open" Glyph="{dx:DXImage folder_open}" GlyphStyle="{StaticResource backstageGlyphStyle}" Command="{Binding ElementName=painter, Path=OpenCommand}"/>
+                            <dxr:BackstageButtonItem Content="Save" Glyph="{dx:DXImage save, Palette=Neutral}" GlyphStyle="{StaticResource backstageGlyphStyle}" Command="{Binding ElementName=painter, Path=SaveCommand}"/>
+                            <dxr:BackstageButtonItem Content="Close" Glyph="{dx:DXImage close_square}" GlyphStyle="{StaticResource backstageGlyphStyle}" Command="{Binding CloseCommand}"/>
                         </dxr:BackstageViewControl>
                     </dxr:RibbonControl.ApplicationMenu>
                     <dxr:RibbonControl.ToolbarItemLinks>
@@ -62,9 +62,9 @@
                     </dxr:RibbonControl.ToolbarItemLinks>
                     <dxr:RibbonPage Caption="Home">
                         <dxr:RibbonPageGroup Caption="File">
-                            <dxb:BarButtonItem Content="Open" Glyph="{dx:DXImage SvgImages/Actions/Open.svg}" Command="{Binding ElementName=painter, Path=OpenCommand}"/>
-                            <dxb:BarButtonItem Content="Save" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Save.svg}" Command="{Binding ElementName=painter, Path=SaveCommand}"/>
-                            <dxb:BarButtonItem Content="Close" Glyph="{dx:DXImage SvgImages/RichEdit/CloseHeaderAndFooter.svg}" Command="{Binding CloseCommand}"/>
+                            <dxb:BarButtonItem Content="Open" Glyph="{dx:DXImage folder_open}" Command="{Binding ElementName=painter, Path=OpenCommand}"/>
+                            <dxb:BarButtonItem Content="Save" Glyph="{dx:DXImage save, Palette=Neutral}" Command="{Binding ElementName=painter, Path=SaveCommand}"/>
+                            <dxb:BarButtonItem Content="Close" Glyph="{dx:DXImage close_square}" Command="{Binding CloseCommand}"/>
                         </dxr:RibbonPageGroup>
                         <dxr:RibbonPageGroup Caption="Tools" >
                             <dxb:BarEditItem Content="Brush Color" EditValue="{Binding ElementName=painter, Path=BrushColor, Mode=TwoWay}" EditWidth="{Binding RelativeSource={RelativeSource Self}, Path=(dx:ThemeManager.TreeWalker), Converter={local:EditWidthConverter EditWidth=100}}">
@@ -84,8 +84,8 @@
                                 </dxb:BarEditItem.EditSettings>
                             </dxb:BarEditItem>
                             <dxb:BarItemLinkSeparator/>
-                            <dxb:BarCheckItem Content="Brush Tool" Glyph="/DockingDemo;component/Images/Icons/Change.svg" IsChecked="{Binding ElementName=painter, Path=IsBrushToolSelected, Mode=TwoWay}"/>
-                            <dxb:BarCheckItem Content="Type Tool" Glyph="/DockingDemo;component/Images/Icons/Font.svg" IsChecked="{Binding ElementName=painter, Path=IsTextToolSelected, Mode=TwoWay}"/>
+                            <dxb:BarCheckItem Content="Brush Tool" Glyph="{dx:DXImage brush}" IsChecked="{Binding ElementName=painter, Path=IsBrushToolSelected, Mode=TwoWay}"/>
+                            <dxb:BarCheckItem Content="Type Tool" Glyph="{dx:DXImage font, Palette=Neutral}" IsChecked="{Binding ElementName=painter, Path=IsTextToolSelected, Mode=TwoWay}"/>
                         </dxr:RibbonPageGroup>
                     </dxr:RibbonPage>
                     <dxr:RibbonPageCategory Color="Orange" Caption="Text Tools" IsVisible="{Binding ElementName=painter, Path=IsTextEditing}">

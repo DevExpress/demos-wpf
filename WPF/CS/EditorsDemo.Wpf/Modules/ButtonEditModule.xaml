@@ -109,7 +109,7 @@
                 </dxe:ButtonEdit.ButtonTemplate>
             </dxe:ButtonEdit>
             <dxe:ButtonEdit Margin="16,12,16,16" EditValue="Image Button Sample" AllowDefaultButton="False" AllowFocusEditorButtons="True">
-                <dxe:ImageButtonInfo Glyph="/EditorsDemo;component/Images/CheckEdit/CheckEdit1Checked.svg" />
+                <dxe:ImageButtonInfo Glyph="{dx:DXImage flag}" />
             </dxe:ButtonEdit>
             <dxe:ButtonEdit Margin="16,12,16,16" AllowDefaultButton="false" EditValue="Delete Button Sample" NullValueButtonPlacement="EditBox" AllowFocusEditorButtons="True"/>
         </StackPanel>

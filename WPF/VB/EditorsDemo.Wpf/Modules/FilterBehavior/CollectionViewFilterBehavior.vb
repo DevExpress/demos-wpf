@@ -7,32 +7,26 @@ Imports DevExpress.Mvvm.UI.Interactivity
 Imports DevExpress.Xpf.Data
 
 Namespace EditorsDemo.FilterBehavior
-
     Public Class CollectionViewFilterBehavior
         Inherits Behavior(Of FrameworkElement)
-
         Public Property CollectionView As ICollectionView
             Get
                 Return CType(GetValue(CollectionViewProperty), ICollectionView)
             End Get
-
-            Set(ByVal value As ICollectionView)
+            Set(value As ICollectionView)
                 SetValue(CollectionViewProperty, value)
             End Set
         End Property
-
         Public Shared ReadOnly CollectionViewProperty As DependencyProperty = DependencyProperty.Register("CollectionView", GetType(ICollectionView), GetType(CollectionViewFilterBehavior), New PropertyMetadata(Nothing, Sub(o, e) CType(o, CollectionViewFilterBehavior).UpdateCollectionView()))
 
         Public Property FilterCriteria As CriteriaOperator
             Get
                 Return CType(GetValue(FilterCriteriaProperty), CriteriaOperator)
             End Get
-
-            Set(ByVal value As CriteriaOperator)
+            Set(value As CriteriaOperator)
                 SetValue(FilterCriteriaProperty, value)
             End Set
         End Property
-
         Public Shared ReadOnly FilterCriteriaProperty As DependencyProperty = DependencyProperty.Register("FilterCriteria", GetType(CriteriaOperator), GetType(CollectionViewFilterBehavior), New PropertyMetadata(Nothing, Sub(o, e) CType(o, CollectionViewFilterBehavior).UpdateCollectionView()))
 
         Private Sub UpdateCollectionView()
@@ -41,7 +35,6 @@ Namespace EditorsDemo.FilterBehavior
             Dim method = [GetType]().GetMethod("ApplyFilter", BindingFlags.Instance Or BindingFlags.NonPublic).MakeGenericMethod({elementType})
             method.Invoke(Me, Nothing)
         End Sub
-
         Private Sub ApplyFilter(Of T)()
             Dim converter = New GridFilterCriteriaToExpressionConverter(Of T)()
             Dim expression = converter.Convert(FilterCriteria)

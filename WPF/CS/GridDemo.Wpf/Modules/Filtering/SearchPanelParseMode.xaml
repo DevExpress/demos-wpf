@@ -3,7 +3,7 @@
                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                       xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
                       xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
-                      xmlns:dxdata="clr-namespace:DevExpress.Data.Filtering;assembly=DevExpress.Data.v26.1"
+                      xmlns:dxdata="clr-namespace:DevExpress.Data.Filtering;assembly=DevExpress.Data.v26.2"
                       xmlns:local="clr-namespace:GridDemo.ModuleResources"
                       xmlns:dxdb="http://schemas.devexpress.com/winfx/2008/xaml/demobase">
     <UserControl.Resources>

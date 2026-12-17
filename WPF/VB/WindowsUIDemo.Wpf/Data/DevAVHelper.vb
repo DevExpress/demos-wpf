@@ -9,11 +9,8 @@ using System.Data.Entity;
 Imports System.Linq
 
 Namespace WindowsUIDemo
-
     Public Module DevAVHelper
-
         Private employeesField As List(Of DevExpress.DevAV.Employee) = Nothing
-
         Friend ReadOnly Property Employees As List(Of DevExpress.DevAV.Employee)
             Get
                 If employeesField Is Nothing Then
@@ -27,14 +24,11 @@ Namespace WindowsUIDemo
                     devAvDb.Employees.Load()
                     employeesField = devAvDb.Employees.Local.ToList()
                 End If
-
                 Return employeesField
             End Get
         End Property
-
 #If NET
         Private filePath As String
-
         Private Sub SetFilePath()
             If Equals(filePath, Nothing) Then filePath = DataDirectoryHelper.GetFile("devav.sqlite3", DataDirectoryHelper.DataFolderName)
             Try
@@ -42,12 +36,12 @@ Namespace WindowsUIDemo
                 If attributes.HasFlag(FileAttributes.ReadOnly) Then
                     File.SetAttributes(filePath, attributes And Not FileAttributes.ReadOnly)
                 End If
+
             Catch
             End Try
         End Sub
-
 #End If
-        Friend Function GetEmployee(ByVal email As String) As DevExpress.DevAV.Employee
+        Friend Function GetEmployee(email As String) As DevExpress.DevAV.Employee
             Return Employees.SingleOrDefault(Function(x) x.Email.Equals(email))
         End Function
     End Module

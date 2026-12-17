@@ -25,8 +25,8 @@ namespace AIDemo {
 
         public AIChatFileAttachmentsModule() {
             InitializeComponent();
+            MainWindow.CommonRibbon.ChatControl = aiChatControl;
 
-            WarningText = Properties.Resource.EndpointWarning;
             aiChatControl.MessageContentTemplate = message => builder => {
                 builder.OpenComponent<AIChatFileAttachmentsMessageTemplate>(0);
                 builder.AddAttribute(1, nameof(AIChatFileAttachmentsMessageTemplate.Context), message);

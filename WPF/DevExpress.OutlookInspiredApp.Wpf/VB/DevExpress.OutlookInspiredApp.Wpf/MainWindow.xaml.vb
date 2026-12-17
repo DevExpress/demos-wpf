@@ -1,4 +1,3 @@
-Imports System.Net
 Imports System.Windows
 Imports DevExpress.Xpf.Bars
 Imports DevExpress.Xpf.Core
@@ -9,7 +8,6 @@ Namespace DevExpress.DevAV
         Inherits ThemedWindow
 
         Public Sub New()
-            ServicePointManager.SecurityProtocol = ServicePointManager.SecurityProtocol Or SecurityProtocolType.Tls12
             App.Test(Me)
             Me.InitializeComponent()
             If Height > SystemParameters.VirtualScreenHeight OrElse Width > SystemParameters.VirtualScreenWidth Then WindowState = WindowState.Maximized

@@ -59,12 +59,12 @@
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <dx:DXImage Name="image" Source="/DiagramDemo;component/Images/DatabaseDiagram/property.svg" Margin="4,2" />
+                            <dx:DXImage Name="image" Source="{dx:DXImage settings_gear, Palette=Neutral, Size=Size16}" Margin="4,2" />
                             <TextBlock Grid.Column="1" Text="{Binding Name}" />
                         </Grid>
                         <DataTemplate.Triggers>
                             <DataTrigger Binding="{Binding IsPrimaryKey}" Value="True">
-                                <Setter TargetName="image" Property="Source" Value="/DiagramDemo;component/Images/DatabaseDiagram/id.svg" />
+                                <Setter TargetName="image" Property="Source" Value="{dx:DXImage key, Palette=Neutral, Size=Size16}" />
                             </DataTrigger>
                         </DataTemplate.Triggers>
                     </DataTemplate>

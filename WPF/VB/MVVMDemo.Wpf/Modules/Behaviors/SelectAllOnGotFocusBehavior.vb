@@ -2,10 +2,8 @@ Imports DevExpress.Mvvm.UI.Interactivity
 Imports System.Windows.Controls
 
 Namespace MVVMDemo.Behaviors
-
     Public NotInheritable Class SelectAllOnGotFocusBehavior
         Inherits Behavior(Of TextBox)
-
         Private ReadOnly Property TextBox As TextBox
             Get
                 Return AssociatedObject
@@ -22,7 +20,7 @@ Namespace MVVMDemo.Behaviors
             MyBase.OnDetaching()
         End Sub
 
-        Private Sub OnGotFocus(ByVal sender As Object, ByVal e As System.Windows.RoutedEventArgs)
+        Private Sub OnGotFocus(sender As Object, e As System.Windows.RoutedEventArgs)
             TextBox.SelectAll()
         End Sub
     End Class

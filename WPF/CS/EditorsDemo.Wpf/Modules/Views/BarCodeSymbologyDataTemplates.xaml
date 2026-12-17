@@ -1,6 +1,6 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
-                    xmlns:dxbc="clr-namespace:DevExpress.XtraPrinting.BarCode;assembly=DevExpress.Printing.v26.1.Core"
+                    xmlns:dxbc="clr-namespace:DevExpress.XtraPrinting.BarCode;assembly=DevExpress.Printing.v26.2.Core"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <DataTemplate x:Key="Codabar">
         <Grid>
@@ -119,8 +119,6 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-            </Grid.RowDefinitions>
         </Grid>
     </DataTemplate>
     <DataTemplate x:Key="CodeMSI">
@@ -142,8 +140,6 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-            </Grid.RowDefinitions>
         </Grid>
     </DataTemplate>
     <DataTemplate x:Key="EAN13">
@@ -152,8 +148,6 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-            </Grid.RowDefinitions>
         </Grid>
     </DataTemplate>
     <DataTemplate x:Key="UPCA">
@@ -162,8 +156,6 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-            </Grid.RowDefinitions>
         </Grid>
     </DataTemplate>
     <DataTemplate x:Key="EAN8">
@@ -172,8 +164,6 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-            </Grid.RowDefinitions>
         </Grid>
     </DataTemplate>
     <DataTemplate x:Key="EAN128">
@@ -200,8 +190,6 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-            </Grid.RowDefinitions>
         </Grid>
     </DataTemplate>
     <DataTemplate x:Key="UPCSupplemental5">
@@ -210,8 +198,6 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-            </Grid.RowDefinitions>
         </Grid>
     </DataTemplate>
     <DataTemplate x:Key="UPCE0">
@@ -220,8 +206,6 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-            </Grid.RowDefinitions>
         </Grid>
     </DataTemplate>
     <DataTemplate x:Key="UPCE1">
@@ -230,8 +214,6 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-            </Grid.RowDefinitions>
         </Grid>
     </DataTemplate>
     <DataTemplate x:Key="Matrix2of5">
@@ -317,8 +299,6 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-            </Grid.RowDefinitions>
         </Grid>
     </DataTemplate>
     <DataTemplate x:Key="DataMatrixGS1">

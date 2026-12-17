@@ -90,7 +90,7 @@
                 </dxr:RibbonPage.Badge>
                 <dxr:RibbonPageGroup Caption="Messages">
                     <dxb:BarCheckItem Content="Show Unread Messages"
-                                      LargeGlyph="{dx:DXImage 'SvgImages/Outlook Inspired/Glyph_Mail.svg'}"
+                                      LargeGlyph="{dx:DXImage mail, Palette=Neutral}"
                                       AllowUncheckInGroup="True"
                                       GroupIndex="1">
                         <dxb:BarCheckItem.Badge>
@@ -105,7 +105,7 @@
                         </dxb:BarCheckItem.Badge>
                     </dxb:BarCheckItem>
                     <dxb:BarCheckItem Content="Show Read Messages"
-                                      LargeGlyph="{dx:DXImage 'SvgImages/Outlook Inspired/Glyph_Mail.svg'}"
+                                      LargeGlyph="{dx:DXImage mail, Palette=Neutral}"
                                       AllowUncheckInGroup="True"
                                       GroupIndex="1">
                         <dxb:BarCheckItem.Badge>
@@ -122,11 +122,11 @@
                 </dxr:RibbonPageGroup>
                 <dxr:RibbonPageGroup Caption="Badges">
                     <dxb:BarButtonItem Content="Show"
-                                       Glyph="{dx:DXImage SvgImages/Icon Builder/Security_Visibility.svg}"
+                                       Glyph="{dx:DXImage visibility_eye, Palette=Neutral}"
                                        BarItemDisplayMode="ContentAndGlyph"
                                        Command="{Binding ShowBadgesCommand}" />
                     <dxb:BarButtonItem Content="Hide"
-                                       Glyph="{dx:DXImage SvgImages/Icon Builder/Security_VisibilityOff.svg}"
+                                       Glyph="{dx:DXImage visibility_eye_off, Palette=Neutral}"
                                        BarItemDisplayMode="ContentAndGlyph"
                                        Command="{Binding HideBadgesCommand}" />
                 </dxr:RibbonPageGroup>

@@ -8,6 +8,7 @@ using GridDemo;
 using DevExpress.Xpf.Core;
 using System.Globalization;
 using DevExpress.Data.Internal;
+using DevExpress.IconLibrary;
 
 namespace EditorsDemo.Utils {
     public class FormatWrapper {
@@ -25,9 +26,18 @@ namespace EditorsDemo.Utils {
         }
     }
     public static class ImageHelper {
-        public static ImageSource GetSvgImage(string imageName) {
-            var extension = new SvgImageSourceExtension() { Uri = new Uri($"pack://application:,,,/EditorsDemo;component/Images/{imageName}.svg"), Size = new System.Windows.Size(16, 16) };
-            return (ImageSource)extension.ProvideValue(null);
+        public static ImageSource GetProductImage(string category) {
+            switch(category) {
+                case "Beverages": return DXImageExtension.CreateImageSource("tea");
+                case "Condiments": return DXImageExtension.CreateImageSource("salt", palette: IconPalette.Neutral);
+                case "Confections": return DXImageExtension.CreateImageSource("cake");
+                case "DairyProducts": return DXImageExtension.CreateImageSource("cheese");
+                case "GrainsCereals": return DXImageExtension.CreateImageSource("corn");
+                case "MeatPoultry": return DXImageExtension.CreateImageSource("meat");
+                case "Produce": return DXImageExtension.CreateImageSource("apple");
+                case "Seafood": return DXImageExtension.CreateImageSource("fish");
+                default: return null;
+            }
         }
     }
     public class NullableToStringConverter : MarkupExtension, IValueConverter {
@@ -102,7 +112,7 @@ namespace EditorsDemo.Utils {
             if(string.IsNullOrEmpty(category))
                 return null;
             category = category.Replace(" ", "").Replace("/", "");
-            return ImageHelper.GetSvgImage(@"Products/" + category);
+            return ImageHelper.GetProductImage(category);
         }
         public virtual object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) {
             throw new NotImplementedException();

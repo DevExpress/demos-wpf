@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
+             xmlns:dxi="http://schemas.devexpress.com/winfx/2008/xaml/core/internal"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:dxb="http://schemas.devexpress.com/winfx/2008/xaml/bars"
              xmlns:dxa="http://schemas.devexpress.com/winfx/2008/xaml/accordion"
@@ -17,12 +18,11 @@
              xmlns:local="clr-namespace:DevExpress.DevAV"
              xmlns:controls="clr-namespace:DevExpress.DevAV.Controls"
              xmlns:sys="clr-namespace:System;assembly=mscorlib"
-             xmlns:dxnav="http://schemas.devexpress.com/winfx/2008/xaml/navigation"
              xmlns:dbase="http://schemas.devexpress.com/winfx/2008/xaml/demobase"
              xmlns:dxbt="http://schemas.devexpress.com/winfx/2008/xaml/bars/themekeys"
              xmlns:behaviors="clr-namespace:DevExpress.DevAV.Behaviors"
              xmlns:dxaichat="http://schemas.devexpress.com/winfx/2008/xaml/aichat"
-             xmlns:webView="clr-namespace:DevExpress.AIIntegration.Blazor.Chat.WebView;assembly=DevExpress.AIIntegration.Blazor.Chat.WebView.v26.1"
+             xmlns:webView="clr-namespace:DevExpress.AIIntegration.Blazor.Chat.WebView;assembly=DevExpress.AIIntegration.Blazor.Chat.WebView.v26.2"
              mc:Ignorable="d"
              d:DesignHeight="600" d:DesignWidth="800"
              DataContext="{dxmvvm:ViewModelSource viewmodel:DevAVDbViewModel}">
@@ -94,37 +94,9 @@
                 <ResourceDictionary Source="pack://application:,,,/DevExpress.OutlookInspiredApp.Wpf;component/Themes/Common.xaml" />
             </ResourceDictionary.MergedDictionaries>
             <dxmvvm:BooleanNegationConverter x:Key="booleanNegationConverter" />
-            <dxmvvm:ObjectToObjectConverter x:Key="NavigationPaneIsMinimizedConverter">
-                <dxmvvm:MapItem Target="True" Source="Minimized" />
-                <dxmvvm:MapItem Target="False" Source="Normal" />
-                <dxmvvm:MapItem Target="False" Source="Off" />
-            </dxmvvm:ObjectToObjectConverter>
-            <dxmvvm:ObjectToObjectConverter x:Key="NavigationPaneIsNormalConverter">
-                <dxmvvm:MapItem Target="False" Source="Minimized" />
-                <dxmvvm:MapItem Target="True" Source="Normal" />
-                <dxmvvm:MapItem Target="False" Source="Off" />
-            </dxmvvm:ObjectToObjectConverter>
-            <dxmvvm:ObjectToObjectConverter x:Key="NavigationPaneOffConverter">
-                <dxmvvm:MapItem Target="False" Source="Minimized" />
-                <dxmvvm:MapItem Target="False" Source="Normal" />
-                <dxmvvm:MapItem Target="True" Source="Off" />
-            </dxmvvm:ObjectToObjectConverter>
-            <dxmvvm:ObjectToObjectConverter x:Key="NavigationPaneIsExpandedConverter">
-                <dxmvvm:MapItem Target="False" Source="Minimized" />
-                <dxmvvm:MapItem Target="True" Source="Normal" />
-                <dxmvvm:MapItem Target="False" Source="Off" />
-            </dxmvvm:ObjectToObjectConverter>
-            <dxmvvm:ObjectToObjectConverter x:Key="NavigationPaneVisibilityConverter">
-                <dxmvvm:MapItem Target="Visible" Source="Minimized" />
-                <dxmvvm:MapItem Target="Visible" Source="Normal" />
-                <dxmvvm:MapItem Target="Collapsed" Source="Off" />
-            </dxmvvm:ObjectToObjectConverter>
             <dxmvvm:ObjectToObjectConverter x:Key="NullToVisibilityConverter" DefaultTarget="Visible">
                 <dxmvvm:MapItem Source="{x:Null}" Target="Collapsed" />
                 <dxmvvm:MapItem Source="0" Target="Collapsed" />
-            </dxmvvm:ObjectToObjectConverter>
-            <dxmvvm:ObjectToObjectConverter x:Key="isExpandedToWidthConverter" DefaultTarget="Auto">
-                <dxmvvm:MapItem Source="True" Target="220" />
             </dxmvvm:ObjectToObjectConverter>
             <view:OutlookChildrenSelector x:Key="childrenSelector" />
             <Style x:Key="ToggleButtonStyle" TargetType="ToggleButton">
@@ -142,26 +114,22 @@
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsChecked" Value="True">
-                                    <Setter TargetName="border" Property="Background" Value="{LWThemeValue Default=Brush.Button.Background, Win11Light=Brush.Button.PressedBackground, Win11Dark=Brush.Button.PressedBackground}"/>
+                                    <Setter TargetName="border" Property="Background" Value="{LWThemeValue Default=Brush.Button.Background, Win11Light=Brush.Button.PressedBackground, Win11Dark=Brush.Button.PressedBackground, Fluent=Brush.Button.PressedBackground}"/>
                                 </Trigger>
                                 <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="border" Property="Background" Value="{LWThemeValue Default=Brush.HoverBackground, Win11Light=Brush.Button.HoverBackground, Win11Dark=Brush.Button.HoverBackground}" />
+                                    <Setter TargetName="border" Property="Background" Value="{LWThemeValue Default=Brush.HoverBackground, Win11Light=Brush.Button.HoverBackground, Win11Dark=Brush.Button.HoverBackground, Fluent=Brush.Button.HoverBackground}" />
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
             </Style>
-            <dxmvvm:ObjectToObjectConverter x:Key="NavigationPaneTooltipConverter">
-                <dxmvvm:MapItem Target="Show navigation pane" Source="Minimized"/>
-                <dxmvvm:MapItem Target="Hide navigation pane" Source="Normal"/>
-                <dxmvvm:MapItem Target="Show navigation pane" Source="Off"/>
-            </dxmvvm:ObjectToObjectConverter>
         </ResourceDictionary>
     </UserControl.Resources>
     <common:WorkspaceService>
         <Grid x:Name="rootGrid">
             <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
@@ -171,37 +139,100 @@
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
-            <dxnav:OfficeNavigationBar NavigationClient="{Binding ElementName=accordion}"
-                                       Grid.Column="0" Grid.Row="0" Grid.RowSpan="3"
-                                       Margin="0,0,8,0"
-                                       Orientation="Vertical"
-                                       Background="{x:Null}"
-                                       CustomizationButtonVisibility="Hidden"
-                                       AllowItemDragDrop="True">
-                <dxnav:OfficeNavigationBar.ItemContainerStyle>
-                    <Style TargetType="dxnav:NavigationBarItem">
-                        <Setter Property="ContentTemplate">
-                            <Setter.Value>
-                                <DataTemplate>
-                                    <dx:DXBorder x:Name="border" Margin="5,0,0,5" Padding="7,0,0,0" BorderThickness="3,0,0,0">
-                                        <dx:DXImage Source="{Binding Content.ImageSource}" Width="32" Height="32"/>
-                                        <dx:DXBorder.ToolTip>
-                                            <TextBlock Text="{Binding Content.ModuleTitle}" Padding="3"/>
-                                        </dx:DXBorder.ToolTip>
-                                    </dx:DXBorder>
-                                    <DataTemplate.Triggers>
-                                        <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=dxnav:NavigationBarItem}}" Value="True">
-                                            <Setter TargetName="border" Property="BorderBrush" Value="{LWThemeValue Default=Brush.SelectionBackground, Win11=Brush.Accent}"/>
-                                        </DataTrigger>
-                                    </DataTemplate.Triggers>
-                                </DataTemplate>
-                            </Setter.Value>
-                        </Setter>
+            <dxa:AccordionControl Grid.Column="0" Grid.Row="0" Grid.RowSpan="3" x:Name="modulesAccordion"
+                                  ViewMode="NavigationRail"
+                                  PaneDisplayMode="Compact"
+                                  IsCollapseButtonVisible="False"
+                                  ShowRailItemCaptions="False"
+                                  ItemsSource="{Binding Modules}"
+                                  SelectedItem="{Binding SelectedModule, Mode=TwoWay}"
+                                  Background="{LWThemeValue Default=Brush.Editor.Background, Win11Dark=Brush.Ribbon.Background, Win11Light=Brush.Ribbon.Background, Fluent=Brush.Ribbon.Background}">
+                <dxa:AccordionControl.ItemContainerStyle>
+                    <Style TargetType="dxa:AccordionItem">
+                        <Setter Property="Header" Value="{Binding ModuleTitle}" />
+                        <Setter Property="Glyph" Value="{Binding ImageSource}" />
                     </Style>
-                </dxnav:OfficeNavigationBar.ItemContainerStyle>
-            </dxnav:OfficeNavigationBar>
-            <dxr:RibbonControl Grid.Column="1" x:Name="ribbonControl" RibbonStyle="Office2019" IsSimplified="True" MinimizationButtonVisibility="Collapsed" ToolbarShowMode="Hide" SupportSidePanels="True" ShowPageHeaderButton="True" PageHeaderButtonCommand="{Binding ToggleAccordionCommand}"
-                               PageHeaderButtonToolTip="{Binding NavigationPaneVisibility, Mode=TwoWay, Converter={StaticResource NavigationPaneTooltipConverter}}">
+                </dxa:AccordionControl.ItemContainerStyle>
+            </dxa:AccordionControl>
+            <ItemsControl Grid.Column="1" Grid.Row="1" Margin="0,10,0,0" ItemsSource="{Binding Modules}" Focusable="False">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <Grid />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <dxa:AccordionControl ViewMode="NavigationRail"
+                                              PaneDisplayMode="{Binding DataContext.ActualPaneDisplayMode, RelativeSource={RelativeSource AncestorType=view:DevAVDbView}}"
+                                              CompactModeThresholdWidth="{Binding ExpandedModeThresholdWidth, RelativeSource={RelativeSource Self}}"
+                                              PaneButtonsLocation="External"
+                                              IsCollapseButtonVisible="False"
+                                              RootItemDisplayMode="Item"
+                                              AutoExpandAllItems="True"
+                                              ItemsSource="{Binding FilterTreeViewModel.Categories}"
+                                              ChildrenSelector="{StaticResource childrenSelector}"
+                                              SelectedItem="{Binding FilterTreeViewModel.SelectedItem, Mode=TwoWay, Converter={local:SelectedFilterItemConverter}}"
+                                              Background="{LWThemeValue Default=Brush.Editor.Background, Win11Dark=Brush.Ribbon.Background, Win11Light=Brush.Ribbon.Background, Fluent=Brush.Ribbon.Background}">
+                            <dxmvvm:Interaction.Behaviors>
+                                <behaviors:ModuleFilterPaneBehavior Module="{Binding}"
+                                                                    SelectedModule="{Binding DataContext.SelectedModule, RelativeSource={RelativeSource AncestorType=view:DevAVDbView}}"
+                                                                    PaneState="{Binding DataContext.ActivePaneState, RelativeSource={RelativeSource AncestorType=view:DevAVDbView}}"
+                                                                    IsPaneOpen="{Binding DataContext.IsPaneOpen, RelativeSource={RelativeSource AncestorType=view:DevAVDbView}}" />
+                            </dxmvvm:Interaction.Behaviors>
+                            <dxa:AccordionControl.ItemContainerStyle>
+                                <Style TargetType="dxa:AccordionItem">
+                                    <Style.Triggers>
+                                        <Trigger Property="ItemLevel" Value="0">
+                                            <Setter Property="Header" Value="{Binding Name}" />
+                                            <Setter Property="CanSelect" Value="False" />
+                                            <Setter Property="dxb:BarManager.DXContextMenu">
+                                                <Setter.Value>
+                                                    <dxb:PopupMenuInfo>
+                                                        <dxb:BarLinkContainerItem IsVisible="{Binding FilterTreeViewModel.AllowFiltersContextMenu}">
+                                                            <dxb:BarButtonItem Content="New Custom Filter" Command="{Binding FilterTreeViewModel.CreateCustomFilterCommand}" />
+                                                        </dxb:BarLinkContainerItem>
+                                                    </dxb:PopupMenuInfo>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Trigger>
+                                        <Trigger Property="ItemLevel" Value="1">
+                                            <Setter Property="Header" Value="{Binding Name}" />
+                                            <Setter Property="Glyph" Value="{Binding ImageSource}" />
+                                            <Setter Property="dxi:BadgeProperties.BadgeTemplate">
+                                                <Setter.Value>
+                                                    <DataTemplate>
+                                                        <ContentControl>
+                                                            <dx:Badge BadgeKind="{Binding BadgeKind}" />
+                                                        </ContentControl>
+                                                    </DataTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                            <Setter Property="dxi:BadgeProperties.Content" Value="{Binding EntitiesCount}" />
+                                            <Setter Property="dxb:BarManager.DXContextMenu">
+                                                <Setter.Value>
+                                                    <dxb:PopupMenuInfo>
+                                                        <dxb:BarLinkContainerItem IsVisible="{Binding FilterTreeViewModel.AllowFiltersContextMenu}">
+                                                            <dxb:BarButtonItem Content="Modify Custom Filter" IsVisible="{Binding IsCustomFilter}"
+                                                                               Command="{Binding FilterTreeViewModel.ModifyCustomFilterCommand}" CommandParameter="{Binding}" />
+                                                            <dxb:BarButtonItem Content="Duplicate Custom Filter" IsVisible="{Binding IsCustomFilter}"
+                                                                               Command="{Binding FilterTreeViewModel.DuplicateFilterCommand}" CommandParameter="{Binding}" />
+                                                            <dxb:BarButtonItem Content="Delete Custom Filter" IsVisible="{Binding IsCustomFilter}"
+                                                                               Command="{Binding FilterTreeViewModel.DeleteCustomFilterCommand}" CommandParameter="{Binding}" />
+                                                            <dxb:BarButtonItem Content="Duplicate Filter" IsVisible="{Binding IsCustomFilter, Converter={dxmvvm:BooleanNegationConverter}}"
+                                                                               Command="{Binding FilterTreeViewModel.DuplicateFilterCommand}" CommandParameter="{Binding}" />
+                                                        </dxb:BarLinkContainerItem>
+                                                    </dxb:PopupMenuInfo>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </dxa:AccordionControl.ItemContainerStyle>
+                        </dxa:AccordionControl>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <dxr:RibbonControl Grid.Column="1" Grid.ColumnSpan="2" x:Name="ribbonControl" RibbonStyle="Office2019" ShowPageHeaderButton="True" PageHeaderButtonCommand="{Binding TogglePaneCommand}" PageHeaderButtonCommandParameter="{Binding ActivePaneState}" IsSimplified="True" MinimizationButtonVisibility="Collapsed" ToolbarShowMode="Hide" SupportSidePanels="True">
                 <dxr:RibbonControl.ApplicationMenu>
                     <dxr:BackstageViewControl Name="backStageView">
                         <dxr:BackstageViewControl.Items>
@@ -276,14 +307,11 @@
                             </dxb:BarSubItem>
                         </dxr:RibbonPageGroup>
                         <dxr:RibbonPageGroup Caption="Layout" MergeOrder="1">
-                            <dxb:BarSubItem Content="Folder Pane" LargeGlyph="pack://application:,,,/DevExpress.OutlookInspiredApp.Wpf;component/Resources/FolderPanel2.svg"
+                            <dxb:BarSubItem Content="Navigation Pane" LargeGlyph="pack://application:,,,/DevExpress.OutlookInspiredApp.Wpf;component/Resources/FolderPanel2.svg"
                                             Glyph="pack://application:,,,/DevExpress.OutlookInspiredApp.Wpf;component/Resources/FolderPanel2.svg">
-                                <dxb:BarCheckItem x:Name="IsFilterPaneNormalBarCheckItem" Content="Normal"
-                                                  IsChecked="{Binding NavigationPaneVisibility, Mode=TwoWay, Converter={StaticResource NavigationPaneIsNormalConverter}}" />
-                                <dxb:BarCheckItem x:Name="IsFilterPaneMinimizedBarCheckItem" Content="Minimized"
-                                                  IsChecked="{Binding NavigationPaneVisibility, Mode=TwoWay, Converter={StaticResource NavigationPaneIsMinimizedConverter}}" />
-                                <dxb:BarCheckItem x:Name="IsFilterPaneOffBarCheckItem" Content="Off"
-                                                  IsChecked="{Binding NavigationPaneVisibility, Mode=TwoWay, Converter={StaticResource NavigationPaneOffConverter}}" />
+                                <dxb:BarCheckItem Content="Auto" GroupIndex="4" IsChecked="{Binding PaneDisplayMode, Mode=TwoWay, Converter={local:EnumToBooleanConverter}, ConverterParameter={x:Static dxa:AccordionPaneDisplayMode.Auto}}" />
+                                <dxb:BarCheckItem Content="Expanded" GroupIndex="4" IsChecked="{Binding PaneDisplayMode, Mode=TwoWay, Converter={local:EnumToBooleanConverter}, ConverterParameter={x:Static dxa:AccordionPaneDisplayMode.Expanded}}" />
+                                <dxb:BarCheckItem Content="Minimal" GroupIndex="4" IsChecked="{Binding PaneDisplayMode, Mode=TwoWay, Converter={local:EnumToBooleanConverter}, ConverterParameter={x:Static dxa:AccordionPaneDisplayMode.Minimal}}" />
                             </dxb:BarSubItem>
                         </dxr:RibbonPageGroup>
                         <dxr:RibbonPageGroup Caption="Appearance" MergeOrder="{x:Static sys:Int32.MaxValue}">
@@ -302,7 +330,7 @@
                                                 <RowDefinition Height="Auto" />
                                             </Grid.RowDefinitions>
                                             <dxb:GalleryControl>
-                                                <dxb:Gallery ColCount="4"
+                                                <dxb:Gallery ColCount="4" DataContext="{x:Null}"
                                                              ItemClickCommand="{DXCommand '@s.Tag.IsOpen=false'}"
                                                              Tag="{Binding RelativeSource={RelativeSource AncestorType=dxb:PopupControlContainer}}"
                                                              IsItemCaptionVisible="True"
@@ -337,10 +365,10 @@
                     </dxr:RibbonPage>
                 </dxr:RibbonDefaultPageCategory>
             </dxr:RibbonControl>
-            <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" BorderBrush="{LWThemeValue Default=Brush.Border}" BorderThickness="0,1,0,0">
+            <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4" BorderBrush="{LWThemeValue Default=Brush.Border}" BorderThickness="0,1,0,0">
                 <dxr:RibbonStatusBarControl Height="35" x:Name="ribbonStatusBarControl" IsSizeGripVisible="False"/>
             </Border>
-            <dxdo:DockLayoutManager Grid.Row="1" Grid.Column="1" BorderThickness="0" Name="dockLayoutManager" Margin="0,10,0,0">
+            <dxdo:DockLayoutManager Grid.Row="1" Grid.Column="2" BorderThickness="0" Name="dockLayoutManager" Margin="0,10,0,0">
                 <dxdo:LayoutGroup Orientation="Vertical" ItemHeight="*">
                     <dxdo:LayoutGroup>
                         <dxmvvm:Interaction.Behaviors>
@@ -355,72 +383,6 @@
                                 </dxdo:DockingDocumentUIService.LayoutPanelStyle>
                             </dxdo:DockingDocumentUIService>
                         </dxmvvm:Interaction.Behaviors>
-                        <dxdo:LayoutPanel Margin="4,0,4,8" Padding="4,5,12,12" ItemWidth="{Binding ElementName=accordion, Path=IsExpanded, Converter={StaticResource isExpandedToWidthConverter}}"
-                                          AllowClose="False" AllowFloat="False" ShowPinButton="False"
-                                          ShowBorder="True" ShowCaption="False" AllowSizing="False"
-                                          Visibility="{Binding NavigationPaneVisibility, Converter={StaticResource NavigationPaneVisibilityConverter}}">
-                            <dxa:AccordionControl ItemsSource="{Binding Modules}" SelectedRootItem="{Binding SelectedModule, Mode=TwoWay}" x:Name="accordion"
-                                                  IsCollapseButtonVisible="True"
-                                                  CollapsedItemDisplayMode="Content"
-                                                  CompactNavigation="False"
-                                                  AutoExpandAllItems="True"
-                                                  Background="{LWThemeValue Default=Brush.Editor.Background, Win11Dark=Brush.Ribbon.Background, Win11Light=Brush.Ribbon.Background}"
-                                                  CollapsedItemClickAction="Select"
-                                                  ChildrenSelector="{StaticResource childrenSelector}"
-                                                  HeaderContent="{Binding SelectedModule.ModuleTitle, Mode=OneWay}"
-                                                  SelectedItem="{Binding SelectedModule.FilterTreeViewModel.SelectedItem, Mode=TwoWay, Converter={local:SelectedFilterItemConverter}}"
-                                                  IsExpanded="{Binding NavigationPaneVisibility, Mode=TwoWay, Converter={StaticResource NavigationPaneIsExpandedConverter}}">
-                                <dxa:AccordionControl.ItemContainerStyle>
-                                    <Style TargetType="dxa:AccordionItem">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding DataContext, RelativeSource={RelativeSource Self}, Converter={local:ModuleDescriptionToBoolConverter}}" Value="True">
-                                                <Setter Property="Glyph" Value="{Binding ImageSource}" />
-                                            </DataTrigger>
-                                            <Trigger Property="ItemLevel" Value="1">
-                                                <Setter Property="Header" Value="{Binding Name}" />
-                                                <Setter Property="dxb:BarManager.DXContextMenu">
-                                                    <Setter.Value>
-                                                        <dxb:PopupMenuInfo>
-                                                            <dxb:BarLinkContainerItem IsVisible="{Binding FilterTreeViewModel.AllowFiltersContextMenu}">
-                                                                <dxb:BarButtonItem Content="New Custom Filter" Command="{Binding FilterTreeViewModel.CreateCustomFilterCommand}" />
-                                                            </dxb:BarLinkContainerItem>
-                                                        </dxb:PopupMenuInfo>
-                                                    </Setter.Value>
-                                                </Setter>
-                                            </Trigger>
-                                            <Trigger Property="ItemLevel" Value="2">
-                                                <Setter Property="Header" Value="{Binding DisplayText}" />
-                                                <Setter Property="Glyph" Value="{Binding ImageSource}"/>
-                                                <Setter Property="ShowInCollapsedMode" Value="{Binding IsCustomFilter, Converter={dxmvvm:BooleanNegationConverter}}" />
-                                                <Setter Property="dxb:BarManager.DXContextMenu">
-                                                    <Setter.Value>
-                                                        <dxb:PopupMenuInfo>
-                                                            <dxb:BarLinkContainerItem IsVisible="{Binding FilterTreeViewModel.AllowFiltersContextMenu}">
-                                                                <dxb:BarButtonItem Content="Modify Custom Filter" IsVisible="{Binding IsCustomFilter}"
-                                                                                   Command="{Binding FilterTreeViewModel.ModifyCustomFilterCommand}" CommandParameter="{Binding}" />
-                                                                <dxb:BarButtonItem Content="Duplicate Custom Filter" IsVisible="{Binding IsCustomFilter}"
-                                                                                   Command="{Binding FilterTreeViewModel.DuplicateFilterCommand}" CommandParameter="{Binding}" />
-                                                                <dxb:BarButtonItem Content="Delete Custom Filter" IsVisible="{Binding IsCustomFilter}"
-                                                                                   Command="{Binding FilterTreeViewModel.DeleteCustomFilterCommand}" CommandParameter="{Binding}" />
-                                                                <dxb:BarButtonItem Content="Duplicate Filter" IsVisible="{Binding IsCustomFilter, Converter={dxmvvm:BooleanNegationConverter}}"
-                                                                                   Command="{Binding FilterTreeViewModel.DuplicateFilterCommand}" CommandParameter="{Binding}" />
-                                                            </dxb:BarLinkContainerItem>
-                                                        </dxb:PopupMenuInfo>
-                                                    </Setter.Value>
-                                                </Setter>
-                                            </Trigger>
-                                            <MultiTrigger>
-                                                <MultiTrigger.Conditions>
-                                                    <Condition Property="ItemLevel" Value="2" />
-                                                    <Condition Property="IsSelected" Value="True" />
-                                                </MultiTrigger.Conditions>
-                                                <Setter Property="FontWeight" Value="Bold" />
-                                            </MultiTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </dxa:AccordionControl.ItemContainerStyle>
-                            </dxa:AccordionControl>
-                        </dxdo:LayoutPanel>
                         <dxdo:LayoutPanel Margin="0,0,8,6" AllowClose="False" AllowFloat="False" ShowPinButton="False" ShowBorder="False" ShowCaption="False"
                                           dxb:MergingProperties.ElementMergingBehavior="InternalWithExternal">
                             <dxwui:NavigationFrame AnimationType="SlideHorizontal" AllowMerging="True">
@@ -448,7 +410,7 @@
                     </dxdo:LayoutGroup>
                 </dxdo:LayoutGroup>
             </dxdo:DockLayoutManager>
-            <dx:DXExpander Grid.Column="2"
+            <dx:DXExpander Grid.Column="3"
                            Grid.Row="0"
                            Grid.RowSpan="3"
                            IsExpanded="False"
@@ -460,13 +422,13 @@
                 <Border BorderBrush="{LWThemeValue Default=Brush.Border}"
                         BorderThickness="1,0,0,0"
                         Padding="0,0,2,2"
-                        Background="{LWThemeValue Default=Brush.Editor.Background, Win11Dark=Brush.Ribbon.Background, Win11Light=Brush.Ribbon.Background}">
+                        Background="{LWThemeValue Default=Brush.Editor.Background, Win11Dark=Brush.Ribbon.Background, Win11Light=Brush.Ribbon.Background, Fluent=Brush.Ribbon.Background}">
                     <dxaichat:AIChatControl EmptyStateText="Try a predefined request or type in a custom prompt"
                                             x:Name="aiChatControl"
                                             ShowHeader="True"
                                             HeaderText="AI Assistant"
                                             MinWidth="400"
-                                            Background="{LWThemeValue Default=Brush.Editor.Background, Win11Dark=Brush.Ribbon.Background, Win11Light=Brush.Ribbon.Background}">
+                                            Background="{LWThemeValue Default=Brush.Editor.Background, Win11Dark=Brush.Ribbon.Background, Win11Light=Brush.Ribbon.Background, Fluent=Brush.Ribbon.Background}">
                         <dxaichat:AIChatControl.PromptSuggestions>
                             <webView:PromptSuggestion Title="Filter Orders"
                                                       Text="Order total exceeds $20,000"

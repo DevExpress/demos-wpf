@@ -6,10 +6,8 @@ Imports DevExpress.Xpf.PivotGrid
 Imports DevExpress.Xpf.Editors
 
 Namespace PivotGridDemo
-
     Public Partial Class Serialization
         Inherits PivotGridDemoModule
-
         Private currentLayoutStream As MemoryStream
 
         Public Sub New()
@@ -17,7 +15,7 @@ Namespace PivotGridDemo
             MainWindow.CommonRibbon.ExportPivotGrid = pivotGrid
         End Sub
 
-        Private Sub LoadSampleButton_Click(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub LoadSampleButton_Click(sender As Object, e As RoutedEventArgs)
             Dim item = CType(layoutSamplesComboBox.SelectedItem, ComboBoxEditItem)
             Dim stream = CType(item.Tag, Stream)
             RestoreLayout(stream)
@@ -25,28 +23,30 @@ Namespace PivotGridDemo
             pivotGrid.BestFitColumn(pivotGrid.ColumnCount - 1)
         End Sub
 
-        Private Sub SaveLayoutButton_Click(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub SaveLayoutButton_Click(sender As Object, e As RoutedEventArgs)
             currentLayoutStream = SaveLayout()
             restoreLayoutButton.IsEnabled = True
         End Sub
 
-        Private Sub RestoreLayoutButton_Click(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub RestoreLayoutButton_Click(sender As Object, e As RoutedEventArgs)
             RestoreLayout(currentLayoutStream)
         End Sub
 
-        Private Sub PivotGridDemoModule_Loaded(ByVal sender As Object, ByVal e As RoutedEventArgs)
+
+        Private Sub PivotGridDemoModule_Loaded(sender As Object, e As RoutedEventArgs)
             AddLayoutSampleItem("Original", SaveLayout())
             AddLayoutSampleItem("Brief view", GetResourceStream("BriefView"))
             AddLayoutSampleItem("Full view", GetResourceStream("FullView"))
             layoutSamplesComboBox.SelectedIndex = 0
         End Sub
-
-        Private Sub AddLayoutSampleItem(ByVal name As String, ByVal stream As Stream)
-            layoutSamplesComboBox.Items.Add(New ComboBoxEditItem() With {.Content = name, .Tag = stream})
+        Private Sub AddLayoutSampleItem(name As String, stream As Stream)
+            layoutSamplesComboBox.Items.Add(New ComboBoxEditItem() With {
+                .Content = name,
+                .Tag = stream
+            })
         End Sub
-
-        Private Function GetResourceStream(ByVal name As String) As Stream
-            Dim assembly As Assembly = GetType(Serialization).Assembly
+        Private Function GetResourceStream(name As String) As Stream
+            Dim assembly = GetType(Serialization).Assembly
             Dim resourcePath = DemoHelper.GetPath("PivotGridDemo.Data.LayoutSamples.", assembly) & name & ".xml"
             Return Assembly.GetExecutingAssembly().GetManifestResourceStream(resourcePath)
         End Function
@@ -56,8 +56,7 @@ Namespace PivotGridDemo
             pivotGrid.SaveLayoutToStream(stream)
             Return stream
         End Function
-
-        Private Sub RestoreLayout(ByVal stream As Stream)
+        Private Sub RestoreLayout(stream As Stream)
             If stream Is Nothing Then Return
             stream.Position = 0
             pivotGrid.RestoreLayoutFromStream(stream)

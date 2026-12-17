@@ -4,14 +4,12 @@ Imports DevExpress.Mvvm
 Imports DevExpress.Mvvm.Native
 
 Namespace ControlsDemo
-
     Public Class TileNavPaneViewModel
         Inherits TileNavBaseViewModel
 
-        Private _ShowNotificationCommand As ICommand
-
+        Private _ShowNotificationCommand As System.Windows.Input.ICommand
         Public Sub New()
-            Call Messenger.Default.Register(Of NotificationMessage)(Me, New Action(Of NotificationMessage)(AddressOf OnNotificationMessage))
+            Call Messenger.Default.Register(Me, New Action(Of NotificationMessage)(AddressOf OnNotificationMessage))
             ShowNotificationCommand = DelegateCommandFactory.Create(New Action(Of String)(AddressOf OnShowNotificationCommand))
         End Sub
 
@@ -19,28 +17,24 @@ Namespace ControlsDemo
             Get
                 Return _ShowNotificationCommand
             End Get
-
-            Private Set(ByVal value As ICommand)
+            Private Set(value As ICommand)
                 _ShowNotificationCommand = value
             End Set
         End Property
-
         Private ReadOnly Property MessageBoxService As IMessageBoxService
             Get
                 Return ServiceContainer.GetService(Of IMessageBoxService)()
             End Get
         End Property
 
-        Protected Overridable Sub OnNotificationMessage(ByVal message As NotificationMessage)
+        Protected Overridable Sub OnNotificationMessage(message As NotificationMessage)
             OnShowNotificationCommand(message.Source)
         End Sub
-
         Protected Overrides Sub OnViewUnloaded()
             MyBase.OnViewUnloaded()
-            Call Messenger.Default.Unregister(Of NotificationMessage)(Me, New Action(Of NotificationMessage)(AddressOf OnNotificationMessage))
+            Call Messenger.Default.Unregister(Me, New Action(Of NotificationMessage)(AddressOf OnNotificationMessage))
         End Sub
-
-        Private Sub OnShowNotificationCommand(ByVal message As String)
+        Private Sub OnShowNotificationCommand(message As String)
             MessageBoxService.ShowMessage(message)
         End Sub
     End Class

@@ -26,19 +26,19 @@
             <dxr:RibbonControl.ApplicationMenu>
                 <dxr:BackstageViewControl>
                     <dxr:BackstageButtonItem x:Name="backstageUndoBtn"
-                                   Glyph="{dx:DXImage SvgImages/Outlook Inspired/Undo.svg}"
+                                   Glyph="{dx:DXImage arrow_undo}"
                                    GlyphStyle="{StaticResource backstageGlyphStyle}"
                                    Content="Undo"
                                    Command="{Binding ElementName=textBox, Path=UndoCommand}"/>
                     <dxr:BackstageButtonItem x:Name="backstageRedoBtn"
-                                   Glyph="{dx:DXImage SvgImages/Outlook Inspired/Redo.svg}"
+                                   Glyph="{dx:DXImage arrow_redo}"
                                    GlyphStyle="{StaticResource backstageGlyphStyle}"
                                    Content="Redo"
                                    Command="{Binding ElementName=textBox, Path=RedoCommand}"/>
-                    <dxr:BackstageButtonItem x:Name="backstageCutButton" Content="Cut" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Cut.svg}" GlyphStyle="{StaticResource backstageGlyphStyle}" Command="{Binding CutCommand, ElementName=textBox}"/>
-                    <dxr:BackstageButtonItem x:Name="backstageCopyButton" Content="Copy" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Copy.svg}" GlyphStyle="{StaticResource backstageGlyphStyle}" Command="{Binding CopyCommand, ElementName=textBox}"/>
-                    <dxr:BackstageButtonItem x:Name="backstagePasteButton" Content="Paste" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Paste.svg}" GlyphStyle="{StaticResource backstageGlyphStyle}" Command="{Binding PasteCommand, ElementName=textBox}"/>
-                    <dxr:BackstageButtonItem x:Name="backstageSelectAllButton" Content="Select All" Glyph="{dx:DXImage SvgImages/PDF Viewer/SelectAll.svg}" GlyphStyle="{StaticResource backstageGlyphStyle}" Command="{Binding SelectAllCommand, ElementName=textBox}"/>
+                    <dxr:BackstageButtonItem x:Name="backstageCutButton" Content="Cut" Glyph="{dx:DXImage cut, Palette=Neutral}" GlyphStyle="{StaticResource backstageGlyphStyle}" Command="{Binding CutCommand, ElementName=textBox}"/>
+                    <dxr:BackstageButtonItem x:Name="backstageCopyButton" Content="Copy" Glyph="{dx:DXImage copy, Palette=Neutral}" GlyphStyle="{StaticResource backstageGlyphStyle}" Command="{Binding CopyCommand, ElementName=textBox}"/>
+                    <dxr:BackstageButtonItem x:Name="backstagePasteButton" Content="Paste" Glyph="{dx:DXImage clipboard_content, Palette=Neutral}" GlyphStyle="{StaticResource backstageGlyphStyle}" Command="{Binding PasteCommand, ElementName=textBox}"/>
+                    <dxr:BackstageButtonItem x:Name="backstageSelectAllButton" Content="Select All" Glyph="{dx:DXImage select_all_cursor}" GlyphStyle="{StaticResource backstageGlyphStyle}" Command="{Binding SelectAllCommand, ElementName=textBox}"/>
                 </dxr:BackstageViewControl>
             </dxr:RibbonControl.ApplicationMenu>
             <dxr:RibbonControl.ToolbarItemLinks>
@@ -47,15 +47,15 @@
             </dxr:RibbonControl.ToolbarItemLinks>
             <dxr:RibbonPage Caption="Home">
                 <dxr:RibbonPageGroup Caption="File">
-                    <dxb:BarButtonItem x:Name="openFile" Content="Open" Command="{Binding OpenFromFileCommand, ElementName=textBox}" Glyph="{dx:DXImage SvgImages/Actions/Open.svg}"/>
-                    <dxb:BarButtonItem x:Name="saveFile" Content="Save" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Save.svg}" Command="{Binding SaveToFileCommand, ElementName=textBox}"/>
-                    <dxb:BarButtonItem x:Name="closeFile" Content="Close" Glyph="{dx:DXImage SvgImages/RichEdit/CloseHeaderAndFooter.svg}" Command="{Binding CloseCommand}"/>
+                    <dxb:BarButtonItem x:Name="openFile" Content="Open" Command="{Binding OpenFromFileCommand, ElementName=textBox}" Glyph="{dx:DXImage folder_open}"/>
+                    <dxb:BarButtonItem x:Name="saveFile" Content="Save" Glyph="{dx:DXImage save, Palette=Neutral}" Command="{Binding SaveToFileCommand, ElementName=textBox}"/>
+                    <dxb:BarButtonItem x:Name="closeFile" Content="Close" Glyph="{dx:DXImage close_square}" Command="{Binding CloseCommand}"/>
                 </dxr:RibbonPageGroup>
                 <dxr:RibbonPageGroup Caption="Clipboard">
-                    <dxb:BarButtonItem x:Name="cutButton" Content="Cut" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Cut.svg}" LargeGlyph="{dx:DXImage SvgImages/Outlook Inspired/Cut.svg}" Command="{Binding CutCommand, ElementName=textBox}"/>
-                    <dxb:BarButtonItem x:Name="copyButton" Content="Copy" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Copy.svg}" LargeGlyph="{dx:DXImage SvgImages/Outlook Inspired/Copy.svg}" Command="{Binding CopyCommand, ElementName=textBox}"/>
-                    <dxb:BarButtonItem x:Name="pasteButton" Content="Paste" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Paste.svg}" LargeGlyph="{dx:DXImage SvgImages/Outlook Inspired/Paste.svg}" Command="{Binding PasteCommand, ElementName=textBox}"/>
-                    <dxb:BarButtonItem x:Name="selectAllButton" Content="Select All" Glyph="{dx:DXImage SvgImages/PDF Viewer/SelectAll.svg}" LargeGlyph="{dx:DXImage SvgImages/PDF Viewer/SelectAll.svg}" Command="{Binding SelectAllCommand, ElementName=textBox}"/>
+                    <dxb:BarButtonItem x:Name="cutButton" Content="Cut" Glyph="{dx:DXImage cut, Palette=Neutral}" LargeGlyph="{dx:DXImage cut, Palette=Neutral}" Command="{Binding CutCommand, ElementName=textBox}"/>
+                    <dxb:BarButtonItem x:Name="copyButton" Content="Copy" Glyph="{dx:DXImage copy, Palette=Neutral}" LargeGlyph="{dx:DXImage copy, Palette=Neutral}" Command="{Binding CopyCommand, ElementName=textBox}"/>
+                    <dxb:BarButtonItem x:Name="pasteButton" Content="Paste" Glyph="{dx:DXImage clipboard_content, Palette=Neutral}" LargeGlyph="{dx:DXImage clipboard_content, Palette=Neutral}" Command="{Binding PasteCommand, ElementName=textBox}"/>
+                    <dxb:BarButtonItem x:Name="selectAllButton" Content="Select All" Glyph="{dx:DXImage select_all_cursor}" LargeGlyph="{dx:DXImage select_all_cursor}" Command="{Binding SelectAllCommand, ElementName=textBox}"/>
                 </dxr:RibbonPageGroup>
             </dxr:RibbonPage>
         </dxr:RibbonControl>

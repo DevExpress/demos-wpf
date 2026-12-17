@@ -3,7 +3,6 @@ Imports System.Data
 Namespace ChartsDemo
 
     Public Class HighestGrossingFilmsByYear
-
         Public ReadOnly Property Data As DataTable
             Get
                 Return GetData()
@@ -26,4 +25,5 @@ Namespace ChartsDemo
             Return table
         End Function
     End Class
+
 End Namespace

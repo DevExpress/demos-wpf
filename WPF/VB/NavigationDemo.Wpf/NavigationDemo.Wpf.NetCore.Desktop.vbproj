@@ -3,7 +3,7 @@
     <OptionInfer>On</OptionInfer>
     <ProjectGuid>{52D2E7EA-7670-0C2D-1D85-AB5B341C44AA}</ProjectGuid>
     <EnableDefaultItems>False</EnableDefaultItems>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>True</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <EnableWindowsTargeting>True</EnableWindowsTargeting>
@@ -28,7 +28,7 @@
     <ErrorReport>prompt</ErrorReport>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <OutputPath>bin\DebugNetCoreDesktop\</OutputPath>
-    <DefineConstants>TRACE,DEBUG,WPF,DEBUGTEST,</DefineConstants>
+    <DefineConstants>TRACE,DEBUG,WPF,DEBUGTEST</DefineConstants>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <WarningLevel>4</WarningLevel>
@@ -37,7 +37,7 @@
     <ErrorReport>prompt</ErrorReport>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <OutputPath>bin\ReleaseNetCoreDesktop\</OutputPath>
-    <DefineConstants>TRACE,WPF,</DefineConstants>
+    <DefineConstants>TRACE,WPF</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
     <Resource Include="Images\SolutionExplorer\Class.svg" />
@@ -49,35 +49,10 @@
     <Resource Include="Images\SolutionExplorer\Method.svg" />
     <Resource Include="Images\SolutionExplorer\Property.svg" />
     <Resource Include="ViewModels\SolutionExplorer\CodeFiles\DataProvider.txt" />
-    <Resource Include="Images\Navigation\Calendar.svg" />
-    <Resource Include="Images\Navigation\Contacts.svg" />
-    <Resource Include="Images\Navigation\DeletedItems.svg" />
-    <Resource Include="Images\Navigation\Drafts.svg" />
-    <Resource Include="Images\Navigation\Find.svg" />
-    <Resource Include="Images\Navigation\FolderList.svg" />
-    <Resource Include="Images\Navigation\Inbox.svg" />
-    <Resource Include="Images\Navigation\Journal.svg" />
-    <Resource Include="Images\Navigation\Mail.svg" />
-    <Resource Include="Images\Navigation\Notes.svg" />
-    <Resource Include="Images\Navigation\Outbox.svg" />
-    <Resource Include="Images\Navigation\PersonalFolders.svg" />
-    <Resource Include="Images\Navigation\SentItems.svg" />
-    <Resource Include="Images\Navigation\Shortcuts.svg" />
-    <Resource Include="Images\Navigation\Tasks.svg" />
-    <Resource Include="Images\Navigation\TextBox.svg" />
-    <Resource Include="Images\Triangle_Down.svg" />
-    <Resource Include="Images\Triangle_Up.svg" />
-    <Resource Include="Images\Departments\Administration.svg" />
-    <Resource Include="Images\Departments\Group.svg" />
-    <Resource Include="Images\Departments\Inventory.svg" />
-    <Resource Include="Images\Departments\Manufacturing.svg" />
-    <Resource Include="Images\Departments\Quality.svg" />
-    <Resource Include="Images\Departments\Research.svg" />
-    <Resource Include="Images\Departments\Sales.svg" />
-    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.2.3" />
     
     
     

@@ -13,21 +13,18 @@ Namespace NavigationDemo
 
     Public Class SolutionExplorerBehavior
         Inherits Behavior(Of TreeViewControl)
-
         Public Property CodeView As CodeViewPresenter
             Get
                 Return CType(GetValue(CodeViewProperty), CodeViewPresenter)
             End Get
-
-            Set(ByVal value As CodeViewPresenter)
+            Set(value As CodeViewPresenter)
                 SetValue(CodeViewProperty, value)
             End Set
         End Property
 
-        Public Shared ReadOnly CodeViewProperty As DependencyProperty = DependencyProperty.Register("CodeView", GetType(CodeViewPresenter), GetType(SolutionExplorerBehavior), New PropertyMetadata(CType(Nothing, PropertyChangedCallback)))
+        Public Shared ReadOnly CodeViewProperty As DependencyProperty = DependencyProperty.Register("CodeView", GetType(CodeViewPresenter), GetType(SolutionExplorerBehavior), New PropertyMetadata(Nothing))
 
         Private ReadOnly timer As Timers.Timer = New Timers.Timer()
-
         Private ReadOnly stopwatch As Stopwatch = New Stopwatch()
 
         Protected Overrides Sub OnAttached()
@@ -44,28 +41,31 @@ Namespace NavigationDemo
             MyBase.OnDetaching()
         End Sub
 
-        Private Sub AssociatedObject_Loaded(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub AssociatedObject_Loaded(sender As Object, e As RoutedEventArgs)
             UpdateCodeText()
         End Sub
 
-        Private Sub AssociatedObject_CurrentItemChanged(ByVal sender As Object, ByVal e As CurrentItemChangedEventArgs)
+        Private Sub AssociatedObject_CurrentItemChanged(sender As Object, e As CurrentItemChangedEventArgs)
             stopwatch.Restart()
             Dim old As SolutionNode = TryCast(e.OldItem, SolutionNode)
             UpdateCodeText(If(old IsNot Nothing, old.FileName, Nothing))
         End Sub
 
-        Private Sub Timer_Elapsed(ByVal sender As Object, ByVal e As Timers.ElapsedEventArgs)
+        Private Sub Timer_Elapsed(sender As Object, e As Timers.ElapsedEventArgs)
             If stopwatch.ElapsedMilliseconds > 999 Then
                 timer.Stop()
                 Dispatcher.Invoke(New Action(Sub()
-                    Dim solutionNode = TryCast(AssociatedObject.CurrentItem, SolutionNode)
-                    CodeView.UpdateTextPresenterFromCache(solutionNode.FileName)
-                    CodeView.Search(solutionNode.SearchString, If(solutionNode.SearchName, solutionNode.Name))
-                End Sub))
+                                                 Dim solutionNode = TryCast(AssociatedObject.CurrentItem, SolutionNode)
+                                                 CodeView.UpdateTextPresenterFromCache(solutionNode.FileName)
+                                                 CodeView.Search(solutionNode.SearchString, If(solutionNode.SearchName, solutionNode.Name))
+                                             End Sub))
+
+
             End If
         End Sub
 
-        Public Sub UpdateCodeText(ByVal Optional oldFileName As String = Nothing)
+
+        Public Sub UpdateCodeText(Optional oldFileName As String = Nothing)
             Dim solutionNode = TryCast(AssociatedObject.CurrentItem, SolutionNode)
             If solutionNode IsNot Nothing AndAlso CodeView IsNot Nothing AndAlso CodeView.IsLoaded Then
                 UpdateCache()
@@ -73,7 +73,6 @@ Namespace NavigationDemo
                     timer.Start()
                     Return
                 End If
-
                 CodeView.Search(solutionNode.SearchString, If(solutionNode.SearchName, solutionNode.Name))
                 Return
             End If
@@ -87,13 +86,12 @@ Namespace NavigationDemo
                 Dim code = Application.GetResourceStream(uri)
                 Using reader As StreamReader = New StreamReader(code.Stream)
                     Dim str As StringBuilder = New StringBuilder()
-                    Dim countLine As Integer = 0
+                    Dim countLine = 0
                     While Not reader.EndOfStream
                         str.AppendLine(reader.ReadLine())
                         countLine += 1
                     End While
-
-                    Dim codeText = New CodeLanguageText(DevExpress.Xpf.DemoBase.Helpers.TextColorizer.CodeLanguage.CS, str.ToString())
+                    Dim codeText = New CodeLanguageText(TextColorizer.CodeLanguage.CS, str.ToString())
                     CodeView.AddCache(solutionNode.FileName, codeText)
                 End Using
             Next

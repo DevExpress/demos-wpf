@@ -5,7 +5,6 @@ namespace AIDemo {
         public RichEditModule() {
             InitializeComponent();
 
-            WarningText = Properties.Resource.EndpointWarning;
 
             var assembly = typeof(RichEditModule).Assembly;
             var documentStream = assembly.GetManifestResourceStream(

@@ -3,24 +3,22 @@ Imports System.Collections.Generic
 Imports System.Globalization
 Imports System.IO
 Imports System.Windows
-Imports System.Windows.Resources
 
 Namespace ChartsDemo
 
     Friend Class FinancialDataGenerator
-
         Const InitialDataPointsCount As Integer = 3652
 
         Public Shared Function Generate() As List(Of FinancialDataPoint)
             Dim list As List(Of FinancialDataPoint) = New List(Of FinancialDataPoint)()
-            Dim stamp As Date = Date.Now
+            Dim stamp = Date.Now
             Dim uri As Uri = New Uri("/ChartsDemo;component/Data/InitialFinData.csv", UriKind.RelativeOrAbsolute)
-            Dim info As StreamResourceInfo = Application.GetResourceStream(uri)
+            Dim info = Application.GetResourceStream(uri)
             Dim reader As StreamReader = New StreamReader(info.Stream)
-            For i As Integer = 0 To InitialDataPointsCount - 1
+            For i = 0 To InitialDataPointsCount - 1
                 If Not reader.EndOfStream Then
                     Dim line As String = reader.ReadLine()
-                    Dim values As String() = line.Split(","c)
+                    Dim values = line.Split(","c)
                     Dim point As FinancialDataPoint = New FinancialDataPoint()
                     stamp = stamp.AddDays(-1)
                     point.DateTimeStamp = stamp
@@ -32,8 +30,8 @@ Namespace ChartsDemo
                     list.Insert(0, point)
                 End If
             Next
-
             Return list
         End Function
     End Class
+
 End Namespace

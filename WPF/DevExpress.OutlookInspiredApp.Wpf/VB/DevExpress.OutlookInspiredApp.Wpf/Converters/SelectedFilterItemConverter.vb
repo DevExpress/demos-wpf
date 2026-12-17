@@ -18,8 +18,7 @@ Namespace DevExpress.DevAV
         End Function
 
         Public Function ConvertBack(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As Globalization.CultureInfo) As Object Implements IValueConverter.ConvertBack
-            If TypeOf value Is FilterCategory Then Return Binding.DoNothing
-            Return value
+            Return If(TypeOf value Is FilterItem, value, Binding.DoNothing)
         End Function
     End Class
 End Namespace

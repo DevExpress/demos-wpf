@@ -154,7 +154,7 @@
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <dx:DXImage Source="/PivotGridDemo;component/Images/WarningIcon.svg" Width="48" Height="48" Grid.Column="0" />
+                    <dx:DXImage Source="{dx:DXImage warning}" Width="48" Height="48" Grid.Column="0" />
                     <TextBlock Name="warningTextBlock" TextWrapping="Wrap" Margin="6,6,6,0" Grid.Column="1">
                         To chart Column or Row Grand Total values, enable the Show Column Grand Totals or Show Row Grand Totals
                     </TextBlock>

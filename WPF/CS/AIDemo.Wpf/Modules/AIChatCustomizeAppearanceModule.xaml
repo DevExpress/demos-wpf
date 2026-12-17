@@ -56,7 +56,6 @@
                                 BorderBrush="Transparent"
                                 BorderThickness="1"
                                 UseStreaming="True"
-                                ShowHeader="True"
                                 EmptyStateText="AI assistant is ready"
                                 InputBoxNullText="Enter your question..."
                                 HeaderText="AI Assistant"

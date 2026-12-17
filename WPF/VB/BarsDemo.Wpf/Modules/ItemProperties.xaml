@@ -66,13 +66,13 @@
     </local:BarsDemoModule.Resources>
     <DockPanel LastChildFill="True">
         <dxb:ToolBarControl Caption="ButtonsBar" AllowQuickCustomization="False" AllowCustomizationMenu="False" DockPanel.Dock="Top">
-            <dxb:BarButtonItem Name="barButtonItem" Content="New" Glyph="{dx:DXImage SvgImages/Outlook Inspired/New.svg}" />
+            <dxb:BarButtonItem Name="barButtonItem" Content="New" Glyph="{dx:DXImage document, Palette=Neutral}" />
             <dxb:BarCheckItem Name="barCheckItem"
                               Content="Underline"
-                              Glyph="{dx:DXImage SvgImages/Outlook Inspired/Underline.svg}" />
+                              Glyph="{dx:DXImage text_font_underline, Palette=Neutral}" />
             <dxb:BarSplitButtonItem Name="barSplitButtonItem"
                                     Content="More Colors"
-                                    Glyph="{dx:DXImage SvgImages/Outlook Inspired/MoreColors.svg}">
+                                    Glyph="{dx:DXImage color_palette}">
                 <dxb:BarSplitButtonItem.PopupControl>
                     <dxb:PopupControlContainer>
                         <dxe:ColorEdit DefaultColor="Transparent" DefaultColorButtonContent="No color" ShowBorder="False" CloseOwnerPopupOnClick="True" />
@@ -81,17 +81,17 @@
             </dxb:BarSplitButtonItem>
             <dxb:BarSubItem Name="barSubItem"
                             Content="Save Menu"
-                            Glyph="{dx:DXImage SvgImages/Outlook Inspired/Save.svg}">
-                <dxb:BarButtonItem Name="bSave" Content="Save" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Save.svg}" />
+                            Glyph="{dx:DXImage save, Palette=Neutral}">
+                <dxb:BarButtonItem Name="bSave" Content="Save" Glyph="{dx:DXImage save, Palette=Neutral}" />
                 <dxb:BarButtonItem Name="bSaveAs"
                                    Content="Save As"
-                                   Glyph="{dx:DXImage SvgImages/Outlook Inspired/SaveAs.svg}" />
+                                   Glyph="{dx:DXImage save_as}" />
             </dxb:BarSubItem>
         </dxb:ToolBarControl>
         <dxb:StatusBarControl Caption="InfoBar" DockPanel.Dock="Bottom">
             <dxb:BarStaticItem Name="barStaticItem"
                                Content="Info"
-                               Glyph="{dx:DXImage SvgImages/Icon Builder/Actions_Info.svg}"
+                               Glyph="{dx:DXImage info}"
                                AutoSizeMode="Fill"
                                BarItemDisplayMode="ContentAndGlyph" />
             <dxb:BarStaticItem Content="Row = 1 : Column = 1" ShowBorder="False" />
@@ -112,40 +112,40 @@
                     <dxlc:LayoutGroup>
                         <RadioButton x:Name="barButtonItemRadioButton" IsChecked="True">
                             <RadioButton.Content>
-                                <viewmodels:GlyphAndTextViewModel Glyph="{dx:DXImage SvgImages/Outlook Inspired/New.svg}" Text="BarButtonItem" />
+                                <viewmodels:GlyphAndTextViewModel Glyph="{dx:DXImage document, Palette=Neutral}" Text="BarButtonItem" />
                             </RadioButton.Content>
                         </RadioButton>
                         <RadioButton x:Name="barCheckItemRadioButton">
                             <RadioButton.Content>
-                                <viewmodels:GlyphAndTextViewModel Glyph="{dx:DXImage SvgImages/Outlook Inspired/Underline.svg}" Text="BarCheckItem" />
+                                <viewmodels:GlyphAndTextViewModel Glyph="{dx:DXImage text_font_underline, Palette=Neutral}" Text="BarCheckItem" />
                             </RadioButton.Content>
                         </RadioButton>
                         <RadioButton x:Name="barSplitButtonItemRadioButton">
                             <RadioButton.Content>
-                                <viewmodels:GlyphAndTextViewModel Glyph="{dx:DXImage SvgImages/Outlook Inspired/MoreColors.svg}" Text="BarSplitButtonItem" />
+                                <viewmodels:GlyphAndTextViewModel Glyph="{dx:DXImage color_palette}" Text="BarSplitButtonItem" />
                             </RadioButton.Content>
                         </RadioButton>
                         <RadioButton x:Name="barSubItemRadioButton">
                             <RadioButton.Content>
-                                <viewmodels:GlyphAndTextViewModel Glyph="{dx:DXImage SvgImages/Outlook Inspired/Save.svg}" Text="BarSubItem" />
+                                <viewmodels:GlyphAndTextViewModel Glyph="{dx:DXImage save, Palette=Neutral}" Text="BarSubItem" />
                             </RadioButton.Content>
                         </RadioButton>
                         <RadioButton x:Name="barStaticItemRadioButton">
                             <RadioButton.Content>
-                                <viewmodels:GlyphAndTextViewModel Glyph="{dx:DXImage SvgImages/Icon Builder/Actions_Info.svg}" Text="BarStaticItem" />
+                                <viewmodels:GlyphAndTextViewModel Glyph="{dx:DXImage info}" Text="BarStaticItem" />
                             </RadioButton.Content>
                         </RadioButton>
                     </dxlc:LayoutGroup>
                 </GroupBox>
                 <GroupBox Visibility="{Binding ElementName=barButtonItemRadioButton, Path=IsChecked, Converter={StaticResource boolToVisibilityConverter}}">
                     <GroupBox.Header>
-                        <viewmodels:GlyphAndTextViewModel Glyph="{dx:DXImage SvgImages/Outlook Inspired/New.svg}" Text="BarButtonItem properties" />
+                        <viewmodels:GlyphAndTextViewModel Glyph="{dx:DXImage document, Palette=Neutral}" Text="BarButtonItem properties" />
                     </GroupBox.Header>
                     <Control DataContext="{Binding ElementName=barButtonItem}" Template="{StaticResource CommonPropertiesDataTemplate}" />
                 </GroupBox>
                 <GroupBox Visibility="{Binding ElementName=barCheckItemRadioButton, Path=IsChecked, Converter={StaticResource boolToVisibilityConverter}}">
                     <GroupBox.Header>
-                        <viewmodels:GlyphAndTextViewModel Glyph="{dx:DXImage SvgImages/Outlook Inspired/Underline.svg}" Text="BarCheckItem properties" />
+                        <viewmodels:GlyphAndTextViewModel Glyph="{dx:DXImage text_font_underline, Palette=Neutral}" Text="BarCheckItem properties" />
                     </GroupBox.Header>
 
                     <dxlc:LayoutGroup Orientation="Vertical" VerticalAlignment="Top">
@@ -157,7 +157,7 @@
                 </GroupBox>
                 <GroupBox Visibility="{Binding ElementName=barSplitButtonItemRadioButton, Path=IsChecked, Converter={StaticResource boolToVisibilityConverter}}">
                     <GroupBox.Header>
-                        <viewmodels:GlyphAndTextViewModel Glyph="{dx:DXImage SvgImages/Outlook Inspired/MoreColors.svg}" Text="BarSplitButtonItem properties" />
+                        <viewmodels:GlyphAndTextViewModel Glyph="{dx:DXImage color_palette}" Text="BarSplitButtonItem properties" />
                     </GroupBox.Header>
                     <dxlc:LayoutGroup>
                         <Control DataContext="{Binding ElementName=barSplitButtonItem}" Template="{StaticResource CommonPropertiesDataTemplate}" />
@@ -174,7 +174,7 @@
                 </GroupBox>
                 <GroupBox Visibility="{Binding ElementName=barSubItemRadioButton, Path=IsChecked, Converter={StaticResource boolToVisibilityConverter}}">
                     <GroupBox.Header>
-                        <viewmodels:GlyphAndTextViewModel Glyph="{dx:DXImage SvgImages/Outlook Inspired/Save.svg}" Text="BarSubItem properties" />
+                        <viewmodels:GlyphAndTextViewModel Glyph="{dx:DXImage save, Palette=Neutral}" Text="BarSubItem properties" />
                     </GroupBox.Header>
                     <dxlc:LayoutGroup>
                         <Control DataContext="{Binding ElementName=barSubItem}" Template="{StaticResource CommonPropertiesDataTemplate}" />
@@ -182,7 +182,7 @@
                 </GroupBox>
                 <GroupBox Visibility="{Binding ElementName=barStaticItemRadioButton, Path=IsChecked, Converter={StaticResource boolToVisibilityConverter}}">
                     <GroupBox.Header>
-                        <viewmodels:GlyphAndTextViewModel Glyph="{dx:DXImage SvgImages/Icon Builder/Actions_Info.svg}" Text="BarStaticItem properties" />
+                        <viewmodels:GlyphAndTextViewModel Glyph="{dx:DXImage info}" Text="BarStaticItem properties" />
                     </GroupBox.Header>
                     <dxlc:LayoutGroup>
                         <Control DataContext="{Binding ElementName=barStaticItem}" Template="{StaticResource CommonPropertiesDataTemplate}" />

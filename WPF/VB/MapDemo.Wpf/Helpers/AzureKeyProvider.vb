@@ -1,11 +1,8 @@
 Imports DevExpress.Xpf.DemoBase.DemoTesting
 
 Namespace MapDemo
-
     Public Module AzureKeyProvider
-
         Const key As String = ""
-
         Const testKey As String = "TestKey"
 
         Public ReadOnly Property AzureKey As String

@@ -184,7 +184,7 @@
                                      AreaIndex="1"
                                      Caption="Sales Person"
                                      DisplayFolder="Sales Person"
-                                     HeaderImage="{dx:SvgImageSource Uri='pack://application:,,,/PivotGridDemo;component/Images/HeaderIcons/Person.svg', Size='16,16'}" />
+                                     HeaderImage="{dx:DXImage user, Palette=Neutral, Size=Size16}" />
                 <dxpg:PivotGridField x:Name="fieldFirstName"
                                      DataBinding="{dxpg:DataSourceColumnBinding FirstName}"
                                      Area="ColumnArea"
@@ -205,7 +205,7 @@
                                      Caption="Order ID"
                                      Visible="False"
                                      DisplayFolder="Orders"
-                                     HeaderImage="{dx:SvgImageSource Uri='pack://application:,,,/PivotGridDemo;component/Images/HeaderIcons/Order.svg', Size='16,16'}" />
+                                     HeaderImage="{dx:DXImage clipboard_cart, Size=Size16}" />
                 <dxpg:PivotGridField x:Name="fieldQuantity" DataBinding="{dxpg:DataSourceColumnBinding Quantity}" Area="DataArea" Caption="Quantity" Visible="False" DisplayFolder="Orders" />
                 <dxpg:PivotGridField x:Name="fieldUnitPrice" DataBinding="{dxpg:DataSourceColumnBinding UnitPrice}" Area="DataArea" Caption="Unit Price" Visible="False" DisplayFolder="Orders" />
                 <dxpg:PivotGridField x:Name="fieldDiscount" DataBinding="{dxpg:DataSourceColumnBinding Discount}" Area="DataArea" Caption="Discount" Visible="False" DisplayFolder="Orders" />

@@ -49,13 +49,13 @@
                     <dxb:BarButtonItem Name="bClear"
                                        CategoryName="Edit"
                                        Content="C_lear"
-                                       Glyph="{dx:DXImage SvgImages/Icon Builder/Actions_Clear.svg}"
+                                       Glyph="{dx:DXImage eraser}"
                                        Command="{Binding ElementName=richControl, Path=ClearCommand}"
                                        Description="Deletes all text without putting it on the Clipboard." />
                     <dxb:BarButtonItem Name="bSelectAll"
                                        CategoryName="Edit"
                                        Content="Select _All"
-                                       Glyph="{dx:DXImage SvgImages/PDF Viewer/SelectAll.svg}"
+                                       Glyph="{dx:DXImage select_all_cursor}"
                                        KeyGesture="Ctrl+A"
                                        Command="{Binding ElementName=richControl, Path=SelectAllCommand}"
                                        Description="Selects all text in the active document." />
@@ -63,14 +63,14 @@
                     <dxb:BarButtonItem Name="bFind"
                                        CategoryName="Edit"
                                        Content="_Find"
-                                       Glyph="{dx:DXImage SvgImages/Outlook Inspired/Find.svg}"
+                                       Glyph="{dx:DXImage binoculars_find, Palette=Neutral}"
                                        KeyGesture="Ctrl+F"
                                        Description="Searches for the specified text."
                                        IsEnabled="False" />
                     <dxb:BarButtonItem Name="bReplace"
                                        CategoryName="Edit"
                                        Content="_Replace"
-                                       Glyph="{dx:DXImage SvgImages/Outlook Inspired/Replace.svg}"
+                                       Glyph="{dx:DXImage text_replace}"
                                        KeyGesture="Ctrl+H"
                                        Description="Searches for and replaces the specified text."
                                        IsEnabled="False" />
@@ -108,7 +108,7 @@
                 <dxb:BarButtonItem Name="bNew"
                                    CategoryName="File"
                                    Content="_New"
-                                   Glyph="{dx:DXImage SvgImages/Outlook Inspired/New.svg}"
+                                   Glyph="{dx:DXImage document, Palette=Neutral}"
                                    KeyGesture="Ctrl+N"
                                    Command="{Binding ElementName=richControl, Path=ClearCommand}"
                                    Hint="New Blank Document"
@@ -116,7 +116,7 @@
                 <dxb:BarButtonItem Name="bOpen"
                                    CategoryName="File"
                                    Content="_Open"
-                                   Glyph="{dx:DXImage SvgImages/Outlook Inspired/Open.svg}"
+                                   Glyph="{dx:DXImage folder_open}"
                                    KeyGesture="Ctrl+O"
                                    Hint="Open"
                                    Description="Opens a file."
@@ -124,7 +124,7 @@
                 <dxb:BarButtonItem Name="bSave"
                                    CategoryName="File"
                                    Content="_Save"
-                                   Glyph="{dx:DXImage SvgImages/Outlook Inspired/Save.svg}"
+                                   Glyph="{dx:DXImage save, Palette=Neutral}"
                                    KeyGesture="Ctrl+S"
                                    Hint="Save Document"
                                    Description="Saves the active document with its current file name."
@@ -133,7 +133,7 @@
                 <dxb:BarButtonItem Name="bPrint"
                                    CategoryName="File"
                                    Content="_Print"
-                                   Glyph="{dx:DXImage SvgImages/Outlook Inspired/Print.svg}"
+                                   Glyph="{dx:DXImage printer, Palette=Neutral}"
                                    KeyGesture="Ctrl+P"
                                    Command="{Binding ElementName=richControl, Path=PrintCommand}"
                                    Description="Prints the active document." />
@@ -141,21 +141,21 @@
                 <dxb:BarButtonItem Name="bCut"
                                    CategoryName="Edit"
                                    Content="_Cut"
-                                   Glyph="{dx:DXImage SvgImages/Outlook Inspired/Cut.svg}"
+                                   Glyph="{dx:DXImage cut, Palette=Neutral}"
                                    KeyGesture="Ctrl+X"
                                    Command="{Binding ElementName=richControl, Path=CutCommand}"
                                    Description="Removes the selection from the active document and places it on the Clipboard." />
                 <dxb:BarButtonItem Name="bCopy"
                                    CategoryName="Edit"
                                    Content="C_opy"
-                                   Glyph="{dx:DXImage SvgImages/Outlook Inspired/Copy.svg}"
+                                   Glyph="{dx:DXImage copy, Palette=Neutral}"
                                    KeyGesture="Ctrl+C"
                                    Command="{Binding ElementName=richControl, Path=CopyCommand}"
                                    Description="Copies the selection to the Clipboard." />
                 <dxb:BarButtonItem Name="bPaste"
                                    CategoryName="Edit"
                                    Content="_Paste"
-                                   Glyph="{dx:DXImage SvgImages/Outlook Inspired/Paste.svg}"
+                                   Glyph="{dx:DXImage clipboard_content, Palette=Neutral}"
                                    KeyGesture="Ctrl+V"
                                    Command="{Binding ElementName=richControl, Path=PasteCommand}"
                                    Description="Inserts the contents of the Clipboard at the insertion point, and replaces any selection. This command is available only if you have cut or copied a text." />
@@ -163,14 +163,14 @@
                 <dxb:BarButtonItem Name="bUndo"
                                    CategoryName="Edit"
                                    Content="_Undo"
-                                   Glyph="{dx:DXImage SvgImages/Outlook Inspired/Undo.svg}"
+                                   Glyph="{dx:DXImage arrow_undo}"
                                    KeyGesture="Ctrl+Z"
                                    Command="{x:Static ApplicationCommands.Undo}"
                                    Description="Reverses the last command or deletes the last entry you typed." />
                 <dxb:BarButtonItem Name="bRedo"
                                    CategoryName="Edit"
                                    Content="R_edo"
-                                   Glyph="{dx:DXImage SvgImages/Outlook Inspired/Redo.svg}"
+                                   Glyph="{dx:DXImage arrow_redo}"
                                    KeyGesture="Ctrl+Y"
                                    Command="{x:Static ApplicationCommands.Redo}"
                                    Description="" />
@@ -179,21 +179,21 @@
                 <dxb:BarCheckItem Name="bBold"
                                   CategoryName="Format"
                                   Content="_Bold"
-                                  Glyph="{dx:DXImage SvgImages/Outlook Inspired/Bold.svg}"
+                                  Glyph="{dx:DXImage text_font_bold, Palette=Neutral}"
                                   KeyGesture="Ctrl+B"
                                   IsChecked="{Binding ElementName=richControl, Path=IsBold, Mode=TwoWay}"
                                   Description="Makes selected text and numbers bold. If the selection is already bold, clicking button removes bold formating." />
                 <dxb:BarCheckItem Name="bItalic"
                                   CategoryName="Format"
                                   Content="_Italic"
-                                  Glyph="{dx:DXImage SvgImages/Outlook Inspired/Italic.svg}"
+                                  Glyph="{dx:DXImage text_font_italic, Palette=Neutral}"
                                   KeyGesture="Ctrl+I"
                                   IsChecked="{Binding ElementName=richControl, Path=IsItalic, Mode=TwoWay}"
                                   Description="Makes selected text and numbers italic. Is the selection is already italic, clicking button removes italic formating." />
                 <dxb:BarCheckItem Name="bUnderline"
                                   CategoryName="Format"
                                   Content="_Underline"
-                                  Glyph="{dx:DXImage SvgImages/Outlook Inspired/Underline.svg}"
+                                  Glyph="{dx:DXImage text_font_underline, Palette=Neutral}"
                                   KeyGesture="Ctrl+U"
                                   IsChecked="{Binding ElementName=richControl, Path=IsUnderline, Mode=TwoWay}"
                                   Description="Underlines selected text and numbers. If the selection is already underlined, clicking button removes underlining." />
@@ -202,28 +202,28 @@
                                   CategoryName="Format"
                                   Content="_Left"
                                   GroupIndex="1"
-                                  Glyph="{dx:DXImage SvgImages/Outlook Inspired/AlignLeft.svg}"
+                                  Glyph="{dx:DXImage text_align_left, Palette=Neutral}"
                                   IsChecked="{Binding ElementName=richControl, Path=IsLeftAlignment, Mode=TwoWay}"
                                   Description="Aligns the selected text to the left." />
                 <dxb:BarCheckItem Name="bCenter"
                                   CategoryName="Format"
                                   Content="_Center"
                                   GroupIndex="1"
-                                  Glyph="{dx:DXImage SvgImages/Outlook Inspired/AlignCenter.svg}"
+                                  Glyph="{dx:DXImage text_align_center, Palette=Neutral}"
                                   IsChecked="{Binding ElementName=richControl, Path=IsCenterAlignment, Mode=TwoWay}"
                                   Description="Centers the selected text." />
                 <dxb:BarCheckItem Name="bRight"
                                   CategoryName="Format"
                                   Content="_Right"
                                   GroupIndex="1"
-                                  Glyph="{dx:DXImage SvgImages/Outlook Inspired/AlignRight.svg}"
+                                  Glyph="{dx:DXImage text_align_right, Palette=Neutral}"
                                   IsChecked="{Binding ElementName=richControl, Path=IsRightAlignment, Mode=TwoWay}"
                                   Description="Aligns the selected text to the right." />
                 <dxb:BarItemLinkSeparator />
                 <dxb:BarCheckItem Name="bBullets"
                                   CategoryName="Format"
                                   Content="B_ullets"
-                                  Glyph="{dx:DXImage SvgImages/Outlook Inspired/ListBullets.svg}"
+                                  Glyph="{dx:DXImage list_bullet}"
                                   Description="Adds bullets to or removes bullets from selected paragraphs."
                                   IsChecked="{Binding ElementName=richControl, Path=IsList, Mode=TwoWay}" />
                 <dxb:BarItemLinkSeparator />
@@ -236,7 +236,7 @@
                     <dxb:BarSplitButtonItem.GlyphTemplate>
                         <DataTemplate>
                             <Canvas Width="16" Height="16">
-                                <dx:DXImage Source="pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/Outlook Inspired/FontColor.svg" Width="16" Height="16"/>
+                                <dx:DXImage Source="{dx:DXImage font, Palette=Neutral}" Width="16" Height="16"/>
                                 <Border Width="14" Height="2" Canvas.Left="1" Canvas.Top="13">
                                     <Border.Background>
                                         <SolidColorBrush Color="{Binding Source={x:Reference richControl}, Path=SelectionTextColor}" />

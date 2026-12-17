@@ -19,8 +19,9 @@ namespace ProductsDemo {
             get {
                 if(aboutInfo == null) {
                     aboutInfo = new AboutInfo();
-                    var data = DevExpress.Internal.Licenses.LicenseDetails.Default.GetLicenseInfo(DevExpress.Utils.About.ProductKind.DXperienceWPF);
-                    aboutInfo.LicenseState = data.IsExpired ? LicenseState.TrialExpired : data.IsTrial ? LicenseState.Trial : LicenseState.Licensed;
+                    var details = DevExpress.Internal.Licenses.LicenseDetails.Default;
+                    var kind = DevExpress.Utils.About.ProductKind.DXperienceWPF;
+                    aboutInfo.LicenseState = details.IsExpired(kind) ? LicenseState.TrialExpired : !details.HasLicense(kind) ? LicenseState.Trial : LicenseState.Licensed;
                     
                     aboutInfo.ProductPlatform = "Build Your Own Office";
                     aboutInfo.RegistrationCode = WpfSerialNumberProvider.GetSerial();

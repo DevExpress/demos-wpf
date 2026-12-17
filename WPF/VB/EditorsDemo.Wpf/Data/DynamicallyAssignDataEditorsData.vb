@@ -5,14 +5,10 @@ Imports DevExpress.Mvvm.DataAnnotations
 Imports DevExpress.Xpf.Editors
 
 Namespace EditorsDemo
-
     <MetadataType(GetType(DynamicallyAssignDataEditorsMetadata))>
     Public Class DynamicallyAssignDataEditorsData
-
         Const SimpleEditorsGroup As String = "Simple editors"
-
         Const PopupEditorsGroup As String = "Popup editors"
-
         Const MiscEditorsGroup As String = "Misc editors"
 
         Public Sub New()
@@ -73,6 +69,7 @@ Namespace EditorsDemo
         <Display(Name:="PopupImageEdit", GroupName:=PopupEditorsGroup)>
         Public Property Picture As ImageSource
 
+
         <Display(Name:="TrackBarEdit", GroupName:=MiscEditorsGroup)>
         Public Property UnitsInStock As Double
 
@@ -106,10 +103,8 @@ Namespace EditorsDemo
         <Display(Name:="HyperlinkEdit", GroupName:=MiscEditorsGroup)>
         Public Property HyperLink As String
     End Class
-
     Public Module DynamicallyAssignDataEditorsMetadata
-
-        Public Sub BuildMetadata(ByVal builder As MetadataBuilder(Of DynamicallyAssignDataEditorsData))
+        Public Sub BuildMetadata(builder As MetadataBuilder(Of DynamicallyAssignDataEditorsData))
             builder.[Property](Function(x) x.Password).PasswordDataType()
             builder.[Property](Function(x) x.Notes).MultilineTextDataType()
         End Sub

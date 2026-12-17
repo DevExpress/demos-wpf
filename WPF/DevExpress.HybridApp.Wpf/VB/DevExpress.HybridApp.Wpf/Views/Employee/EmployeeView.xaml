@@ -13,7 +13,7 @@
         xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm"
         xmlns:viewmodel="clr-namespace:DevExpress.DevAV.ViewModels"
         xmlns:local="clr-namespace:DevExpress.DevAV"
-        xmlns:data="clr-namespace:DevExpress.DevAV;assembly=DevExpress.DevAV.v26.1.Data"
+        xmlns:data="clr-namespace:DevExpress.DevAV;assembly=DevExpress.DevAV.v26.2.Data"
         xmlns:common="clr-namespace:DevExpress.DevAV.Common.View"
         mc:Ignorable="d"
      DataContext="{dxmvvm:ViewModelSource viewmodel:EmployeeViewModel}">

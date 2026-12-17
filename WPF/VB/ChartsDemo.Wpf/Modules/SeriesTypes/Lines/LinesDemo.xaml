@@ -43,33 +43,33 @@
             </dx:DXTabControl.View>
             <dx:DXTabItem
                 Header="Line"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_Line.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_line_markers, Size=Size16}">
                 <local:LineTab
                     IsModuleLoaded="{Binding ElementName=demoModule, Path=IsModuleLoaded}" />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Scatter Line"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_ScatterLine.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_scatter_line, Size=Size16}">
                 <local:ScatterLineTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Step Line"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_StepLine.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_step_line, Size=Size16}">
                 <local:StepLineTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Spline"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_Spline.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_spline, Size=Size16}">
                 <local:SplineTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Stacked Line"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_LineStacked.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_line_stack_markers, Size=Size16}">
                 <local:StackedLineTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Full-Stacked Line"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_LineStacked100%.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_line_full_stack_markers, Size=Size16}">
                 <local:FullStackedLineTab />
             </dx:DXTabItem>
         </dx:DXTabControl>

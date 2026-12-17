@@ -1,7 +1,6 @@
 Imports System.Collections.Generic
 
 Namespace NavigationDemo
-
     Public Enum TypeNode
         File
         [Class]
@@ -14,7 +13,6 @@ Namespace NavigationDemo
     End Enum
 
     Public Class SolutionNode
-
         Public Property TypeNode As TypeNode
 
         Public Property Name As String
@@ -41,7 +39,8 @@ Namespace NavigationDemo
 
         Public Property SearchName As String
 
-        Public Sub AddChildren(ByVal child As SolutionNode)
+
+        Public Sub AddChildren(child As SolutionNode)
             If _children Is Nothing Then _children = New List(Of SolutionNode)()
             _children.Add(child)
         End Sub

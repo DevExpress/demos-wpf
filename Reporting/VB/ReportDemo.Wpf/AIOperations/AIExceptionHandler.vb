@@ -2,12 +2,10 @@ Imports System
 Imports DevExpress.AIIntegration
 
 Namespace ReportWpfDemo.AIOperations
-
     Public Class AIExceptionHandler
         Implements IAIExceptionHandler
-
-        Public Sub ProcessException(ByVal args As AIExceptionArgs) Implements IAIExceptionHandler.ProcessException
-            If Not(TypeOf args.Exception Is AIDemoException) Then args.Exception = New Exception("Something went wrong.", args.Exception)
+        Public Sub ProcessException(args As AIExceptionArgs) Implements IAIExceptionHandler.ProcessException
+            If Not (TypeOf args.Exception Is AIDemoException) Then args.Exception = New Exception("Something went wrong.", args.Exception)
         End Sub
     End Class
 End Namespace

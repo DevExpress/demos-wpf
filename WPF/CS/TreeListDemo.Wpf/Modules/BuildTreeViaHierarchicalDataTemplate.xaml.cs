@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using DevExpress.Data.Utils;
+using DevExpress.IconLibrary;
 using DevExpress.Mvvm;
 using DevExpress.Xpf.DemoBase.DataClasses;
 using DevExpress.Xpf.Grid.TreeList;
@@ -73,7 +74,7 @@ namespace TreeListDemo {
     public class Project : ProgressingObject {
         protected static ImageSource StaticImage;
         static Project() {
-            StaticImage = ImageHelper.GetSvgImage("Object_Project");
+            StaticImage = ImageHelper.GetImage("briefcase", IconPalette.Neutral);
         }
         public Project() {
             Stages = new ObservableCollection<Stage>();
@@ -101,7 +102,7 @@ namespace TreeListDemo {
     public class Stage : ProgressingObject {
         protected static ImageSource StaticImage;
         static Stage() {
-            StaticImage = ImageHelper.GetSvgImage("Object_Stage");
+            StaticImage = ImageHelper.GetImage("clipboard_content", IconPalette.Neutral);
         }
         public Stage() {
             Tasks = new ObservableCollection<Task>();
@@ -129,7 +130,7 @@ namespace TreeListDemo {
     public class Task : BaseObject {
         protected static ImageSource StaticImage;
         static Task() {
-            StaticImage = ImageHelper.GetSvgImage("Object_Task");
+            StaticImage = ImageHelper.GetImage("comment_new");
         }
         DateTime startDateCore;
         DateTime endDateCore;

@@ -3,7 +3,7 @@
   <PropertyGroup>
     <ProjectGuid>{D9D05E93-62B9-065F-0B42-3CB8310254C0}</ProjectGuid>
     <EnableDefaultItems>False</EnableDefaultItems>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>True</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <EnableWindowsTargeting>True</EnableWindowsTargeting>
@@ -74,13 +74,11 @@
     <Resource Include="Images\OrgChart\RightTextTemplate1.png" />
     <Resource Include="Images\OrgChart\RightTextTemplate.png" />
     <Resource Include="Images\Backgrounds\floor.svg" />
-    <Resource Include="Images\DatabaseDiagram\id.svg" />
-    <Resource Include="Images\DatabaseDiagram\property.svg" />
     <Resource Include="Images\OrgChart\CollapsibleTemplate.png" />
-    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.2.3" />
     
     
     

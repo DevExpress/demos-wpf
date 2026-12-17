@@ -8,35 +8,32 @@ Imports System.Linq
 Imports System.Threading.Tasks
 
 Namespace GridDemo.VirtualSources
-
     Public Class Paging2ViewModel
         Inherits ViewModelBase
-
         <Command>
-        Public Sub FetchIssues(ByVal args As FetchPageAsyncArgs)
+        Public Sub FetchIssues(args As FetchPageAsyncArgs)
             args.Result = FetchPageAsync(args)
         End Sub
-
-        Private Shared Async Function FetchPageAsync(ByVal args As FetchPageAsyncArgs) As Task(Of FetchRowsResult)
+        Private Shared Async Function FetchPageAsync(args As FetchPageAsyncArgs) As Task(Of FetchRowsResult)
 #Region "!"
-            Dim sortOrder As IssueSortOrder = IssueSortOrder.Default
+            Dim sortOrder = IssueSortOrder.Default
             If args.SortOrder.Length > 0 Then
                 Dim sort = args.SortOrder.[Single]()
                 If Equals(sort.PropertyName, "Created") Then
                     If sort.Direction <> ListSortDirection.Descending Then Throw New InvalidOperationException()
                     sortOrder = IssueSortOrder.CreatedDescending
                 End If
-
                 If Equals(sort.PropertyName, "Votes") Then
                     sortOrder = If(sort.Direction = ListSortDirection.Ascending, IssueSortOrder.VotesAscending, IssueSortOrder.VotesDescending)
                 End If
             End If
-
 #End Region
+
 #Region "Service request"
-            Dim page As Integer = args.Skip \ args.Take
+            Dim page = args.Skip \ args.Take
             Dim filter As IssueFilter = Nothing
             Dim issues = Await GetIssuesPageAsync(page:=page, pageSize:=args.Take, sortOrder:=sortOrder, filter:=filter)
+
             Return New FetchRowsResult(rows:=issues, hasMoreRows:=issues.Length = args.Take)
 #End Region
         End Function

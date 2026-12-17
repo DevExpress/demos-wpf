@@ -8,10 +8,8 @@ Imports EmployeesWithPhotoData = DevExpress.Xpf.DemoBase.DataClasses.EmployeesWi
 Imports Order = DevExpress.DemoData.Models.Order
 
 Namespace GridDemo
-
     Public Module EmployeesWithChartSource
-
-        Public ReadOnly Property Employees As List(Of GridDemo.EmployeeWithChart)
+        Public ReadOnly Property Employees As System.Collections.Generic.List(Of GridDemo.EmployeeWithChart)
             Get
                 Dim employeesWithChart = New System.Collections.Generic.List(Of GridDemo.EmployeeWithChart)()
                 Dim lEmployees As System.Collections.Generic.List(Of DevExpress.Xpf.DemoBase.DataClasses.Employee) = DevExpress.Xpf.DemoBase.DataClasses.EmployeesWithPhotoData.DataSource
@@ -27,20 +25,17 @@ Namespace GridDemo
                         System.Linq.Enumerable.ToList(Of DevExpress.DemoData.Models.Invoice)(System.Linq.Enumerable.Where(Of DevExpress.DemoData.Models.Invoice)(invoices, CType((Function(invoice) CBool((invoice.OrderID = order.OrderID))), System.Func(Of DevExpress.DemoData.Models.Invoice, System.[Boolean])))).ForEach(Sub(invoice) cp.ValueMember += System.Convert.ToInt32(invoice.Quantity * invoice.UnitPrice))
                         chartPoints.Add(cp)
                     Next
-
                     employeesWithChart.Add(New GridDemo.EmployeeWithChart(empl, chartPoints))
                 Next
-
                 Return employeesWithChart
             End Get
         End Property
     End Module
-
     Public Class EmployeeWithChart
 
-        Private _JobTitle As String, _CountryRegionName As String, _BirthDate As DateTime, _EmailAddress As String, _FullName As String, _ChartSource As List(Of GridDemo.ChartPoint)
 
-        Public Sub New(ByVal employee As DevExpress.Xpf.DemoBase.DataClasses.Employee, ByVal chartSource As System.Collections.Generic.List(Of GridDemo.ChartPoint))
+        Private _JobTitle As String, _CountryRegionName As String, _BirthDate As System.DateTime, _EmailAddress As String, _FullName As String, _ChartSource As System.Collections.Generic.List(Of GridDemo.ChartPoint)
+        Public Sub New(employee As DevExpress.Xpf.DemoBase.DataClasses.Employee, chartSource As System.Collections.Generic.List(Of GridDemo.ChartPoint))
             Me.ChartSource = chartSource
             Me.FullName = System.[String].Format("{0} {1}", employee.FirstName, employee.LastName)
             Me.JobTitle = employee.JobTitle
@@ -53,8 +48,7 @@ Namespace GridDemo
             Get
                 Return _JobTitle
             End Get
-
-            Private Set(ByVal value As String)
+            Private Set(value As String)
                 _JobTitle = value
             End Set
         End Property
@@ -63,18 +57,16 @@ Namespace GridDemo
             Get
                 Return _CountryRegionName
             End Get
-
-            Private Set(ByVal value As String)
+            Private Set(value As String)
                 _CountryRegionName = value
             End Set
         End Property
 
-        Public Property BirthDate As DateTime
+        Public Property BirthDate As System.DateTime
             Get
                 Return _BirthDate
             End Get
-
-            Private Set(ByVal value As DateTime)
+            Private Set(value As System.DateTime)
                 _BirthDate = value
             End Set
         End Property
@@ -83,8 +75,7 @@ Namespace GridDemo
             Get
                 Return _EmailAddress
             End Get
-
-            Private Set(ByVal value As String)
+            Private Set(value As String)
                 _EmailAddress = value
             End Set
         End Property
@@ -93,37 +84,32 @@ Namespace GridDemo
             Get
                 Return _FullName
             End Get
-
-            Private Set(ByVal value As String)
+            Private Set(value As String)
                 _FullName = value
             End Set
         End Property
 
-        Public Property ChartSource As List(Of GridDemo.ChartPoint)
+        Public Property ChartSource As System.Collections.Generic.List(Of GridDemo.ChartPoint)
             Get
                 Return _ChartSource
             End Get
-
-            Private Set(ByVal value As List(Of GridDemo.ChartPoint))
+            Private Set(value As System.Collections.Generic.List(Of GridDemo.ChartPoint))
                 _ChartSource = value
             End Set
         End Property
     End Class
-
     Public Class ChartPoint
-
         Private _ArgumentMember As System.DateTime?
 
         Public Property ArgumentMember As System.DateTime?
             Get
                 Return _ArgumentMember
             End Get
-
-            Friend Set(ByVal value As System.DateTime?)
+            Friend Set(value As System.DateTime?)
                 _ArgumentMember = value
             End Set
         End Property
-
         Public Property ValueMember As Integer
     End Class
+
 End Namespace

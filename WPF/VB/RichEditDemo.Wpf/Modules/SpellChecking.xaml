@@ -6,6 +6,7 @@
     xmlns:dxb="http://schemas.devexpress.com/winfx/2008/xaml/bars"
     xmlns:dxr="http://schemas.devexpress.com/winfx/2008/xaml/ribbon"
     xmlns:dxre="http://schemas.devexpress.com/winfx/2008/xaml/richedit"
+    xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
     xmlns:dxspch="http://schemas.devexpress.com/winfx/2008/xaml/spellchecker"
     xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm"
     Height="400"
@@ -19,8 +20,8 @@
                         <dxb:BarCheckItem
                             Content="Check As You Type"
                             IsChecked="{DXBinding '@e(spellChecker).CheckAsYouType'}"
-                            Glyph="/RichEditDemo;component/Images/SpellCheckAsYouType_16x16.png"
-                            LargeGlyph="/RichEditDemo;component/Images/SpellCheckAsYouType_32x32.png" />
+                            Glyph="{dx:DXImage text_spell_check_as_you_type}"
+                            LargeGlyph="{dx:DXImage text_spell_check_as_you_type}" />
                     </dxr:RibbonPageGroup>
                 </dxr:RibbonPage>
             </dxr:RibbonDefaultPageCategory>

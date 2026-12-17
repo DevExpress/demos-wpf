@@ -7,46 +7,38 @@ Imports DevExpress.DemoData.Models
 Imports DevExpress.Xpf.DemoBase
 
 Namespace EditorsDemo
-
     <CodeFile("ModuleResources/DynamicallyAssignDataEditorsResources.xaml")>
     Public Partial Class InplaceEditorsPropertyGridModule
         Inherits EditorsDemoModule
-
         Public Sub New()
             InitializeComponent()
         End Sub
     End Class
-
     Public Class PropertyGridMultiEditorsList
         Inherits MultiEditorsListBaseSQLite
-
         Public Sub New()
         End Sub
-
-        Public Function GetValue(ByVal propertyName As String) As Object
+        Public Function GetValue(propertyName As String) As Object
             Return Table(0)(MasterDetailHelper.SplitPascalCaseString(propertyName))
         End Function
 
-        Default Public ReadOnly Property Item(ByVal index As Integer) As Object
+        Default Public ReadOnly Property Item(index As Integer) As Object
             Get
                 Return Table(0)
             End Get
         End Property
-
         Protected Overrides Sub CreateColumnCollection()
             Dim pds = New MultiEditorsListPropertyDescriptorSQLite(0) {}
-            pds(0) = New MultiEditorsListPropertyDescriptorSQLite(Me, 0, "Product #" & 0, False)
+            pds(0) = New MultiEditorsListPropertyDescriptorSQLite(Me, 0, "Product #" & 0.ToString(), False)
             ColumnCollection = New PropertyDescriptorCollection(pds)
         End Sub
-
-        Public Overrides Function GetPropertyValue(ByVal rowIndex As Integer, ByVal columnIndex As Integer) As Object
+        Public Overrides Function GetPropertyValue(rowIndex As Integer, columnIndex As Integer) As Object
             Throw New NotSupportedException()
         End Function
-
         Protected Overrides Sub CreateDataTable()
             MyBase.CreateDataTable()
             Dim rows = NWindContext.Create().Products.ToList()
-            For i As Integer = 0 To rows.Count - 1
+            For i = 0 To rows.Count - 1
                 Dim dict = Table(i)
                 dict("Category1") = rows(i).CategoryID
                 dict("Category2") = rows(i).CategoryID

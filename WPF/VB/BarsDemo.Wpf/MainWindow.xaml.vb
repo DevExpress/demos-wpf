@@ -2,14 +2,11 @@ Imports DevExpress.Xpf.Core
 Imports DevExpress.Xpf.DemoBase
 
 Namespace BarsDemo
-
     Public Partial Class MainWindow
         Inherits DemoShellWindow
-
         Shared Sub New()
-            Call DemoPreloadHelper.PreloadThemeAsync(PreloadCategories.Core, PreloadCategories.LayoutControl, PreloadCategories.Ribbon, PreloadCategories.Docking, PreloadCategories.Accordion)
+            DemoPreloadHelper.PreloadThemeAsync(PreloadCategories.Core, PreloadCategories.LayoutControl, PreloadCategories.Ribbon, PreloadCategories.Docking, PreloadCategories.Accordion)
         End Sub
-
         Public Sub New()
             InitializeComponent()
         End Sub

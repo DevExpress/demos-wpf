@@ -1,16 +1,13 @@
 Imports DevExpress.Mvvm
 
 Namespace MVVMDemo.BindableBaseDemo
-
     Public Class BindablePropertiesViewModel
         Inherits BindableBase
-
         Public Property FirstName As String
             Get
                 Return GetValue(Of String)()
             End Get
-
-            Set(ByVal value As String)
+            Set(value As String)
                 SetValue(value, changedCallback:=New System.Action(AddressOf NotifyFullNameChanged))
             End Set
         End Property
@@ -19,8 +16,7 @@ Namespace MVVMDemo.BindableBaseDemo
             Get
                 Return GetValue(Of String)()
             End Get
-
-            Set(ByVal value As String)
+            Set(value As String)
                 SetValue(value, changedCallback:=New System.Action(AddressOf NotifyFullNameChanged))
             End Set
         End Property
@@ -34,5 +30,6 @@ Namespace MVVMDemo.BindableBaseDemo
         Private Sub NotifyFullNameChanged()
             RaisePropertyChanged(Function() FullName)
         End Sub
+
     End Class
 End Namespace

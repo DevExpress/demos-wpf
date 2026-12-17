@@ -7,7 +7,9 @@
 '     the code is regenerated.
 ' </auto-generated>
 '------------------------------------------------------------------------------
+
 Namespace GanttDemo.Properties
+
 
     ''' <summary>
     '''   A strongly-typed resource class, for looking up localized strings, etc.
@@ -35,11 +37,10 @@ Namespace GanttDemo.Properties
         <Global.System.ComponentModel.EditorBrowsableAttribute(Global.System.ComponentModel.EditorBrowsableState.Advanced)>
         Friend Shared ReadOnly Property ResourceManager As Global.System.Resources.ResourceManager
             Get
-                If(GanttDemo.Properties.Resources.resourceMan Is Nothing) Then
+                If (GanttDemo.Properties.Resources.resourceMan Is Nothing) Then
                     Dim temp As Global.System.Resources.ResourceManager = New Global.System.Resources.ResourceManager("Resources", GetType(GanttDemo.Properties.Resources).Assembly)
                     GanttDemo.Properties.Resources.resourceMan = temp
                 End If
-
                 Return GanttDemo.Properties.Resources.resourceMan
             End Get
         End Property
@@ -53,8 +54,7 @@ Namespace GanttDemo.Properties
             Get
                 Return GanttDemo.Properties.Resources.resourceCulture
             End Get
-
-            Set(ByVal value As Global.System.Globalization.CultureInfo)
+            Set(value As Global.System.Globalization.CultureInfo)
                 GanttDemo.Properties.Resources.resourceCulture = value
             End Set
         End Property

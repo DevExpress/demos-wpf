@@ -14,13 +14,7 @@ namespace AIDemo {
         public ReasoningModule() {
             InitializeComponent();
             InitializeAgentModule(aiChatControl);
-            aiChatControl.ContentFormat = ResponseContentFormat.PlainText;
             aiChatControl.Initialized += ChatControl_Initialized;
-            aiChatControl.MessageContentTemplate = (message) => (builder) => {
-                builder.OpenComponent<ReasoningMessage>(0);
-                builder.AddAttribute(1, "Message", message);
-                builder.CloseComponent();
-            };
         }
 
         void ChatControl_Initialized(object sender, AIChatControlInitializedEventArgs e) {
@@ -36,7 +30,7 @@ namespace AIDemo {
 
         protected override string Icon => "&#x1F9E0;";
 
-        protected override string Title => "Responses API & Reasoning Models";
+        protected override string Title => "Reasoning Visualization";
         protected override string Description =>
             "Test the model's reasoning capabilities with logic puzzles, math problems,\n" +
             "coding challenges, and other multi-step tasks.\n" +

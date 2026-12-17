@@ -15,12 +15,12 @@ using DevExpress.Internal;
 using DevExpress.Mvvm;
 using DevExpress.Mvvm.UI;
 using DevExpress.Xpf.Core;
-using DevExpress.Xpf.DemoBase;
 using DevExpress.Xpf.DemoCenterBase;
 #if NET
 using Microsoft.Extensions.AI;
+using DevExpress.AI.Demos;
 using DevExpress.AIIntegration;
-using Azure.AI.OpenAI;
+using OpenAI;
 using DevExpress.DevAV.Common.Utils;
 using System.Net.Http;
 using System.ClientModel.Primitives;
@@ -33,6 +33,7 @@ namespace DevExpress.DevAV {
         static App() {
             CompatibilitySettings.UseLightweightThemes = true;
             ApplicationThemeHelper.ApplicationThemeName = "Win11Light";
+            ApplicationThemeHelper.ActiveIconSet = XpfIconSet.Fluent;
             bool exit;
             singleInstanceApplicationGuard = DevAVDataDirectoryHelper.SingleInstanceApplicationGuard("DevExpressWpfOutlookInspiredApp", out exit);
             if(exit) {
@@ -55,7 +56,6 @@ namespace DevExpress.DevAV {
 #if !NET
             ServiceContainer.Default.RegisterService(new ApplicationJumpListService());
 #endif
-            AssemblyResolver.Subscribe();
             Theme.RegisterPredefinedPaletteThemes();
             ImagesAssemblyLoader.Load();
             Timeline.DesiredFrameRateProperty.OverrideMetadata(typeof(Timeline), new FrameworkPropertyMetadata(200));
@@ -80,12 +80,10 @@ namespace DevExpress.DevAV {
 
 #if NET
         static void RegisterChatClient() {
-            AzureOpenAIClient azureOpenAIClient = new AzureOpenAIClient(AzureOpenAIEndpoint, AzureOpenAIKey, new AzureOpenAIClientOptions() {
-                Transport = new PromoteHttpStatusErrorsPipelineTransport()
-            });
-            #pragma warning disable OPENAI001
+            OpenAIClient azureOpenAIClient = AzureOpenAIConnection.CreateClient(new PromoteHttpStatusErrorsPipelineTransport());
+#pragma warning disable OPENAI001 
             IChatClient chatClient = azureOpenAIClient.GetResponsesClient().AsIChatClient("demo");
-            #pragma warning restore OPENAI001
+#pragma warning restore OPENAI001
             var container = AIExtensionsContainerDesktop.Default;
 
             IChatClient toolChatClient = new ChatClientBuilder(chatClient)
@@ -103,28 +101,6 @@ namespace DevExpress.DevAV {
 
             container.RegisterChatClient(chatClient);
             container.RegisterAIExceptionHandler(new AIExceptionHandler());
-        }
-
-        static Uri AzureOpenAIEndpoint {
-            get {
-                var azureOpenAIEndpoint = GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT");
-                if(string.IsNullOrEmpty(azureOpenAIEndpoint))
-                    azureOpenAIEndpoint = "https://api.devexpress.com/demo-openai"; 
-                return new Uri(azureOpenAIEndpoint);
-            }
-        }
-
-        static System.ClientModel.ApiKeyCredential AzureOpenAIKey {
-            get {
-                var azureOpenAIKey = GetEnvironmentVariable("AZURE_OPENAI_API_KEY");
-                if(string.IsNullOrEmpty(azureOpenAIKey))
-                    azureOpenAIKey = "DEMO"; 
-                return new System.ClientModel.ApiKeyCredential(azureOpenAIKey);
-            }
-        }
-
-        static string GetEnvironmentVariable(string variableName) {
-            return SafeEnvironment.GetEnvironmentVariable(variableName, EnvironmentVariableTarget.User);
         }
 
 #endif

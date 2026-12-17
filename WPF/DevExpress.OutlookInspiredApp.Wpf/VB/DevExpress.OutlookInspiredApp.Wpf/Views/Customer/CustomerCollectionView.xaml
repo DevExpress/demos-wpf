@@ -9,6 +9,7 @@
     xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
     xmlns:dxr="http://schemas.devexpress.com/winfx/2008/xaml/ribbon"
     xmlns:dxdo="http://schemas.devexpress.com/winfx/2008/xaml/docking"
+    xmlns:dxdot="http://schemas.devexpress.com/winfx/2008/xaml/docking/themekeys"
     xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm"
     xmlns:viewmodel="clr-namespace:DevExpress.DevAV.ViewModels"
     xmlns:common="clr-namespace:DevExpress.DevAV.Common.View"
@@ -194,6 +195,7 @@
                                             SelectedItem="{Binding SelectedEntity}"
                                             FilterString="{Binding FilterString, Mode=OneWay}"
                                             AllowInitiallyFocusedRow="True"
+                                            CornerRadius="{DynamicResource {dxdot:DockPaneElementsThemeKey ResourceKey=CaptionCornerRadius}}"
                                             Visibility="{Binding ViewSettings.ViewKind, Converter={StaticResource CollectionViewKindToTableViewVisibilityConverter}}">
                                     <dxmvvm:Interaction.Behaviors>
                                         <dxmvvm:EventToCommand Command="{Binding EditCommand}" CommandParameter="{Binding SelectedEntity}" EventName="MouseDoubleClick"/>
@@ -290,6 +292,7 @@
                                 </dxg:GridControl>
                                 <dxg:GridControl x:Name="cardViewGridControl"
                                                 ItemsSource="{Binding Entities}" SelectedItem="{Binding SelectedEntity}"
+                                                CornerRadius="{DynamicResource {dxdot:DockPaneElementsThemeKey ResourceKey=CaptionCornerRadius}}"
                                                 Visibility="{Binding ViewSettings.ViewKind, Converter={StaticResource CollectionViewKindToCardViewVisibilityConverter}}">
                                     <dxmvvm:Interaction.Behaviors>
                                         <dxmvvm:EventToCommand Command="{Binding EditCommand}" CommandParameter="{Binding SelectedEntity}" EventName="MouseDoubleClick"/>

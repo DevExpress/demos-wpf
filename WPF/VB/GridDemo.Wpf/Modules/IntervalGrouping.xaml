@@ -5,7 +5,7 @@
                       xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
                       xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
                       xmlns:local="clr-namespace:GridDemo"
-                      xmlns:dxdata="clr-namespace:DevExpress.XtraGrid;assembly=DevExpress.Data.v26.1"
+                      xmlns:dxdata="clr-namespace:DevExpress.XtraGrid;assembly=DevExpress.Data.v26.2"
                       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                       xmlns:dxrudex="http://schemas.devexpress.com/winfx/2008/xaml/reports/userdesignerextensions"

@@ -1,11 +1,6 @@
-Imports System.Windows.Controls
-Imports DevExpress.DemoData.Helpers
 Imports DevExpress.Xpf.DemoBase
-Imports DevExpress.Xpf.DemoBase.Helpers
-Imports DevExpress.Xpf.DemoBase.Helpers.TextColorizer
 
 Namespace RibbonDemo
-
     <CodeFiles("Modules/RibbonMerging/Views/RibbonMergingUserControl.xaml;
                  Modules/RibbonMerging/Views/RibbonMergingUserControl.xaml.(cs);
                  Modules/RibbonMerging/Views/PaintUserControl.xaml;
@@ -18,7 +13,6 @@ Namespace RibbonDemo
                  Modules/RibbonMerging/ViewModels/RibbonMergingViewModel.(cs);")>
     Public Partial Class RibbonMergingUserControl
         Inherits RibbonDemoModule
-
         Public Sub New()
             InitializeComponent()
             Ribbon = mainRibbon

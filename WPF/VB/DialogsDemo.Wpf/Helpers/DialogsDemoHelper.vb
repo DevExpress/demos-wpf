@@ -4,23 +4,18 @@ Imports System.Windows
 Imports DevExpress.Internal
 
 Namespace DialogsDemo.Helpers
-
     Public Module DialogsDemoHelper
-
-        Public Function GetDialogsDataPath(ByVal relativePath As String) As String
+        Public Function GetDialogsDataPath(relativePath As String) As String
             Return Path.GetFullPath(DataDirectoryHelper.GetFile("Dialogs\" & relativePath, DataDirectoryHelper.DataFolderName))
         End Function
-
-        Public Function GetPhotosPath(ByVal relativePath As String) As String
+        Public Function GetPhotosPath(relativePath As String) As String
             Return Path.GetFullPath(DataDirectoryHelper.GetFile("Photos\" & relativePath, DataDirectoryHelper.DataFolderName))
         End Function
-
-        Public Function GetDataStream(ByVal dataFileName As String) As Stream
-            Dim path As String = GetDialogsDataPath(dataFileName)
+        Public Function GetDataStream(dataFileName As String) As Stream
+            Dim path = GetDialogsDataPath(dataFileName)
             Return File.OpenRead(path)
         End Function
-
-        Public Function GetMessageBoxResults(ByVal buttons As MessageBoxButton) As IList(Of MessageBoxResult)
+        Public Function GetMessageBoxResults(buttons As MessageBoxButton) As IList(Of MessageBoxResult)
             Dim resultButtons = New List(Of MessageBoxResult)()
             Select Case buttons
                 Case MessageBoxButton.OK
@@ -36,7 +31,6 @@ Namespace DialogsDemo.Helpers
                     resultButtons.Add(MessageBoxResult.Yes)
                     resultButtons.Add(MessageBoxResult.No)
             End Select
-
             Return resultButtons
         End Function
     End Module

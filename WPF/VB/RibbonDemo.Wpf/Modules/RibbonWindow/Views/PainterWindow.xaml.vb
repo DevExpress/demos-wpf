@@ -1,17 +1,13 @@
-Imports System.ComponentModel
 Imports System.Windows
-Imports System.Windows.Controls
 Imports DevExpress.Xpf.Bars
 
 Namespace RibbonDemo
-
     Public Partial Class PainterWindow
-
         Public Sub New()
             InitializeComponent()
         End Sub
 
-        Private Sub OnEditValueChanged(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub OnEditValueChanged(sender As Object, e As RoutedEventArgs)
             NavigationTree.ExitMenuMode(True, False)
         End Sub
     End Class

@@ -7,9 +7,11 @@
 '     the code is regenerated.
 ' </auto-generated>
 '------------------------------------------------------------------------------
+
 Imports System
 
 Namespace SpreadsheetDemo.Properties
+
 
     ''' <summary>
     '''   A strongly-typed resource class, for looking up localized strings, etc.
@@ -41,7 +43,6 @@ Namespace SpreadsheetDemo.Properties
                     Dim temp As Global.System.Resources.ResourceManager = New Global.System.Resources.ResourceManager("Resources", GetType(SpreadsheetDemo.Properties.Resources).Assembly)
                     SpreadsheetDemo.Properties.Resources.resourceMan = temp
                 End If
-
                 Return SpreadsheetDemo.Properties.Resources.resourceMan
             End Get
         End Property
@@ -55,8 +56,7 @@ Namespace SpreadsheetDemo.Properties
             Get
                 Return SpreadsheetDemo.Properties.Resources.resourceCulture
             End Get
-
-            Set(ByVal value As Global.System.Globalization.CultureInfo)
+            Set(value As Global.System.Globalization.CultureInfo)
                 SpreadsheetDemo.Properties.Resources.resourceCulture = value
             End Set
         End Property

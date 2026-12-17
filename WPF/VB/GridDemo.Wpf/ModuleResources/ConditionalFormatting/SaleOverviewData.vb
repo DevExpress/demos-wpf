@@ -1,10 +1,8 @@
 Imports System.ComponentModel.DataAnnotations
 
 Namespace GridDemo
-
     Public Class SaleOverviewData
-
-        Public Sub New(ByVal state As String, ByVal sales As Double, ByVal salesVsTarget As Double, ByVal profit As Double, ByVal customersSatisfaction As Double, ByVal markerShare As Double)
+        Public Sub New(state As String, sales As Double, salesVsTarget As Double, profit As Double, customersSatisfaction As Double, markerShare As Double)
             Me.State = state
             Me.Sales = sales
             Me.Profit = profit
@@ -12,7 +10,6 @@ Namespace GridDemo
             Me.CustomersSatisfaction = customersSatisfaction
             MarketShare = markerShare
         End Sub
-
         Public Property State As String
 
         <DisplayFormat(DataFormatString:="#,##0,,M")>
@@ -28,5 +25,6 @@ Namespace GridDemo
         Public Property MarketShare As Double
 
         Public Property CustomersSatisfaction As Double
+
     End Class
 End Namespace

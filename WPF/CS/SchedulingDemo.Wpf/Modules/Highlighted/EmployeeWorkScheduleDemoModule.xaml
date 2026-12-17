@@ -23,7 +23,7 @@
         <local:TimeRegionTemplateSelector x:Key="dinnerTemplateSelector" DinnerId="{StaticResource dinnerId}">
             <local:TimeRegionTemplateSelector.DinnerTemplate>
                 <DataTemplate>
-                    <dx:DXImage MaxHeight="28" Source="/SchedulingDemo;component/Images/EmployeeWorkSchedule/Dinner.svg" />
+                    <dx:DXImage MaxHeight="28" Source="{dx:DXImage dining, Palette=Neutral}" />
                 </DataTemplate>
             </local:TimeRegionTemplateSelector.DinnerTemplate>
         </local:TimeRegionTemplateSelector>

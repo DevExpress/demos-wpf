@@ -23,19 +23,19 @@
             <dxb:BarButtonItem Name="bNew"
                                CategoryName="File"
                                Content="New"
-                               Glyph="{dx:DXImage SvgImages/Outlook Inspired/New.svg}"
+                               Glyph="{dx:DXImage document, Palette=Neutral}"
                                KeyGesture="Ctrl+N"
                                Hint="New Blank Document" />
             <dxb:BarButtonItem Name="bOpen"
                                CategoryName="File"
                                Content="Open"
-                               Glyph="{dx:DXImage SvgImages/Actions/Open.svg}"
+                               Glyph="{dx:DXImage folder_open}"
                                KeyGesture="Ctrl+O"
                                Hint="Open" />
             <dxb:BarButtonItem Name="bSave"
                                CategoryName="File"
                                Content="Save"
-                               Glyph="{dx:DXImage SvgImages/Outlook Inspired/Save.svg}"
+                               Glyph="{dx:DXImage save, Palette=Neutral}"
                                KeyGesture="Ctrl+S"
                                Hint="Save Document" />
             <dxb:BarButtonItem Name="bExit" CategoryName="File" Content="Exit" KeyGesture="Ctrl+X" />

@@ -80,7 +80,7 @@
                                       Orientation="Vertical"
                                       GroupBorderStyle="GroupBox"
                                       ShowCaption="True"
-                                      CaptionImage="{dx:SvgImageSource Uri='pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/RichEdit/Font.svg'}">
+                                      CaptionImage="{dx:DXImage font}">
                         <dxdo:LayoutGroup ItemHeight="Auto">
                             <dxdo:LayoutControlItem Caption="Country">
                                 <dxe:TextEdit Text="{Binding Country}" />
@@ -115,7 +115,7 @@
                             </dxdo:LayoutControlItem>
                         </dxdo:LayoutGroup>
                     </dxdo:LayoutGroup>
-                    <dxdo:LayoutGroup Caption="Notes" GroupBorderStyle="GroupBox" ShowCaption="True" CaptionImage="{dx:SvgImageSource Uri='pack://application:,,,/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Actions_New.svg'}">
+                    <dxdo:LayoutGroup Caption="Notes" GroupBorderStyle="GroupBox" ShowCaption="True" CaptionImage="{dx:DXImage document, Palette=Neutral}">
                         <dxdo:LayoutControlItem Caption="Notes" ShowCaption="False">
                             <dxe:TextEdit Text="{Binding Notes}"
                                           TextWrapping="Wrap"

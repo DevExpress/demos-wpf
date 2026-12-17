@@ -1,24 +1,19 @@
 Imports System.Collections.Generic
 Imports System.Linq
-Imports System.Windows.Controls
 Imports DevExpress.DemoData.Models
 
 Namespace EditorsDemo
-
     Public Partial Class ComboBoxEditModule
         Inherits EditorsDemoModule
-
         Public Sub New()
             DataContext = New ComboBoxEditViewModel()
             InitializeComponent()
         End Sub
-    End Class
 
+    End Class
     Public Class ComboBoxEditViewModel
         Inherits EditorsViewModelBase
-
-        Private _Countries As IEnumerable(Of String), _Categories As IList(Of DevExpress.DemoData.Models.Category)
-
+        Private _Countries As System.Collections.Generic.IEnumerable(Of String), _Categories As System.Collections.Generic.IList(Of DevExpress.DemoData.Models.Category)
         Public Sub New()
             MyBase.New()
             Dim context = NWindContext.Create()
@@ -32,8 +27,7 @@ Namespace EditorsDemo
             Get
                 Return _Countries
             End Get
-
-            Private Set(ByVal value As IEnumerable(Of String))
+            Private Set(value As IEnumerable(Of String))
                 _Countries = value
             End Set
         End Property
@@ -42,14 +36,11 @@ Namespace EditorsDemo
             Get
                 Return _Categories
             End Get
-
-            Private Set(ByVal value As IList(Of Category))
+            Private Set(value As IList(Of Category))
                 _Categories = value
             End Set
         End Property
-
         Public Property SelectedCategories As Object
-
         Public Property SelectedProduct As String
     End Class
 End Namespace

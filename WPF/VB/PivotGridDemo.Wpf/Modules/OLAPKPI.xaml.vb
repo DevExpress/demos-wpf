@@ -3,10 +3,8 @@ Imports DevExpress.DemoData.Helpers
 Imports DevExpress.Xpf.PivotGrid
 
 Namespace PivotGridDemo
-
     Public Partial Class OLAPKPI
         Inherits PivotGridDemoModule
-
         Private Shared sampleFileNameField As String
 
         Public Sub New()
@@ -28,7 +26,6 @@ Namespace PivotGridDemo
                         End Try
                     End If
                 End If
-
                 Return sampleFileNameField
             End Get
         End Property

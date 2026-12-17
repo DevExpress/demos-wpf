@@ -46,9 +46,9 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
             <dxb:ToolBarControl x:Name="toolbar" AllowQuickCustomization="False" AllowCustomizationMenu="False">
-                <dxb:BarButtonItem Content="Cut" Glyph="/EditorsDemo;component/Images/Svg/cut.svg" Command="Cut" />
-                <dxb:BarButtonItem Content="Copy" Glyph="/EditorsDemo;component/Images/Svg/copy.svg" Command="Copy" />
-                <dxb:BarButtonItem Content="Paste" Glyph="/EditorsDemo;component/Images/Svg/paste.svg" Command="Paste" />
+                <dxb:BarButtonItem Content="Cut" Glyph="{dx:DXImage cut, Palette=Neutral}" Command="Cut" />
+                <dxb:BarButtonItem Content="Copy" Glyph="{dx:DXImage copy, Palette=Neutral}" Command="Copy" />
+                <dxb:BarButtonItem Content="Paste" Glyph="{dx:DXImage clipboard_content, Palette=Neutral}" Command="Paste" />
                 <dxb:BarItemSeparator />
                 <dxb:BarEditItem EditValue="{Binding Path=HorizontalContentAlignment, ElementName=textBox, Mode=TwoWay}">
                     <dxb:BarEditItem.SuperTip>

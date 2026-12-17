@@ -1,14 +1,33 @@
-Imports System
 Imports System.Windows.Media
+Imports DevExpress.IconLibrary
 Imports DevExpress.Xpf.Core
 
 Namespace PropertyGridDemo
-
     Public Module ImageHelper
-
-        Public Function GetSvgImage(ByVal imageName As String) As ImageSource
-            Dim extension = New SvgImageSourceExtension() With {.Uri = New Uri(String.Format("pack://application:,,,/PropertyGridDemo;component/Images/{0}.svg", imageName)), .Size = New System.Windows.Size(16, 16)}
-            Return CType(extension.ProvideValue(Nothing), ImageSource)
+        Public Function GetProductImage(category As String) As ImageSource
+            Select Case category
+                Case "Beverages"
+                    Return GetIcon("tea")
+                Case "Condiments"
+                    Return GetIcon("salt", IconPalette.Neutral)
+                Case "Confections"
+                    Return GetIcon("cake")
+                Case "DairyProducts"
+                    Return GetIcon("cheese")
+                Case "GrainsCereals"
+                    Return GetIcon("corn")
+                Case "MeatPoultry"
+                    Return GetIcon("meat")
+                Case "Produce"
+                    Return GetIcon("apple")
+                Case "Seafood"
+                    Return GetIcon("fish")
+                Case Else
+                    Return Nothing
+            End Select
+        End Function
+        Private Function GetIcon(icon As String, Optional palette As IconPalette = IconPalette.Default) As ImageSource
+            Return DXImageExtension.CreateImageSource(icon, palette:=palette, size:=IconSize.Size16)
         End Function
     End Module
 End Namespace

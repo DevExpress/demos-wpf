@@ -43,14 +43,10 @@ Namespace DevExpress.DevAV.ViewModels
             End Set
         End Property
 
-        Private Property StaticFilters As FilterInfoList Implements IFilterTreeModelPageSpecificSettings.StaticFilters
+        Private ReadOnly Property StaticFilters As FilterInfoList Implements IFilterTreeModelPageSpecificSettings.StaticFilters
             Get
                 Return GetFilters(staticFiltersProperty)
             End Get
-
-            Set(ByVal value As FilterInfoList)
-                SetFilters(staticFiltersProperty, value)
-            End Set
         End Property
 
         Private ReadOnly Property StaticFiltersTitle As String Implements IFilterTreeModelPageSpecificSettings.StaticFiltersTitle

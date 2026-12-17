@@ -2,36 +2,26 @@ Imports DevExpress.Mvvm.DataAnnotations
 Imports System.ComponentModel.DataAnnotations
 
 Namespace GridDemo
-
     <MetadataType(GetType(ValidationFluentAPIMetadata))>
     Public Class ValidationData_FluentAPI
-
         Public Property FirstName As String
-
         Public Property LastName As String
 
         Public Property Title As String
-
         Public Property HireDate As Date
-
         Public Property Salary As Decimal
-
         Public Property CreditCard As String
 
         Public Property Address As String
-
         Public Property ZipCode As String
 
         Public Property Phone As String
-
         Public Property Email As String
-
         Public Property Facebook As String
+
     End Class
-
     Public Module ValidationFluentAPIMetadata
-
-        Public Sub BuildMetadata(ByVal builder As MetadataBuilder(Of ValidationData_FluentAPI))
+        Public Sub BuildMetadata(builder As MetadataBuilder(Of ValidationData_FluentAPI))
 #Region "validation"
             builder.Property(Function(x) x.FirstName).Required()
             builder.Property(Function(x) x.LastName).Required()
@@ -45,6 +35,7 @@ Namespace GridDemo
             builder.Property(Function(x) x.Address).Required()
             builder.Property(Function(x) x.ZipCode).MatchesRegularExpression("^\d{5}$", Function() "The {0} field is not a valid zip code.")
 #End Region
+
 #Region "display options"
             builder.[Property](Function(x) x.Salary).CurrencyDataType()
 #End Region

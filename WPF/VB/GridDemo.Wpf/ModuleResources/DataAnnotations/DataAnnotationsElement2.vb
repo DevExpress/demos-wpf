@@ -2,9 +2,7 @@ Imports System.ComponentModel
 Imports System.ComponentModel.DataAnnotations
 
 Namespace GridDemo
-
     Public Class DataAnnotationsElement2
-
         <Display(AutoGenerateField:=False)>
         Public Property ID As Integer
 

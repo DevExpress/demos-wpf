@@ -1,12 +1,9 @@
 Imports DevExpress.Xpf.Grid
 
 Namespace GridDemo
-
     Public Class ColumnDescription
-
         Private _PropertyName As String, _DisplayName As String
-
-        Public Sub New(ByVal propertyName As String, ByVal Optional displayName As String = Nothing, ByVal Optional styleKey As String = Nothing)
+        Public Sub New(propertyName As String, Optional displayName As String = Nothing, Optional styleKey As String = Nothing)
             Me.PropertyName = propertyName
             Me.DisplayName = If(displayName, propertyName)
             Me.StyleKey = styleKey
@@ -16,8 +13,7 @@ Namespace GridDemo
             Get
                 Return _PropertyName
             End Get
-
-            Private Set(ByVal value As String)
+            Private Set(value As String)
                 _PropertyName = value
             End Set
         End Property
@@ -26,20 +22,15 @@ Namespace GridDemo
             Get
                 Return _DisplayName
             End Get
-
-            Private Set(ByVal value As String)
+            Private Set(value As String)
                 _DisplayName = value
             End Set
         End Property
-
         Public Property StyleKey As String
     End Class
-
     Public Class BandDescription
-
         Private _DisplayName As String, _Columns As GridDemo.ColumnDescription()
-
-        Public Sub New(ByVal displayName As String, ByVal columns As ColumnDescription(), ByVal Optional _fixed As FixedStyle = FixedStyle.None, ByVal Optional overlayByChildren As Boolean = False)
+        Public Sub New(displayName As String, columns As ColumnDescription(), Optional _fixed As FixedStyle = FixedStyle.None, Optional overlayByChildren As Boolean = False)
             Me.DisplayName = displayName
             Me.Columns = columns
             Fixed = _fixed
@@ -50,8 +41,7 @@ Namespace GridDemo
             Get
                 Return _DisplayName
             End Get
-
-            Private Set(ByVal value As String)
+            Private Set(value As String)
                 _DisplayName = value
             End Set
         End Property
@@ -60,8 +50,7 @@ Namespace GridDemo
             Get
                 Return _Columns
             End Get
-
-            Private Set(ByVal value As ColumnDescription())
+            Private Set(value As ColumnDescription())
                 _Columns = value
             End Set
         End Property

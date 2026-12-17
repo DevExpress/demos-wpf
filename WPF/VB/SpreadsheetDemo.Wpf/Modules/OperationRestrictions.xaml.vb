@@ -3,21 +3,20 @@ Imports DevExpress.Xpf.PropertyGrid
 Imports DevExpress.Xpf.Spreadsheet
 
 Namespace SpreadsheetDemo
-
     Public Partial Class OperationRestrictions
         Inherits SpreadsheetDemoModule
-
         Private optionsGroupCounter As Integer = 11
 
         Public Sub New()
             InitializeComponent()
             MainWindow.CommonRibbon.Init(spreadsheetControl1)
             MainWindow.CommonRibbon.SelectedPage = DefaultBarItemNames.RibbonPage_Home
+
             propertyGridControl1.SelectedObject = New BehaviorOptionsProvider(spreadsheetControl1.Options.Behavior)
             AddHandler propertyGridControl1.CustomExpand, AddressOf OnCustomExpand
         End Sub
 
-        Private Sub OnCustomExpand(ByVal sender As Object, ByVal args As CustomExpandEventArgs)
+        Private Sub OnCustomExpand(sender As Object, args As CustomExpandEventArgs)
             args.IsExpanded = True
             args.Handled = True
             optionsGroupCounter -= 1

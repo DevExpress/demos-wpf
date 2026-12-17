@@ -4,9 +4,9 @@ Imports System.Runtime.InteropServices
 <Assembly:AssemblyTitle("DevExpress.SalesDemo.Model")>
 <Assembly:AssemblyDescription("")>
 <Assembly:AssemblyConfiguration("")>
-<Assembly:AssemblyCompany("")>
+<Assembly:AssemblyCompany(AssemblyInfo.AssemblyCompany)>
 <Assembly:AssemblyProduct("DevExpress.SalesDemo.Model")>
-<Assembly:AssemblyCopyright("Copyright ©  2013")>
+<Assembly:AssemblyCopyright(AssemblyInfo.AssemblyCopyright)>
 <Assembly:AssemblyTrademark("")>
 <Assembly:AssemblyCulture("")>
 <Assembly:ComVisible(False)>

@@ -3,7 +3,7 @@
   <PropertyGroup>
     <ProjectGuid>{84174F7E-34FB-05E3-1935-63FC17EAB3BB}</ProjectGuid>
     <EnableDefaultItems>False</EnableDefaultItems>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>True</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <EnableWindowsTargeting>True</EnableWindowsTargeting>
@@ -39,30 +39,10 @@
     <DefineConstants>TRACE;WPF;</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <Resource Include="Images\Products\Beverages.svg" />
-    <Resource Include="Images\Products\Condiments.svg" />
-    <Resource Include="Images\Products\Confections.svg" />
-    <Resource Include="Images\Products\DairyProducts.svg" />
-    <Resource Include="Images\Products\GrainsCereals.svg" />
-    <Resource Include="Images\Products\MeatPoultry.svg" />
-    <Resource Include="Images\Products\Produce.svg" />
-    <Resource Include="Images\Products\Seafood.svg" />
-    <Resource Include="Images\Icons\TabbedViewModule\Effects_32x32.png" />
-    <Resource Include="Images\Icons\TabbedViewModule\FillnLine_32x32.png" />
-    <Resource Include="Images\Icons\TabbedViewModule\SeriesOptions_32x32.png" />
-    <Resource Include="Images\Icons\TabbedViewModule\theme-Metropolis\Effects_32x32.png" />
-    <Resource Include="Images\Icons\TabbedViewModule\theme-Metropolis\FillnLine_32x32.png" />
-    <Resource Include="Images\Icons\TabbedViewModule\theme-Metropolis\SeriesOptions_32x32.png" />
-    <Resource Include="Images\Icons\TabbedViewModule\theme-Office2007\Effects_32x32.png" />
-    <Resource Include="Images\Icons\TabbedViewModule\theme-Office2007\FillnLine_32x32.png" />
-    <Resource Include="Images\Icons\TabbedViewModule\theme-Office2007\SeriesOptions_32x32.png" />
-    <Resource Include="Images\Icons\TabbedViewModule\theme-Office\Effects_32x32.png" />
-    <Resource Include="Images\Icons\TabbedViewModule\theme-Office\FillnLine_32x32.png" />
-    <Resource Include="Images\Icons\TabbedViewModule\theme-Office\SeriesOptions_32x32.png" />
-    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Wpf" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.2.3" />
     
     
     

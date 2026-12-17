@@ -1,5 +1,4 @@
 Imports System
-Imports System.Collections.Generic
 Imports System.Windows
 Imports System.Windows.Controls
 Imports System.Windows.Threading
@@ -9,12 +8,11 @@ Imports DevExpress.Xpf.Spreadsheet
 Imports DevExpress.Xpf.Spreadsheet.Extensions.Internal
 
 Namespace SpreadsheetDemo
-
     Public Partial Class DataEntryForm
         Inherits SpreadsheetDemoModule
-
         Public Sub New()
             InitializeComponent()
+
             MainWindow.CommonRibbon.Init(spreadsheetControl1)
             MainWindow.CommonRibbon.RibbonPage_File_Caption = "Invoice"
             MainWindow.CommonRibbon.RibbonPage_Home = False
@@ -28,6 +26,7 @@ Namespace SpreadsheetDemo
             MainWindow.CommonRibbon.RibbonGroup_PageLayout_Arrange = False
             MainWindow.CommonRibbon.RibbonGroup_View_Show = False
             MainWindow.CommonRibbon.RibbonGroup_View_Window = False
+
             LoadInvoiceTemplate()
         End Sub
 
@@ -38,25 +37,29 @@ Namespace SpreadsheetDemo
         End Sub
 
         Private Sub InitializeDateFields()
-            Dim workbook As IWorkbook = spreadsheetControl1.Document
-            Dim invoice As Worksheet = workbook.Worksheets("Invoice")
+            Dim workbook = spreadsheetControl1.Document
+            Dim invoice = workbook.Worksheets("Invoice")
             invoice("B4").Value = Date.Today
             invoice("F18").Value = Date.Today.AddDays(14)
         End Sub
 
         Private Sub BindCustomEditors()
-            Dim workbook As IWorkbook = spreadsheetControl1.Document
-            Dim invoice As Worksheet = workbook.Worksheets("Invoice")
-            Dim customers As Worksheet = workbook.Worksheets("Customers")
-            Dim stores As Worksheet = workbook.Worksheets("Stores")
-            Dim employees As Worksheet = workbook.Worksheets("Employees")
-            Dim products As Worksheet = workbook.Worksheets("Products")
+            Dim workbook = spreadsheetControl1.Document
+            Dim invoice = workbook.Worksheets("Invoice")
+            Dim customers = workbook.Worksheets("Customers")
+            Dim stores = workbook.Worksheets("Stores")
+            Dim employees = workbook.Worksheets("Employees")
+            Dim products = workbook.Worksheets("Products")
+
             ' Invoice date
             invoice.CustomCellInplaceEditors.Add(invoice("B4"), CustomCellInplaceEditorType.DateEdit)
+
             ' Customer (billing address)
             invoice.CustomCellInplaceEditors.Add(invoice("B10:E10"), CustomCellInplaceEditorType.ComboBox, ValueObject.FromRange(customers("A2:A21")))
+
             ' Customer store (shipping address)
             invoice.CustomCellInplaceEditors.Add(invoice("H12:M12"), CustomCellInplaceEditorType.ComboBox, ValueObject.FromRange(stores("D5:D204")), True)
+
             ' Sales Rep
             invoice.CustomCellInplaceEditors.Add(invoice("B18:C18"), CustomCellInplaceEditorType.ComboBox, ValueObject.FromRange(employees("I2:I52")), True)
             ' Ship date
@@ -68,25 +71,27 @@ Namespace SpreadsheetDemo
             invoice.CustomCellInplaceEditors.Add(invoice("J18:K18"), CustomCellInplaceEditorType.Custom, "FOBSpinEdit")
             ' Terms
             invoice.CustomCellInplaceEditors.Add(invoice("L18:M18"), CustomCellInplaceEditorType.Custom, "TermsSpinEdit")
+
             ' Quantity
             invoice.CustomCellInplaceEditors.Add(invoice("B22:B25"), CustomCellInplaceEditorType.Custom, "QtySpinEdit")
             ' Invoice positions
             invoice.CustomCellInplaceEditors.Add(invoice("C22:F25"), CustomCellInplaceEditorType.ComboBox, ValueObject.FromRange(products("B2:B20")))
             ' Discont
             invoice.CustomCellInplaceEditors.Add(invoice("I22:J25"), CustomCellInplaceEditorType.Custom, "DiscountSpinEdit")
+
             ' Shipping
             invoice.CustomCellInplaceEditors.Add(invoice("K27:M27"), CustomCellInplaceEditorType.Custom, "ShippingSpinEdit")
         End Sub
 
-        Private Sub spreadsheetControl1_Loaded(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub spreadsheetControl1_Loaded(sender As Object, e As RoutedEventArgs)
             spreadsheetControl1.Dispatcher.BeginInvoke(New Action(AddressOf InitializeSelectedCell), DispatcherPriority.Render)
         End Sub
-
         Private Sub InitializeSelectedCell()
             spreadsheetControl1.SelectedCell = spreadsheetControl1.ActiveWorksheet("B10")
         End Sub
 
-        Private Sub spreadsheetControl1_CustomCellEdit(ByVal sender As Object, ByVal e As SpreadsheetCustomCellEditEventArgs)
+
+        Private Sub spreadsheetControl1_CustomCellEdit(sender As Object, e As SpreadsheetCustomCellEditEventArgs)
             If Not e.ValueObject.IsText Then Return
             If Equals(e.ValueObject.TextValue, "FOBSpinEdit") Then
                 e.EditSettings = CreateSpinEditSettings(0, 500, 5)
@@ -101,7 +106,7 @@ Namespace SpreadsheetDemo
             End If
         End Sub
 
-        Private Function CreateSpinEditSettings(ByVal minValue As Integer, ByVal maxValue As Integer, ByVal increment As Integer) As SpinEditSettings
+        Private Function CreateSpinEditSettings(minValue As Integer, maxValue As Integer, increment As Integer) As SpinEditSettings
             Dim settings As SpinEditSettings = New SpinEditSettings()
             settings.MinValue = minValue
             settings.MaxValue = maxValue
@@ -111,59 +116,58 @@ Namespace SpreadsheetDemo
         End Function
 
         Private Sub ActivateEditor()
-            Dim sheet As Worksheet = spreadsheetControl1.ActiveWorksheet
+            Dim sheet = spreadsheetControl1.ActiveWorksheet
             If Equals(sheet.Name, "Invoice") Then
-                Dim editors As IList(Of CustomCellInplaceEditor) = sheet.CustomCellInplaceEditors.GetCustomCellInplaceEditors(sheet.Selection)
+                Dim editors = sheet.CustomCellInplaceEditors.GetCustomCellInplaceEditors(sheet.Selection)
                 If editors.Count = 1 Then spreadsheetControl1.OpenCellEditor(DevExpress.XtraSpreadsheet.CellEditorMode.Edit)
             End If
         End Sub
 
-        Private Sub spreadsheetControl1_SelectionChanged(ByVal sender As Object, ByVal e As EventArgs)
+        Private Sub spreadsheetControl1_SelectionChanged(sender As Object, e As EventArgs)
             ActivateEditor()
         End Sub
 
-        Private Sub spreadsheetControl1_CellValueChanged(ByVal sender As Object, ByVal e As DevExpress.XtraSpreadsheet.SpreadsheetCellEventArgs)
+        Private Sub spreadsheetControl1_CellValueChanged(sender As Object, e As DevExpress.XtraSpreadsheet.SpreadsheetCellEventArgs)
             If e.Action = DevExpress.XtraSpreadsheet.CellValueChangedAction.UndoRedo OrElse e.OldValue Is e.Cell.Value OrElse Not Equals(e.Cell.GetReferenceA1(ReferenceElement.IncludeSheetName), "Invoice!B10") Then Return
-            Dim invoice As Worksheet = e.Worksheet
-            Dim customerStores As Worksheet = spreadsheetControl1.Document.Worksheets("Stores")
+            Dim invoice = e.Worksheet
+            Dim customerStores = spreadsheetControl1.Document.Worksheets("Stores")
             ' Apply filter to customer's stores
-            Dim customerId As String = invoice("B11").Value.TextValue
-            Dim storesTable As Table = customerStores.Tables(0)
+            Dim customerId = invoice("B11").Value.TextValue
+            Dim storesTable = customerStores.Tables(0)
             storesTable.AutoFilter.Clear()
             storesTable.AutoFilter.Columns(1).ApplyFilterCriteria(customerId)
             ' Select default store
             Dim range = storesTable.DataRange
-            For rowOffset As Integer = 0 To range.RowCount - 1
+            For rowOffset = 0 To range.RowCount - 1
                 If Equals(range(rowOffset, 1).Value.TextValue, customerId) Then
                     invoice("H12").Value = range(rowOffset, 3).Value.TextValue
                     Return
                 End If
             Next
-
             invoice("H12").Value = CellValue.Empty
         End Sub
 
-        Private Sub RemoveOrderItem(ByVal sheet As Worksheet, ByVal rowIndex As Integer)
+        Private Sub RemoveOrderItem(sheet As Worksheet, rowIndex As Integer)
             If spreadsheetControl1.IsCellEditorActive Then spreadsheetControl1.CloseCellEditor(DevExpress.XtraSpreadsheet.CellEditorEnterValueMode.Cancel)
             sheet.Rows.Remove(rowIndex, 1)
-            Dim invoiceItems As DefinedName = sheet.DefinedNames.GetDefinedName("InvoiceItems")
+            Dim invoiceItems = sheet.DefinedNames.GetDefinedName("InvoiceItems")
             If invoiceItems IsNot Nothing AndAlso rowIndex > invoiceItems.Range.BottomRowIndex Then rowIndex = invoiceItems.Range.BottomRowIndex
             spreadsheetControl1.SelectedCell = sheet(rowIndex, 2)
             ActivateEditor()
         End Sub
 
-        Private Sub AddOrderItem(ByVal sheet As Worksheet)
+        Private Sub AddOrderItem(sheet As Worksheet)
             If spreadsheetControl1.IsCellEditorActive Then spreadsheetControl1.CloseCellEditor(DevExpress.XtraSpreadsheet.CellEditorEnterValueMode.Cancel)
             AddRecord(sheet)
             ActivateEditor()
         End Sub
 
         ' Add record to invoice
-        Private Sub AddRecord(ByVal sheet As Worksheet)
+        Private Sub AddRecord(sheet As Worksheet)
             spreadsheetControl1.BeginUpdate()
             Try
-                Dim invoiceItems As DefinedName = sheet.DefinedNames.GetDefinedName("InvoiceItems")
-                Dim rowIndex As Integer = invoiceItems.Range.BottomRowIndex
+                Dim invoiceItems = sheet.DefinedNames.GetDefinedName("InvoiceItems")
+                Dim rowIndex = invoiceItems.Range.BottomRowIndex
                 sheet.Rows.Insert(rowIndex)
                 sheet.Rows(rowIndex).Height = sheet.Rows(rowIndex + 1).Height
                 Dim range = invoiceItems.Range
@@ -173,7 +177,6 @@ Namespace SpreadsheetDemo
                     invoiceItems.Range = sheet.Range.FromLTRB(range.LeftColumnIndex, range.TopRowIndex - 1, range.RightColumnIndex, range.BottomRowIndex).GetRangeWithAbsoluteReference()
                     RecreateCustomEditors()
                 End If
-
                 MoveUpLastRecord(itemRange)
                 InitializeRecord(itemRange)
                 spreadsheetControl1.SelectedCell = itemRange(1)
@@ -183,11 +186,13 @@ Namespace SpreadsheetDemo
         End Sub
 
         Private Sub RecreateCustomEditors()
-            Dim workbook As IWorkbook = spreadsheetControl1.Document
-            Dim invoice As Worksheet = workbook.Worksheets("Invoice")
-            Dim products As Worksheet = workbook.Worksheets("Products")
+            Dim workbook = spreadsheetControl1.Document
+            Dim invoice = workbook.Worksheets("Invoice")
+            Dim products = workbook.Worksheets("Products")
+
             ' Remove custom editors
             invoice.CustomCellInplaceEditors.Remove(invoice("B23:M23"))
+
             ' Quantity
             invoice.CustomCellInplaceEditors.Add(invoice("B22:B23"), CustomCellInplaceEditorType.Custom, "QtySpinEdit")
             ' Invoice positions
@@ -197,37 +202,37 @@ Namespace SpreadsheetDemo
         End Sub
 
         ' Move last record one row up
-        Private Sub MoveUpLastRecord(ByVal itemRange As CellRange)
+        Private Sub MoveUpLastRecord(itemRange As CellRange)
             Dim range = itemRange.Offset(-1, 0)
             range.CopyFrom(itemRange, PasteSpecial.All, True)
         End Sub
 
         ' Setup new record values 
-        Private Sub InitializeRecord(ByVal itemRange As CellRange)
+        Private Sub InitializeRecord(itemRange As CellRange)
             itemRange(0).Value = 1 ' Qty
             itemRange(1).Value = CellValue.Empty ' Product
             itemRange(7).Value = 0 ' Discount
             itemRange(12).Value = " "
         End Sub
 
-        Private Sub spreadsheetControl1_ProtectionWarning(ByVal sender As Object, ByVal e As System.ComponentModel.HandledEventArgs)
+        Private Sub spreadsheetControl1_ProtectionWarning(sender As Object, e As ComponentModel.HandledEventArgs)
             e.Handled = True
         End Sub
 
-        Private Sub spreadsheetControl1_EmptyDocumentCreated(ByVal sender As Object, ByVal e As EventArgs)
+        Private Sub spreadsheetControl1_EmptyDocumentCreated(sender As Object, e As EventArgs)
             LoadInvoiceTemplate()
         End Sub
 
-        Private Sub spreadsheetControl1_PreviewMouseLeftButtonDown(ByVal sender As Object, ByVal e As Input.MouseButtonEventArgs)
+        Private Sub spreadsheetControl1_PreviewMouseLeftButtonDown(sender As Object, e As Input.MouseButtonEventArgs)
             Dim cell As Cell = spreadsheetControl1.GetCellFromPoint(e.GetPosition(spreadsheetControl1).ToDrawingPoint())
             If cell Is Nothing OrElse Not Equals(cell.Worksheet.Name, "Invoice") Then Return
-            Dim sheet As Worksheet = cell.Worksheet
-            Dim invoiceItems As DefinedName = sheet.DefinedNames.GetDefinedName("InvoiceItems")
+            Dim sheet = cell.Worksheet
+            Dim invoiceItems = sheet.DefinedNames.GetDefinedName("InvoiceItems")
             ' Add Order Item
             If cell.ColumnIndex >= 2 AndAlso cell.ColumnIndex <= 3 AndAlso cell.RowIndex = If(invoiceItems Is Nothing, 21, invoiceItems.Range.BottomRowIndex + 1) Then
                 AddOrderItem(sheet)
-            End If
 
+            End If
             ' Delete Order Item
             If invoiceItems IsNot Nothing AndAlso cell.ColumnIndex >= 13 AndAlso cell.ColumnIndex <= 15 AndAlso invoiceItems.Range.RowCount > 1 AndAlso cell.RowIndex >= invoiceItems.Range.TopRowIndex AndAlso cell.RowIndex <= invoiceItems.Range.BottomRowIndex Then
                 RemoveOrderItem(sheet, cell.RowIndex)
@@ -238,26 +243,27 @@ Namespace SpreadsheetDemo
     Public Class ManageOrderItemTemplateSelector
         Inherits DataTemplateSelector
 
-        Public Overrides Function SelectTemplate(ByVal item As Object, ByVal container As DependencyObject) As DataTemplate
+        Public Overrides Function SelectTemplate(item As Object, container As DependencyObject) As DataTemplate
             Dim data As CellData = TryCast(item, CellData)
-            Dim control As SpreadsheetControl = CType(container, SpreadsheetControl)
+            Dim control = CType(container, SpreadsheetControl)
             If CanApplyDeleteOrderItemTemplate(data.Cell) Then Return TryCast(control.TryFindResource("DeleteOrderItemTemplate"), DataTemplate)
             If CanApplyAddOrderItemTemplate(data.Cell) Then Return TryCast(control.TryFindResource("AddOrderItemTemplate"), DataTemplate)
             Return MyBase.SelectTemplate(item, container)
         End Function
 
-        Private Function CanApplyAddOrderItemTemplate(ByVal cell As Cell) As Boolean
-            Dim sheet As Worksheet = cell.Worksheet
+        Private Function CanApplyAddOrderItemTemplate(cell As Cell) As Boolean
+            Dim sheet = cell.Worksheet
             If Not Equals(sheet.Name, "Invoice") Then Return False
-            Dim invoiceItems As DefinedName = sheet.DefinedNames.GetDefinedName("InvoiceItems")
+            Dim invoiceItems = sheet.DefinedNames.GetDefinedName("InvoiceItems")
             Return cell.ColumnIndex = 2 AndAlso cell.RowIndex = If(invoiceItems Is Nothing, 21, invoiceItems.Range.BottomRowIndex + 1)
         End Function
 
-        Private Function CanApplyDeleteOrderItemTemplate(ByVal cell As Cell) As Boolean
-            Dim sheet As Worksheet = cell.Worksheet
+        Private Function CanApplyDeleteOrderItemTemplate(cell As Cell) As Boolean
+            Dim sheet = cell.Worksheet
             If Not Equals(sheet.Name, "Invoice") Then Return False
-            Dim invoiceItems As DefinedName = sheet.DefinedNames.GetDefinedName("InvoiceItems")
+            Dim invoiceItems = sheet.DefinedNames.GetDefinedName("InvoiceItems")
             Return invoiceItems IsNot Nothing AndAlso cell.ColumnIndex = 13 AndAlso invoiceItems.Range.RowCount > 1 AndAlso cell.RowIndex >= invoiceItems.Range.TopRowIndex AndAlso cell.RowIndex <= invoiceItems.Range.BottomRowIndex
         End Function
     End Class
+
 End Namespace

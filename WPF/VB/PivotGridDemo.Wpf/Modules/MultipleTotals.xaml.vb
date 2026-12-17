@@ -1,5 +1,4 @@
 Namespace PivotGridDemo
-
     Public Partial Class MultipleTotals
         Inherits PivotGridDemoModule
 

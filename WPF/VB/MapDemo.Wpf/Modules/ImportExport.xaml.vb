@@ -4,17 +4,13 @@ Imports DevExpress.Map
 Imports DevExpress.Xpf.Map
 
 Namespace MapDemo
-
     Public Partial Class ImportExport
         Inherits MapDemoModule
         Implements INotifyPropertyChanged
-
         Private shapefileWorldResources As ShapefileWorldResources
 
         Private fileUriField As Uri
-
         Private zoomLevelField As Integer
-
         Private centerPointField As CoordPoint
 
         Public Event PropertyChanged As PropertyChangedEventHandler Implements INotifyPropertyChanged.PropertyChanged
@@ -23,30 +19,25 @@ Namespace MapDemo
             Get
                 Return fileUriField
             End Get
-
-            Set(ByVal value As Uri)
+            Set(value As Uri)
                 fileUriField = value
                 NotifyPropertyChanged("FileUri")
             End Set
         End Property
-
         Public Property ZoomLevel As Integer
             Get
                 Return zoomLevelField
             End Get
-
-            Set(ByVal value As Integer)
+            Set(value As Integer)
                 zoomLevelField = value
                 NotifyPropertyChanged("ZoomLevel")
             End Set
         End Property
-
         Public Property CenterPoint As CoordPoint
             Get
                 Return centerPointField
             End Get
-
-            Set(ByVal value As CoordPoint)
+            Set(value As CoordPoint)
                 centerPointField = value
                 NotifyPropertyChanged("CenterPoint")
             End Set
@@ -61,11 +52,10 @@ Namespace MapDemo
             FileUri = shapefileWorldResources.CountriesFileUri
         End Sub
 
-        Private Sub NotifyPropertyChanged(ByVal propertyName As String)
+        Private Sub NotifyPropertyChanged(propertyName As String)
             RaiseEvent PropertyChanged(Me, New PropertyChangedEventArgs(propertyName))
         End Sub
-
-        Private Sub lbMapType_EditValueChanged(ByVal sender As Object, ByVal e As DevExpress.Xpf.Editors.EditValueChangedEventArgs)
+        Private Sub lbMapType_EditValueChanged(sender As Object, e As DevExpress.Xpf.Editors.EditValueChangedEventArgs)
             Select Case lbMapType.SelectedItem.ToString()
                 Case "World"
                     FileUri = shapefileWorldResources.CountriesFileUri

@@ -3,15 +3,12 @@ Imports DevExpress.Mvvm.DataAnnotations
 Imports System.Windows
 
 Namespace MVVMDemo.Commands
-
     Public Class AutoCommandsChangeNotificationsViewModel
         Inherits ViewModelBase
-
         <Command(UseCommandManager:=False)>
         Public Sub Save()
             MessageBox.Show("Action: Save")
         End Sub
-
         Public Function CanSave() As Boolean
             Return CanExecuteSaveCommand
         End Function
@@ -20,11 +17,10 @@ Namespace MVVMDemo.Commands
             Get
                 Return GetValue(Of Boolean)()
             End Get
-
-            Set(ByVal value As Boolean)
+            Set(value As Boolean)
 #Region "!"
                 If SetValue(value) Then RaiseCanExecuteChanged(Sub() Save())
-#End Region  ' }
+#End Region
             End Set
         End Property
 

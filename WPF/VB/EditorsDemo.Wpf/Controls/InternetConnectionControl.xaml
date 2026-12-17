@@ -12,7 +12,7 @@
             <ColumnDefinition Width="Auto"/>
             <ColumnDefinition />
         </Grid.ColumnDefinitions>
-        <dx:DXImage Source="/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Security_Warning.svg"
+        <dx:DXImage Source="{dx:DXImage warning}"
                     Width="32" Height="32"
                     Stretch="Fill"/>
         <TextBlock Margin="4,0,0,0" Grid.Column="1" TextWrapping="Wrap" VerticalAlignment="Center">This demo requires Internet connection.</TextBlock>

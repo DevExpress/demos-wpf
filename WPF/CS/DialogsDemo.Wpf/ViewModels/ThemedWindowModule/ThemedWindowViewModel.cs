@@ -39,6 +39,7 @@ namespace DialogsDemo {
 
         public virtual WindowTitleAlignment TitleAlignment { get; set; }
         public virtual WindowKind WindowKind { get; set; }
+        public virtual BackdropType? BackdropType { get; set; }
         public virtual string Title { get; set; }
         public virtual ImageSource Icon { get; set; }
         public virtual SolidColorBrush ActiveGlowColor { get; set; }

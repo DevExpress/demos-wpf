@@ -2,7 +2,6 @@ Imports System.ComponentModel.DataAnnotations
 Imports System.Windows
 
 Namespace GridDemo
-
     Public Class DataAnnotationsElement1
 
         <Display(Name:="Int", GroupName:="Numeric Types")>

@@ -1,20 +1,20 @@
+Imports System
 Imports System.Windows
 Imports DevExpress.Xpf.Editors
 Imports DevExpress.Xpf.PivotGrid
 
-Namespace PivotGridDemo
 
+Namespace PivotGridDemo
     'TODO too much code to switch layout
     Public Partial Class ProductReports
         Inherits PivotGridDemoModule
-
         Public Sub New()
             InitializeComponent()
             MainWindow.CommonRibbon.ExportPivotGrid = pivotGrid
         End Sub
-
-        Private Sub ReportsList_SelectionChanged(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub ReportsList_SelectionChanged(sender As Object, e As RoutedEventArgs)
             If fieldCategory Is Nothing Then Return
+
             fieldCategory.Area = FieldArea.RowArea
             fieldProduct.Area = FieldArea.FilterArea
             fieldQuarter.Area = FieldArea.FilterArea
@@ -31,6 +31,7 @@ Namespace PivotGridDemo
             fieldCategory.CustomTotals.Clear()
             cbxShowCategories.Visibility = Visibility.Collapsed
             spGroupingLayout.Visibility = Visibility.Collapsed
+
             Select Case reportsList.SelectedIndex
                 Case 0
                     fieldCategory.Area = FieldArea.RowArea
@@ -64,8 +65,7 @@ Namespace PivotGridDemo
                     fieldCategory.Area = FieldArea.RowArea
                     fieldAverageSale.SetAreaPosition(FieldArea.DataArea, 1)
                     fieldMinimumSale.SetAreaPosition(FieldArea.DataArea, 2)
-                    fieldMinimumSale.Visible = True
-                    fieldAverageSale.Visible = fieldMinimumSale.Visible
+                    fieldAverageSale.Visible = CSharpImpl.__Assign(fieldMinimumSale.Visible, True)
                     fieldCategory.AreaIndex = 1
                 Case 5
                     fieldProduct.Area = FieldArea.RowArea
@@ -76,13 +76,11 @@ Namespace PivotGridDemo
                     fieldProduct.AreaIndex = 1
             End Select
         End Sub
-
-        Private Sub cbxShowCategories_Checked(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub cbxShowCategories_Checked(sender As Object, e As RoutedEventArgs)
             fieldCategory.Area = If(cbxShowCategories.IsChecked.Value, FieldArea.RowArea, FieldArea.FilterArea)
             fieldCategory.AreaIndex = 0
         End Sub
-
-        Private Sub ComboBoxEdit_SelectedIndexChanged(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub ComboBoxEdit_SelectedIndexChanged(sender As Object, e As RoutedEventArgs)
             If fieldMonth Is Nothing Then Return
             Select Case CType(sender, ComboBoxEdit).SelectedIndex
                 Case 0
@@ -106,5 +104,13 @@ Namespace PivotGridDemo
                     fieldMonth.AreaIndex = 2
             End Select
         End Sub
+
+        Private Class CSharpImpl
+            <Obsolete("Please refactor calling code to use normal Visual Basic assignment")>
+            Shared Function __Assign(Of T)(ByRef target As T, value As T) As T
+                target = value
+                Return value
+            End Function
+        End Class
     End Class
 End Namespace

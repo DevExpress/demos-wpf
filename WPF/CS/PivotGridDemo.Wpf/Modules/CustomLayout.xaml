@@ -19,7 +19,7 @@
                                         <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition />
                                     </Grid.ColumnDefinitions>
-                                    <dx:DXImage Source="/PivotGridDemo;component/Images/CustomizationHiddenFields.svg"
+                                    <dx:DXImage Source="{dx:DXImage visibility_eye_off, Palette=Neutral}"
                                        Width="16"
                                        Height="16"
                                        VerticalAlignment="Center"/>
@@ -47,7 +47,7 @@
                                         <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition />
                                     </Grid.ColumnDefinitions>
-                                    <dx:DXImage Source="/PivotGridDemo;component/Images/CustomizationFilter.svg"
+                                    <dx:DXImage Source="{dx:DXImage filter_funnel_yellow}"
                                        Width="16"
                                        Height="16"
                                        VerticalAlignment="Center"/>

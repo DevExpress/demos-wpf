@@ -29,8 +29,8 @@
                                 <dxb:BarCheckItem
                                     Name="HighlightRegionsBarItem"
                                     Content="Highlight Regions"
-                                    LargeGlyph="{dx:DXImage 'SvgImages/RichEdit/Header.svg'}"
-                                    Glyph="{dx:DXImage 'SvgImages/RichEdit/Header.svg'}"
+                                    LargeGlyph="{dx:DXImage page_header}"
+                                    Glyph="{dx:DXImage page_header}"
                                     CheckedChanged="HighlightRegionsBarItem_CheckedChanged" />
                             </dxb:InsertAction>
 

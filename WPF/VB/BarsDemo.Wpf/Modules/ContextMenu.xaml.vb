@@ -4,22 +4,17 @@ Imports DevExpress.Xpf.Bars
 Imports DevExpress.Xpf.Utils
 
 Namespace BarsDemo
-
     Public Partial Class ContextMenu
         Inherits BarsDemoModule
-
         Public Property MenuButton As ButtonSwitcher
             Get
-                Return CType(GetValue(MenuButtonProperty), ButtonSwitcher)
+                Return GetValue(MenuButtonProperty)
             End Get
-
-            Set(ByVal value As ButtonSwitcher)
+            Set(value As ButtonSwitcher)
                 SetValue(MenuButtonProperty, value)
             End Set
         End Property
-
         Public Shared ReadOnly MenuButtonProperty As DependencyProperty = DependencyPropertyManager.Register("MenuButton", GetType(ButtonSwitcher), GetType(ContextMenu), New FrameworkPropertyMetadata())
-
         Public Sub New()
             InitializeComponent()
             AddHandler ModuleLoaded, AddressOf OnModuleLoaded
@@ -27,23 +22,21 @@ Namespace BarsDemo
             edit.ContextMenu = Nothing
         End Sub
 
-        Private Sub OnModuleLoaded(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub OnModuleLoaded(sender As Object, e As RoutedEventArgs)
             edit.SetFocus()
         End Sub
 
-        Private Sub OnRadioButtonClick(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub OnRadioButtonClick(sender As Object, e As RoutedEventArgs)
             CheckMouseSwitcher()
         End Sub
-
         Private Sub CheckMouseSwitcher()
-            If CBool(Left.IsChecked) Then MenuButton = ButtonSwitcher.LeftButton
-            If CBool(LeftRight.IsChecked) Then MenuButton = ButtonSwitcher.LeftRightButton
-            If CBool(Right.IsChecked) Then MenuButton = ButtonSwitcher.RightButton
+            If Left.IsChecked Then MenuButton = ButtonSwitcher.LeftButton
+            If LeftRight.IsChecked Then MenuButton = ButtonSwitcher.LeftRightButton
+            If Right.IsChecked Then MenuButton = ButtonSwitcher.RightButton
             UpdateText(MenuButton)
         End Sub
-
-        Private Sub UpdateText(ByVal MenuButton As ButtonSwitcher)
-            Dim text As String = String.Empty
+        Private Sub UpdateText(MenuButton As ButtonSwitcher)
+            Dim text = String.Empty
             Select Case MenuButton
                 Case ButtonSwitcher.LeftButton
                     text = "Left click here to show a context menu"
@@ -52,7 +45,6 @@ Namespace BarsDemo
                 Case ButtonSwitcher.RightButton
                     text = "Right click here to show a context menu"
             End Select
-
             edit.Clear()
             edit.Document.Blocks.Add(New Paragraph(New Run(text)))
         End Sub

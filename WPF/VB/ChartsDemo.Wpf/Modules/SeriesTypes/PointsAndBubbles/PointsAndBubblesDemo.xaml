@@ -45,23 +45,23 @@
             </dx:DXTabControl.View>
             <dx:DXTabItem
                 Header="Point"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_Point.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_point, Size=Size16}">
                 <local:PointTab
                     IsModuleLoaded="{Binding ElementName=demoModule, Path=IsModuleLoaded}" />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Bubble"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_Bubble.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_bubble, Size=Size16}">
                 <local:BubbleTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="3D Point"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_Point3D.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_point_3d, Size=Size16}">
                 <local:Point3DTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="3D Bubble"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_Bubble3D.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_bubble_3d, Size=Size16}">
                 <local:Bubble3DTab />
             </dx:DXTabItem>
         </dx:DXTabControl>

@@ -1,5 +1,4 @@
 Imports System
-Imports System.Drawing
 Imports System.IO
 Imports System.Text
 Imports System.Windows
@@ -11,42 +10,45 @@ Imports DevExpress.Utils.Svg
 Imports DevExpress.Xpf.Core.Native
 
 Namespace EditorsDemo
-
     Public Class BrowsePathEditModuleViewModel
         Inherits ViewModelBase
 
         Private sourceFilePathField As String
-
         Public Property SourceFilePath As String
             Get
                 Return sourceFilePathField
             End Get
-
-            Set(ByVal value As String)
+            Set(value As String)
                 If Equals(sourceFilePathField, value) Then Return
                 If Not CheckUploadingFile(value) Then Return
                 sourceFilePathField = value
+
                 RaisePropertyChanged(Function() SourceFilePath)
+
                 SourceImage = WpfSvgRenderer.CreateImageSource(SvgImage.FromFile(SourceFilePath))
+
                 ResultFilePath = Path.Combine(Path.GetDirectoryName(sourceFilePathField), String.Format("{0}.png", Path.GetFileNameWithoutExtension(sourceFilePathField)))
             End Set
         End Property
-
         Const MaxFileSize As Integer = 5 * 1024 * 1024 ' 5 MB
-
-        Private Function CheckUploadingFile(ByVal file As String) As Boolean
+        Private Function CheckUploadingFile(file As String) As Boolean
             ' Normalize Unicode
-            Dim decoded As String = Uri.UnescapeDataString(file)
+            Dim decoded = Uri.UnescapeDataString(file)
             decoded = decoded.Normalize(NormalizationForm.FormC)
+
             ' Check for UNC path
             If decoded.StartsWith("//") OrElse decoded.StartsWith("\\") Then Return False
+
             ' Check decoded name and check if file exists
             If decoded.Length = 0 OrElse Not IO.File.Exists(decoded) Then Return False
+
             ' Check extension
-            Dim ext As String = Path.GetExtension(decoded)
+            Dim ext = Path.GetExtension(decoded)
             If String.IsNullOrEmpty(ext) OrElse Not Equals(ext.ToLowerInvariant(), ".svg") Then Return False
+
             ' Check file size
             If New FileInfo(decoded).Length > MaxFileSize Then Return False
+
             Return True
         End Function
 
@@ -54,8 +56,7 @@ Namespace EditorsDemo
             Get
                 Return GetProperty(Function() Me.ResultFilePath)
             End Get
-
-            Set(ByVal value As String)
+            Set(value As String)
                 SetProperty(Function() ResultFilePath, value)
             End Set
         End Property
@@ -64,8 +65,7 @@ Namespace EditorsDemo
             Get
                 Return GetProperty(Function() Me.SourceImage)
             End Get
-
-            Set(ByVal value As ImageSource)
+            Set(value As ImageSource)
                 SetProperty(Function() SourceImage, value)
             End Set
         End Property
@@ -74,8 +74,7 @@ Namespace EditorsDemo
             Get
                 Return GetProperty(Function() Me.ResultFileSizeKilobytes)
             End Get
-
-            Set(ByVal value As Integer)
+            Set(value As Integer)
                 SetProperty(Function() ResultFileSizeKilobytes, value)
             End Set
         End Property
@@ -91,12 +90,10 @@ Namespace EditorsDemo
                 messageBoxService.ShowMessage("Specify the source file.", "Warning", MessageButton.OK, MessageIcon.Warning)
                 Return False
             End If
-
             If String.IsNullOrEmpty(ResultFilePath) Then
                 messageBoxService.ShowMessage("Specify the destination file.", "Warning", MessageButton.OK, MessageIcon.Warning)
                 Return False
             End If
-
             Return True
         End Function
 
@@ -107,15 +104,20 @@ Namespace EditorsDemo
                 Dim k = SourceImage.Width / SourceImage.Height
                 Dim height = 200R
                 Dim width = height * k
-                Dim img = New System.Windows.Controls.Image With {.Source = SourceImage}
+                Dim img = New Controls.Image With {
+                    .Source = SourceImage
+                }
                 img.Arrange(New Rect(0, 0, width, height))
+
                 Dim bitmap = New RenderTargetBitmap(CInt(width), CInt(height), 96, 96, PixelFormats.Pbgra32)
                 bitmap.Render(img)
+
                 Dim encoder = New PngBitmapEncoder()
                 encoder.Frames.Add(BitmapFrame.Create(bitmap))
+
                 Using stream = New FileStream(ResultFilePath, FileMode.Create)
                     encoder.Save(stream)
-                    ResultFileSizeKilobytes = CInt(stream.Length / 1000)
+                    ResultFileSizeKilobytes = CInt(stream.Length \ 1000)
                 End Using
 
                 If messageBoxService.Show("Operation completed. Do you want to open the destination file and review the processed image?", "Confirm", MessageBoxButton.YesNo, MessageBoxImage.Question) = MessageBoxResult.Yes Then

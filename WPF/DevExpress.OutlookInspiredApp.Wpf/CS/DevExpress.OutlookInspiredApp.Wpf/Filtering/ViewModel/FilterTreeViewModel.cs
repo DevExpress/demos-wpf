@@ -12,6 +12,7 @@ using DevExpress.Mvvm;
 using DevExpress.Mvvm.Native;
 using DevExpress.Mvvm.POCO;
 using DevExpress.Mvvm.ViewModel;
+using DevExpress.Xpf.Core;
 
 namespace DevExpress.DevAV.ViewModels {
     public class FilterTreeViewModel<TEntity, TPrimaryKey> : IFilterTreeViewModel where TEntity : class {
@@ -74,6 +75,8 @@ namespace DevExpress.DevAV.ViewModels {
         bool allowFiltersContextMenu;
 
         public void DeleteCustomFilter(FilterItem filterItem) {
+            if(SelectedItem == filterItem)
+                ResetToAll();
             CustomFilters.Remove(filterItem);
             SaveCustomFilters();
         }
@@ -153,7 +156,7 @@ namespace DevExpress.DevAV.ViewModels {
         ObservableCollection<FilterItem> CreateFilterItems(IEnumerable<FilterInfo> filters) {
             if(filters == null)
                 return new ObservableCollection<FilterItem>();
-            return new ObservableCollection<FilterItem>(filters.Select(x => CreateFilterItem(x.Name, CriteriaOperator.Parse(x.FilterCriteria), x.ImageUri)));
+            return new ObservableCollection<FilterItem>(filters.Select(x => CreateFilterItem(x.Name, CriteriaOperator.Parse(x.FilterCriteria), x.ImageUri, x.BadgeKind)));
         }
 
         const string NewFilterName = @"New Filter";
@@ -178,7 +181,7 @@ namespace DevExpress.DevAV.ViewModels {
         }
 
         FilterInfoList SaveToSettings(ObservableCollection<FilterItem> filters) {
-            return new FilterInfoList(filters.Select(fi => new FilterInfo { Name = fi.Name, FilterCriteria = CriteriaOperator.ToString(fi.FilterCriteria), ImageUri = fi.ImageUri }));
+            return new FilterInfoList(filters.Select(fi => new FilterInfo { Name = fi.Name, FilterCriteria = CriteriaOperator.ToString(fi.FilterCriteria), ImageUri = fi.ImageUri, BadgeKind = fi.BadgeKind }));
         }
         void UpdateFilters(EntityMessage<TEntity, TPrimaryKey> message) {
             if(message.MessageType == EntityMessageType.Changed)
@@ -231,8 +234,8 @@ namespace DevExpress.DevAV.ViewModels {
             return viewModel;
         }
 
-        FilterItem CreateFilterItem(string name, CriteriaOperator filterCriteria, string imageUri) {
-            return FilterItem.Create(GetEntityCount(filterCriteria), name, filterCriteria, imageUri, this);
+        FilterItem CreateFilterItem(string name, CriteriaOperator filterCriteria, string imageUri, BadgeKind badgeKind = BadgeKind.Information) {
+            return FilterItem.Create(GetEntityCount(filterCriteria), name, filterCriteria, imageUri, this, badgeKind);
         }
 
         int GetEntityCount(CriteriaOperator criteria) {
@@ -247,10 +250,6 @@ namespace DevExpress.DevAV.ViewModels {
         }
 
         IDialogService FilterDialogService { get { return this.GetRequiredService<IDialogService>("FilterDialogService"); } }
-
-        ObservableCollection<FilterCategory> IFilterTreeViewModel.Categories {
-            get { return Categories; }
-        }
     }
 
     public interface IFilterTreeViewModelContainer<TEntity, TPrimaryKey> where TEntity : class {

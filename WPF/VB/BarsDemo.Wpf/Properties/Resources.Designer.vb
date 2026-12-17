@@ -7,7 +7,9 @@
 '     the code is regenerated.
 ' </auto-generated>
 '------------------------------------------------------------------------------
+
 Namespace BarsDemo.Properties
+
 
     ''' <summary>
     '''   A strongly-typed resource class, for looking up localized strings, etc.
@@ -35,11 +37,10 @@ Namespace BarsDemo.Properties
         <Global.System.ComponentModel.EditorBrowsableAttribute(Global.System.ComponentModel.EditorBrowsableState.Advanced)>
         Friend Shared ReadOnly Property ResourceManager As Global.System.Resources.ResourceManager
             Get
-                If(BarsDemo.Properties.Resources.resourceMan Is Nothing) Then
+                If (BarsDemo.Properties.Resources.resourceMan Is Nothing) Then
                     Dim temp As Global.System.Resources.ResourceManager = New Global.System.Resources.ResourceManager("Resources", GetType(BarsDemo.Properties.Resources).Assembly)
                     BarsDemo.Properties.Resources.resourceMan = temp
                 End If
-
                 Return BarsDemo.Properties.Resources.resourceMan
             End Get
         End Property
@@ -53,8 +54,7 @@ Namespace BarsDemo.Properties
             Get
                 Return BarsDemo.Properties.Resources.resourceCulture
             End Get
-
-            Set(ByVal value As Global.System.Globalization.CultureInfo)
+            Set(value As Global.System.Globalization.CultureInfo)
                 BarsDemo.Properties.Resources.resourceCulture = value
             End Set
         End Property

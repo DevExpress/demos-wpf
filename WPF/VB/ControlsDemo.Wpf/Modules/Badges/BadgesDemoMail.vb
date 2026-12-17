@@ -18,7 +18,6 @@ Imports DevExpress.Xpf.DemoBase.Helpers
 Imports DevExpress.XtraRichEdit
 
 Namespace ControlsDemo
-
 #If Not NET
     public class DevAVDbContext : DevAVDbBase {
         static DevAVDbContext() {
@@ -27,9 +26,7 @@ Namespace ControlsDemo
     }
 #End If
     Public Module DevAVHelper
-
         Private employeesField As Dictionary(Of String, Employee) = Nothing
-
         Private ReadOnly Property Employees As Dictionary(Of String, Employee)
             Get
                 If employeesField Is Nothing Then
@@ -43,75 +40,65 @@ Namespace ControlsDemo
                     devAvDb.Employees.Load()
                     employeesField = devAvDb.Employees.Local.ToDictionary(Function(x) x.Email)
                 End If
-
                 Return employeesField
             End Get
         End Property
-
 #If NET
         Private filePath As String
-
         Private Sub SetFilePath()
             If Equals(filePath, Nothing) Then filePath = DataDirectoryHelper.GetFile("devav.sqlite3", DataDirectoryHelper.DataFolderName)
             Try
                 Dim attributes = File.GetAttributes(filePath)
                 If attributes.HasFlag(FileAttributes.ReadOnly) Then
-                    Call File.SetAttributes(filePath, attributes And Not FileAttributes.ReadOnly)
+                    File.SetAttributes(filePath, attributes And Not FileAttributes.ReadOnly)
                 End If
+
             Catch
             End Try
         End Sub
-
 #End If
-        Friend Function GetEmployee(ByVal email As String) As Employee
+        Friend Function GetEmployee(email As String) As Employee
             Dim result As Employee
             If Employees.TryGetValue(email, result) Then Return result
             Return Nothing
         End Function
     End Module
-
     Public Module MailItems
-
-        Private _DataSet As DataSet
+        Private _DataSet As System.Data.DataSet
 
         Friend Property DataSet As DataSet
             Get
                 Return _DataSet
             End Get
-
-            Private Set(ByVal value As DataSet)
+            Private Set(value As DataSet)
                 _DataSet = value
             End Set
         End Property
-
         Private messagesField As ObservableCollection(Of Message) = Nothing
-
         Private ReadOnly Property MailTable As DataTable
             Get
                 Return CreateDataTable("Messages")
             End Get
         End Property
-
-        Private Function CreateDataTable(ByVal table As String) As DataTable
+        Private Function CreateDataTable(table As String) As DataTable
             If DataSet Is Nothing Then
                 DataSet = New DataSet()
-                Dim assembly As Assembly = GetType(Badges).Assembly
-                Using stream As Stream = assembly.GetManifestResourceStream(DemoHelper.GetPath("ControlsDemo.Modules.Badges.", assembly) & "MailDevAv.xml")
-                    Call DataSet.ReadXml(stream)
+                Dim assembly = GetType(Badges).Assembly
+                Using stream = assembly.GetManifestResourceStream(DemoHelper.GetPath("ControlsDemo.Modules.Badges.", assembly) & "MailDevAv.xml")
+                    DataSet.ReadXml(stream)
                 End Using
 
-                Call DataSet.Relations.Add(DataSet.Tables("Employees").Columns("Email"), DataSet.Tables("Messages").Columns("From"))
+                DataSet.Relations.Add(DataSet.Tables("Employees").Columns("Email"), DataSet.Tables("Messages").Columns("From"))
             End If
 
             Return DataSet.Tables(table)
         End Function
-
         Public ReadOnly Property Messages As ObservableCollection(Of Message)
             Get
                 Try
                     If messagesField Is Nothing Then
                         messagesField = New ObservableCollection(Of Message)()
-                        Dim tbl As DataTable = MailTable
+                        Dim tbl = MailTable
                         If tbl IsNot Nothing Then
                             For Each row As DataRow In tbl.Rows
                                 Call messagesField.Add(New Message(row))
@@ -128,58 +115,47 @@ Namespace ControlsDemo
     End Module
 
     Public Class EmployeeMessages
-
-        Public Sub New(ByVal mailEmployee As MailEmployee, ByVal messages As IEnumerable(Of Message))
+        Public Sub New(mailEmployee As MailEmployee, messages As IEnumerable(Of Message))
             Employee = mailEmployee
             Me.Messages = messages.ToList()
             UrgentMessagesCount = Me.Messages.Where(Function(x) x.Priority > 1).Count()
         End Sub
-
         Public Property Employee As MailEmployee
-
         Public Property Messages As List(Of Message)
-
         Public Property UrgentMessagesCount As Integer
     End Class
-
     Public Class MailEmployee
-
-        Private _FirstName As String, _LastName As String, _FullName As String, _Email As String, _Department As String, _Status As MailEmployeeStatus, _Gender As String
-
-        Protected Overloads Function Equals(ByVal other As MailEmployee) As Boolean
+        Private _FirstName As String, _LastName As String, _FullName As String, _Email As String, _Department As String, _Status As ControlsDemo.MailEmployeeStatus, _Gender As String
+        Protected Overloads Function Equals(other As MailEmployee) As Boolean
             Return Equals(Email, other.Email)
         End Function
-
-        Public Overrides Function Equals(ByVal obj As Object) As Boolean
+        Public Overrides Function Equals(obj As Object) As Boolean
             If ReferenceEquals(Nothing, obj) Then Return False
             If ReferenceEquals(Me, obj) Then Return True
             If obj.GetType() IsNot [GetType]() Then Return False
             Return Equals(CType(obj, MailEmployee))
         End Function
-
         Public Overrides Function GetHashCode() As Integer
-            Return(If(Not Equals(FullName, Nothing), FullName.GetHashCode(), 0))
+            Return (If(Not Equals(FullName, Nothing), FullName.GetHashCode(), 0))
         End Function
-
-        Public Shared Operator =(ByVal left As MailEmployee, ByVal right As MailEmployee) As Boolean
+        Public Shared Operator =(left As MailEmployee, right As MailEmployee) As Boolean
             Return Equals(left, right)
         End Operator
-
-        Public Shared Operator <>(ByVal left As MailEmployee, ByVal right As MailEmployee) As Boolean
+        Public Shared Operator <>(left As MailEmployee, right As MailEmployee) As Boolean
             Return Not Equals(left, right)
         End Operator
-
-        Public Sub New(ByVal row As DataRow)
+        Public Sub New(row As DataRow)
             FirstName = String.Format("{0}", row("FirstName"))
             LastName = String.Format("{0}", row("LastName"))
             FullName = String.Format("{0} {1}", FirstName, LastName)
             Gender = String.Format("{0}", row("Gender"))
             Email = String.Format("{0}", row("Email"))
             Status = CType(NonCryptographicRandom.Default.Next(0, 2), MailEmployeeStatus)
-            Dim employee = DevAVHelper.GetEmployee(String.Format("{0}", row("Email")))
+            Dim employee = GetEmployee(String.Format("{0}", row("Email")))
             If employee IsNot Nothing Then
                 Dim convertedDept = [Enum].GetName(GetType(EmployeeDepartment), employee.Department)
                 Dim fieldDept = GetType(EmployeeDepartment).GetField(convertedDept, BindingFlags.Static Or BindingFlags.Public)
+
                 Department = If(DataAnnotationsAttributeHelper.GetFieldDisplayName(fieldDept), convertedDept)
             End If
         End Sub
@@ -188,8 +164,7 @@ Namespace ControlsDemo
             Get
                 Return _FirstName
             End Get
-
-            Private Set(ByVal value As String)
+            Private Set(value As String)
                 _FirstName = value
             End Set
         End Property
@@ -198,8 +173,7 @@ Namespace ControlsDemo
             Get
                 Return _LastName
             End Get
-
-            Private Set(ByVal value As String)
+            Private Set(value As String)
                 _LastName = value
             End Set
         End Property
@@ -208,8 +182,7 @@ Namespace ControlsDemo
             Get
                 Return _FullName
             End Get
-
-            Private Set(ByVal value As String)
+            Private Set(value As String)
                 _FullName = value
             End Set
         End Property
@@ -218,8 +191,7 @@ Namespace ControlsDemo
             Get
                 Return _Email
             End Get
-
-            Private Set(ByVal value As String)
+            Private Set(value As String)
                 _Email = value
             End Set
         End Property
@@ -228,8 +200,7 @@ Namespace ControlsDemo
             Get
                 Return _Department
             End Get
-
-            Private Set(ByVal value As String)
+            Private Set(value As String)
                 _Department = value
             End Set
         End Property
@@ -238,12 +209,10 @@ Namespace ControlsDemo
             Get
                 Return _Status
             End Get
-
-            Private Set(ByVal value As MailEmployeeStatus)
+            Private Set(value As MailEmployeeStatus)
                 _Status = value
             End Set
         End Property
-
         Public ReadOnly Property Initials As String
             Get
                 Return String.Format("{0}{1}", FirstName.First(), LastName.First())
@@ -254,17 +223,15 @@ Namespace ControlsDemo
             Get
                 Return _Gender
             End Get
-
-            Private Set(ByVal value As String)
+            Private Set(value As String)
                 _Gender = value
             End Set
         End Property
     End Class
 
     Public Class Message
-
-        Public Sub New(ByVal row As DataRow)
-            Employee = New MailEmployee(row.GetParentRow(MailItems.DataSet.Relations(0)))
+        Public Sub New(row As DataRow)
+            Employee = New MailEmployee(row.GetParentRow(DataSet.Relations(0)))
             Received = Date.Now.AddDays(CInt(row("Day")))
             Subject = String.Format("{0}", row("Subject"))
             HasAttachment = CBool(row("HasAttachment"))
@@ -272,7 +239,7 @@ Namespace ControlsDemo
             If Delay > TimeSpan.FromHours(50) AndAlso Delay < TimeSpan.FromHours(100) Then Read = False
             Text = String.Format("{0}", row("Text"))
             Priority = CalcPriority()
-            If Not(TypeOf row("CategoryID") Is DBNull) Then MailFolder = CType(row("CategoryID"), MailFolder)
+            If Not (TypeOf row("CategoryID") Is DBNull) Then MailFolder = CType(row("CategoryID"), MailFolder)
         End Sub
 
         Public Property Employee As MailEmployee
@@ -292,14 +259,12 @@ Namespace ControlsDemo
         Public Property MailFolder As MailFolder
 
         Private plainTextField As String
-
         Public ReadOnly Property PlainText As String
             Get
-                If Equals(plainTextField, Nothing) Then plainTextField = PlainTextProvider.GetPlainText(Text)
+                If Equals(plainTextField, Nothing) Then plainTextField = GetPlainText(Text)
                 Return plainTextField
             End Get
         End Property
-
         Friend ReadOnly Property Delay As TimeSpan
             Get
                 Return Date.Now - Received
@@ -332,10 +297,9 @@ Namespace ControlsDemo
     End Enum
 
     Public Module PlainTextProvider
-
         Private rich As RichEditDocumentServer = New RichEditDocumentServer()
 
-        Public Function GetPlainText(ByVal mhtText As String) As String
+        Public Function GetPlainText(mhtText As String) As String
             rich.MhtText = mhtText
             Return If(String.IsNullOrEmpty(rich.Text), "", rich.Text.TrimStart().Substring(0, Math.Min(100, mhtText.Length)).Replace(Microsoft.VisualBasic.ChrW(13), " "c).Replace(Microsoft.VisualBasic.ChrW(10), " "c))
         End Function

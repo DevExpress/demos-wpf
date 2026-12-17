@@ -5,6 +5,7 @@
     xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
+    xmlns:dxdot="http://schemas.devexpress.com/winfx/2008/xaml/docking/themekeys"
     xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
     xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm"
     xmlns:viewmodel="clr-namespace:DevExpress.DevAV.ViewModels"
@@ -65,7 +66,8 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
         <Grid Width="130" Height="130" Margin="0,0,8,0">
-            <dxe:ImageEdit IsReadOnly="True" EditValue="{Binding Entity.Picture, Converter={StaticResource PictureConverter}}" Stretch="Uniform" />
+            <dxe:ImageEdit IsReadOnly="True" EditValue="{Binding Entity.Picture, Converter={StaticResource PictureConverter}}" Stretch="Uniform"
+                           Tag="{DynamicResource {dxdot:DockPaneElementsThemeKey ResourceKey=CaptionCornerRadius}}" CornerRadius="{Binding Tag, RelativeSource={RelativeSource Self}, Converter={local:KeepCornersConverter}, ConverterParameter=TopLeft}" />
             <dx:BackgroundPanel Opacity="0.8" Visibility="{Binding Entity, Converter={StaticResource EntityToVisibilityConverter}}" />
         </Grid>
         <Grid Grid.Column="1" Margin="0,22,0,0">

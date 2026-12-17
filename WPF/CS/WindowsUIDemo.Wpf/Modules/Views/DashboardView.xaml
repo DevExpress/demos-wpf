@@ -55,19 +55,19 @@
     <dxwui:PageAdornerControl Header="Dashboard">
         <dxlc:TileLayoutControl Grid.Row="1" Padding="32,0,30,10">
             <dxlc:Tile Style="{StaticResource VerticalTile}" Header="User Management" Background="#FF00ABDC" dxwuin:Navigation.NavigateTo="UserManagementView"
-                       Content="/WindowsUIDemo;component/Images/UserManagment.svg"/>
+                       Content="{dx:DXImage user}"/>
             <dxlc:Tile Style="{StaticResource VerticalTile}" Header="System Information" Background="#FF54AF0E" dxwuin:Navigation.NavigateTo="SystemInformationView"
-                       Content="/WindowsUIDemo;component/Images/System.svg"/>
+                       Content="{dx:DXImage settings_gear, Palette=Neutral}"/>
             <dxlc:Tile Style="{StaticResource VerticalTile}" Header="Research" Background="#FFD4AF00" dxwuin:Navigation.NavigateTo="ResearchView"
-                       Content="/WindowsUIDemo;component/Images/Research.svg"/>
+                       Content="{dx:DXImage search, Palette=Neutral}"/>
             <dxlc:Tile Style="{StaticResource HorizontalTile}" Header="Statistics" Background="#FF6652A2" dxlc:FlowLayoutControl.IsFlowBreak="True"
-                           dxwuin:Navigation.NavigateTo="StatisticsView" Content="/WindowsUIDemo;component/Images/Statistics.svg"/>
+                           dxwuin:Navigation.NavigateTo="StatisticsView" Content="{dx:DXImage arrow_trending_up}"/>
             <dxlc:Tile Style="{StaticResource HorizontalTile}" Header="zillow.com" Background="#FFDA8515" dxwuin:Navigation.NavigateTo="ZillowView"
-                       Content="/WindowsUIDemo;component/Images/Home.svg"/>
+                       Content="{dx:DXImage home, Palette=Neutral}"/>
             <dxlc:Tile Style="{StaticResource VerticalTile}" Header="Mortgage Rates" Background="#FFE65E20" dxwuin:Navigation.NavigateTo="MortgageRatesView"
-                       Content="/WindowsUIDemo;component/Images/Rates.svg"/>
+                       Content="{dx:DXImage format_number_percent, Palette=Neutral}"/>
             <dxlc:Tile Style="{StaticResource VerticalTile}" Header="Loan Calculator" Background="#FFC3213F" dxwuin:Navigation.NavigateTo="LoanCalculatorView"
-                       Content="/WindowsUIDemo;component/Images/Calc.svg"/>
+                       Content="{dx:DXImage calculator}"/>
         </dxlc:TileLayoutControl>
     </dxwui:PageAdornerControl>
 </UserControl>

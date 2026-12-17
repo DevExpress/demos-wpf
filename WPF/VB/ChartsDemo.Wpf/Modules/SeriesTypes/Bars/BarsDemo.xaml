@@ -38,48 +38,48 @@
             </dx:DXTabControl.View>
             <dx:DXTabItem
                 Header="Side-by-Side Bar"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_Bar.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_bar_vertical, Size=Size16}">
                 <local:SideBySideBarTab
                     IsModuleLoaded="{Binding ElementName=demoModule, Path=IsModuleLoaded}" />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Stacked Bar"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_BarStacked.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_bar_vertical_stack, Size=Size16}">
                 <local:StackedBarTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Full-Stacked Bar"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_BarStacked100%.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_bar_vertical_full_stack, Size=Size16}">
                 <local:FullStackedBarTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Side-by-Side Stacked Bar"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_SideBySideBarStacked.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_bar_vertical_clustered_stack, Size=Size16}">
                 <local:SideBySideStackedBarTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Side-by-Side Full-Stacked Bar"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_SideBySideBarStacked100%.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_bar_vertical_clustered_full_stack, Size=Size16}">
                 <local:SideBySideFullStackedBarTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Side-by-Side Range Bar"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_SideBySideRangeBar.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_range_bar_clustered, Size=Size16}">
                 <local:SideBySideRangeBarTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Overlapped Range Bar"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_RangeBar.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_range_bar, Size=Size16}">
                 <local:OverlappedRangeBarTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="3D Side-by-Side Bar"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_Bar3D.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_bar_vertical_3d, Size=Size16}">
                 <local:SideBySideBar3DTab />
             </dx:DXTabItem>
             <dx:DXTabItem
                 Header="Manhattan Bar"
-                Glyph="{dx:SvgImageSource Uri='../../../Images/SeriesViews/ChartTypes_ManhattanBar.svg', Size='16,16'}">
+                Glyph="{dx:DXImage chart_bar_vertical_manhattan_3d, Size=Size16}">
                 <local:ManhattanBarTab />
             </dx:DXTabItem>
         </dx:DXTabControl>

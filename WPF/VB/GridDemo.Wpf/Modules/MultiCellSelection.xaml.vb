@@ -10,89 +10,92 @@ Imports DevExpress.Xpf.Editors.Settings
 Imports DevExpress.Xpf.Grid
 
 Namespace GridDemo
-
     Public Partial Class MultiCellSelection
-        Inherits GridDemo.GridDemoModule
-
+        Inherits GridDemoModule
         Public Sub New()
-            Me.InitializeComponent()
-            GridDemo.MainWindow.CommonRibbon.ExportGrid = Me.grid
-            Me.AssignDataSource()
-            Me.SelectCells()
+            InitializeComponent()
+            MainWindow.CommonRibbon.ExportGrid = grid
+            AssignDataSource()
+            SelectCells()
         End Sub
-
         Private Shared ReadOnly dxLogo As String() = {" dd ", " dd ", " ddd", " d d", " d d", " d d", " d d", " d d", " ddd", " dd ", " dd ", "    ", " x x", " x x", " xxx", " xxx", "  x ", "  x ", "  x ", " xxx", " xxx", " x x", " x x"}
 
-        Private Sub SelectCells()
-            Me.grid.BeginSelection()
-            Dim points = GridDemo.MultiCellSelection.dxLogo.SelectMany(Function(s, y) s.[Select](Function(c, x) If(c <> " "c, New System.Drawing.Point(x, y), CType(Nothing, System.Drawing.Point?))))
-            For Each point In points.Where(Function(x) x IsNot Nothing)
-                Me.view.SelectCell(point.Value.Y, Me.view.VisibleColumns(point.Value.X + 1))
-            Next
 
-            Me.grid.EndSelection()
+
+        Private Sub SelectCells()
+            grid.BeginSelection()
+            Dim points = dxLogo.SelectMany(Function(s, y) s.[Select](Function(c, x) If(c <> " "c, New Point(x, y), CType(Nothing, Point?))))
+            For Each point In points.Where(Function(x) x IsNot Nothing)
+                view.SelectCell(point.Value.Y, view.VisibleColumns(point.Value.X + 1))
+            Next
+            grid.EndSelection()
         End Sub
 
         Private Sub AssignDataSource()
-            Me.grid.ItemsSource = GridDemo.SalesByYearData.Data
-            Me.grid.Columns(CStr(("Date"))).Fixed = DevExpress.Xpf.Grid.FixedStyle.Left
-            Me.grid.Columns(CStr(("Date"))).SortOrder = DevExpress.Data.ColumnSortOrder.Descending
-            Me.grid.Columns(CStr(("Date"))).ShowInColumnChooser = False
-            Dim actualVisibleColumns As System.Collections.Generic.List(Of DevExpress.Xpf.Grid.GridColumn) = New System.Collections.Generic.List(Of DevExpress.Xpf.Grid.GridColumn)()
-            For Each col In Me.view.VisibleColumns
+            grid.ItemsSource = Data
+            grid.Columns("Date").Fixed = FixedStyle.Left
+            grid.Columns("Date").SortOrder = ColumnSortOrder.Descending
+            grid.Columns("Date").ShowInColumnChooser = False
+            Dim actualVisibleColumns As List(Of GridColumn) = New List(Of GridColumn)()
+            For Each col In view.VisibleColumns
                 If Not Equals(col.FieldName, "Date") Then actualVisibleColumns.Add(col)
             Next
-
-            For i As Integer = 0 To actualVisibleColumns.Count - 1
-                Dim column As DevExpress.Xpf.Grid.GridColumn = actualVisibleColumns(i)
-                Me.grid.TotalSummary.Add(New DevExpress.Xpf.Grid.GridSummaryItem() With {.FieldName = column.FieldName, .SummaryType = DevExpress.Data.SummaryItemType.Sum, .DisplayFormat = "${0:N}"})
-                column.EditSettings = New DevExpress.Xpf.Editors.Settings.SpinEditSettings() With {.MaskType = DevExpress.Xpf.Editors.MaskType.Numeric, .MaskUseAsDisplayFormat = True, .Mask = "c", .MaskCulture = New System.Globalization.CultureInfo("en-US")}
+            For i = 0 To actualVisibleColumns.Count - 1
+                Dim column = actualVisibleColumns(i)
+                grid.TotalSummary.Add(New GridSummaryItem() With {
+                    .FieldName = column.FieldName,
+                    .SummaryType = SummaryItemType.Sum,
+                    .DisplayFormat = "${0:N}"
+                })
+                column.EditSettings = New SpinEditSettings() With {
+                    .MaskType = MaskType.Numeric,
+                    .MaskUseAsDisplayFormat = True,
+                    .Mask = "c",
+                    .MaskCulture = New CultureInfo("en-US")
+                }
             Next
-
-            Me.view.FocusedRowHandle = 0
-            Me.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, New System.Action(AddressOf Me.BestFitCore))
+            view.FocusedRowHandle = 0
+            Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, New Action(AddressOf BestFitCore))
         End Sub
 
         Private Sub BestFitCore()
-            Me.view.BestFitColumn(Me.grid.Columns("Date"))
+            view.BestFitColumn(grid.Columns("Date"))
         End Sub
 
-        Private Sub Button_Click(ByVal sender As Object, ByVal e As System.Windows.RoutedEventArgs)
-            Me.SelectCells(True)
+
+        Private Sub Button_Click(sender As Object, e As System.Windows.RoutedEventArgs)
+            SelectCells(True)
+        End Sub
+        Private Sub Button_Click_1(sender As Object, e As System.Windows.RoutedEventArgs)
+            SelectCells(False)
         End Sub
 
-        Private Sub Button_Click_1(ByVal sender As Object, ByVal e As System.Windows.RoutedEventArgs)
-            Me.SelectCells(False)
-        End Sub
-
-        Private Sub SelectCells(ByVal shouldSelectTopValues As Boolean)
-            Dim list As System.Collections.Generic.List(Of System.Collections.Generic.KeyValuePair(Of DevExpress.Xpf.Grid.GridCell, Integer)) = New System.Collections.Generic.List(Of System.Collections.Generic.KeyValuePair(Of DevExpress.Xpf.Grid.GridCell, Integer))()
-            Dim actualVisibleColumns As System.Collections.Generic.List(Of DevExpress.Xpf.Grid.GridColumn) = New System.Collections.Generic.List(Of DevExpress.Xpf.Grid.GridColumn)()
-            For Each col In Me.view.VisibleColumns
+        Private Sub SelectCells(shouldSelectTopValues As Boolean)
+            Dim list As List(Of KeyValuePair(Of GridCell, Integer)) = New List(Of KeyValuePair(Of GridCell, Integer))()
+            Dim actualVisibleColumns As List(Of GridColumn) = New List(Of GridColumn)()
+            For Each col In view.VisibleColumns
                 If Not Equals(col.FieldName, "Date") Then actualVisibleColumns.Add(col)
             Next
-
-            For i As Integer = 0 To Me.grid.VisibleRowCount - 1
-                For j As Integer = 0 To actualVisibleColumns.Count - 1
-                    list.Add(New System.Collections.Generic.KeyValuePair(Of DevExpress.Xpf.Grid.GridCell, Integer)(New DevExpress.Xpf.Grid.GridCell(i, actualVisibleColumns(j)), CInt(Me.grid.GetCellValue(i, actualVisibleColumns(j)))))
+            For i = 0 To grid.VisibleRowCount - 1
+                For j = 0 To actualVisibleColumns.Count - 1
+                    list.Add(New KeyValuePair(Of GridCell, Integer)(New GridCell(i, actualVisibleColumns(j)), CInt(grid.GetCellValue(i, actualVisibleColumns(j)))))
                 Next
             Next
+            list.Sort(Function(x, y) Compare(x, y, shouldSelectTopValues))
 
-            list.Sort(Function(ByVal x As System.Collections.Generic.KeyValuePair(Of DevExpress.Xpf.Grid.GridCell, Integer), ByVal y As System.Collections.Generic.KeyValuePair(Of DevExpress.Xpf.Grid.GridCell, Integer)) GridDemo.MultiCellSelection.Compare(x, y, shouldSelectTopValues))
-            Me.grid.BeginSelection()
-            Me.view.DataControl.UnselectAll()
-            For i As Integer = 0 To System.Math.Min(20, list.Count) - 1
-                Me.view.SelectCell(list(CInt((list.Count - i - 1))).Key.RowHandle, list(CInt((list.Count - i - 1))).Key.Column)
+            grid.BeginSelection()
+            view.DataControl.UnselectAll()
+            For i = 0 To Math.Min(20, list.Count) - 1
+                view.SelectCell(list(list.Count - i - 1).Key.RowHandle, list(list.Count - i - 1).Key.Column)
             Next
-
-            Me.grid.EndSelection()
+            grid.EndSelection()
         End Sub
 
-        Private Shared Function Compare(ByVal x As System.Collections.Generic.KeyValuePair(Of DevExpress.Xpf.Grid.GridCell, Integer), ByVal y As System.Collections.Generic.KeyValuePair(Of DevExpress.Xpf.Grid.GridCell, Integer), ByVal shouldSelectTopValues As Boolean) As Integer
+        Private Shared Function Compare(x As KeyValuePair(Of GridCell, Integer), y As KeyValuePair(Of GridCell, Integer), shouldSelectTopValues As Boolean) As Integer
             If shouldSelectTopValues Then
-                Return System.Collections.Generic.Comparer(Of Integer).[Default].Compare(x.Value, y.Value)
+                Return Comparer(Of Integer).Default.Compare(x.Value, y.Value)
             Else
-                Return System.Collections.Generic.Comparer(Of Integer).[Default].Compare(y.Value, x.Value)
+                Return Comparer(Of Integer).Default.Compare(y.Value, x.Value)
             End If
         End Function
     End Class

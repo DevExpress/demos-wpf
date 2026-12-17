@@ -80,6 +80,11 @@
                             </DataTemplate>
                         </Setter.Value>
                     </Setter>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding BackdropType, Converter={dxmvvm:ObjectToBooleanConverter}}" Value="True">
+                            <Setter Property="BackdropType" Value="{Binding BackdropType}" />
+                        </DataTrigger>
+                    </Style.Triggers>
                 </Style>
             </dxmvvm:WindowService.WindowStyle>
         </dxmvvm:WindowService>

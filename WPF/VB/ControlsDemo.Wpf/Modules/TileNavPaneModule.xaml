@@ -34,7 +34,7 @@
                            CategoriesSource="{Binding Categories}"
                            x:Name="tileNavPane">
             <dxnav:TileNavPane.NavButtons>
-                <dxnav:NavButton Glyph="/ControlsDemo;component/Images/Home.svg" AllowGlyphTheming="True" Command="{Binding BackCommand}" />
+                <dxnav:NavButton Glyph="{dx:DXImage home, Palette=Neutral}" AllowGlyphTheming="True" Command="{Binding BackCommand}" />
                 <dxnav:NavButton Content="Categories" IsMain="True" />
                 <dxnav:NavButton Content="Actions" HorizontalAlignment="Right" ItemsSource="{Binding Actions}">
                     <dxnav:NavButton.ItemTemplate>

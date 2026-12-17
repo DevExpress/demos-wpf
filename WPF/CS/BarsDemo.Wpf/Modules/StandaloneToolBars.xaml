@@ -24,14 +24,14 @@
         </Grid.ColumnDefinitions>
 
         <dxb:MainMenuControl Grid.ColumnSpan="3" BarItemDisplayMode="ContentAndGlyph">
-            <dxb:BarSubItem Content="File" Glyph="{dx:DXImage SvgImages/Icon Builder/Actions_Home.svg}">
-                <dxb:BarButtonItem Content="New" Glyph="{dx:DXImage SvgImages/Outlook Inspired/New.svg}" />
-                <dxb:BarButtonItem Content="Open" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Open.svg}" />
-                <dxb:BarButtonItem Content="Save" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Save.svg}" />
+            <dxb:BarSubItem Content="File" Glyph="{dx:DXImage home}">
+                <dxb:BarButtonItem Content="New" Glyph="{dx:DXImage document, Palette=Neutral}" />
+                <dxb:BarButtonItem Content="Open" Glyph="{dx:DXImage folder_open}" />
+                <dxb:BarButtonItem Content="Save" Glyph="{dx:DXImage save, Palette=Neutral}" />
             </dxb:BarSubItem>
-            <dxb:BarButtonItem Content="Settings" Glyph="{dx:DXImage SvgImages/Scheduling/ViewSettings.svg}" />
+            <dxb:BarButtonItem Content="Settings" Glyph="{dx:DXImage settings_gear_multiple}" />
             <dxb:BarEditItem EditSettings="{dxe:TextSettings}"
-                             Glyph="{dx:DXImage SvgImages/Outlook Inspired/Find.svg}"
+                             Glyph="{dx:DXImage binoculars_find, Palette=Neutral}"
                              EditWidth="{Binding RelativeSource={RelativeSource Self}, Path=(dx:ThemeManager.TreeWalker), Converter={local:EditWidthConverter EditWidth=70}}"
                              Alignment="Far"
                              Content="Search:" />
@@ -39,15 +39,15 @@
 
         <dxb:BarContainerControl Orientation="Vertical" Grid.Row="1">
             <dxb:Bar Caption="AlignmentSettings" RotateWhenVertical="False" DockInfo="{dxb:DockInfo Row=0}">
-                <dxb:BarCheckItem Glyph="{dx:DXImage SvgImages/Outlook Inspired/AlignLeft.svg}" GroupIndex="1" IsChecked="True" />
-                <dxb:BarCheckItem Glyph="{dx:DXImage SvgImages/Outlook Inspired/AlignCenter.svg}" GroupIndex="1" />
-                <dxb:BarCheckItem Glyph="{dx:DXImage SvgImages/Outlook Inspired/AlignRight.svg}" GroupIndex="1" />
-                <dxb:BarCheckItem Glyph="{dx:DXImage SvgImages/Outlook Inspired/AlignJustify.svg}" GroupIndex="1" />
+                <dxb:BarCheckItem Glyph="{dx:DXImage text_align_left, Palette=Neutral}" GroupIndex="1" IsChecked="True" />
+                <dxb:BarCheckItem Glyph="{dx:DXImage text_align_center, Palette=Neutral}" GroupIndex="1" />
+                <dxb:BarCheckItem Glyph="{dx:DXImage text_align_right, Palette=Neutral}" GroupIndex="1" />
+                <dxb:BarCheckItem Glyph="{dx:DXImage text_align_justify, Palette=Neutral}" GroupIndex="1" />
             </dxb:Bar>
             <dxb:Bar Caption="FontSettings" RotateWhenVertical="False" DockInfo="{dxb:DockInfo Row=1}">
-                <dxb:BarCheckItem Glyph="{dx:DXImage SvgImages/Outlook Inspired/Bold.svg}" IsChecked="True" />
-                <dxb:BarCheckItem Glyph="{dx:DXImage SvgImages/Outlook Inspired/Italic.svg}" />
-                <dxb:BarCheckItem Glyph="{dx:DXImage SvgImages/Outlook Inspired/Underline.svg}" />
+                <dxb:BarCheckItem Glyph="{dx:DXImage text_font_bold, Palette=Neutral}" IsChecked="True" />
+                <dxb:BarCheckItem Glyph="{dx:DXImage text_font_italic, Palette=Neutral}" />
+                <dxb:BarCheckItem Glyph="{dx:DXImage text_font_underline, Palette=Neutral}" />
             </dxb:Bar>
         </dxb:BarContainerControl>
 
@@ -57,9 +57,9 @@
                             RotateWhenVertical="False"
                             AllowQuickCustomization="False"
                             BarItemDisplayMode="ContentAndGlyph">
-            <dxb:BarButtonItem x:Name="bCut" Content="Cut" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Cut.svg}" Command="Cut" />
-            <dxb:BarButtonItem x:Name="bCopy" Content="Copy" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Copy.svg}" Command="Copy" />
-            <dxb:BarButtonItem x:Name="bPaste" Content="Paste" Glyph="{dx:DXImage SvgImages/Outlook Inspired/Paste.svg}" Command="Paste" />
+            <dxb:BarButtonItem x:Name="bCut" Content="Cut" Glyph="{dx:DXImage cut, Palette=Neutral}" Command="Cut" />
+            <dxb:BarButtonItem x:Name="bCopy" Content="Copy" Glyph="{dx:DXImage copy, Palette=Neutral}" Command="Copy" />
+            <dxb:BarButtonItem x:Name="bPaste" Content="Paste" Glyph="{dx:DXImage clipboard_content, Palette=Neutral}" Command="Paste" />
         </dxb:ToolBarControl>
 
         <dxb:StatusBarControl Grid.Row="2" Grid.ColumnSpan="3">

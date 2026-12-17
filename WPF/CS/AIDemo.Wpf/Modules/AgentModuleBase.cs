@@ -1,11 +1,11 @@
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
+using DevExpress.AI.Demos;
 using DevExpress.AIIntegration.Blazor.Chat;
 using DevExpress.AIIntegration.Blazor.Chat.WebView;
 using DevExpress.AIIntegration.Wpf.Chat;
 using DevExpress.Xpf.DemoBase;
-using Markdig;
 using Microsoft.AspNetCore.Components;
 
 namespace AIDemo {
@@ -19,28 +19,36 @@ namespace AIDemo {
         protected abstract string Icon { get; }
         protected abstract string Title { get; }
         protected abstract string Description { get; }
+        protected virtual RenderFragment<BlazorChatMessage> MessageContentTemplate => null;
 
-        protected void InitializeAgentModule(AIChatControl moduleChatControl) {
+        protected virtual void InitializeAgentModule(AIChatControl moduleChatControl) {
             if(moduleChatControl == null)
                 throw new ArgumentNullException(nameof(moduleChatControl));
             chatControl = moduleChatControl;
+            MainWindow.CommonRibbon.ChatControl = chatControl;
 
-            WarningText = Properties.Resource.EndpointWarning;
             chatControl.ChatResponseProviderServiceKey = ChatClientServiceKey;
             chatControl.ContentFormat = ResponseContentFormat.Markdown;
-            chatControl.MarkdownConvert += MarkdownConvert;
-            chatControl.EmptyStateTemplate = builder => {
-                builder.OpenComponent<EmptyMessageAreaTemplate>(0);
-                builder.AddAttribute(1, "Icon", Icon);
-                builder.AddAttribute(2, "Title", Title);
-                builder.AddAttribute(3, "Description", Description);
-                builder.CloseComponent();
-            };
+            
+            if(MessageContentTemplate != null)
+                chatControl.MessageContentTemplate = MessageContentTemplate;
+            else
+                chatControl.MarkdownConvert += MarkdownConvert;
+            
+            if(Title != null) {
+                chatControl.EmptyStateTemplate = builder => {
+                    builder.OpenComponent<EmptyMessageAreaTemplate>(0);
+                    builder.AddAttribute(1, "Icon", Icon);
+                    builder.AddAttribute(2, "Title", Title);
+                    builder.AddAttribute(3, "Description", Description);
+                    builder.CloseComponent();
+                };
+            }
             chatControl.PromptSuggestions = new ObservableCollection<IPromptSuggestion>(PromptSuggestions);
         }
 
         void MarkdownConvert(object sender, AIChatControlMarkdownConvertEventArgs e) {
-            string html = Markdown.ToHtml(e.MarkdownText);
+            string html = MarkdownRenderHelper.ToHtml(e.MarkdownText);
             e.HtmlText = (MarkupString)html;
         }
     }

@@ -8,7 +8,7 @@ Namespace DevExpress.DevAV.ViewModels
 
         ReadOnly Property CustomFiltersTitle As String
 
-        Property StaticFilters As FilterInfoList
+        ReadOnly Property StaticFilters As FilterInfoList
 
         Property CustomFilters As FilterInfoList
 

@@ -78,15 +78,15 @@
                                 ShowBackground="False">
                 <dxb:BarButtonItem Name="bBack"
                                    Content="_Back"
-                                   Glyph="{dx:DXImage SvgImages/Navigation/Backward.svg}"
+                                   Glyph="{dx:DXImage arrow_left_circle_green}"
                                    Command="{Binding BackCommand}" />
                 <dxb:BarButtonItem Name="bForward"
                                    Content="_Forward"
-                                   Glyph="{dx:DXImage SvgImages/Navigation/Forward.svg}"
+                                   Glyph="{dx:DXImage arrow_right_circle_green}"
                                    Command="{Binding ForwardCommand}" />
                 <dxb:BarButtonItem Name="bUp"
                                    Content="_Up"
-                                   Glyph="{dx:DXImage SvgImages/Actions/Up.svg}"
+                                   Glyph="{dx:DXImage folder_arrow_up}"
                                    Command="{Binding UpCommand}" />
             </dxb:ToolBarControl>
             <dxco:BreadcrumbControl

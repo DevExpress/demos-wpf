@@ -3,15 +3,12 @@ Imports System.Windows
 Imports DevExpress.Mvvm.DataAnnotations
 
 Namespace RibbonDemo
-
     <POCOViewModel>
     Public Class TextPanelViewModel
         Inherits PanelViewModel
-
         Protected Sub New()
         End Sub
-
-        Public Shared Function Create(ByVal caption As String, ByVal location As Point, ByVal parentViewModel As RibbonMergingViewModel) As TextPanelViewModel
+        Public Shared Function Create(caption As String, location As Point, parentViewModel As RibbonMergingViewModel) As TextPanelViewModel
             Dim instance As TextPanelViewModel = ViewModelSource.Create(Function() New TextPanelViewModel())
             instance.ParentViewModel = parentViewModel
             instance.Caption = caption

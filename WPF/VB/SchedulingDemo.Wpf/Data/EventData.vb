@@ -4,69 +4,45 @@ Imports System.Collections.Generic
 Imports System.Collections.ObjectModel
 
 Namespace SchedulingDemo
-
     Public Class EventCalendar
-
         Public Property Id As Integer
-
         Public Property Caption As String
-
         Public Property Group As String
     End Class
-
     Public Class EventData
-
         Public Property Id As Long
-
-        Public Property StartDate As DateTime
-
-        Public Property EndDate As DateTime
-
+        Public Property StartDate As System.DateTime
+        Public Property EndDate As System.DateTime
         Public Property AllDay As Boolean
-
         Public Property Subject As String
-
         Public Property Description As String
-
         Public Property EventState As Integer
-
         Public Property LabelId As Integer
-
         Public Property StatusId As Integer
-
         Public Property IsPrivate As Boolean
             Get
-                Return(Me.EventState And 1) <> 0
+                Return (Me.EventState And 1) <> 0
             End Get
-
-            Set(ByVal value As Boolean)
-                Me.EventState =(Me.EventState And -2) Or (If(value, 1, 0))
+            Set(value As Boolean)
+                Me.EventState = (Me.EventState And -2) Or (If(value, 1, 0))
             End Set
         End Property
-
-        Public Property Priority As EventPriority
+        Public Property Priority As SchedulingDemo.EventPriority
             Get
                 Dim result As Integer = Me.EventState And 6 >> 1
                 If result = 6 Then Return SchedulingDemo.EventPriority.None
                 Return CType(result, SchedulingDemo.EventPriority)
             End Get
-
-            Set(ByVal value As EventPriority)
-                Me.EventState =(Me.EventState And -7) Or ((CInt(value)) << 1)
+            Set(value As SchedulingDemo.EventPriority)
+                Me.EventState = (Me.EventState And -7) Or ((CInt(value)) << 1)
             End Set
         End Property
-
         Public Property Location As String
-
         Public Property ReminderInfo As String
-
         Public Property RecurrenceInfo As String
-
         Public Property EventType As Integer
-
         Public Property CalendarIds As String
     End Class
-
     Public Enum EventPriority
         None = 0
         Important = 1
@@ -74,60 +50,96 @@ Namespace SchedulingDemo
     End Enum
 
     Public Module EventDataHelper
+        Private _Calendars As System.Collections.ObjectModel.ObservableCollection(Of SchedulingDemo.EventCalendar), _Events As System.Collections.ObjectModel.ObservableCollection(Of SchedulingDemo.EventData), _Start As System.DateTime
 
-        Private _Calendars As ObservableCollection(Of SchedulingDemo.EventCalendar), _Events As ObservableCollection(Of SchedulingDemo.EventData), _Start As DateTime
-
-        Public Property Calendars As ObservableCollection(Of SchedulingDemo.EventCalendar)
+        Public Property Calendars As System.Collections.ObjectModel.ObservableCollection(Of SchedulingDemo.EventCalendar)
             Get
                 Return _Calendars
             End Get
-
-            Private Set(ByVal value As ObservableCollection(Of SchedulingDemo.EventCalendar))
+            Private Set(value As System.Collections.ObjectModel.ObservableCollection(Of SchedulingDemo.EventCalendar))
                 _Calendars = value
             End Set
         End Property
 
-        Public Property Events As ObservableCollection(Of SchedulingDemo.EventData)
+        Public Property Events As System.Collections.ObjectModel.ObservableCollection(Of SchedulingDemo.EventData)
             Get
                 Return _Events
             End Get
-
-            Private Set(ByVal value As ObservableCollection(Of SchedulingDemo.EventData))
+            Private Set(value As System.Collections.ObjectModel.ObservableCollection(Of SchedulingDemo.EventData))
                 _Events = value
             End Set
         End Property
 
-        Public Property Start As DateTime
+        Public Property Start As System.DateTime
             Get
                 Return _Start
             End Get
-
-            Private Set(ByVal value As DateTime)
+            Private Set(value As System.DateTime)
                 _Start = value
             End Set
         End Property
 
         Sub New()
             SchedulingDemo.EventDataHelper.Calendars = New System.Collections.ObjectModel.ObservableCollection(Of SchedulingDemo.EventCalendar)()
-            Call SchedulingDemo.EventDataHelper.Calendars.Add(New SchedulingDemo.EventCalendar() With {.Id = 0, .Caption = "Work", .Group = "Work"})
-            Call SchedulingDemo.EventDataHelper.Calendars.Add(New SchedulingDemo.EventCalendar() With {.Id = 1, .Caption = "Indoor meetings", .Group = "Work"})
-            Call SchedulingDemo.EventDataHelper.Calendars.Add(New SchedulingDemo.EventCalendar() With {.Id = 2, .Caption = "Outdoor meetings", .Group = "Work"})
-            Call SchedulingDemo.EventDataHelper.Calendars.Add(New SchedulingDemo.EventCalendar() With {.Id = 3, .Caption = "Partnership", .Group = "Work"})
-            Call SchedulingDemo.EventDataHelper.Calendars.Add(New SchedulingDemo.EventCalendar() With {.Id = 4, .Caption = "Personal", .Group = "Personal"})
-            Call SchedulingDemo.EventDataHelper.Calendars.Add(New SchedulingDemo.EventCalendar() With {.Id = 5, .Caption = "Golfing", .Group = "Personal"})
-            Call SchedulingDemo.EventDataHelper.Calendars.Add(New SchedulingDemo.EventCalendar() With {.Id = 6, .Caption = "Other", .Group = "Work"})
-            Call SchedulingDemo.EventDataHelper.Calendars.Add(New SchedulingDemo.EventCalendar() With {.Id = 7, .Caption = "Other Activities", .Group = "Personal"})
-            Call SchedulingDemo.EventDataHelper.Calendars.Add(New SchedulingDemo.EventCalendar() With {.Id = 8, .Caption = "Baseball", .Group = "Personal"})
-            Call SchedulingDemo.EventDataHelper.Calendars.Add(New SchedulingDemo.EventCalendar() With {.Id = 9, .Caption = "Family", .Group = "Personal"})
+            Call SchedulingDemo.EventDataHelper.Calendars.Add(New SchedulingDemo.EventCalendar() With {
+                .Id = 0,
+                .Caption = "Work",
+                .Group = "Work"
+            })
+            Call SchedulingDemo.EventDataHelper.Calendars.Add(New SchedulingDemo.EventCalendar() With {
+                .Id = 1,
+                .Caption = "Indoor meetings",
+                .Group = "Work"
+            })
+            Call SchedulingDemo.EventDataHelper.Calendars.Add(New SchedulingDemo.EventCalendar() With {
+                .Id = 2,
+                .Caption = "Outdoor meetings",
+                .Group = "Work"
+            })
+            Call SchedulingDemo.EventDataHelper.Calendars.Add(New SchedulingDemo.EventCalendar() With {
+                .Id = 3,
+                .Caption = "Partnership",
+                .Group = "Work"
+            })
+            Call SchedulingDemo.EventDataHelper.Calendars.Add(New SchedulingDemo.EventCalendar() With {
+                .Id = 4,
+                .Caption = "Personal",
+                .Group = "Personal"
+            })
+            Call SchedulingDemo.EventDataHelper.Calendars.Add(New SchedulingDemo.EventCalendar() With {
+                .Id = 5,
+                .Caption = "Golfing",
+                .Group = "Personal"
+            })
+            Call SchedulingDemo.EventDataHelper.Calendars.Add(New SchedulingDemo.EventCalendar() With {
+                .Id = 6,
+                .Caption = "Other",
+                .Group = "Work"
+            })
+            Call SchedulingDemo.EventDataHelper.Calendars.Add(New SchedulingDemo.EventCalendar() With {
+                .Id = 7,
+                .Caption = "Other Activities",
+                .Group = "Personal"
+            })
+            Call SchedulingDemo.EventDataHelper.Calendars.Add(New SchedulingDemo.EventCalendar() With {
+                .Id = 8,
+                .Caption = "Baseball",
+                .Group = "Personal"
+            })
+            Call SchedulingDemo.EventDataHelper.Calendars.Add(New SchedulingDemo.EventCalendar() With {
+                .Id = 9,
+                .Caption = "Family",
+                .Group = "Personal"
+            })
             SchedulingDemo.EventDataHelper.Events = New System.Collections.ObjectModel.ObservableCollection(Of SchedulingDemo.EventData)()
+
             Dim baseDate As System.DateTime = DevExpress.XtraScheduler.Native.DateTimeHelper.GetStartOfWeek(System.DateTime.Today)
             SchedulingDemo.EventDataHelper.Start = New System.DateTime(baseDate.Year, baseDate.Month, 1)
             Call SchedulingDemo.EventDataHelper.Generate(SchedulingDemo.EventDataHelper.Events, baseDate)
         End Sub
 
         Private ReadOnly Names As String() = New String() {"Diego Roel", "Martine Rancé", "Maria Larsson", "Peter Franken", "Carine Schmitt", "Paolo Accorti", "Lino Rodriguez", "Eduardo Saavedra", "José Pedro Freyre", "André Fonseca", "Howard Snyder", "Manuel Pereira", "Mario Pontes", "Carlos Hernández", "Yoshi Latimer", "Philip Cramer"}
-
-        Private Sub Generate(ByVal events As System.Collections.Generic.IList(Of SchedulingDemo.EventData), ByVal baseDate As System.DateTime)
+        Private Sub Generate(events As System.Collections.Generic.IList(Of SchedulingDemo.EventData), baseDate As System.DateTime)
             Call SchedulingDemo.EventDataHelper.AddEvent(events, baseDate + System.TimeSpan.FromTicks(-13518000000000), baseDate + System.TimeSpan.FromTicks(-13482000000000), "Weekly management meeting", "Review sales and revenue figures for the week, plan for next week's sales push. Discuss strategies to improve factory output and reduce overall costs. " & Global.Microsoft.VisualBasic.Constants.vbCrLf & Global.Microsoft.VisualBasic.Constants.vbCrLf & "Reports Needed: Weekly sales figures and factory output.", False, "<ResourceIds>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "<ResourceId Type=""System.Int32"" Value=""0"" />" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "<ResourceId Type=""System.Int32"" Value=""1"" />" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "</ResourceIds>", 0, "My Office", 1, 0)
             Call SchedulingDemo.EventDataHelper.AddEvent(events, baseDate + System.TimeSpan.FromTicks(-13473000000000), baseDate + System.TimeSpan.FromTicks(-13437000000000), "Board of Directors meeting", "Demonstrate need for outside capital to help fuel sales growth and describe risks to business from weakness in supply chain.", False, "<ResourceIds>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "<ResourceId Type=""System.Int32"" Value=""0"" />" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "<ResourceId Type=""System.Int32"" Value=""1"" />" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "</ResourceIds>", 0, "Conference Room A", 1, 0)
             Call SchedulingDemo.EventDataHelper.AddEvent(events, baseDate + System.TimeSpan.FromTicks(-13428000000000), baseDate + System.TimeSpan.FromTicks(-13392000000000), "John Gomez - LED Supplier", "Discuss John's new LED technology and determine whether working with his company will offer us better options for the next 1-2 years.", False, "<ResourceIds>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "<ResourceId Type=""System.Int32"" Value=""3"" />" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "</ResourceIds>", 0, "My Office", 0, 0)
@@ -218,8 +230,7 @@ Namespace SchedulingDemo
             Call SchedulingDemo.EventDataHelper.AddEvent(events, baseDate + System.TimeSpan.FromTicks(16704000000000), baseDate + System.TimeSpan.FromTicks(16812000000000), "Customer service training part 1", "Jack Howell from Worldwide Consulting will pay us a visit to give us pointers on how to improve our customer service processes.", False, "<ResourceIds>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "<ResourceId Type=""System.Int32"" Value=""0"" />" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "<ResourceId Type=""System.Int32"" Value=""1"" />" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "</ResourceIds>", 0, "Training Room A", 0, 0)
             Call SchedulingDemo.EventDataHelper.AddEvent(events, baseDate + System.TimeSpan.FromTicks(16920000000000), baseDate + System.TimeSpan.FromTicks(16992000000000), "Customer service training part 2", "Part 2 - Jack promises that he will share some cutting edge techniques and case studies on how his system revolutionizes customer service processes.", False, "<ResourceIds>" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "<ResourceId Type=""System.Int32"" Value=""0"" />" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "<ResourceId Type=""System.Int32"" Value=""1"" />" & Global.Microsoft.VisualBasic.Constants.vbCrLf & "</ResourceIds>", 0, "Training Room B", 0, 0)
         End Sub
-
-        Private Sub AddEvent(ByVal events As System.Collections.Generic.IList(Of SchedulingDemo.EventData), ByVal startDate As System.DateTime, ByVal endDate As System.DateTime, ByVal subject As String, ByVal description As String, ByVal allDay As Boolean, ByVal resourceIds As String, ByVal eventType As Integer, ByVal location As String, ByVal labelId As Integer, ByVal statusId As Integer)
+        Private Sub AddEvent(events As System.Collections.Generic.IList(Of SchedulingDemo.EventData), startDate As System.DateTime, endDate As System.DateTime, subject As String, description As String, allDay As Boolean, resourceIds As String, eventType As Integer, location As String, labelId As Integer, statusId As Integer)
             Dim result As SchedulingDemo.EventData = New SchedulingDemo.EventData()
             result.StartDate = startDate
             result.EndDate = endDate

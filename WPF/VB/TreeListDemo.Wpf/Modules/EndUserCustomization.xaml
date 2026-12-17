@@ -58,7 +58,7 @@
                                        Margin="4,0,0,0"
                                        Text="{Binding Path=DataContext.RowData.Row.BirthDate, RelativeSource={RelativeSource Mode=TemplatedParent}, StringFormat=MM/dd/yyyy}" />
                             <dx:DXImage Margin="4,0,4,0"
-                                   Source="/TreeListDemo;component/Images/HeaderIcons/BirthDate.svg"
+                                   Source="{dx:DXImage alert, Palette=Neutral}"
                                    Visibility="{Binding Path=DataContext.Data, Converter={StaticResource BirthdayMarkVisibilityRowPropertyValueConverter}, ConverterParameter=BirthdaysMarkVisibility, RelativeSource={RelativeSource Mode=TemplatedParent}}"
                                    Width="16" Height="16"
                                    Grid.Column="1"

@@ -3,18 +3,15 @@ Imports System.Collections.Generic
 Imports System.Linq
 
 Namespace EditorsDemo.FilterBehavior
-
     Public Class FilterBehaviorChartControlViewModel
         Inherits ViewModelBase
-
-        Private _Sales As List(Of EditorsDemo.FilterBehavior.DevAVDataItem), _Companies As List(Of String)
+        Private _Sales As System.Collections.Generic.List(Of EditorsDemo.FilterBehavior.DevAVDataItem), _Companies As System.Collections.Generic.List(Of String)
 
         Public Property Sales As List(Of DevAVDataItem)
             Get
                 Return _Sales
             End Get
-
-            Private Set(ByVal value As List(Of DevAVDataItem))
+            Private Set(value As List(Of DevAVDataItem))
                 _Sales = value
             End Set
         End Property
@@ -23,11 +20,11 @@ Namespace EditorsDemo.FilterBehavior
             Get
                 Return _Companies
             End Get
-
-            Private Set(ByVal value As List(Of String))
+            Private Set(value As List(Of String))
                 _Companies = value
             End Set
         End Property
+
 
         Public Sub New()
             Sales = New DevAVBranchesSales().GetList()

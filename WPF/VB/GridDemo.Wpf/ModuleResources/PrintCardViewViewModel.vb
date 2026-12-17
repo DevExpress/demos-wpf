@@ -1,14 +1,12 @@
-Namespace GridDemo
 
+Namespace GridDemo
     Public Class PrintCardViewViewModel
         Inherits PrintViewModelBase
-
         Public Property UseCustomPrintStyles As Boolean
             Get
                 Return GetProperty(Function() Me.UseCustomPrintStyles)
             End Get
-
-            Set(ByVal value As Boolean)
+            Set(value As Boolean)
                 SetProperty(Function() UseCustomPrintStyles, value)
             End Set
         End Property
@@ -16,7 +14,7 @@ Namespace GridDemo
         Public Overrides Sub ReOpenPreviewTabs()
             MyBase.ReOpenPreviewTabs()
             UseCustomPrintStyles = True
-            ShowPreviewInNewTab()
+            MyBase.ShowPreviewInNewTab()
             UseCustomPrintStyles = False
         End Sub
 

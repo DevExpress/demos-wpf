@@ -47,7 +47,7 @@
                     <ControlTemplate>
                         <dx:DXImage dxp:ExportSettings.TargetType="Image"
                                     Stretch="None"
-                                    Source="{dx:SvgImageSource Uri=/TreeListDemo;component/Images/Completed.svg, Size=16\,16}" Width="32" Height="32"
+                                    Source="{dx:DXImage checkmark_circle, Size=Size16}" Width="32" Height="32"
                                     Visibility="{Binding Path=Value, Converter={StaticResource boolToVisibilityConverter}}" />
                     </ControlTemplate>
                 </Setter.Value>
@@ -76,7 +76,7 @@
                     <ControlTemplate>
                         <dx:DXImage dxp:ExportSettings.TargetType="Image"
                                     Stretch="None"
-                                    Source="{dx:SvgImageSource Uri=/TreeListDemo;component/Images/Note.svg, Size=16\,16}" Width="16" Height="16"
+                                    Source="{dx:DXImage notepad, Palette=Neutral, Size=Size16}" Width="16" Height="16"
                                     Visibility="{Binding Path=Value, Converter={StaticResource boolToVisibilityConverter}}" />
                     </ControlTemplate>
                 </Setter.Value>
@@ -106,12 +106,12 @@
                 </GroupBox>
                 <dx:SimpleButton Content="Indent Selected Nodes"
                                  Command="{Binding Commands.IndentSelectedNodes, ElementName=view}"
-                                 Margin="0,12,0,0" Glyph="{dx:SvgImageSource Uri=/TreeListDemo;component/Images/IndentIncrease.svg, Size=16\,16}"
+                                 Margin="0,12,0,0" Glyph="{dx:DXImage text_indent_increase, Size=Size16}"
                                  Style="{StaticResource indentOutdentButtonStyle}">
                 </dx:SimpleButton>
                 <dx:SimpleButton Content="Outdent Selected Nodes"
                                  Command="{Binding Commands.OutdentSelectedNodes, ElementName=view}"
-                                 Margin="0,4,0,0" Glyph="{dx:SvgImageSource Uri=/TreeListDemo;component/Images/IndentDecrease.svg, Size=16\,16}"
+                                 Margin="0,4,0,0" Glyph="{dx:DXImage text_indent_decrease, Size=Size16}"
                                  Style="{StaticResource indentOutdentButtonStyle}">
                 </dx:SimpleButton>
             </StackPanel>
@@ -125,10 +125,10 @@
                                     HeaderToolTip="Is Completed"
                                     Style="{StaticResource serviceColumnStyle}"
                                     PrintCellStyle="{StaticResource isCompletedColumnPrintCellStyle}"
-                                    Image="{dx:SvgImageSource Uri=/TreeListDemo;component/Images/Completed.svg, Size=20\,20}">
+                                    Image="{dx:DXImage checkmark_circle, Size=Size20}">
                     <dxg:TreeListColumn.CellTemplate>
                         <DataTemplate>
-                            <dx:DXImage Source="{dx:SvgImageSource Uri=/TreeListDemo;component/Images/Completed.svg, Size=20\,20}"
+                            <dx:DXImage Source="{dx:DXImage checkmark_circle, Size=Size20}"
                                         Stretch="None"
                                         Visibility="{Binding Path=Value, Converter={StaticResource boolToVisibilityConverter}}" />
                         </DataTemplate>
@@ -138,7 +138,7 @@
                                     HeaderToolTip="Priority"
                                     Style="{StaticResource serviceColumnStyle}"
                                     PrintCellStyle="{StaticResource priorityColumnPrintCellStyle}"
-                                    Image="/TreeListDemo;component/Images/Flag_Green.svg">
+                                    Image="{dx:DXImage flag, Size=Size16}">
                     <dxg:TreeListColumn.CellTemplate>
                         <DataTemplate>
                             <dx:DXImage Source="{Binding Path=Value, Converter={StaticResource priorityIconConverter}}"
@@ -154,10 +154,10 @@
                                     HeaderToolTip="Description"
                                     Style="{StaticResource serviceColumnStyle}"
                                     PrintCellStyle="{StaticResource descriptionColumnPrintCellStyle}"
-                                    Image="{dx:SvgImageSource Uri=/TreeListDemo;component/Images/Note.svg, Size=16\,16}">
+                                    Image="{dx:DXImage notepad, Palette=Neutral, Size=Size16}">
                     <dxg:TreeListColumn.CellTemplate>
                         <DataTemplate>
-                            <dx:DXImage Source="{dx:SvgImageSource Uri=/TreeListDemo;component/Images/Note.svg, Size=16\,16}"
+                            <dx:DXImage Source="{dx:DXImage notepad, Palette=Neutral, Size=Size16}"
                                         Stretch="None"
                                         Visibility="{Binding Path=Value, Converter={StaticResource boolToVisibilityConverter}}" />
                         </DataTemplate>

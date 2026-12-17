@@ -7,7 +7,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm"
     xmlns:dxp="http://schemas.devexpress.com/winfx/2008/xaml/printing"
-    xmlns:printing="clr-namespace:DevExpress.XtraPrinting;assembly=DevExpress.Printing.v26.1.Core">
+    xmlns:printing="clr-namespace:DevExpress.XtraPrinting;assembly=DevExpress.Printing.v26.2.Core">
 
     <!--#region tabControlPrintPreviewStyle-->
     <Style x:Key="tabControlPrintPreviewStyle" TargetType="dx:DXTabControl">

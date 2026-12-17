@@ -20,15 +20,15 @@
             </dx:NotifyIconService.States>
             <dxb:PopupMenu>
                 <dxb:BarButtonItem Content="Apply"
-                                   Glyph="/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Actions_Check.svg"
+                                   Glyph="{dx:DXImage checkmark}"
                                    Command="{Binding PopupButtonClickCommand}"
                                    CommandParameter="Apply" />
                 <dxb:BarButtonItem Content="Copy"
-                                   Glyph="/DevExpress.Images.v26.1;component/SvgImages/Edit/Copy.svg"
+                                   Glyph="{dx:DXImage copy, Palette=Neutral}"
                                    Command="{Binding PopupButtonClickCommand}"
                                    CommandParameter="Copy" />
                 <dxb:BarButtonItem Content="Delete"
-                                   Glyph="/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Actions_Delete.svg"
+                                   Glyph="{dx:DXImage close}"
                                    Command="{Binding PopupButtonClickCommand}"
                                    CommandParameter="Delete" />
             </dxb:PopupMenu>

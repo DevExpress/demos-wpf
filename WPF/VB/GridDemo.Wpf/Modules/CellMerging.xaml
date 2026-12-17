@@ -57,7 +57,7 @@
                 </dxg:GridColumn>
                 <dxg:GridColumn FieldName="Priority" Width="*" SortIndex="2" PrintCellStyle="{StaticResource priorityCellPrintStyle}">
                     <dxg:GridColumn.EditSettings>
-                        <dxe:ComboBoxEditSettings ItemsSource="{dxe:EnumItemsSource EnumType=dd:IssuePriority, AllowImages=False}"
+                        <dxe:ComboBoxEditSettings ItemsSource="{dxe:EnumItemsSource EnumType=dd:IssuePriority, AllowImages=False, UseNumericEnumValue=False}"
                                                   ApplyItemTemplateToSelectedItem="True"
                                                   IsTextEditable="False"
                                                   HorizontalContentAlignment="Stretch"

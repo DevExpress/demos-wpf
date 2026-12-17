@@ -34,7 +34,7 @@ namespace EditorsDemo {
                 chIgnoreMaskBlank.IsChecked = false;
                 txtEditMask.EditValue = null;
                 chBeep.IsChecked = false;
-                cbMaskType.SelectedIndex = -1;
+                UpdateMaskTypes();
                 txtPlaceHolder.EditValue = ' ';
                 cbSaveLiteral.IsChecked = false;
                 chShowPlaceHolders.IsChecked = false;
@@ -46,17 +46,46 @@ namespace EditorsDemo {
             chIgnoreMaskBlank.IsChecked = FocusedEditor.MaskIgnoreBlank;
             txtEditMask.EditValue = FocusedEditor.Mask;
             chBeep.IsChecked = FocusedEditor.MaskBeepOnError;
-            if(FocusedEditor.MaskType == MaskType.DateTime)
-                cbMaskType.SelectedIndex = 0;
-            else if(FocusedEditor.MaskType == MaskType.DateTimeAdvancingCaret)
-                cbMaskType.SelectedIndex = 1;
-            else
-                cbMaskType.SelectedIndex = -1;
+            UpdateMaskTypes();
             txtPlaceHolder.EditValue = Convert.ToString(FocusedEditor.MaskPlaceHolder);
             cbSaveLiteral.IsChecked = FocusedEditor.MaskSaveLiteral;
             chShowPlaceHolders.IsChecked = FocusedEditor.MaskShowPlaceHolders;
             chUseMaskAsDisplayFormat.IsChecked = FocusedEditor.MaskUseAsDisplayFormat;
             chAllowNull.IsChecked = FocusedEditor.AllowNullInput;
+        }
+        bool updatingMaskTypes;
+        void UpdateMaskTypes() {
+            updatingMaskTypes = true;
+            try {
+                MaskType? family = FocusedEditor != null ? GetDateMaskFamily(FocusedEditor.MaskType) : null;
+                if(family == null) {
+                    cbMaskType.ItemsSource = null;
+                    return;
+                }
+                cbMaskType.ItemsSource = new[] { family.Value.ToString(), family.Value + "AdvancingCaret" };
+                cbMaskType.SelectedIndex = FocusedEditor.MaskType == family.Value ? 0 : 1;
+            }
+            finally {
+                updatingMaskTypes = false;
+            }
+        }
+        static MaskType? GetDateMaskFamily(MaskType maskType) {
+            switch(maskType) {
+                case MaskType.DateTime:
+                case MaskType.DateTimeAdvancingCaret:
+                    return MaskType.DateTime;
+                case MaskType.DateOnly:
+                case MaskType.DateOnlyAdvancingCaret:
+                    return MaskType.DateOnly;
+                case MaskType.TimeOnly:
+                case MaskType.TimeOnlyAdvancingCaret:
+                    return MaskType.TimeOnly;
+                case MaskType.DateTimeOffset:
+                case MaskType.DateTimeOffsetAdvancingCaret:
+                    return MaskType.DateTimeOffset;
+                default:
+                    return null;
+            }
         }
         void UpdateVisibilities() {
             if(FocusedEditor == null)
@@ -72,12 +101,9 @@ namespace EditorsDemo {
             lblEditMask.Visibility = FocusedEditor.MaskType.Equals(MaskType.Custom) ? Visibility.Collapsed : Visibility.Visible;
             txtEditValue.Visibility = FocusedEditor.MaskType.Equals(MaskType.Custom) ? Visibility.Collapsed : Visibility.Visible;
             txtEditMask.Visibility = FocusedEditor.MaskType.Equals(MaskType.Custom) ? Visibility.Collapsed : Visibility.Visible;
-            lblMaskType.Visibility = FocusedEditor.MaskType == MaskType.DateTime ||
-                FocusedEditor.MaskType == MaskType.DateTime ?
-                Visibility.Visible : Visibility.Collapsed;
-            cbMaskType.Visibility = FocusedEditor.MaskType == MaskType.DateTime ||
-                FocusedEditor.MaskType == MaskType.DateTimeAdvancingCaret ?
-                Visibility.Visible : Visibility.Collapsed;
+            bool isDateMask = GetDateMaskFamily(FocusedEditor.MaskType) != null;
+            lblMaskType.Visibility = isDateMask ? Visibility.Visible : Visibility.Collapsed;
+            cbMaskType.Visibility = isDateMask ? Visibility.Visible : Visibility.Collapsed;
             txtPlaceHolder.Visibility = FocusedEditor.MaskType == MaskType.Simple ||
                 FocusedEditor.MaskType == MaskType.Regular ||
                 FocusedEditor.MaskType.Equals(MaskType.RegEx) ?
@@ -90,8 +116,7 @@ namespace EditorsDemo {
             cbSaveLiteral.Visibility = FocusedEditor.MaskType == MaskType.Simple || FocusedEditor.MaskType == MaskType.Regular ?
                 Visibility.Visible : Visibility.Collapsed;
             chShowPlaceHolders.Visibility = FocusedEditor.MaskType.Equals(MaskType.RegEx) ? Visibility.Visible : Visibility.Collapsed;
-            chAllowNull.Visibility = FocusedEditor.MaskType == MaskType.DateTime || FocusedEditor.MaskType == MaskType.DateTimeAdvancingCaret ||
-                FocusedEditor.MaskType == MaskType.Numeric ? Visibility.Visible : Visibility.Collapsed;
+            chAllowNull.Visibility = isDateMask || FocusedEditor.MaskType == MaskType.Numeric ? Visibility.Visible : Visibility.Collapsed;
         }
         void SetCustomMaskCases() {
             cbCardType.ItemsSource = GetCardTypes();
@@ -126,9 +151,9 @@ namespace EditorsDemo {
             FocusedEditor.MaskBeepOnError = chBeep.IsChecked.Value;
         }
         private void cbMaskType_SelectedIndexChanged(object sender, RoutedEventArgs e) {
-            if(FocusedEditor == null)
+            if(FocusedEditor == null || updatingMaskTypes || !(cbMaskType.SelectedItem is string maskType))
                 return;
-            FocusedEditor.MaskType = (MaskType)Enum.Parse(typeof(MaskType), (string)((ComboBoxEdit)sender).SelectedItem, true);
+            FocusedEditor.MaskType = (MaskType)Enum.Parse(typeof(MaskType), maskType, true);
         }
         private void txtPlaceHolder_EditValueChanged(object sender, RoutedEventArgs e) {
             if(FocusedEditor == null)

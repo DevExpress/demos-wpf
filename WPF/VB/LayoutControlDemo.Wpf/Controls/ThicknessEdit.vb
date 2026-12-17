@@ -5,21 +5,21 @@ Imports DevExpress.Xpf.Core.Native
 Imports DevExpress.Xpf.Editors
 
 Namespace LayoutControlDemo
-
     <TemplatePart(Name:=ThicknessMemberEdit.EditorElementName, Type:=GetType(ComboBoxEdit))>
     Public Class ThicknessMemberEdit
         Inherits Control
 
-        Private _EditorElement As ComboBoxEdit
-
+        Private _EditorElement As DevExpress.Xpf.Editors.ComboBoxEdit
 #Region "Dependency Properties"
-        Public Shared ReadOnly ThicknessProperty As DependencyProperty = DependencyProperty.Register("Thickness", GetType(Thickness), GetType(ThicknessMemberEdit), New PropertyMetadata(New PropertyChangedCallback(AddressOf LayoutControlDemo.ThicknessMemberEdit.OnThicknessChanged)))
 
-        Private Shared Sub OnThicknessChanged(ByVal o As DependencyObject, ByVal e As DependencyPropertyChangedEventArgs)
+        Public Shared ReadOnly ThicknessProperty As DependencyProperty = DependencyProperty.Register("Thickness", GetType(Thickness), GetType(ThicknessMemberEdit), New PropertyMetadata(New PropertyChangedCallback(AddressOf OnThicknessChanged)))
+
+        Private Shared Sub OnThicknessChanged(o As DependencyObject, e As DependencyPropertyChangedEventArgs)
             CType(o, ThicknessMemberEdit).OnThicknessChanged()
         End Sub
 
-#End Region  ' Dependency Properties
+#End Region
+
         Private _Side As Side
 
         Public Sub New()
@@ -30,25 +30,23 @@ Namespace LayoutControlDemo
             Get
                 Return _Side
             End Get
-
-            Set(ByVal value As Side)
+            Set(value As Side)
                 If Side.Equals(value) Then Return
                 _Side = value
                 UpdateSelectedItem()
             End Set
         End Property
-
         Public Property Thickness As Thickness
             Get
-                Return CType(GetValue(ThicknessProperty), Thickness)
+                Return GetValue(ThicknessProperty)
             End Get
-
-            Set(ByVal value As Thickness)
+            Set(value As Thickness)
                 SetValue(ThicknessProperty, value)
             End Set
         End Property
 
 #Region "Template"
+
         Friend Const EditorElementName As String = "EditorElement"
 
         Public Overrides Sub OnApplyTemplate()
@@ -63,29 +61,26 @@ Namespace LayoutControlDemo
             Get
                 Return _EditorElement
             End Get
-
-            Private Set(ByVal value As ComboBoxEdit)
+            Private Set(value As ComboBoxEdit)
                 _EditorElement = value
             End Set
         End Property
 
-        Private Sub OnEditorElementSelectedIndexChanged(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub OnEditorElementSelectedIndexChanged(sender As Object, e As RoutedEventArgs)
             OnSelectionChanged()
         End Sub
 
-#End Region  ' Template
+#End Region
+
         Protected Overridable Sub OnSelectionChanged()
             UpdateThickness()
         End Sub
-
         Protected Overridable Sub OnThicknessChanged()
             UpdateSelectedItem()
         End Sub
-
         Protected Sub UpdateSelectedItem()
             If EditorElement IsNot Nothing Then EditorElement.SelectedItem = Thickness.GetValue(Side)
         End Sub
-
         Protected Sub UpdateThickness()
             If EditorElement IsNot Nothing Then Thickness = Thickness.ChangeValue(Side, CDbl(EditorElement.SelectedItem))
         End Sub
@@ -93,21 +88,21 @@ Namespace LayoutControlDemo
 
     Public Class ThicknessEdit
         Inherits Control
-
 #Region "Dependency Properties"
+
         Public Shared ReadOnly ValueProperty As DependencyProperty = DependencyProperty.Register("Value", GetType(Thickness), GetType(ThicknessEdit), Nothing)
 
-#End Region  ' Dependency Properties
+#End Region
+
         Public Sub New()
             DefaultStyleKey = GetType(ThicknessEdit)
         End Sub
 
         Public Property Value As Thickness
             Get
-                Return CType(GetValue(ValueProperty), Thickness)
+                Return GetValue(ValueProperty)
             End Get
-
-            Set(ByVal value As Thickness)
+            Set(value As Thickness)
                 SetValue(ValueProperty, value)
             End Set
         End Property

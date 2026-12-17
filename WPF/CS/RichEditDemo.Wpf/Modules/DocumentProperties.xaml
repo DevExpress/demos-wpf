@@ -8,6 +8,7 @@
     xmlns:dxb="http://schemas.devexpress.com/winfx/2008/xaml/bars"
     xmlns:dxr="http://schemas.devexpress.com/winfx/2008/xaml/ribbon"
     xmlns:dxre="http://schemas.devexpress.com/winfx/2008/xaml/richedit"
+    xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
     mc:Ignorable="d"
     d:DesignHeight="400"
     d:DesignWidth="800">
@@ -19,8 +20,8 @@
                     <dxr:RibbonPageGroup Caption="Info">
                         <dxb:BarSubItem
                             Content="Insert Document Property"
-                            LargeGlyph="/RichEditDemo;component/Images/InsertDocumentProperty.svg"
-                            Glyph="/RichEditDemo;component/Images/InsertDocumentProperty.svg">
+                            LargeGlyph="{dx:DXImage document_page_add}"
+                            Glyph="{dx:DXImage document_page_add}">
                             <dxb:BarLinkContainerItem ItemLinksSource="{x:Static local:DocumentProperties.Properties}">
                                 <dxb:BarLinkContainerItem.ItemTemplate>
                                     <DataTemplate>

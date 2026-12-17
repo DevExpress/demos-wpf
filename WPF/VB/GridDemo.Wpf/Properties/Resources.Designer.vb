@@ -7,7 +7,9 @@
 '     the code is regenerated.
 ' </auto-generated>
 '------------------------------------------------------------------------------
+
 Namespace DevExpress.Xpf.Demos.Properties
+
 
     ''' <summary>
     '''   A strongly-typed resource class, for looking up localized strings, etc.
@@ -39,7 +41,6 @@ Namespace DevExpress.Xpf.Demos.Properties
                     Dim temp As Global.System.Resources.ResourceManager = New Global.System.Resources.ResourceManager("DevExpress.Xpf.Demos.Properties.Resources", GetType(DevExpress.Xpf.Demos.Properties.Resources).Assembly)
                     DevExpress.Xpf.Demos.Properties.Resources.resourceMan = temp
                 End If
-
                 Return DevExpress.Xpf.Demos.Properties.Resources.resourceMan
             End Get
         End Property
@@ -53,8 +54,7 @@ Namespace DevExpress.Xpf.Demos.Properties
             Get
                 Return DevExpress.Xpf.Demos.Properties.Resources.resourceCulture
             End Get
-
-            Set(ByVal value As Global.System.Globalization.CultureInfo)
+            Set(value As Global.System.Globalization.CultureInfo)
                 DevExpress.Xpf.Demos.Properties.Resources.resourceCulture = value
             End Set
         End Property

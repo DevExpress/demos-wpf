@@ -5,6 +5,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using DevExpress.Mvvm.DataAnnotations;
 using DevExpress.Mvvm.POCO;
+using DevExpress.Xpf.Core;
 
 namespace RibbonDemo {
     [POCOViewModel]
@@ -103,10 +104,12 @@ namespace RibbonDemo {
             viewModel.Categories[0].Pages.Add(ViewModelSource.Create(() => new PageModel() { Name = "New Page" + IndexCreator.GetIndex() }));
         }
         private void PageGroupCreation() {
-            viewModel.Categories[0].Pages[0].Groups.Add(ViewModelSource.Create(() => new PageGroupModel() { Name = "New Group", Glyph = GlyphHelper.GetGlyph("SvgImages/RichEdit/InsertImage.svg") }));
+            var glyph = DXImageExtension.CreateImageSource("image");
+            viewModel.Categories[0].Pages[0].Groups.Add(ViewModelSource.Create(() => new PageGroupModel() { Name = "New Group", Glyph = glyph }));
         }
         private void CommandCreation() {
-            CommandModel newCommand = ViewModelSource.Create(() => new CommandModel() { Caption = "New Command", LargeGlyph = GlyphHelper.GetGlyph("SvgImages/RichEdit/InsertImage.svg"), SmallGlyph = GlyphHelper.GetGlyph("SvgImages/RichEdit/InsertImage.svg") });
+            var glyph = DXImageExtension.CreateImageSource("image");
+            CommandModel newCommand = ViewModelSource.Create(() => new CommandModel() { Caption = "New Command", LargeGlyph = glyph, SmallGlyph = glyph });
             viewModel.Categories[0].Pages[0].Groups[0].Commands.Add(newCommand);
         }
     }

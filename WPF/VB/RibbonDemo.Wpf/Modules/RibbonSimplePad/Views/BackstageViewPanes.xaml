@@ -16,9 +16,9 @@
             <Setter.Value>
                 <DataTemplate>
                     <StackPanel Margin="8" Background="Transparent">
-                        <dx:DXImage Source="{DXBinding '$local:GlyphHelper.GetGlyph($local:StringHelper.Split(@c,`;`)[0])'}" />
+                        <dx:DXImage Source="{Binding Tag, RelativeSource={RelativeSource AncestorType=dx:SimpleButton}}" />
+                        <TextBlock Text="{DXBinding '$local:StringHelper.Split(@c,`;`)[0]'}" HorizontalAlignment="Center" FontWeight="Bold"/>
                         <TextBlock Text="{DXBinding '$local:StringHelper.Split(@c,`;`)[1]'}" HorizontalAlignment="Center" FontWeight="Bold"/>
-                        <TextBlock Text="{DXBinding '$local:StringHelper.Split(@c,`;`)[2]'}" HorizontalAlignment="Center" FontWeight="Bold"/>
                     </StackPanel>
                 </DataTemplate>
             </Setter.Value>
@@ -48,7 +48,7 @@
             <ContentControl  Content="Recent Documents" SnapsToDevicePixels="True" Focusable="False" IsTabStop="False" FocusVisualStyle="{x:Null}" Margin="0,10,0,16" FontSize="16" FontWeight="SemiBold"/>
             <dxg:GridControl ItemsSource="{Binding RecentDocuments}" ShowBorder="False" Style="{StaticResource TransparentGridStyle}">
                 <dxg:GridControl.Columns>
-                    <dxg:GridColumn FieldName="Image" Width="60" ImageAlignment="Center" UnboundType="Object" ReadOnly="True" AllowResizing="False" Image="{dx:DXImage SvgImages/Outlook Inspired/New.svg}">
+                    <dxg:GridColumn FieldName="Image" Width="60" ImageAlignment="Center" UnboundType="Object" ReadOnly="True" AllowResizing="False" Image="{dx:DXImage document, Palette=Neutral, Size=Size16}">
                         <dxg:GridColumn.HeaderImageStyle>
                             <Style TargetType="{x:Type dx:DXImage}">
                                 <Setter Property="Width" Value="16" />
@@ -57,7 +57,7 @@
                         </dxg:GridColumn.HeaderImageStyle>
                         <dxg:GridColumn.CellTemplate>
                             <DataTemplate>
-                                <dx:DXImage Source="{dx:DXImage SvgImages/Export/ExportToRTF.svg}" Stretch="None" />
+                                <dx:DXImage Source="{dx:DXImage document_rtf}" Stretch="None" />
                             </DataTemplate>
                         </dxg:GridColumn.CellTemplate>
                     </dxg:GridColumn>
@@ -106,9 +106,9 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <dx:SimpleButton Grid.Row="0" Style="{StaticResource SimpleButtonStyle}" Content="SvgImages/Icon Builder/Actions_Info.svg;Online;Help" Command="{Binding NavigateToOnlineHelpCommand}" />
-                <dx:SimpleButton Grid.Row="1" Style="{StaticResource SimpleButtonStyle}" Content="SvgImages/Spreadsheet/MultipleDocuments.svg;Code;Central" Command="{Binding NavigateToCodeCentralCommand}" Margin="0,14"/>
-                <dx:SimpleButton Grid.Row="2" Style="{StaticResource SimpleButtonStyle}" Content="SvgImages/Outlook Inspired/Glyph_Mail.svg;Contact;Us" Command="{Binding NavigateToContactsCommand}" />
+                <dx:SimpleButton Grid.Row="0" Style="{StaticResource SimpleButtonStyle}" Tag="{dx:DXImage info}" Content="Online;Help" Command="{Binding NavigateToOnlineHelpCommand}" />
+                <dx:SimpleButton Grid.Row="1" Style="{StaticResource SimpleButtonStyle}" Tag="{dx:DXImage page_multiple_3, Palette=Neutral}" Content="Code;Central" Command="{Binding NavigateToCodeCentralCommand}" Margin="0,14"/>
+                <dx:SimpleButton Grid.Row="2" Style="{StaticResource SimpleButtonStyle}" Tag="{dx:DXImage mail, Palette=Neutral}" Content="Contact;Us" Command="{Binding NavigateToContactsCommand}" />
 
                 <ContentControl Grid.Row="0" Grid.Column="1" IsTabStop="False" Content="DevExpress Online Help;Get help using DevExpress components." ContentTemplate="{StaticResource CaptionDescriptionStyle}"/>
                 <ContentControl Grid.Row="1" Grid.Column="1" IsTabStop="False" Content="Code Central Examples;Find more examples in our online knowledge base." ContentTemplate="{StaticResource CaptionDescriptionStyle}" Margin="0,14"/>

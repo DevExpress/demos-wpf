@@ -21,7 +21,7 @@
                 <Setter.Value>
                     <DataTemplate>
                         <StackPanel>
-                            <dx:DXImage Stretch="None" Source="pack://application:,,,/GridDemo;component/Images/Ribbon/Designer.svg" Width="32" Height="32"/>
+                            <dx:DXImage Stretch="None" Source="{dx:DXImage designer}" Width="32" Height="32"/>
                             <TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center" FontWeight="{TemplateBinding TextBlock.FontWeight}"/>
                         </StackPanel>
                     </DataTemplate>
@@ -33,7 +33,7 @@
                 <Setter.Value>
                     <DataTemplate>
                         <StackPanel>
-                            <dx:DXImage Stretch="None" Source="pack://application:,,,/GridDemo;component/Images/Ribbon/Preview.svg" Width="32" Height="32"/>
+                            <dx:DXImage Stretch="None" Source="{dx:DXImage document_search}" Width="32" Height="32"/>
                             <TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center" FontWeight="{TemplateBinding TextBlock.FontWeight}"/>
                         </StackPanel>
                     </DataTemplate>
@@ -45,7 +45,7 @@
                 <Setter.Value>
                     <DataTemplate>
                         <StackPanel>
-                            <dx:DXImage Stretch="None" Source="pack://application:,,,/GridDemo;component/Images/Ribbon/Delete.svg" Width="32" Height="32"/>
+                            <dx:DXImage Stretch="None" Source="{dx:DXImage close}" Width="32" Height="32"/>
                             <TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center" FontWeight="{TemplateBinding TextBlock.FontWeight}"/>
                         </StackPanel>
                     </DataTemplate>

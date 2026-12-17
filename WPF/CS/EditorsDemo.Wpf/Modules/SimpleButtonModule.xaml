@@ -108,9 +108,9 @@
                                Margin="0,0,0,24"
                                Click="OnButtonClick">
                 <dxb:PopupMenu>
-                    <dxb:BarButtonItem Content="Apply" Glyph="/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Actions_Check.svg" ItemClick="OnBarButtonItemClick" />
-                    <dxb:BarButtonItem Content="Copy" Glyph="/DevExpress.Images.v26.1;component/SvgImages/Edit/Copy.svg" ItemClick="OnBarButtonItemClick" />
-                    <dxb:BarButtonItem Content="Delete" Glyph="/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Actions_Delete.svg" ItemClick="OnBarButtonItemClick" />
+                    <dxb:BarButtonItem Content="Apply" Glyph="{dx:DXImage checkmark}" ItemClick="OnBarButtonItemClick" />
+                    <dxb:BarButtonItem Content="Copy" Glyph="{dx:DXImage copy, Palette=Neutral}" ItemClick="OnBarButtonItemClick" />
+                    <dxb:BarButtonItem Content="Delete" Glyph="{dx:DXImage close}" ItemClick="OnBarButtonItemClick" />
                 </dxb:PopupMenu>
             </dx:DropDownButton>
             <dx:SimpleButton x:Name="simpleButtonAsync"

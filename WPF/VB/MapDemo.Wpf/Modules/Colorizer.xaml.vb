@@ -1,23 +1,17 @@
 Imports System.ComponentModel
-Imports System.Windows.Controls
 Imports DevExpress.Xpf.Map
 
 Namespace MapDemo
-
     Public Partial Class Colorizer
         Inherits MapDemoModule
         Implements INotifyPropertyChanged
-
         Private toolTipPatternField As String
-
         Public Event PropertyChanged As PropertyChangedEventHandler Implements INotifyPropertyChanged.PropertyChanged
-
         Public Property ToolTipPattern As String
             Get
                 Return toolTipPatternField
             End Get
-
-            Set(ByVal value As String)
+            Set(value As String)
                 If Not Equals(toolTipPatternField, value) Then
                     toolTipPatternField = value
                     NotifyPropertyChanged("ToolTipPattern")
@@ -26,9 +20,7 @@ Namespace MapDemo
         End Property
 
         Private ReadOnly gdpColorizer As MapColorizer
-
         Private ReadOnly populationColorizer As MapColorizer
-
         Private ReadOnly politicalColorizer As MapColorizer
 
         Public Sub New()
@@ -41,21 +33,18 @@ Namespace MapDemo
             ToolTipPattern = "{NAME} : ${GDP_MD_EST:n2}M"
         End Sub
 
-        Private Sub NotifyPropertyChanged(ByVal propertyName As String)
+        Private Sub NotifyPropertyChanged(propertyName As String)
             RaiseEvent PropertyChanged(Me, New PropertyChangedEventArgs(propertyName))
         End Sub
-
-        Private Sub lbMapType_EditValueChanged(ByVal sender As Object, ByVal e As DevExpress.Xpf.Editors.EditValueChangedEventArgs)
+        Private Sub lbMapType_EditValueChanged(sender As Object, e As DevExpress.Xpf.Editors.EditValueChangedEventArgs)
             If lbMapType.SelectedIndex = 0 Then
                 vectorLayer.Colorizer = gdpColorizer
                 ToolTipPattern = "{NAME} : ${GDP_MD_EST:n2}M"
             End If
-
             If lbMapType.SelectedIndex = 1 Then
                 vectorLayer.Colorizer = populationColorizer
                 ToolTipPattern = "{NAME} : {POP_EST:#,##0,,}M"
             End If
-
             If lbMapType.SelectedIndex = 2 Then
                 vectorLayer.Colorizer = politicalColorizer
                 ToolTipPattern = "{NAME}"

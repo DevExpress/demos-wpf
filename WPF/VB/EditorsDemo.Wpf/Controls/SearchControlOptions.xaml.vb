@@ -8,14 +8,10 @@ Imports DevExpress.Data.Filtering
 Imports DevExpress.Xpf.Editors
 
 Namespace EditorsDemo
-
     Public Partial Class SearchControlOptions
         Inherits UserControl
-
         Public Shared ReadOnly FocusedControlProperty As DependencyProperty = DependencyProperty.Register("FocusedControl", GetType(SearchControl), GetType(SearchControlOptions), Nothing)
-
         Public Shared ReadOnly CustomColumnsProperty As DependencyProperty = DependencyProperty.Register("CustomColumns", GetType(ObservableCollection(Of String)), GetType(SearchControlOptions), Nothing)
-
         Public Sub New()
             InitializeComponent()
             LookUpEditBase.SetupComboBoxEnumItemSource(Of FindMode, FindMode)(FindModeComboBox)
@@ -29,45 +25,37 @@ Namespace EditorsDemo
             Get
                 Return CType(GetValue(CustomColumnsProperty), ObservableCollection(Of String))
             End Get
-
-            Private Set(ByVal value As ObservableCollection(Of String))
+            Private Set(value As ObservableCollection(Of String))
                 SetValue(CustomColumnsProperty, value)
             End Set
         End Property
-
         Public Property FocusedControl As SearchControl
             Get
                 Return CType(GetValue(FocusedControlProperty), SearchControl)
             End Get
-
-            Set(ByVal value As SearchControl)
+            Set(value As SearchControl)
                 SetValue(FocusedControlProperty, value)
             End Set
         End Property
 
-        Private Sub FindModeComboBoxEditValueChanged(ByVal sender As Object, ByVal e As EditValueChangedEventArgs)
+        Private Sub FindModeComboBoxEditValueChanged(sender As Object, e As EditValueChangedEventArgs)
             ShowFindButtonCheckEdit.IsEnabled = Equals(FindModeComboBox.EditValue, FindMode.FindClick)
         End Sub
-
-        Private Sub FilterByColumnsModeComboBoxEditValueChanged(ByVal sender As Object, ByVal e As EditValueChangedEventArgs)
+        Private Sub FilterByColumnsModeComboBoxEditValueChanged(sender As Object, e As EditValueChangedEventArgs)
             CustomColumnsComboBox.IsEnabled = Equals(FilterByColumnsModeComboBox.EditValue, FilterByColumnsMode.Custom)
         End Sub
-
-        Private Sub CustomColumnsComboBoxSelectedIndexChanged(ByVal sender As Object, ByVal e As RoutedEventArgs)
+        Private Sub CustomColumnsComboBoxSelectedIndexChanged(sender As Object, e As RoutedEventArgs)
             CustomColumns = New ObservableCollection(Of String)(CustomColumnsComboBox.SelectedItems.Cast(Of String)())
         End Sub
     End Class
-
     Public Class ToIntConverter
         Implements IValueConverter
-
-        Private Function Convert(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As Globalization.CultureInfo) As Object Implements IValueConverter.Convert
+        Private Function Convert(value As Object, targetType As Type, parameter As Object, culture As Globalization.CultureInfo) As Object Implements IValueConverter.Convert
             If value Is Nothing Then Return Nothing
             If TypeOf value Is String Then Return Integer.Parse(CStr(value))
             Return System.Convert.ToInt32(value)
         End Function
-
-        Private Function ConvertBack(ByVal value As Object, ByVal targetType As Type, ByVal parameter As Object, ByVal culture As Globalization.CultureInfo) As Object Implements IValueConverter.ConvertBack
+        Private Function ConvertBack(value As Object, targetType As Type, parameter As Object, culture As Globalization.CultureInfo) As Object Implements IValueConverter.ConvertBack
             Return value
         End Function
     End Class

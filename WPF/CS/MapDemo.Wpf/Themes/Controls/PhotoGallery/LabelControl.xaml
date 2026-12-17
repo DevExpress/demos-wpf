@@ -1,8 +1,8 @@
 ﻿<ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
     xmlns:local="clr-namespace:MapDemo">
-    <local:PhotoGalleryResources x:Key="ImageResources"/>
     <Style TargetType="local:LabelControl">
         <Setter Property="Template">
             <Setter.Value>
@@ -47,7 +47,9 @@
                         <Grid.RenderTransform>
                             <TranslateTransform X="-42" Y="-42"/>
                         </Grid.RenderTransform>
-                        <Image RenderOptions.BitmapScalingMode="LowQuality" Source="{Binding LabelControlImageSource, Source={StaticResource ResourceKey=ImageResources}}" Stretch="None" UseLayoutRounding="True"/>
+                        <Grid Width="84" Height="84">
+                            <dx:DXImage Source="{dx:DXImage location}" Width="32" Height="32" VerticalAlignment="Top" Margin="0,10,0,0"/>
+                        </Grid>
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>

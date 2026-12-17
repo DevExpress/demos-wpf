@@ -17,6 +17,7 @@ using System.Windows.Markup;
 using EditorsDemo.Utils;
 
 namespace EditorsDemo {
+    [CodeFile("ViewModels/SpinEditModuleViewModel.(cs)")]
     public partial class SpinEditModule : EditorsDemoModule {
         public SpinEditModule() {
             InitializeComponent();

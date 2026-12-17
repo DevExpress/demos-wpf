@@ -7,8 +7,31 @@
                     xmlns:dxb="http://schemas.devexpress.com/winfx/2008/xaml/bars"
                     xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm"
                     xmlns:dxlc="http://schemas.devexpress.com/winfx/2008/xaml/layoutcontrol">
-    
-    
+
+    <ControlTemplate x:Key="defaultIconTemplate">
+        <Image Stretch="None" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Image.Source>
+                <MultiBinding Converter="{dx:WindowIconConverter}">
+                    <Binding Source="{x:Null}" />
+                    <Binding RelativeSource="{RelativeSource Self}" />
+                </MultiBinding>
+            </Image.Source>
+        </Image>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="iconDisplayTemplate">
+        <Grid Background="Transparent" Margin="3,2">
+            <Image Width="16" Height="16" Stretch="Uniform">
+                <Image.Source>
+                    <MultiBinding Converter="{dx:WindowIconConverter}">
+                        <Binding Path="(dxe:BaseEdit.OwnerEdit).EditValue" RelativeSource="{RelativeSource TemplatedParent}" />
+                        <Binding RelativeSource="{RelativeSource Self}" />
+                    </MultiBinding>
+                </Image.Source>
+            </Image>
+        </Grid>
+    </ControlTemplate>
+
     <ControlTemplate x:Key="optionsTemplate">
         <dxlc:LayoutControl Orientation="Vertical" ItemSpace="5" Padding="0">
             <GroupBox Header="Options" VerticalAlignment="Top">
@@ -26,7 +49,12 @@
                     </dxlc:LayoutItem>
 
                     <dxlc:LayoutItem Label="Window Icon:" VerticalAlignment="Top">
-                        <dxe:PopupImageEdit Stretch="None" EditValue="{Binding Icon, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <dxe:PopupImageEdit Stretch="None"
+                                            EditValue="{Binding Icon, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                            EmptyContentTemplate="{StaticResource defaultIconTemplate}"
+                                            DisplayTemplate="{StaticResource iconDisplayTemplate}"
+                                            EditTemplate="{StaticResource iconDisplayTemplate}"
+                                            EditNonEditableTemplate="{StaticResource iconDisplayTemplate}" />
                     </dxlc:LayoutItem>
 
                     <dxlc:LayoutItem Label="Glow Color:" VerticalAlignment="Top">
@@ -39,7 +67,16 @@
                                           IsTextEditable="False"
                                           ShowSizeGrip="False" />
                     </dxlc:LayoutItem>
-                    
+
+                    <dxlc:LayoutItem Label="Backdrop:" VerticalAlignment="Top">
+                        <dxe:ComboBoxEdit ItemsSource="{dxe:EnumItemsSource EnumType={x:Type dx:BackdropType}}"
+                                          EditValue="{Binding BackdropType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                          NullText="Default"
+                                          AllowNullInput="True"
+                                          IsTextEditable="False"
+                                          ShowSizeGrip="False" />
+                    </dxlc:LayoutItem>
+
                     <dxe:CheckEdit Content="Show left panel" IsChecked="{Binding ShowLeftPanel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                 </dxlc:LayoutGroup>
             </GroupBox>
@@ -58,31 +95,31 @@
         <DockPanel LastChildFill="True">
             <dxb:BarContainerControl DockPanel.Dock="Top" x:Name="barContainer">
                 <dxb:MainMenuControl>
-                    <dxb:BarButtonItem Glyph="/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Actions_Undo.svg" 
+                    <dxb:BarButtonItem Glyph="{dx:DXImage arrow_undo}" 
                                        Command="Undo" 
                                        CommandTarget="{Binding ElementName=TextEdit}" />
-                    <dxb:BarButtonItem Glyph="/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Actions_Redo.svg" 
+                    <dxb:BarButtonItem Glyph="{dx:DXImage arrow_redo}" 
                                        Command="Redo" 
                                        CommandTarget="{Binding ElementName=TextEdit}" />
                     <dxb:BarItemSeparator />
                     <dxb:BarButtonItem Content="Cut"
-                                       Glyph="/DevExpress.Images.v26.1;component/SvgImages/RichEdit/Cut.svg"
-                                       LargeGlyph="/DevExpress.Images.v26.1;component/SvgImages/RichEdit/Cut.svg"
+                                       Glyph="{dx:DXImage cut, Palette=Neutral}"
+                                       LargeGlyph="{dx:DXImage cut, Palette=Neutral}"
                                        Command="Cut"
                                        CommandTarget="{Binding ElementName=TextEdit}" />
                     <dxb:BarButtonItem Content="Copy"
-                                       Glyph="/DevExpress.Images.v26.1;component/SvgImages/RichEdit/Copy.svg"
-                                       LargeGlyph="/DevExpress.Images.v26.1;component/SvgImages/RichEdit/Copy.svg"
+                                       Glyph="{dx:DXImage copy, Palette=Neutral}"
+                                       LargeGlyph="{dx:DXImage copy, Palette=Neutral}"
                                        Command="Copy"
                                        CommandTarget="{Binding ElementName=TextEdit}" />
                     <dxb:BarButtonItem Content="Paste"
-                                       Glyph="/DevExpress.Images.v26.1;component/SvgImages/Edit/Paste.svg"
-                                       LargeGlyph="/DevExpress.Images.v26.1;component/SvgImages/Edit/Paste.svg"
+                                       Glyph="{dx:DXImage clipboard_content, Palette=Neutral}"
+                                       LargeGlyph="{dx:DXImage clipboard_content, Palette=Neutral}"
                                        Command="Paste"
                                        CommandTarget="{Binding ElementName=TextEdit}" />
                     <dxb:BarButtonItem Content="Select All"
-                                       Glyph="/DevExpress.Images.v26.1;component/SvgImages/PDF Viewer/SelectAll.svg"
-                                       LargeGlyph="/DevExpress.Images.v26.1;component/SvgImages/PDF Viewer/SelectAll.svg"
+                                       Glyph="{dx:DXImage select_all_cursor}"
+                                       LargeGlyph="{dx:DXImage select_all_cursor}"
                                        Command="SelectAll"
                                        CommandTarget="{Binding ElementName=TextEdit}" />
                 </dxb:MainMenuControl>
@@ -121,12 +158,19 @@
                         <dxb:BarSplitButtonItem Glyph="{Binding Icon}" Content="Icon" RibbonStyle="Large">
                             <dxb:BarSplitButtonItem.GlyphTemplate>
                                 <DataTemplate>
-                                    <dx:DXImage Source="{Binding Icon}" Stretch="Uniform" MaxWidth="32" MaxHeight="32" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <dx:DXImage Stretch="Uniform" MaxWidth="32" MaxHeight="32" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <dx:DXImage.Source>
+                                            <MultiBinding Converter="{dx:WindowIconConverter}">
+                                                <Binding Path="Icon" />
+                                                <Binding RelativeSource="{RelativeSource Self}" />
+                                            </MultiBinding>
+                                        </dx:DXImage.Source>
+                                    </dx:DXImage>
                                 </DataTemplate>
                             </dxb:BarSplitButtonItem.GlyphTemplate>
                             <dxb:BarSplitButtonItem.PopupControl>
                                 <dxb:PopupControlContainer Width="200" Height="300">
-                                    <dxe:ImageEdit EditValue="{Binding Icon, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" ShowMenuMode="Always" Stretch="None" />
+                                    <dxe:ImageEdit EditValue="{Binding Icon, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" ShowMenuMode="Always" Stretch="None" EmptyContentTemplate="{StaticResource defaultIconTemplate}" />
                                 </dxb:PopupControlContainer>
                             </dxb:BarSplitButtonItem.PopupControl>
                         </dxb:BarSplitButtonItem>
@@ -139,29 +183,29 @@
         <DockPanel LastChildFill="True" dxb:BarNameScope.IsScopeOwner="True">
             <dxr:RibbonControl x:Name="ribbonControl" DataContext="{Binding RootViewModel}" DockPanel.Dock="Top" RibbonStyle="Office2010" PageCategoryAlignment="Right">
                 <dxr:RibbonControl.ToolbarItems>
-                    <dxb:BarButtonItem Glyph="/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Actions_Undo.svg" Command="Undo" CommandTarget="{Binding ElementName=TextEdit}" />
-                    <dxb:BarButtonItem Glyph="/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Actions_Redo.svg" Command="Redo" CommandTarget="{Binding ElementName=TextEdit}" />
+                    <dxb:BarButtonItem Glyph="{dx:DXImage arrow_undo}" Command="Undo" CommandTarget="{Binding ElementName=TextEdit}" />
+                    <dxb:BarButtonItem Glyph="{dx:DXImage arrow_redo}" Command="Redo" CommandTarget="{Binding ElementName=TextEdit}" />
                 </dxr:RibbonControl.ToolbarItems>
                 <dxr:RibbonPage Caption="Home">
                     <dxr:RibbonPageGroup Caption="Clipboard">
                         <dxb:BarButtonItem Content="Cut"
-                                           Glyph="/DevExpress.Images.v26.1;component/SvgImages/RichEdit/Cut.svg"
-                                           LargeGlyph="/DevExpress.Images.v26.1;component/SvgImages/RichEdit/Cut.svg"
+                                           Glyph="{dx:DXImage cut, Palette=Neutral}"
+                                           LargeGlyph="{dx:DXImage cut, Palette=Neutral}"
                                            Command="Cut"
                                            CommandTarget="{Binding ElementName=TextEdit}" />
                         <dxb:BarButtonItem Content="Copy"
-                                           Glyph="/DevExpress.Images.v26.1;component/SvgImages/RichEdit/Copy.svg"
-                                           LargeGlyph="/DevExpress.Images.v26.1;component/SvgImages/RichEdit/Copy.svg"
+                                           Glyph="{dx:DXImage copy, Palette=Neutral}"
+                                           LargeGlyph="{dx:DXImage copy, Palette=Neutral}"
                                            Command="Copy"
                                            CommandTarget="{Binding ElementName=TextEdit}" />
                         <dxb:BarButtonItem Content="Paste"
-                                           Glyph="/DevExpress.Images.v26.1;component/SvgImages/Edit/Paste.svg"
-                                           LargeGlyph="/DevExpress.Images.v26.1;component/SvgImages/Edit/Paste.svg"
+                                           Glyph="{dx:DXImage clipboard_content, Palette=Neutral}"
+                                           LargeGlyph="{dx:DXImage clipboard_content, Palette=Neutral}"
                                            Command="Paste"
                                            CommandTarget="{Binding ElementName=TextEdit}" />
                         <dxb:BarButtonItem Content="Select All"
-                                           Glyph="/DevExpress.Images.v26.1;component/SvgImages/PDF Viewer/SelectAll.svg"
-                                           LargeGlyph="/DevExpress.Images.v26.1;component/SvgImages/PDF Viewer/SelectAll.svg"
+                                           Glyph="{dx:DXImage select_all_cursor}"
+                                           LargeGlyph="{dx:DXImage select_all_cursor}"
                                            Command="SelectAll"
                                            CommandTarget="{Binding ElementName=TextEdit}" />
                     </dxr:RibbonPageGroup>
@@ -188,12 +232,19 @@
                             <dxb:BarSplitButtonItem LargeGlyph="{Binding Icon}" Content="Icon" RibbonStyle="Large">
                                 <dxb:BarSplitButtonItem.GlyphTemplate>
                                     <DataTemplate>
-                                        <dx:DXImage Source="{Binding Icon}" Stretch="None" MaxWidth="32" MaxHeight="32" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <dx:DXImage Stretch="None" MaxWidth="32" MaxHeight="32" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <dx:DXImage.Source>
+                                                <MultiBinding Converter="{dx:WindowIconConverter}">
+                                                    <Binding Path="Icon" />
+                                                    <Binding RelativeSource="{RelativeSource Self}" />
+                                                </MultiBinding>
+                                            </dx:DXImage.Source>
+                                        </dx:DXImage>
                                     </DataTemplate>
                                 </dxb:BarSplitButtonItem.GlyphTemplate>
                                 <dxb:BarSplitButtonItem.PopupControl>
                                     <dxb:PopupControlContainer Width="200" Height="300">
-                                        <dxe:ImageEdit EditValue="{Binding Icon, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" ShowMenuMode="Always" Stretch="None" />
+                                        <dxe:ImageEdit EditValue="{Binding Icon, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" ShowMenuMode="Always" Stretch="None" EmptyContentTemplate="{StaticResource defaultIconTemplate}" />
                                     </dxb:PopupControlContainer>
                                 </dxb:BarSplitButtonItem.PopupControl>
                             </dxb:BarSplitButtonItem>
@@ -240,7 +291,7 @@
         <Setter Property="ContentTemplate">
             <Setter.Value>
                 <DataTemplate>
-                    <dx:DXImage Source="/DevExpress.Images.v26.1;component/SvgImages/Icon Builder/Actions_Info.svg"
+                    <dx:DXImage Source="{dx:DXImage info}"
                                 dxb:ImageColorizer.IsEnabled="True"
                                 Width="16"
                                 Height="16"
@@ -258,7 +309,7 @@
         <Setter Property="ContentTemplate">
             <Setter.Value>
                 <DataTemplate>
-                    <dx:DXImage Source="/DevExpress.Images.v26.1;component/SvgImages/RichEdit/Hyperlink.svg"
+                    <dx:DXImage Source="{dx:DXImage link, Palette=Neutral}"
                                 dxb:ImageColorizer.IsEnabled="True"
                                 Width="16"
                                 Height="16"
